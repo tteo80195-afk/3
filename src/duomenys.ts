@@ -43,6 +43,8 @@ export interface Eilute {
   perDidele: boolean;
   /** Siaura paskirtis (`tik_jei`) žmogaus srityje įprasta. */
   tiketina: boolean;
+  /** Veikla jau vyksta (bent mėnuo). */
+  dirba: boolean;
   /** Nėra patikrinto oficialaus šaltinio – net jei žmogui netinka. */
   nepatikrinta: boolean;
 }
@@ -73,7 +75,7 @@ export function eilute(p: Priemone, b: Bukle, siandien: string, profilis: Profil
   const grupe: Grupe = v.verdiktas === 'netinka' ? 'netinka' : nepatikrinta(p) ? 'nepatikrinta' : v.verdiktas === 'laukti' ? 'laukti' : p.reikia_pirma ? 'pirma_kita' : v.tikslasSutampa === false || dalis.neduoda ? 'kitam_tikslui' : reikia ? 'permaza' : v.verdiktas;
   const { laikas, parama, srautas, savi, maziausiai, gali } = duodaPinigu(p) && !reikia ? skaiciuokPriemone(p, projektas ?? 0, atsargiai(profilis.nuosavos_lesos), b.skaiciuokles[p.id], b.atsakymai.tikslai ?? [], tada, laukiaMen(p, siandien, b.skaiciuokles[p.id])) : { laikas: null, parama: null, srautas: null, savi: undefined, maziausiai: null, gali: null };
   const aplinkybes: Aplinkybes = { patirtis: b.patirtis, turimi: new Set([...b.turimiDokumentai, ...b.atlikta]), trukstaPinigu: savi !== undefined && !!srautas && srautas.truksta > 0 };
-  return { p, v, laikas, grupe, nepatikrinta: nepatikrinta(p), parama, srautas, maziausiai, dalis, gali, projektas, reikiaProjekto: reikia, turejoPrasideti: turejoPrasideti(p, siandien), aplinkybes, sansai: grupe === 'nepatikrinta' ? null : sansai(p, v, profilis, aplinkybes), valandos: darboValandos(p, profilis, aplinkybes), perDidele: perDidele(p, virsutine(profilis.apyvarta)), tiketina: !!p.tiketina?.includes(profilis.sektorius ?? '') };
+  return { p, v, dirba: (atsargiai(profilis.veiklos_men) ?? 0) > 0, laikas, grupe, nepatikrinta: nepatikrinta(p), parama, srautas, maziausiai, dalis, gali, projektas, reikiaProjekto: reikia, turejoPrasideti: turejoPrasideti(p, siandien), aplinkybes, sansai: grupe === 'nepatikrinta' ? null : sansai(p, v, profilis, aplinkybes), valandos: darboValandos(p, profilis, aplinkybes), perDidele: perDidele(p, virsutine(profilis.apyvarta)), tiketina: !!p.tiketina?.includes(profilis.sektorius ?? '') };
 }
 
 /** Kiek siaurai skirta: tenkinamos kietos sąlygos be formos ir be „visos sritys, išskyrus vieną“. Kuo siauriau, tuo mažiau konkurentų. */
@@ -95,6 +97,9 @@ const skubu = (e: Eilute) => e.turejoPrasideti && e.grupe === 'ruoskis' && pakop
 
 /** Skirta naujai pradedantiems, o žmogus dirba ilgiau ar trukmės nepasakė: antraštėje nežadame. */
 export const abejotina = (e: Eilute) => e.v.isvados.some((i) => i.salyga.laukas === 'veiklos_men' && i.salyga.op === 'ne_daugiau' && i.salyga.jei_ne === 'ispeja' && i.rezultatas !== 'TAIP');
+/** Sąlyga „pirmą kartą steigiančiam“ iš anketos nepatikrinama: jau dirbančiam jos nežymime kaip tenkinamos. */
+export const PIRMA_KARTA = /pirmą kartą/i;
+export const pirmaKarta = (e: Eilute) => e.dirba && e.v.isvados.some((i) => PIRMA_KARTA.test(i.salyga.tekstas));
 /** „Tinka tik jei …“, o pagal žmogaus sritį tai mažai tikėtina: nerašome „Tinka“ ir į „jums tinka“ neskaičiuojame. */
 export const salygine = (e: Eilute) => !!e.p.tik_jei && !e.tiketina;
 /** Stipendija kelionei nėra pinigai įrankiams: išmoka dengia ne visus žmogaus tikslus. */
@@ -121,8 +126,9 @@ const greit = (p: Priemone, siandien: string) => !!p.terminas.nuo && dienuSkirtu
 export function svarbiausia(eil: Eilute[], siandien: string): Eilute | null {
   const tinka = eil.filter((e) => (e.grupe === 'gali_dabar' || e.grupe === 'ruoskis') && !nebespes(e));
   const tiksli = (e: Eilute) => !e.perDidele && !salygine(e) && !(pakopa(e.p) === 0 && abejotina(e)); const pirma = tinka.find(tiksli) ?? tinka[0] ?? null;
-  // Kvietimo be datos ar tolimo nesiūlome pirma, kol yra negrąžinamų pinigų, kurių galima prašyti jau dabar.
-  if (pirma && pakopa(pirma.p) === 0 && pirma.grupe === 'ruoskis' && !pirma.turejoPrasideti && !greit(pirma.p, siandien)) return tinka.find((e) => tiksli(e) && e.grupe === 'gali_dabar' && pakopa(e.p) === 0 && e.p.tipas !== 'ismoka') ?? pirma;
+  // Kvietimo be datos ar tolimo nesiūlome pirma, kol yra negrąžinamų pinigų, kurių galima prašyti jau dabar arba žinoma, kada netrukus bus galima ir kiek duos.
+  const tolima = (e: Eilute) => pakopa(e.p) === 0 && e.grupe === 'ruoskis' && !e.turejoPrasideti && (!greit(e.p, siandien) || e.dalis.riba === null);
+  if (pirma && tolima(pirma)) return tinka.find((e) => tiksli(e) && !tolima(e) && pakopa(e.p) === 0 && e.p.tipas !== 'ismoka') ?? pirma;
   return pirma;
 }
 

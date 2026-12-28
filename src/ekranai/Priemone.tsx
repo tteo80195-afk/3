@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import { keisk, perjunk, useBukle, useSiandien } from '../saugykla';
-import { eilute, PRIEMONES, type Eilute } from '../duomenys';
+import { eilute, PIRMA_KARTA, pirmaKarta, PRIEMONES, type Eilute } from '../duomenys';
 import { Antspaudas, atsisiusti, DemoZyma, failoVardas, Irodymai, Kontaktai, pavadinimas, Saltinis, SukciuIspejimas, terminoTekstas, TipoZyma } from '../ui/bendri';
 import { atsakymoTekstas, klausimas, papildyk } from '../variklis/klausimai';
 import { dataZodziais } from '../variklis/datos';
@@ -25,7 +25,7 @@ export function PriemonesPuslapis({ id }: { id: string }) {
   if (!p || !e) return <section class="siauras"><h1 tabIndex={-1}>Tokios galimybės nėra</h1><p>Gal ji pašalinta iš sąrašo.</p><p><a class="mygtukas" href="#/rezultatai">Į rezultatus</a></p></section>;
   const v = e.v; const itraukta = b.planas.includes(p.id);
   // Kai viskas tinka, sąlygų sąrašas – suskleistas: žmogui svarbiau, ką daryti.
-  const visos = ['gali_dabar', 'ruoskis'].includes(v.verdiktas) && e.grupe !== 'nepatikrinta' && v.isvados.length > 0 && v.isvados.every((i) => i.rezultatas === 'TAIP');
+  const visos = ['gali_dabar', 'ruoskis'].includes(v.verdiktas) && e.grupe !== 'nepatikrinta' && v.isvados.length > 0 && v.isvados.every((i) => i.rezultatas === 'TAIP') && !pirmaKarta(e);
   const rizikos = p.atmetimo_rizika ? [p.atmetimo_rizika].flat() : [];
   return (
     <article class="priemone">
@@ -68,7 +68,7 @@ function Salygos({ e }: { e: Eilute }) {
   const p0 = e.p;
   const b = useBukle(); const a = papildyk(b.atsakymai);
   if (!e.v.isvados.length) return <p>Šaltinyje nėra sąlygų, kurias galėtume patikrinti patys. Žiūrėkite sąrašą žemiau.</p>;
-  const taip = e.v.isvados.filter((i) => i.salyga.jei_ne === 'netinka' && i.rezultatas === 'TAIP'); const kitos = e.v.isvados.filter((i) => i.rezultatas !== 'TAIP');
+  const taip = e.v.isvados.filter((i) => i.salyga.jei_ne === 'netinka' && i.rezultatas === 'TAIP' && !(pirmaKarta(e) && PIRMA_KARTA.test(i.salyga.tekstas))); const kitos = e.v.isvados.filter((i) => i.rezultatas !== 'TAIP');
   const eilutes = (s: SalygosIsvada[]) => (
     <ul class="salygos">
       {s.map((i) => {
@@ -85,6 +85,7 @@ function Salygos({ e }: { e: Eilute }) {
   );
   return (
     <>
+      {pirmaKarta(e) && <p class="pastaba">Skirta tik pradedantiems pirmą kartą. Jau dirbate, todėl paklauskite skelbėjo, ar dar tinkate.</p>}
       {kitos.length > 0 && eilutes(kitos)}
       {taip.length > 0 && <><ul class="varneles">{taip.map((i) => <li key={i.salyga.tekstas}>{i.salyga.tekstas}{i.pastaba && <small>{i.pastaba}</small>}</li>)}</ul>
         <details><summary>Pagal kokius mano atsakymus</summary>{eilutes(taip)}</details></>}

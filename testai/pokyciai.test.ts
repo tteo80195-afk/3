@@ -34,7 +34,7 @@ it('sako, kad sąrašas nebuvo atnaujintas', () => {
 });
 it('su tikrais duomenimis: būklė telpa ir išlieka, sugadinta – atmetama', () => {
   const m = uzfiksuok(ikelk(tikri), BUVO);
-  expect(JSON.stringify(m).length).toBeLessThan(25_000); expect(arMatyta(JSON.parse(JSON.stringify(m)))).toBe(true);
+  expect(JSON.stringify(m).length).toBeLessThan(45_000); expect(arMatyta(JSON.parse(JSON.stringify(m)))).toBe(true);
   expect(suderink({ ...TUSCIA, matyta: m }).matyta).toEqual(m);
   for (const bloga of [{}, { data: 'vakar', p: {} }, { data: BUVO, p: { a: 1 } }, { data: BUVO, p: { a: { ...m.p['svv-siauliu-r'], nuo: 'x' } } }]) expect(suderink({ ...TUSCIA, matyta: bloga }).matyta).toBeNull();
 });

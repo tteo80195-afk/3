@@ -3640,7 +3640,8 @@
         "citata": "2026 11 30 iki 2027 01 29 (pratęstas)",
         "url": "https://alytausrvvg.lt/strategijos/kvietimai/"
       }
-    ]
+    ],
+    "tik_jei": "kuriate sveikatinimo paslaugas kaime"
   },
   {
     "id": "vvg-alytaus-teminiai-kaimai-23",
@@ -3739,7 +3740,8 @@
         "citata": "Nuo 2026-12-23 Iki 2027-01-23",
         "url": "https://alytausrvvg.lt/wp-content/uploads/2026/12/K23-Kvietimas-bendruomeninio-verslo.pdf"
       }
-    ]
+    ],
+    "tik_jei": "kuriate bendruomeninį verslą: uždirbate bendruomenės reikmėms"
   },
   {
     "id": "vvg-alytaus-teminiai-kaimai-2027",
@@ -3833,7 +3835,8 @@
         "citata": "2027 – 04 – 05 iki 2027- 05-10",
         "url": "https://alytausrvvg.lt/strategijos/kvietimai/"
       }
-    ]
+    ],
+    "tik_jei": "kuriate bendruomeninį verslą: uždirbate bendruomenės reikmėms"
   },
   {
     "id": "vvg-alytaus-jaunimas-2027",
@@ -3990,6 +3993,27 @@
         "reiksme": 49,
         "jei_ne": "ispeja",
         "tekstas": "Įmonei – mažiau nei 50 darbuotojų; gyventojams ir ūkininkams ši riba netaikoma"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
@@ -4310,7 +4334,8 @@
         "citata": "2026-11-30 2026-12-30",
         "url": "https://drive.google.com/file/d/1pfu6l7k-c5kxoip5WogHjmMUJk0fuvVL/view"
       }
-    ]
+    ],
+    "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
     "id": "vvg-anyksciu-aktyvinimas-2027-sausis",
@@ -4564,6 +4589,27 @@
         "reiksme": 49,
         "jei_ne": "netinka",
         "tekstas": "Labai maža ar maža įmonė – mažiau nei 50 darbuotojų"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
@@ -4948,6 +4994,27 @@
         "reiksme": 249,
         "jei_ne": "ispeja",
         "tekstas": "Įmonei – mažiau nei 250 darbuotojų; gyventojams ir ūkininkams ši riba netaikoma"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
@@ -5182,7 +5249,8 @@
         "citata": "50 000",
         "url": "http://www.irvvg.lt/Ignalinos-rajono-vietos-pl-tros-strategija-2023-2029-m/Kvietim-grafikai/"
       }
-    ]
+    ],
+    "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
     "id": "vvg-ignalinos-verslas-2027",
@@ -5247,6 +5315,27 @@
         "reiksme": 249,
         "jei_ne": "netinka",
         "tekstas": "Labai maža, maža ar vidutinė įmonė – mažiau nei 250 darbuotojų"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
@@ -5469,7 +5558,8 @@
         "citata": "Nuo 2027-01-06 0 val. iki 2027-02-10 24 val.",
         "url": "http://www.irvvg.lt/.cm4all/uproc.php/0/%C5%BDVPS/9_kvietimas/Kvietimas_Nr_IGNA_ZVPS_9.pdf"
       }
-    ]
+    ],
+    "tik_jei": "veikla susijusi su žuvininkystės paveldu"
   },
   {
     "id": "vvg-jonavos-verslas-25",
@@ -5532,6 +5622,27 @@
         "reiksme": 49,
         "jei_ne": "netinka",
         "tekstas": "Labai maža ar maža įmonė – mažiau nei 50 darbuotojų"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
@@ -5775,7 +5886,8 @@
         "citata": "2027-01-25 iki 2027-02-26",
         "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/12/2027-m-planuojamu-kvietimu-grafikas-datos2026-12-17.pdf"
       }
-    ]
+    ],
+    "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
     "id": "vvg-jonavos-nvo-stiprinimas-2027",
@@ -6065,7 +6177,8 @@
         "citata": "2027-03-01 – 2027-04-07",
         "url": "https://docs.google.com/spreadsheets/d/1qgRZD_YJ7MF_GRwGPALUzM41rX0NX1Qm7tfctHfddJk/edit"
       }
-    ]
+    ],
+    "tik_jei": "projektą darote kartu su partneriu: trumpa tiekimo grandinė, bendra rinkodara ar platforma"
   },
   {
     "id": "vvg-kauno-paslaugos-9",
@@ -6354,6 +6467,10 @@
         "citata": "01 04 – 02 26",
         "url": "https://kedainiurvvg.lt/2022m-kvietimu-grafikas/"
       }
+    ],
+    "tik_jei": "projektas susijęs su žemės ūkiu ar jo produktais",
+    "tiketina": [
+      "zemes_ukis"
     ]
   },
   {
@@ -6698,6 +6815,27 @@
         "reiksme": true,
         "jei_ne": "netinka",
         "tekstas": "Kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
@@ -6836,7 +6974,8 @@
         "citata": "03 01 – 04 30",
         "url": "https://kedainiurvvg.lt/2022m-kvietimu-grafikas/"
       }
-    ]
+    ],
+    "tik_jei": "kuriate bendruomeninį verslą: uždirbate bendruomenės reikmėms"
   },
   {
     "id": "vvg-kelmes-nvo-2027",
@@ -7183,6 +7322,27 @@
         "reiksme": 249,
         "jei_ne": "netinka",
         "tekstas": "Labai maža, maža ar vidutinė įmonė – mažiau nei 250 darbuotojų"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
@@ -7309,7 +7469,8 @@
         "citata": "2027 04 01-2027 04 31",
         "url": "https://marijampolesvvg.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-grafikas-3.docx"
       }
-    ]
+    ],
+    "tik_jei": "kuriate bendruomeninį verslą: uždirbate bendruomenės reikmėms"
   },
   {
     "id": "vvg-marijampoles-socialinis-17",
@@ -7405,7 +7566,8 @@
         "citata": "2027 04 01-2027 04 31",
         "url": "https://marijampolesvvg.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-grafikas-3.docx"
       }
-    ]
+    ],
+    "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
     "id": "vvg-suduvos-socialinis-verslas-17",
@@ -7505,7 +7667,8 @@
         "citata": "nuo 2026-12-21 iki 2027-01-29 renkamos projektų paraiškos",
         "url": "https://suduvosvvg.lt/skelbiamas-kvietimas-teikti-projektu-paraiskas-pagalpriemone-nvo-socialinis-verslas/"
       }
-    ]
+    ],
+    "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
     "id": "vvg-suduvos-verslas-2027",
@@ -7571,6 +7734,26 @@
         "reiksme": 249,
         "jei_ne": "ispeja",
         "tekstas": "Įmonei – mažiau nei 250 darbuotojų; gyventojams ir ūkininkams ši riba netaikoma"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla, statyba taip pat neremiama"
       }
     ],
     "rankines_salygos": [
@@ -7777,6 +7960,27 @@
         "reiksme": 249,
         "jei_ne": "netinka",
         "tekstas": "Labai maža, maža ar vidutinė įmonė – mažiau nei 250 darbuotojų"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
@@ -8025,7 +8229,8 @@
         "citata": "2027-03-22 2027-04-30",
         "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/12/kvietimu_grafikas2027.jpeg"
       }
-    ]
+    ],
+    "tik_jei": "kuriate bendruomeninį verslą: uždirbate bendruomenės reikmėms"
   },
   {
     "id": "vvg-kalvarijos-turizmas-2027",
@@ -8220,7 +8425,8 @@
         "citata": "2027-03-01 2027-04-16",
         "url": "https://pajuriokrastas.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-planas.png"
       }
-    ]
+    ],
+    "tik_jei": "su partneriu diegiate pažangaus kaimo sprendimus"
   },
   {
     "id": "vvg-pagegiu-bendruomeninis-verslas-11",
@@ -8318,7 +8524,8 @@
         "citata": "Nuo 2027-01-04 d. 00:00 val. Iki 2027-02-05 d. 23:59 val.",
         "url": "https://drive.google.com/file/d/19m9XcWZ8uJj1Dp4kxFYraQ_44zYRrbRN/view"
       }
-    ]
+    ],
+    "tik_jei": "kuriate bendruomeninį verslą: uždirbate bendruomenės reikmėms"
   },
   {
     "id": "vvg-pagegiu-verslas-12",
@@ -8372,8 +8579,29 @@
         "laukas": "kaimo_vietove",
         "op": "lygu",
         "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi vykti kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
         "jei_ne": "ispeja",
-        "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
@@ -8475,8 +8703,8 @@
         "laukas": "kaimo_vietove",
         "op": "lygu",
         "reiksme": true,
-        "jei_ne": "ispeja",
-        "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi vykti kaimo vietovėje, grupės teritorijoje"
       }
     ],
     "rankines_salygos": [
@@ -8580,8 +8808,8 @@
         "laukas": "kaimo_vietove",
         "op": "lygu",
         "reiksme": true,
-        "jei_ne": "ispeja",
-        "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi vykti kaimo vietovėje, grupės teritorijoje"
       }
     ],
     "rankines_salygos": [
@@ -8731,6 +8959,10 @@
         "citata": "gegužės 11 d.",
         "url": "https://pakruojovvg.lt/wp-content/uploads/Kvietimu-grafikas-2.pdf"
       }
+    ],
+    "tik_jei": "diegiate skaitmenines ar tiksliojo ūkininkavimo technologijas ūkyje",
+    "tiketina": [
+      "zemes_ukis"
     ]
   },
   {
@@ -8985,8 +9217,8 @@
         "laukas": "kaimo_vietove",
         "op": "lygu",
         "reiksme": true,
-        "jei_ne": "ispeja",
-        "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi vykti kaimo vietovėje, grupės teritorijoje"
       },
       {
         "laukas": "darbuotojai",
@@ -8994,6 +9226,27 @@
         "reiksme": 49,
         "jei_ne": "ispeja",
         "tekstas": "2025 m. kvietime tiko labai mažos ir mažos įmonės"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
@@ -9137,7 +9390,8 @@
         "citata": "2027-03-12 iki 2027-05-03",
         "url": "https://panvvg.lt/?page_id=3857"
       }
-    ]
+    ],
+    "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
     "id": "vvg-panevezio-bendruomenes-12",
@@ -9342,7 +9596,8 @@
         "citata": "2027 m. I ketv.",
         "url": "https://docs.google.com/spreadsheets/d/1u4-4amJEPq1nHdLsrPU5iLiWc8wS0aa3/edit"
       }
-    ]
+    ],
+    "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
     "id": "vvg-pasvalio-bendruomenes",
@@ -9498,8 +9753,8 @@
         "laukas": "kaimo_vietove",
         "op": "lygu",
         "reiksme": true,
-        "jei_ne": "ispeja",
-        "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi vykti kaimo vietovėje, grupės teritorijoje"
       },
       {
         "laukas": "darbuotojai",
@@ -9507,6 +9762,27 @@
         "reiksme": 249,
         "jei_ne": "ispeja",
         "tekstas": "2026 m. kvietime tiko labai mažos, mažos ir vidutinės įmonės"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
@@ -9669,6 +9945,10 @@
         "citata": "2027 m. I ketv.",
         "url": "https://docs.google.com/spreadsheets/d/1u4-4amJEPq1nHdLsrPU5iLiWc8wS0aa3/edit"
       }
+    ],
+    "tik_jei": "projektas susijęs su žemės ūkiu ar jo produktais",
+    "tiketina": [
+      "zemes_ukis"
     ]
   },
   {
@@ -9782,7 +10062,8 @@
         "citata": "Nuo 2027-01-07 8 val. Iki 2027-02-25 24 val.",
         "url": "https://radviliskiovvg.lt/wp-content/uploads/2024/03/KVIETIMAS-TEIKTI-VIETOS-PROJEKTUS-Nr.-18.pdf"
       }
-    ]
+    ],
+    "tik_jei": "projektą darote kartu su partneriu: trumpa tiekimo grandinė, bendra rinkodara ar platforma"
   },
   {
     "id": "vvg-radviliskio-bendruomenes-19",
@@ -9966,7 +10247,8 @@
         "citata": "2027-02-18 2027-03-31",
         "url": "https://radviliskiovvg.lt/wp-content/uploads/2024/03/2027-M-Kvietimu-grafikas.pdf"
       }
-    ]
+    ],
+    "tik_jei": "kuriate bendruomeninį verslą: uždirbate bendruomenės reikmėms"
   },
   {
     "id": "vvg-radviliskio-verslas-21",
@@ -10021,8 +10303,29 @@
         "laukas": "kaimo_vietove",
         "op": "lygu",
         "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi vykti kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
         "jei_ne": "ispeja",
-        "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
@@ -10151,6 +10454,10 @@
         "citata": "Žemės ūkio verslas 2027-01-25 2027-02-26",
         "url": "https://raseiniuvvg.lt/wp-content/uploads/2026/12/kvietimai-2027-m_atnaujinta_2026-12-15.xlsx"
       }
+    ],
+    "tik_jei": "diegiate skaitmenines ar tiksliojo ūkininkavimo technologijas ūkyje",
+    "tiketina": [
+      "zemes_ukis"
     ]
   },
   {
@@ -10238,7 +10545,8 @@
         "citata": "Mokymų projektai 2027-01-25 2027-02-26",
         "url": "https://raseiniuvvg.lt/wp-content/uploads/2026/12/kvietimai-2027-m_atnaujinta_2026-12-15.xlsx"
       }
-    ]
+    ],
+    "tik_jei": "mokotės rengti ar vykdyti vietos plėtros projektus"
   },
   {
     "id": "vvg-raseiniu-socialinis-verslas",
@@ -10329,7 +10637,8 @@
         "citata": "Socialinis verslas 2027-02-01 2027-03-19",
         "url": "https://raseiniuvvg.lt/wp-content/uploads/2026/12/kvietimai-2027-m_atnaujinta_2026-12-15.xlsx"
       }
-    ]
+    ],
+    "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
     "id": "vvg-raseiniu-viesosios-paslaugos",
@@ -10509,7 +10818,8 @@
         "citata": "Bendruomeninis verslas 2027-03-01 2027-04-15",
         "url": "https://raseiniuvvg.lt/wp-content/uploads/2026/12/kvietimai-2027-m_atnaujinta_2026-12-15.xlsx"
       }
-    ]
+    ],
+    "tik_jei": "kuriate bendruomeninį verslą: uždirbate bendruomenės reikmėms"
   },
   {
     "id": "vvg-raseiniu-kultura",
@@ -10652,8 +10962,8 @@
         "laukas": "kaimo_vietove",
         "op": "lygu",
         "reiksme": true,
-        "jei_ne": "ispeja",
-        "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi vykti kaimo vietovėje, grupės teritorijoje"
       },
       {
         "laukas": "veiklos_men",
@@ -10668,6 +10978,27 @@
         "reiksme": 249,
         "jei_ne": "ispeja",
         "tekstas": "2026 m. kvietime tiko labai mažos, mažos ir vidutinės įmonės"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
@@ -10759,8 +11090,8 @@
         "laukas": "kaimo_vietove",
         "op": "lygu",
         "reiksme": true,
-        "jei_ne": "ispeja",
-        "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi vykti kaimo vietovėje, grupės teritorijoje"
       },
       {
         "laukas": "veiklos_men",
@@ -10869,8 +11200,8 @@
         "laukas": "kaimo_vietove",
         "op": "lygu",
         "reiksme": true,
-        "jei_ne": "ispeja",
-        "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi vykti kaimo vietovėje, grupės teritorijoje"
       },
       {
         "laukas": "veiklos_men",
@@ -11035,7 +11366,8 @@
         "citata": "Nuo 2026 12 08 00:00 val. Iki 2027 01 22 23:59 val.",
         "url": "https://drive.google.com/file/d/1Ib3WK1gpxdv1hs0LZM08xbIglCsRSVpW/view"
       }
-    ]
+    ],
+    "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
     "id": "vvg-silales-gerove-24",
@@ -11310,6 +11642,10 @@
         "citata": "2027-02-05 2027-03-25",
         "url": "https://lamatoszeme.lt/pareiskejams/"
       }
+    ],
+    "tik_jei": "projektas susijęs su žemės ūkiu ar jo produktais",
+    "tiketina": [
+      "zemes_ukis"
     ]
   },
   {
@@ -11366,8 +11702,29 @@
         "laukas": "kaimo_vietove",
         "op": "lygu",
         "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi vykti kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
         "jei_ne": "ispeja",
-        "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
@@ -11476,7 +11833,8 @@
         "citata": "2027-02-05 2027-03-25",
         "url": "https://lamatoszeme.lt/pareiskejams/"
       }
-    ]
+    ],
+    "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
     "id": "vvg-silutes-mokymai",
@@ -11564,7 +11922,8 @@
         "citata": "2027-02-05 2027-03-25",
         "url": "https://lamatoszeme.lt/pareiskejams/"
       }
-    ]
+    ],
+    "tik_jei": "mokotės rengti ar vykdyti vietos plėtros projektus"
   },
   {
     "id": "vvg-silutes-bendruomenes",
@@ -11748,6 +12107,10 @@
         "citata": "Nuo 2026-12-30 00.00 val. Iki 2027-01-29 23.59.59 val.",
         "url": "https://drive.google.com/file/d/11CoaGE6LO3DXUF3McM8h4kte2mgx0Vu2/view"
       }
+    ],
+    "tik_jei": "projektas susijęs su žemės ūkiu ar jo produktais",
+    "tiketina": [
+      "zemes_ukis"
     ]
   },
   {
@@ -11851,7 +12214,8 @@
         "citata": "Nuo 2026-12-22 8:00 Iki 2027-01-31 17:00",
         "url": "https://ukmergesvvg.lt/wp-content/uploads/2020/07/KVIETIMAS_NR_12_II_PRIEMONE.docx"
       }
-    ]
+    ],
+    "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
     "id": "vvg-ukmerges-tradicijos-13",
@@ -12219,7 +12583,8 @@
           }
         ]
       }
-    ]
+    ],
+    "tik_jei": "projektą darote kartu su partneriu: trumpa tiekimo grandinė, bendra rinkodara ar platforma"
   },
   {
     "id": "vvg-zarasu-verslas-11",
@@ -12277,8 +12642,8 @@
         "laukas": "kaimo_vietove",
         "op": "lygu",
         "reiksme": true,
-        "jei_ne": "ispeja",
-        "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi vykti kaimo vietovėje, grupės teritorijoje"
       },
       {
         "laukas": "darbuotojai",
@@ -12286,6 +12651,27 @@
         "reiksme": 249,
         "jei_ne": "netinka",
         "tekstas": "Labai maža, maža ar vidutinė įmonė"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [

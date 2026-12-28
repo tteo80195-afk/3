@@ -4027,5 +4027,40 @@
    }
   ],
   "pries": "913d0b245a38"
+ },
+ "kaimo-bendruomenes": {
+  "verdiktas": "KLAIDA",
+  "kada": "2026-12-28",
+  "laukai": {
+   "pakopos": [
+    {
+     "tikslai": [
+      "bendruomenes_veikla"
+     ],
+     "procentai": 95,
+     "riba": 3500,
+     "tekstas": "Bendruomenės turtui"
+    },
+    {
+     "tikslai": [
+      "bendruomenes_veikla"
+     ],
+     "procentai": 95,
+     "riba": 5500,
+     "tekstas": "Viešosioms erdvėms ir infrastruktūrai",
+     "klausti": true
+    }
+   ]
+  },
+  "rasta": [
+   "5 500 € riba galioja tik viešosioms erdvėms, turtui – 3 500 €, renginiams – 3 000 €; programėlė visiems žadėjo 5 500 €."
+  ],
+  "pagrindas": [
+   {
+    "citata": "didžiausia galima paramos suma vienam projektui įgyvendinti gali būti 3 500 Eur",
+    "url": "https://dzukijosvvg.lt/node/1405"
+   }
+  ],
+  "pries": "881f82eedbc5"
  }
 }

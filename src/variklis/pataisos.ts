@@ -18,7 +18,7 @@ export function pritaikyk(priemones: Priemone[], pataisos: Pataisos, santrauka: 
   const nera = Object.keys(pataisos).filter((id) => !priemones.some((p) => p.id === id));
   const r = priemones.map((p) => {
     const x = pataisos[p.id]; if (!x) return p; const laukai = Object.keys(x.laukai ?? {}); let y = p;
-    if (laukai.length) { if (x.pries !== santrauka(pries(p, laukai))) { pasikeite.push(p.id); return p; } y = { ...p, ...x.laukai }; pritaikyta.push({ id: p.id, kada: x.kada, laukai }); }
+    if (laukai.length) { if (x.pries !== santrauka(pries(p, laukai))) { pasikeite.push(p.id); return p; } y = { ...p, ...x.laukai }; if (x.laukai!.pakopos) delete y.dalys; /* pakopos ribas pasako tiksliau; abu laukai kartu negalimi */ pritaikyta.push({ id: p.id, kada: x.kada, laukai }); }
     if (x.irodymai?.length) { const seni = (y.irodymai ?? []).filter((i) => !x.irodymai!.some((j) => j.laukas === i.laukas)); y = { ...y, irodymai: [...x.irodymai, ...seni] }; }
     return x.verdiktas === 'NEATVERTA' ? y : { ...y, patikrinta: x.kada > (y.patikrinta ?? '') ? x.kada : y.patikrinta };
   });

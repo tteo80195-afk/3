@@ -5,7 +5,7 @@ import { istrinkKlientus, keiskKlientus, useKlientai } from '../klientuSaugykla'
 import { ics } from '../variklis/kalendorius';
 import { csv, importuok, importuokEilutes, isBaitu, STULPELIAI, sujunkKlientus, turiAntraste, type Bedos, type Importas } from '../variklis/klientai';
 import { arSenasXls, arXlsx, skaitykXlsx } from '../variklis/excel';
-import { BAIGIASI_PER, galiButi, kadaTekstas, kiekDuotu, klientuIvykiai, laiskasKlientui, PRASIDEDA_PER, pasitikslinti, suTasku, visiKlientai, type KlientoSarasas, type Pasiulymas } from '../variklis/pasiulymai';
+import { BAIGIASI_PER, galiButi, kadaTekstas, kiekDuotu, klientuIvykiai, laiskasKlientui, PRASIDEDA_PER, pasitikslinti, skolosPastaba, suTasku, visiKlientai, type KlientoSarasas, type Pasiulymas } from '../variklis/pasiulymai';
 import { ATSAKYMO, isViso, isVisoTekstas, KODEL, kodelNieko, neitraukta, type Kodel } from '../variklis/kodel';
 import { klientuLentele } from '../variklis/klientuLentele';
 import { atsakymoTekstas, atsakyta, KLAUSIMAI, klausimas } from '../variklis/klausimai';
@@ -148,7 +148,7 @@ function Eilute({ s }: { s: KlientoSarasas }) {
     <li class={`kl-${p.truksta.length ? 'klausti' : p.kada}`}>
       <p class="kl-kada">{suTasku(kadaTekstas(p))}</p>
       <div><h2><a href={`#/klientai/${s.k.id}`}>{s.k.vardas}</a></h2><p><a href={`#/priemone/${p.e.p.id}`}>{pavadinimas(p.e.p)}</a>, {kiekDuotu(p.e).replace(/^\p{Lu}/u, (c) => c.toLowerCase())}</p><Skelbia p={p.e.p} />
-        {p.e.p.tik_jei && <p class="pastaba">Tinka tik jei {p.e.p.tik_jei}</p>}{p.truksta.length > 0 && <p class="pastaba">Paklauskite: {truksta(p)}</p>}{dar > 0 && <p><a href={`#/klientai/${s.k.id}`}>Dar {kiek(dar, 'galimybė', 'galimybės', 'galimybių')}</a></p>}</div>
+        {p.e.p.tik_jei && <p class="pastaba">Tinka tik jei {p.e.p.tik_jei}</p>}{p.truksta.length > 0 && <p class="pastaba">Paklauskite: {truksta(p)}</p>}{skolosPastaba(s.k) && <p class="pastaba"><b>{skolosPastaba(s.k)}</b></p>}{dar > 0 && <p><a href={`#/klientai/${s.k.id}`}>Dar {kiek(dar, 'galimybė', 'galimybės', 'galimybių')}</a></p>}</div>
       <Zyma k={s.k.id} p={p.e.p.id} kas={`${s.k.vardas}, ${p.e.p.pavadinimas}`} />
     </li>
   );
@@ -166,6 +166,7 @@ function Klientas({ s, siandien }: { s: KlientoSarasas; siandien: string }) {
       <h1 tabIndex={-1}>{s.k.vardas}</h1>
       <div class="par-dvi"><div>
         {kodel && <div class="kl-paaiskinimas"><p><b>{KODEL[kodel.rusis]}.</b> {kodel.kodel}{kodel.atsirastu && <> <a href={`#/priemone/${kodel.atsirastu.p.id}`}>Žiūrėti priemonę</a></>}</p><p><b>Sužinokite:</b> {kodel.suzinok}</p></div>}
+        {skolosPastaba(s.k) && <p class="ispejimas">{skolosPastaba(s.k)}</p>}
         {s.siulyti.length ? <ul class="trumpos">{s.siulyti.map((p) => <li key={p.e.p.id}><h2><a href={`#/priemone/${p.e.p.id}`}>{pavadinimas(p.e.p)}</a></h2><TipoZyma p={p.e.p} /><Skelbia p={p.e.p} />
           <p><b>{beTasko(kadaTekstas(p))}.</b> {didzioji(beTasko(kiekDuotu(p.e)))}.</p>{galiButi(p.e) && <p class="pastaba">{galiButi(p.e)}.</p>}{formaPagal(p.e.p.id) && <p><a class="mygtukas antras" href={`#/forma/${p.e.p.id}/jus/${encodeURIComponent(s.k.id)}`}>Pildyti savivaldybės formą</a></p>}{p.e.p.tik_jei && <p class="pastaba">Tinka tik jei {p.e.p.tik_jei}.</p>}{p.truksta.length > 0 && <p class="pastaba">Kad žinotume tikrai, paklauskite: {truksta(p)}.</p>}
           {p.e.v.isvados.some((i) => i.rezultatas === 'TAIP' && i.salyga.jei_ne === 'netinka') && <ul class="varneles">{p.e.v.isvados.filter((i) => i.rezultatas === 'TAIP' && i.salyga.jei_ne === 'netinka').map((i) => <li key={i.salyga.tekstas}>{i.salyga.tekstas}</li>)}</ul>}<Zyma k={s.k.id} p={p.e.p.id} kas={`${s.k.vardas}, ${p.e.p.pavadinimas}`} /></li>)}</ul>
