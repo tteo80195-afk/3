@@ -287,9 +287,15 @@ test('parodomasis kelias: nuo buhalterių puslapio iki tikros užpildytos formos
   // Forma: savivaldybės tekstas ir mūsų įrašai jos vietose.
   const forma = page.getByRole('region', { name: /Užpildyta forma/ }); await expect(forma).toContainText('PARAIŠKA SKIRTI PARAMĄ IŠ VILNIAUS RAJONO SAVIVALDYBĖS'); await expect(forma.locator('tr', { hasText: 'Pareiškėjo pavadinimas' }).locator('mark')).toContainText('PAVYZDYS');
   const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Atsisiųsti pavyzdį' }).click()]); expect(f.suggestedFilename()).toBe('PAVYZDYS-vilniaus-r.docx');
-  await page.getByRole('button', { name: /09 keramikė/ }).click(); await expect(page.getByRole('heading', { name: '2. Laiškas: Pvz. 09 keramikė' })).toBeInViewport(); await expect(page.locator('.pvz-laiskas')).toContainText('Varėnos');
+  await page.getByRole('button', { name: /09 keramikė/ }).click(); await expect(page.getByRole('heading', { name: '2. Ką parašyti: Pvz. 09 keramikė' })).toBeInViewport(); await expect(page.locator('.pvz-laiskas')).toContainText('Varėnos'); await expect(page.getByText('LEADER – ES parama kaimo vietovėms')).toBeVisible();
+  await page.getByRole('button', { name: 'Kitas: Pvz. 04 kepykla' }).click(); await expect(page.getByRole('heading', { name: '2. Ką parašyti: Pvz. 04 kepykla' })).toBeInViewport();
   await page.getByRole('button', { name: /28 vežėjas/ }).click(); await expect(page.locator('.kl-paaiskinimas')).toContainText('Sužinokite');
   expect(await page.evaluate(() => localStorage.getItem('paramu-radaras-klientai'))).toBeNull();
+  // Kitas žingsnis: šablonas atsisiunčiamas, jo eilutės su kodu vietoj vardo įklijuojamos ir perskaitomos.
+  const [sab] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Atsisiųsti šabloną' }).click()]); expect(sab.suggestedFilename()).toBe('klientu-sablonas.csv');
+  const eil = readFileSync((await sab.path())!, 'utf8').replace('\ufeff', '').trim().split(/\r?\n/); expect(eil).toHaveLength(3);
+  await page.getByRole('link', { name: 'Įkelti savo lentelę' }).click(); await page.getByText('Arba nukopijuokite lentelę').click(); await page.getByLabel('Lentelė su antrašte').fill([eil[0]!, eil[1]!.replace(/^[^;]*/, 'K-001')].join('\n').replaceAll(';', '\t')); await page.getByRole('button', { name: 'Skaityti lentelę' }).click();
+  await expect(page.getByRole('link', { name: 'K-001' })).toBeVisible(); await page.goto(`${T}#/pavyzdys`); await expect(page.getByRole('link', { name: 'Atidaryti savo sąrašą' })).toBeVisible();
 });
 test('klientų lentelė įkeliama išjungus internetą', async ({ page, context }) => {
   await atverk(page, {}, 'pavyzdys'); await expect(page.locator('.formos-vaizdas mark').first()).toBeVisible(); await page.waitForLoadState('networkidle'); await context.setOffline(true);
