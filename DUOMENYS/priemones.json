@@ -90,7 +90,8 @@
    "Neremiama alkoholio, tabako, degalų prekyba, finansai, draudimas, nekilnojamasis turtas, teisinės paslaugos, vaistinės",
    "Naudota įranga ir transporto priemonės netinka; įrangą reikia išlaikyti 2 metus",
    "Reikia profesinės kvalifikacijos pagrindinei veiklai įrodymo",
-   "Vieninteliam MB ar UAB savininkui iki 29 m. gali būti 80 %"
+   "Vieninteliam MB ar UAB savininkui iki 29 m. gali būti 80 %",
+   "Grąžinamos tik tais pačiais kalendoriniais metais patirtos išlaidos: gruodžio pirkinys kitų metų prašymui netinka"
   ],
   "pirma_diena": [
    "Paskambinkite ekonominės plėtros ir verslo skyriui +370 41 596 668 ir paklauskite, kiek pinigų numatyta 2027 m.",
@@ -113,8 +114,7 @@
   "patikrinta": "2026-12-28",
   "patikimumas": "patvirtinta",
   "ko_nezinom": [
-   "2027 m. programos biudžetas",
-   "Ar išlaidos tikrai turi būti patirtos iki prašymo: puslapis kalba apie patirtas išlaidas, bet tvarkos nepaaiškina"
+   "2027 m. programos biudžetas"
   ],
   "kontaktai": "prim@siauliuraj.lt, +370 41 596 668",
   "avansas": 0,
@@ -1483,7 +1483,11 @@
    "Kuriamas produktas turi būti skirtas rinkai, o dirbtinis intelektas pats atlikti veiksmą",
    "Projekto negalima pradėti prieš pateikiant paraišką",
    "Bent 20 % išlaidų dengiate patys; pirktoms paslaugoms – iki 15 %",
-   "Projektas trunka iki 18 mėnesių"
+   "Projektas trunka iki 18 mėnesių",
+   "Įmonė turi turėti darbuotojų ir pajamų",
+   "Pinigai išmokami tik pasiekus galutinį rezultatą, todėl darbus iš pradžių finansuojate patys",
+   "Atrankoje reikia surinkti bent 40 balų iš 100",
+   "Kartu su paraiška būtinas užpildytas aprašo 3 priedas: be jo atmetama neprašant papildyti"
   ],
   "pirma_diena": [
    "Vienu sakiniu parašykite, kokį DI produktą parduosite ir kam",
@@ -1601,11 +1605,14 @@
    }
   ],
   "rankines_salygos": [
+   "Projektas turi atitikti sumaniosios specializacijos temą: sveikatos technologijos, nauji gamybos procesai ir medžiagos arba IT, kitaip atmetamas",
+   "Būtini tyrimai ar eksperimentinė plėtra; patentams – iki 30 000 €, parengimui rinkai – iki 50 000 €",
    "Savo gamyba kiekvienais metais turi sudaryti bent 51 % pajamų",
    "Netinka durpių, naftos ir dujų gavyba, kokso ir naftos produktų gamyba",
    "Jei stacionarios laboratorijos ar įrangos projektui nereikia, ne Vilniaus apskrityje turi būti ir įmonės registracija",
    "Įmonė negali patirti finansinių sunkumų",
-   "Atranka konkursinė, visiems 10 mln. €"
+   "Tinka ir kasybos bei karjerų įmonės, išskyrus išvardytas išimtis",
+   "Atranka konkursinė, visiems 10 mln. €; reikia bent 40 balų"
   ],
   "pirma_diena": [
    "Jei paraiškos dar nepradėjote, ruoškitės kitam kvietimui: liko mėnuo",
@@ -1650,7 +1657,8 @@
     "citata": "2027-01-29 16:00:00",
     "url": "https://www.inovacijuagentura.lt/finansavimo-kvietimas/zaliasis-eksperimentas-2/"
    }
-  ]
+  ],
+  "tvarka": "pirma_teikti"
  },
  {
   "id": "trumpos-grandines-2026",
@@ -4589,8 +4597,8 @@
   "statusas": "atviras",
   "suma": {
    "min": 100000,
-   "max": 1800000,
-   "tekstas": "iki 1 800 000 €, užsienio investuotojui iki 1 500 000 €"
+   "max": 1500000,
+   "tekstas": "iki 1 500 000 €; dar iki 300 000 €, jei projektas atitinka Baltijos jūros regiono strategiją ir vykdomas su užsienio partneriu"
   },
   "intensyvumas": {
    "max": 80,
@@ -4621,7 +4629,7 @@
     "op": "lygu",
     "reiksme": "vvl",
     "jei_ne": "netinka",
-    "tekstas": "Darbai turi vykti ne Vilniaus apskrityje (svarbu padalinio vieta, ne registracija)"
+    "tekstas": "Darbai turi vykti ne Vilniaus apskrityje. Vilniaus įmonei tiktų, jei juos atliktų padalinys kitame regione"
    },
    {
     "laukas": "veiklos_men",
@@ -4657,7 +4665,11 @@
    "Rezultatas – gaminio, paslaugos ar proceso prototipas",
    "Jei stacionarios laboratorijos ar įrangos projektui nereikia, ne Vilniaus apskrityje turi būti ir įmonės registracija",
    "Didelė įmonė tinka tik bendradarbiaudama su maža ar vidutine",
-   "Įmonė negali patirti finansinių sunkumų"
+   "Įmonė negali patirti finansinių sunkumų",
+   "Projekto negalima pradėti prieš pateikiant paraišką",
+   "Projektas trunka iki 24 mėnesių",
+   "Atrankoje reikia surinkti bent 40 balų",
+   "Įmonė turi turėti darbuotojų"
   ],
   "pirma_diena": [
    "Suskaičiuokite 3 metų pajamas ir tyrimų išlaidas: be jų nepradėkite",
@@ -4712,7 +4724,8 @@
     "citata": "2027-02-08 17:00:00",
     "url": "https://www.inovacijuagentura.lt/finansavimo-kvietimas/invest-mtep/"
    }
-  ]
+  ],
+  "tvarka": "pirma_teikti"
  },
  {
   "id": "kaimo-bendruomenes",
@@ -4762,7 +4775,7 @@
    "Renginiams rajono bendruomenių sąjungai – iki 4 000 €, šalies sąjungai – iki 10 000 €"
   ],
   "pirma_diena": [
-   "Suskaičiuokite narius: jei mažiau nei 30, priimkite naujų dar sausį",
+   "Suskaičiuokite narius: jei mažiau nei 30, priimkite naujų dar prieš teikdami paraišką",
    "Susitarkite dėl vienos krypties: turtas, erdvės ar renginiai",
    "Pasirūpinkite kvalifikuotu elektroniniu parašu pirmininkui"
   ],
@@ -5321,10 +5334,11 @@
    }
   ],
   "rankines_salygos": [
-   "Reikia proveržio technologijos, jau išbandyto prototipo (TRL 6–8)",
+   "Reikia proveržio technologijos, jau patikrintos laboratorijoje ir realioje aplinkoje (baigtas TRL 5); dotacija skirta TRL 6–8 darbams",
    "Bent 30 % dotacijos dalies išlaidų dengiate patys",
    "Pilną paraišką galima teikti tik po sėkmingos trumpos",
-   "Šią dotaciją galima gauti tik kartą"
+   "Šią dotaciją galima gauti tik kartą",
+   "Po trijų nesėkmingų paraiškų ta pati įmonė teikti nebegali"
   ],
   "pirma_diena": [
    "Jei neturite unikalios technologijos, praleiskite: tai ne įprasto verslo plėtrai",
@@ -5354,13 +5368,13 @@
   "irodymai": [
    {
     "laukas": "suma",
-    "citata": "Grant below €2.5m at 70%",
-    "url": "https://evolutioneurope.eu/blog/eic-work-programme-2027-draft/"
+    "citata": "for a maximum of EUR 2.5 million",
+    "url": "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf"
    },
    {
     "laukas": "terminas",
-    "citata": "20 January, 17 March, 1 September and 4 November 2027",
-    "url": "https://evolutioneurope.eu/blog/eic-work-programme-2027-draft/"
+    "citata": "04/11/2027",
+    "url": "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf"
    }
   ],
   "tik_jei": "turite proveržio technologiją su jau išbandytu prototipu"
@@ -5383,11 +5397,10 @@
   "terminas": {
    "nuo": "2026-12-17",
    "iki": "2027-03-04",
-   "tekstas": "iki 2027 m. kovo 4 d."
+   "tekstas": "iki 2027 m. kovo 4 d. 15:00"
   },
   "tikslai": [
-   "mtep",
-   "eksportas"
+   "mtep"
   ],
   "salygos": [
    {
@@ -5403,7 +5416,9 @@
   ],
   "rankines_salygos": [
    "Projektui vadovauja inovatyvi maža įmonė, reikia bent vieno partnerio kitoje šalyje",
-   "Taikomiesiems tyrimams – ne daugiau kaip 30 % visos paramos, todėl bendra dalis arčiau 60 % nei 80 %"
+   "Taikomiesiems tyrimams – ne daugiau kaip 30 % visos paramos, todėl bendra dalis arčiau 60 % nei 80 %",
+   "Mažoms ir vidutinėms įmonėms turi tekti bent 50 % biudžeto, vienam dalyviui ar vienai šaliai – ne daugiau kaip 70 %",
+   "Projektas trunka iki 36 mėn. ir skirtas tik civilinėms reikmėms"
   ],
   "pirma_diena": [
    "Pirma suraskite užsienio partnerį: be jo paraiškos nėra"
@@ -6983,6 +6998,13 @@
     "reiksme": 49,
     "jei_ne": "netinka",
     "tekstas": "Labai maža ar maža įmonė – mažiau nei 50 darbuotojų"
+   },
+   {
+    "laukas": "veiklos_men",
+    "op": "ne_daugiau",
+    "reiksme": 11,
+    "jei_ne": "ispeja",
+    "tekstas": "Kvietimas skirtas verslo pradžiai"
    }
   ],
   "rankines_salygos": [
@@ -7249,8 +7271,7 @@
      "sveikata",
      "gynyba",
      "transportas",
-     "kita",
-     "zemes_ukis"
+     "kita"
     ],
     "jei_ne": "ispeja",
     "tekstas": "2025 m. kvietime remtos tik paslaugos, gamyba netiko"
@@ -7922,7 +7943,14 @@
      "kita"
     ],
     "jei_ne": "netinka",
-    "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+    "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
+   },
+   {
+    "laukas": "veiklos_men",
+    "op": "ne_daugiau",
+    "reiksme": 11,
+    "jei_ne": "ispeja",
+    "tekstas": "Skirta naujai veiklai pradėti, ne esamai plėsti"
    }
   ],
   "rankines_salygos": [
@@ -8752,7 +8780,8 @@
    "iranga",
    "patalpos",
    "idarbinimas",
-   "skaitmeninimas"
+   "skaitmeninimas",
+   "energetika"
   ],
   "salygos": [
    {
@@ -8780,8 +8809,8 @@
     "laukas": "kaimo_vietove",
     "op": "lygu",
     "reiksme": true,
-    "jei_ne": "netinka",
-    "tekstas": "Rajone, bet ne Šalčininkų mieste"
+    "jei_ne": "ispeja",
+    "tekstas": "LEADER skirta kaimo vietovėms: ar tinka Šalčininkų miestas, paklauskite vietos veiklos grupės"
    },
    {
     "laukas": "skolos",
@@ -8797,22 +8826,22 @@
      "gamyba",
      "paslaugos",
      "prekyba",
-     "it",
      "maistas",
      "turizmas",
      "kultura",
      "socialine",
      "sveikata",
-     "gynyba",
-     "transportas",
      "kita"
     ],
     "jei_ne": "netinka",
-    "tekstas": "Žemės ūkio veikla, statybos ir paslaugos statyboms neremiamos"
+    "tekstas": "IT, transportas, statyba, ginklų gamyba ir žemės ūkis neremiami (kvietimo veiklų sąrašas). Ūkininkui tiktų, jei kurtų kitą verslą"
    }
   ],
   "rankines_salygos": [
    "Reikia sukurti bent vieną darbo vietą (1 etatą)",
+   "Paslaugomis turi pasinaudoti bent 428 kaimo gyventojai",
+   "Projektas turi atitikti bent vieną kryptį: pažangios, ekologiškos ar skaitmeninės investicijos, žiedinė ekonomika arba antrinis daiktų ir žaliavų panaudojimas",
+   "Tikrinkite savo EVRK kodą kvietimo sąraše: neremiama didmeninė prekyba, dalis mažmeninės prekybos ir dalis gamybos, apskaita, teisė, reklama",
    "Verslo planas privalomas",
    "Paraiška turi surinkti bent 40 balų iš 100",
    "Žemės ūkio veikla, statybos ir paslaugos statyboms neremiamos",
