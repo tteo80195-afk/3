@@ -13,7 +13,12 @@
 | 9 | Pinigų srauto trukmės ir „po išlaidų“ – matomos ir keičiamos prielaidos | Schemoje jų nėra |
 | 10 | Nežinomas laukas duomenyse – perspėjimas, trūkstamas ar blogas – klaida | Vadovas gali papildyti schemą nesustabdydamas programos |
 | 11 | Mokėjimų, paskyrų ir analitikos nėra | Užduoties ribos |
+| 12 | Pirkimų paieška – nuorodos į CVP IS, o ne nukopijuotas sąrašas | Sąrašas pasentų kitą dieną, o be serverio jo neatnaujintume. Vartotojo naršyklė išorinių užklausų nedaro, kol žmogus pats nepaspaudžia |
+| 13 | Pranešimams siūlome tik viršutinius kodus (45000000, ne 45310000) | CVP IS vadovas 3.9.2: skirtingi tos pačios šakos kodai tarpusavyje nesutampa, laiškas neateitų |
+| 14 | Pirkėjui pasiūlyme savikainos, atsargos ir pelno nerodome | Tai tik meistro žinios |
+| 15 | Kainos: patikra 0 €, paraiškos peržiūra 149 €, priminimai 4 € per mėnesį, visur pažymėta „svarstoma“ | Spėjimas pokalbiui su klientais, ne rinkos duomenys |
 
 ## Abejonės
+- Ribos, nuo kurių pirkimą privaloma skelbti, nepatvirtintos (žr. `EIGA.md`), todėl programoje jų nėra.
 - Ar `gyventojas` sąlygose apima ir žmogų su individualia veikla? Dabar neapima: tikrinama tiksliai tai, kas pažymėta. Turintis kelias formas gali pažymėti visas.
 - `regionas`: sostinės regionui priskirtos 8 Vilniaus apskrities savivaldybės.

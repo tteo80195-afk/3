@@ -16,6 +16,10 @@
 | Dalis | Padaryta | Kaip patikrinta | Kas NEpadaryta |
 |---|---|---|---|
 | Paraiškos juodraščio vedlys | 8 skyriai paprastais klausimais, tekstas šalia matomas iš karto, sutvarkoma rašyba ir skyryba, skaičiuojama sąmata, rodoma, ko trūksta; `.docx` ir PDF | `testai/juodrastis.test.ts`, `e2e/paraiska.spec.ts`; abu failai atidaryti ir peržiūrėti akimis | Vedlys bendras, o ne pagal konkrečios priemonės formą: formų duomenyse nėra. Tekstą tvarko taisyklės, ne dirbtinis intelektas – prasmės jis nepataiso |
+| Viešieji pirkimai | Paieškos vedlys 15 amatų: tiesioginės nuorodos į CVP IS (atviri ir buvę pirkimai), kodai pranešimams, laiškas įstaigai; vadovas meistrui; pasiūlymas – kaina, atsakymas „verta / neverta, nes...“, `.docx`, PDF, terminas kalendoriuje | `testai/pirkimai.test.ts`, `e2e/pirkimai.spec.ts`. Visi 44 paieškos žodžiai 2026-12-28 patikrinti tikroje CVP IS: kiekvienas randa pirkimų. Kodų pavadinimai – iš CVP IS žinyno, registracijos faktai – iš jos dokumentų | **Neskelbiamo pirkimo ribų nerodome**: e-seimas ir VPT svetainės automatinių užklausų nepriima, todėl aprašo neperskaitėme. BVPŽ kodo per nuorodą CVP IS nepriima, jį reikia įrašyti ranka. Pati registracija nebandyta (paskyrų nekūrėme) |
+| Kainos (planas) | Puslapis `#/kainos`, mokėjimų nėra | nuotraukos, e2e 360 px | 149 € ir 4 € – mūsų spėjimas, su klientais nepatikrinta |
 
 ## Prašymas vadovui
+- Gal galite ranka atverti [mažos vertės pirkimų tvarkos aprašą](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/a5a0b8525d0611e7a53b83ca0142260e/asr) ir atsiųsti neskelbiamos apklausos ribas su punktais? Tada jas parodysime meistrams.
+
 Jei įmanoma, į schemą pridėkite nebūtinus laukus: `kontaktai`, `dokumentai`, `trukmes` (sprendimo ir išmokėjimo mėnesiai), `avansas` (procentais). Dabar vietoj jų rodomas bendras sąrašas ir aiškiai pažymėtos prielaidos.

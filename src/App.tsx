@@ -7,12 +7,16 @@ import { PriemonesPuslapis } from './ekranai/Priemone';
 import { Terminai } from './ekranai/Terminai';
 import { Atidaryti, ManoPlanas } from './ekranai/Planas';
 import { Paraiska, Paraiskos } from './ekranai/Paraiskos';
+import { Pirkimai } from './ekranai/Pirkimai';
+import { PasiulymoVedlys } from './ekranai/Pasiulymas';
+import { Kainos } from './ekranai/Kainos';
 import { Apsauga } from './ekranai/Apsauga';
 import { ManoDuomenys } from './ekranai/ManoDuomenys';
 
 const MENIU = [
   { kelias: '', tekstas: 'Patikra', aktyvus: ['', 'anketa', 'formos', 'rezultatai', 'priemone'] },
   { kelias: 'paraiskos', tekstas: 'Paraiškos', aktyvus: ['paraiskos', 'paraiska'] },
+  { kelias: 'pirkimai', tekstas: 'Pirkimai', aktyvus: ['pirkimai', 'pasiulymas'] },
   { kelias: 'terminai', tekstas: 'Terminai', aktyvus: ['terminai'] },
   { kelias: 'planas', tekstas: 'Planas', aktyvus: ['planas'] },
 ];
@@ -42,7 +46,7 @@ export function App() {
       </main>
       <footer class="apacia">
         <p>Atsakymai lieka jūsų įrenginyje. Sprendimą dėl paramos priima tik skelbėjas.</p>
-        <p><a href="#/apsauga">Kaip atpažinti sukčius</a> <a href="#/duomenys">Mano duomenys</a></p>
+        <p><a href="#/apsauga">Kaip atpažinti sukčius</a> <a href="#/kainos">Kainos</a> <a href="#/duomenys">Mano duomenys</a></p>
       </footer>
     </>
   );
@@ -54,11 +58,14 @@ function Ekranas({ pirmas, antras, trecias }: { pirmas: string; antras?: string;
     case 'formos': return <KeliosFormos />;
     case 'paraiskos': return <Paraiskos />;
     case 'paraiska': return <Paraiska id={antras ?? ''} zingsnis={trecias} />;
+    case 'pirkimai': return <Pirkimai skiltis={antras} />;
+    case 'pasiulymas': return <PasiulymoVedlys id={antras ?? ''} zingsnis={trecias} />;
     case 'terminai': return <Terminai />;
     case 'planas': return <ManoPlanas />;
     case 'atidaryti': return <Atidaryti key={antras} kodas={antras ?? ''} />;
     case 'rezultatai': return <Rezultatai />;
     case 'priemone': return <PriemonesPuslapis key={antras} id={antras ?? ''} />;
+    case 'kainos': return <Kainos />;
     case 'apsauga': return <Apsauga />;
     case 'duomenys': return <ManoDuomenys />;
     default: return <section class="siauras"><h1 tabIndex={-1}>Tokio puslapio nėra</h1><p><a class="mygtukas" href="#/">Grįžti į pradžią</a></p></section>;

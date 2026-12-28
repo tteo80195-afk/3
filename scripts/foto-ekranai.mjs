@@ -18,11 +18,25 @@ export const JUODRASTIS = {
   rizikos: [{ rizika: 'Pabrangs įranga', atsakas: 'Kainą fiksuosime pasiūlyme raštu' }],
 };
 const SU_JUODRASCIU = { ...KAIMAS, juodrasciai: { pvz: JUODRASTIS } };
+const PASIULYMAS = {
+  id: 'pvz', keista: '2026-12-28T10:00:00Z', pavadinimas: 'Mokyklos koridoriaus apšvietimo keitimas', pirkejas: 'Bandomoji mokykla (išgalvota)', nr: '00000000', terminas: '2027-01-14', vardas: 'Vardenis Pavardenis', veiklosNr: '000000', kontaktai: '',
+  darbai: 'nuimsiu 24 senus šviestuvus, sumontuosiu naujus LED šviestuvus ir išvešiu atliekas', atlikimas: 'per 20 darbo dienų nuo sutarties pasirašymo', garantija: '', galiojaDienu: 60, atskirai: true, atsakymai: { reikalavimai: 'taip', spesiu: 'taip', dokumentai: 'ne' },
+  kaina: { medziagos: 1680, valandos: 46, ikainis: 24, km: 180, kmKaina: 0.3, kita: 120, rengimoVal: 5, atsarga: 10, pelnas: 10, pvmMoketojas: true, pvm: 21, biudzetas: 4000 },
+};
+const SU_PIRKIMU = { ...BUSENA, atlikta: ['pirkimai:registracija'], pirkimai: { ppvz: { ...PASIULYMAS, id: 'ppvz' }, nustatymai: { amatas: 'elektra', iki: 20000, vardas: 'Vardenis Pavardenis' } } };
 export const EKRANAI = [
+  { vardas: 'pirkimai', kelias: 'pirkimai', busena: SU_PIRKIMU },
+  { vardas: 'pirkimai-tuscia', kelias: 'pirkimai', busena: TUSCIA },
+  { vardas: 'pirkimai-dalyvauti', kelias: 'pirkimai/dalyvauti', busena: SU_PIRKIMU },
+  { vardas: 'pasiulymai', kelias: 'pirkimai/pasiulymai', busena: SU_PIRKIMU },
+  { vardas: 'pasiulymas-pirkimas', kelias: 'pasiulymas/ppvz/pirkimas', busena: SU_PIRKIMU },
+  { vardas: 'pasiulymas-kaina', kelias: 'pasiulymas/ppvz/kaina', busena: SU_PIRKIMU },
+  { vardas: 'pasiulymas-dokumentas', kelias: 'pasiulymas/ppvz/dokumentas', busena: SU_PIRKIMU },
   { vardas: 'paraiskos', kelias: 'paraiskos', busena: SU_JUODRASCIU },
   { vardas: 'paraiska-problema', kelias: 'paraiska/pvz/problema', busena: SU_JUODRASCIU },
   { vardas: 'paraiska-islaidos', kelias: 'paraiska/pvz/islaidos', busena: SU_JUODRASCIU },
   { vardas: 'paraiska-perziura', kelias: 'paraiska/pvz/perziura', busena: SU_JUODRASCIU },
+  { vardas: 'kainos', kelias: 'kainos' },
   { vardas: 'pradzia', kelias: '', busena: TUSCIA },
   { vardas: 'anketa-savivaldybe', kelias: 'anketa/savivaldybe' },
   { vardas: 'anketa-tikslai', kelias: 'anketa/tikslai' },
