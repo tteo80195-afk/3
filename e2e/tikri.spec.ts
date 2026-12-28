@@ -249,7 +249,7 @@ test('pakeitus sąrašą klientais be vardų, sena forma nepereina kitam žmogui
   await imk(eil); await page.getByRole('button', { name: 'Tęsti' }).or(page.locator('.klientai h1')).first().waitFor(); if (await page.getByRole('button', { name: 'Tęsti' }).isVisible()) await page.getByRole('button', { name: 'Tęsti' }).click(); await expect(page.locator('h1')).toContainText('iš 2');
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('paramu-radaras-klientai')!); s.formos = { 'klientas-1|svv-vilniaus-r': { t: { vardas: 'UAB Senoji' } } }; s.pasiulyta = { 'klientas-1|svv-vilniaus-r': '2026-12-28' }; localStorage.setItem('paramu-radaras-klientai', JSON.stringify(s)); });
   await page.reload(); expect(await page.evaluate(() => localStorage.getItem('paramu-radaras-klientai'))).toContain('UAB Senoji');
-  await page.getByRole('button', { name: 'Keisti klientus' }).click(); await imk([...eil].reverse()); await page.getByRole('button', { name: 'Pakeisti visą sąrašą' }).click();
+  await page.getByRole('button', { name: 'Keisti klientus' }).click(); await imk([...eil].reverse()); await page.getByRole('button', { name: 'Pakeisti visą sąrašą' }).click(); await expect(page.locator('.ikelimas')).toContainText('1 pradėta forma'); await page.getByRole('button', { name: 'Taip, pakeisti' }).click();
   await expect.poll(() => page.evaluate(() => localStorage.getItem('paramu-radaras-klientai'))).not.toContain('UAB Senoji'); expect(await page.evaluate(() => JSON.parse(localStorage.getItem('paramu-radaras-klientai')!).pasiulyta)).toEqual({});
 });
 

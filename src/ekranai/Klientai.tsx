@@ -3,7 +3,7 @@ import pavyzdys from '../../data/klientai-pavyzdys.csv?raw';
 import { useSiandien } from '../saugykla';
 import { istrinkKlientus, keiskKlientus, useKlientai } from '../klientuSaugykla';
 import { ics } from '../variklis/kalendorius';
-import { csv, importuok, importuokEilutes, isBaitu, STULPELIAI, sujunkKlientus, type Bedos, type Importas } from '../variklis/klientai';
+import { csv, importuok, importuokEilutes, isBaitu, STULPELIAI, sujunkKlientus, turiAntraste, type Bedos, type Importas } from '../variklis/klientai';
 import { arSenasXls, arXlsx, skaitykXlsx } from '../variklis/excel';
 import { BAIGIASI_PER, galiButi, kadaTekstas, kiekDuotu, klientuIvykiai, laiskasKlientui, PRASIDEDA_PER, pasitikslinti, suTasku, visiKlientai, type KlientoSarasas, type Pasiulymas } from '../variklis/pasiulymai';
 import { ATSAKYMO, isViso, isVisoTekstas, KODEL, kodelNieko, type Kodel } from '../variklis/kodel';
@@ -43,8 +43,8 @@ const ANTRASTE = pavyzdys.split('\n', 1)[0]!.trim().split(';');
 
 /** Failas arba įklijuota lentelė – tas pats kelias. */
 function Ikelimas({ baigta }: { baigta?: () => void }) {
-  const b = useKlientai(); const [t, setT] = useState(''); const [klaida, setKlaida] = useState(''); const [r, setR] = useState<Importas | null>(null);
-  const imk = (lentele: string | string[][]) => { const x = typeof lentele === 'string' ? importuok(lentele) : importuokEilutes(lentele); setKlaida(x.klaida ?? ''); if (x.klaida) { setR(null); return; } if (x.bedos.length || x.nepanaudoti.length || b.klientai.length) setR(x); else irasyk(x, false); };
+  const b = useKlientai(); const [t, setT] = useState(''); const [klaida, setKlaida] = useState(''); const [r, setR1] = useState<Importas | null>(null); const [tikrai, setTikrai] = useState(false); const setR = (x: Importas | null) => { setTikrai(false); setR1(x); };
+  const imk = (lentele: string | string[][]) => { const x = typeof lentele === 'string' ? importuok(lentele) : importuokEilutes(lentele); setKlaida(x.klaida ?? ''); if (x.klaida) { setR(null); return; } if (x.bedos.length || x.nepanaudoti.length || x.praleistos.length || b.klientai.length) setR(x); else irasyk(x, false); };
   const irasyk = (x: Importas, prideti: boolean) => {
     // Bevardžio id yra eilutės numeris: naujame sąraše tuo numeriu gali būti kitas žmogus.
     const nauji = new Set(x.klientai.filter((k) => !k.bevardis).map((k) => k.id));
@@ -52,12 +52,17 @@ function Ikelimas({ baigta }: { baigta?: () => void }) {
     const ok = keiskKlientus((s) => ({ klientai: prideti ? sujunkKlientus(s.klientai, x.klientai) : x.klientai, pasiulyta: like(s.pasiulyta), formos: like(s.formos), laiskai: like(s.laiskai) }));
     setR(null); setT(''); if (!ok) { setKlaida('Naršyklė neleido išsaugoti sąrašo. Uždarius puslapį jis dings.'); return; } baigta?.();
   };
+  /** Ko nebeliktų pakeitus visą sąrašą: klientų, kurių naujame faile nėra, ir jiems pradėtų formų. */
+  const dings = (x: Importas) => {
+    const nauji = new Set(x.klientai.filter((k) => !k.bevardis).map((k) => k.id)); const be = (o: Record<string, unknown>) => Object.keys(o).filter((k) => !nauji.has(k.slice(0, k.lastIndexOf('|')))).length; const kl = b.klientai.filter((k) => !nauji.has(k.id)).length; const f = be(b.formos); const z = be(b.pasiulyta); const l = be(b.laiskai);
+    return sujungti([kl && klientu(kl), f && kiek(f, 'pradėta forma', 'pradėtos formos', 'pradėtų formų'), z && kiek(z, 'žyma „Pasiūlyta“', 'žymos „Pasiūlyta“', 'žymų „Pasiūlyta“'), l && kiek(l, 'pataisytas laiškas', 'pataisyti laiškai', 'pataisytų laiškų')].filter((y): y is string => !!y));
+  };
   return (
     <div class="ikelimas">
       <p class="mygtukai">
         <label class="mygtukas">Įkelti „Excel“ arba CSV failą<input class="tik-skaitytuvui" type="file" accept=".xlsx,.xls,.csv,.txt,.tsv,text/csv,text/plain" onChange={async (e) => { const f = e.currentTarget.files?.[0]; e.currentTarget.value = ''; if (!f) return; if (f.size > 5e6) { setKlaida('Failas per didelis. Daugiausia – 5 MB.'); return; } const d = new Uint8Array(await f.arrayBuffer());
           if (arSenasXls(d)) { setR(null); setKlaida('Tai senas „Excel“ formatas (.xls) arba slaptažodžiu apsaugotas failas. Įrašykite jį kaip .xlsx be slaptažodžio arba nukopijuokite lentelę ir įklijuokite.'); return; }
-          if (!arXlsx(d)) { imk(isBaitu(d)); return; } try { imk(await skaitykXlsx(d)); } catch { setR(null); setKlaida('Šio „Excel“ failo perskaityti nepavyko. Nukopijuokite lentelę ir įklijuokite.'); } }} /></label>
+          if (!arXlsx(d)) { imk(isBaitu(d)); return; } try { imk(await skaitykXlsx(d, turiAntraste)); } catch { setR(null); setKlaida('Šio „Excel“ failo perskaityti nepavyko. Nukopijuokite lentelę ir įklijuokite.'); } }} /></label>
       </p>
       <details><summary>Arba nukopijuokite lentelę iš „Excel“ ir įklijuokite</summary>
         <TekstoLaukas etikete="Lentelė su antrašte" reiksme={t} keisti={setT} eilutes={6} />
@@ -69,16 +74,23 @@ function Ikelimas({ baigta }: { baigta?: () => void }) {
         <section class="ispejimas" role="status">
           <h3>Perskaityta: {klientu(r.klientai.length)}</h3>
           {r.bedos.length > 0 && <><p>{kiek(r.bedos.length, 'eilutėje', 'eilutėse', 'eilučių')} yra ko nesupratome. Tie langeliai liks tušti:</p><BeduSarasas bedos={r.bedos} /></>}
+          {r.praleistos.length > 0 && <p>Praleidome sumos eilutę „Iš viso“ ({r.praleistos.join(', ')} eilutė): tai ne klientas.</p>}
           {r.nepanaudoti.length > 0 && <p>Neįrašome stulpelių: {r.nepanaudoti.join(', ')}.</p>}
-          <p class="mygtukai">{b.klientai.length > 0 && <button type="button" class="mygtukas" onClick={() => irasyk(r, true)}>Pridėti ir atnaujinti esamus</button>}
-            <button type="button" class={`mygtukas${b.klientai.length ? ' antras' : ''}`} onClick={() => irasyk(r, false)}>{b.klientai.length ? 'Pakeisti visą sąrašą' : 'Tęsti'}</button>
-            <button type="button" class="mygtukas antras" onClick={() => setR(null)}>Taisyti failą</button></p>
+          {tikrai ? <div role="alert"><p><b>Dings {dings(r)}.</b> Atkurti nepavyks.</p><p class="mygtukai"><button type="button" class="mygtukas pavojus" onClick={() => irasyk(r, false)}>Taip, pakeisti</button><button type="button" class="mygtukas antras" onClick={() => setTikrai(false)}>Atšaukti</button></p></div>
+          : <p class="mygtukai">{b.klientai.length > 0 && <button type="button" class="mygtukas" onClick={() => irasyk(r, true)}>Pridėti ir atnaujinti esamus</button>}
+            <button type="button" class={`mygtukas${b.klientai.length ? ' antras' : ''}`} onClick={() => (dings(r) ? setTikrai(true) : irasyk(r, false))}>{b.klientai.length ? 'Pakeisti visą sąrašą' : 'Tęsti'}</button>
+            <button type="button" class="mygtukas antras" onClick={() => setR(null)}>Taisyti failą</button></p>}
         </section>
       )}
     </div>
   );
 }
-const BeduSarasas = ({ bedos }: { bedos: Bedos[] }) => <ul>{bedos.slice(0, 12).map((x) => <li key={x.eilute}>{x.eilute} eilutė, {x.vardas}: {x.tekstas}</li>)}{bedos.length > 12 && <li>ir dar {bedos.length - 12}</li>}</ul>;
+/** Kai eilučių daug, grupuojame pagal priežastį: dažniausiai ta pati bėda kartojasi visame stulpelyje. */
+function BeduSarasas({ bedos }: { bedos: Bedos[] }) {
+  if (bedos.length <= 12) return <ul>{bedos.map((x) => <li key={x.eilute}>{x.eilute} eilutė, {x.vardas}: {x.tekstas}</li>)}</ul>;
+  const m = new Map<string, { x: Bedos; radome: string }[]>(); for (const x of bedos) for (const y of x.sarasas) m.set(y.kas, [...(m.get(y.kas) ?? []), { x, radome: y.radome }]);
+  return <div class="bedu-grupes">{[...m].sort((a, b) => b[1].length - a[1].length).map(([kas, e]) => <details key={kas}><summary>{didzioji(beTasko(kas.replace(/:$/, '')))} – {kiek(e.length, 'eilutė', 'eilutės', 'eilučių')}</summary><ul>{e.map(({ x, radome }) => <li key={x.eilute}>{x.eilute} eilutė, {x.vardas}{radome && `: ${radome}`}</li>)}</ul></details>)}</div>;
+}
 
 const truksta = (p: Pasiulymas) => sujungti(p.truksta.map((l) => klausimas(l).trumpai.toLowerCase()));
 function Zyma({ k, p, kas }: { k: string; p: string; kas: string }) {

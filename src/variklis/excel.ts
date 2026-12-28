@@ -1,5 +1,5 @@
 /**
- * Pirmo .xlsx lapo skaitymas naršyklėje, be išorinių bibliotekų: .xlsx yra ZIP su XML failais.
+ * .xlsx lapo skaitymas naršyklėje, be išorinių bibliotekų: .xlsx yra ZIP su XML failais.
  * Skaitome tik reikšmes. Formulės nevykdomos – imame „Excel“ jau išsaugotą rezultatą.
  */
 import { zipFailai } from './zip';
@@ -24,13 +24,19 @@ function datuStiliai(x: string): Set<number> {
   return new Set(zyma(zyma(x, 'cellXfs')[0]?.v ?? '', 'xf').flatMap((f, i) => (data(Number(savybe(f.a, 'numFmtId') ?? 0)) ? [i] : [])));
 }
 
-export async function skaitykXlsx(b: Uint8Array): Promise<string[][]> {
+/** Pirmas matomas lapas, kuriame `tinka` randa lentelę; jei tokio nėra – tiesiog pirmas matomas. */
+export async function skaitykXlsx(b: Uint8Array, tinka: (eil: string[][]) => boolean = () => true): Promise<string[][]> {
   const f = zipFailai(b); const gauk = async (v: string) => new TextDecoder().decode(await f.get(v)?.());
   const knyga = await gauk('xl/workbook.xml'); const rysiai = await gauk('xl/_rels/workbook.xml.rels'); if (!knyga) throw new Error('ne knyga');
-  // Pirmas matomas lapas.
-  const lapas = zyma(knyga, 'sheet').find((s) => !/hidden/i.test(savybe(s.a, 'state') ?? '')); const id = lapas && /(?:^|\s)\w+:id="([^"]*)"/.exec(lapas.a)?.[1];
-  const kelias = zyma(rysiai, 'Relationship').find((r) => savybe(r.a, 'Id') === id); const vieta = kelias && savybe(kelias.a, 'Target'); if (!vieta) throw new Error('nėra lapo');
-  const x = await gauk(vieta.startsWith('/') ? vieta.slice(1) : `xl/${vieta}`); const bendri = zyma(await gauk('xl/sharedStrings.xml'), 'si').map((s) => gabalai(s.v)); const datos = datuStiliai(await gauk('xl/styles.xml')); const nuo1904 = /date1904="(1|true)"/.test(knyga);
+  const bendri = zyma(await gauk('xl/sharedStrings.xml'), 'si').map((s) => gabalai(s.v)); const datos = datuStiliai(await gauk('xl/styles.xml')); const nuo1904 = /date1904="(1|true)"/.test(knyga);
+  let pirmas: string[][] | null = null;
+  for (const lapas of zyma(knyga, 'sheet').filter((s) => !/hidden/i.test(savybe(s.a, 'state') ?? ''))) {
+    const id = /(?:^|\s)\w+:id="([^"]*)"/.exec(lapas.a)?.[1]; const kelias = zyma(rysiai, 'Relationship').find((r) => savybe(r.a, 'Id') === id); const vieta = kelias && savybe(kelias.a, 'Target'); if (!vieta || /chartsheets/.test(vieta)) continue;
+    const eil = lapoEilutes(await gauk(vieta.startsWith('/') ? vieta.slice(1) : `xl/${vieta}`), bendri, datos, nuo1904); if (tinka(eil)) return eil; pirmas ??= eil;
+  }
+  if (!pirmas) throw new Error('nėra lapo'); return pirmas;
+}
+function lapoEilutes(x: string, bendri: string[], datos: Set<number>, nuo1904: boolean): string[][] {
   const eil: string[][] = [];
   for (const r of zyma(x, 'row')) {
     const e: string[] = [];
