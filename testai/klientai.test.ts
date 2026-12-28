@@ -4,7 +4,7 @@ import tikri from '../data/priemones.json';
 import { ikelk } from '../src/variklis/schema';
 import { SAVIVALDYBES } from '../src/variklis/savivaldybes';
 import { arSenasXls, arXlsx, skaitykXlsx } from '../src/variklis/excel';
-import { csv, importuok, importuokEilutes, isBaitu, langelis, rastiSavivaldybe, skaidyk } from '../src/variklis/klientai';
+import { csv, importuok, importuokEilutes, sujunkKlientus, isBaitu, langelis, rastiSavivaldybe, skaidyk } from '../src/variklis/klientai';
 import { klientuIvykiai, kadaTekstas, laiskasKlientui, visiKlientai } from '../src/variklis/pasiulymai';
 
 const D = '2026-12-28'; const P = ikelk(tikri); const PVZ = readFileSync('data/klientai-pavyzdys.csv', 'utf8');
@@ -84,4 +84,35 @@ describe('„Excel“ failas', () => {
 it('kai žinoma tik forma ir savivaldybė – pirma klausiame, o ne siūlome', () => {
   const s = visiKlientai(importuok('Klientas;Forma;Savivaldybė\nA;MB;Marijampolės\nB;UAB;Trakų r.', D).klientai, D, P);
   for (const x of s) for (const p of x.siulyti) expect(p.truksta).toContain('tikslai'); expect(laiskasKlientui(s[0]!)).toContain('Kam reikia pinigų');
+});
+
+describe('buhalterių lentelių spąstai', () => {
+  const a = (h: string, e: string, d = D) => importuok(`Klientas;Forma;Savivaldybė;${h}\nA;MB;Utenos r.;${e}`, d);
+  it('tikslesnė antraštė nugali, kita – atsarga', () => {
+    expect(importuok('Klientas;Forma;Miestas;Savivaldybė\nA;MB;Šiauliai;Šiaulių r.', D).klientai[0]!.atsakymai.savivaldybe).toBe('Šiaulių r.');
+    const r = importuok('Klientas;Forma;Adresas;Savivaldybė\nA;MB;Laisvės al. 1, LT-44249 Kaunas;\nB;MB;Laisvės al. 1, LT-44249 Kaunas;Kauno', D); expect(r.klientai.map((k) => k.atsakymai.savivaldybe)).toEqual(['Kauno m.', 'Kauno m.']); expect(r.bedos).toEqual([]);
+  });
+  it('sumos: visas žodis arba klaida, niekada dalis skaičiaus', () => {
+    for (const [t, n] of [['25 tūkstančių €', 25000], ['1,5 milijono', 1500000], ['2 milijonai', 2000000], ['25,000', 25000], ["25'000", 25000], ['1250,50 Eur', 1250.5], ['25\u00a0000,00 €', 25000]] as const) expect(a('Metų pajamos', t).klientai[0]!.atsakymai.apyvarta, t).toBe(n);
+    for (const t of ['5000-10000', 'apie 5000', '-500', '12 ir 13']) { const r = a('Metų pajamos', t); expect(r.klientai[0]!.atsakymai.apyvarta, t).toBeUndefined(); expect(r.bedos.length, t).toBe(1); }
+    expect(a('Darbuotojai', '3 žm.').klientai[0]!.atsakymai.darbuotojai).toBe(3);
+  });
+  it('sritis ir tikslas pagal tikrą veiklą', () => {
+    for (const [t, s] of [['Baldų prekyba', 'prekyba'], ['Statybinių medžiagų prekyba', 'prekyba'], ['Maisto prekių parduotuvė', 'prekyba'], ['Automobilių remontas', 'paslaugos'], ['Transporto priemonių remontas', 'paslaugos'], ['Kompiuterių remontas', 'paslaugos'], ['Socialinių tinklų reklama', 'paslaugos'], ['Butų remontas', 'statyba'], ['Socialinės paslaugos', 'socialine'], ['Baldų gamyba', 'gamyba']]) expect(a('Sritis', t!).klientai[0]!.atsakymai.sektorius, t).toBe(s);
+    for (const [t, s] of [['Darbuotojų mokymai', 'mokymai'], ['Mokymai darbuotojams', 'mokymai'], ['Programinė įranga', 'skaitmeninimas'], ['Statybos technika', 'iranga'], ['Naujas darbuotojas', 'idarbinimas'], ['Ūkio technika', 'ukio_modernizavimas']]) expect(a('Ko reikia', t!).klientai[0]!.atsakymai.tikslai, t).toEqual([s]);
+  });
+  it('kiek veikia ir forma', () => {
+    for (const [t, n] of [['3 metai', 36], ['2 m. 3 mėn.', 27], ['18 mėn.', 18], ['18', 18], ['1,5 metų', 18]] as const) expect(a('Veikia mėn.', t).klientai[0]!.atsakymai.veiklos_men, t).toBe(n);
+    const r = a('Veikia nuo', '2027', '2027-05-10'); expect(r.klientai[0]!.atsakymai.veiklos_men).toBeUndefined(); expect(r.bedos[0]!.tekstas).toContain('parašykite ir mėnesį');
+    expect(importuok('Klientas;Forma;Savivaldybė\nA;Individualioji įmonė;Trakų r.\nB;Individuali veikla;Trakų r.', D).klientai.map((k) => k.atsakymai.formos)).toEqual([['ii'], ['individuali_veikla']]);
+  });
+  it('id nesikartoja, asmens kodas neįrašomas', () => {
+    const r = importuok('Klientas;Forma;Savivaldybė\nUAB Rytas;;Trakų r.\nUAB Rytas;;Trakų r.\nUAB Rytas 2;;Trakų r.', D); expect(new Set(r.klientai.map((k) => k.id)).size).toBe(3);
+    const k = importuok('Kodas;Forma;Savivaldybė\n38001010000;IV;Trakų r.', D); expect(JSON.stringify(k)).not.toContain('38001010000'); expect(k.bedos[0]!.tekstas).toContain('asmens kodas');
+  });
+  it('antra lentelė papildo pirmą, bevardžiai neperrašo vieni kitų', () => {
+    const p = importuok('Klientas;Forma;Savivaldybė;Skolos;Ko reikia;Projekto suma\nK-1;MB;Trakų r.;taip;įranga;9000', D).klientai; const s = sujunkKlientus(p, importuok('Klientas;Forma;Savivaldybė;Metų pajamos\nK-1;UAB;Trakų r.;5000', D).klientai);
+    expect(s).toHaveLength(1); expect(s[0]).toMatchObject({ projektoSuma: 9000, atsakymai: { formos: ['uab'], skolos: true, tikslai: ['iranga'], apyvarta: 5000 } });
+    const n = (f: string) => importuok(`Forma;Savivaldybė\n${f};Trakų r.\n${f};Utenos r.`, D).klientai; const v = sujunkKlientus(n('MB'), n('UAB')); expect(v.map((k) => k.id)).toEqual(['klientas-1', 'klientas-2', 'klientas-3', 'klientas-4']); expect(v[0]!.atsakymai.formos).toEqual(['mb']);
+  });
 });

@@ -10,7 +10,7 @@ export function ManoDuomenys() {
   const [zinute, setZinute] = useState('');
   const [kopija, setKopija] = useState<{ b: Bukle; k: KlientuBukle | null } | null>(null);
   // Senesnėse kopijose klientų nėra – tada dabartinių neliečiame.
-  const imk = (n: { b: Bukle; k: KlientuBukle | null }) => { keisk(() => n.b); if (n.k) keiskKlientus(() => n.k!); setKopija(null); setZinute('Kopija įkelta.'); };
+  const imk = (n: { b: Bukle; k: KlientuBukle | null }) => { keisk(() => n.b); const ok = !n.k || keiskKlientus(() => n.k!); setKopija(null); setZinute(ok ? 'Kopija įkelta.' : 'Kopija įkelta, bet klientų sąrašo naršyklė neišsaugojo – uždarius puslapį jis dings.'); };
   const klausimai = KLAUSIMAI.filter((k) => atsakyta(k.id, b.atsakymai, b.nezinau));
   return (
     <article class="tekstas">

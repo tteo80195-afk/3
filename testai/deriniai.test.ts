@@ -3,7 +3,7 @@ import tikri from '../data/priemones.json';
 import zinios from '../data/deriniai.json';
 import { ikelk } from '../src/variklis/schema';
 import { arDeMinimis, arGauta, atsilaisvina, derinys, kadaTelpa, paskolosEkvivalentas, poros, skaitiklis, TAISYKLES } from '../src/variklis/deriniai';
-import { juosta, teikimoMenuo, tiltoKaina } from '../src/variklis/grynieji';
+import { juosta, planas, teikimoMenuo, tiltoKaina } from '../src/variklis/grynieji';
 import { piniguSrautas } from '../src/variklis/pinigai';
 import { suderink, TUSCIA } from '../src/saugykla';
 
@@ -57,5 +57,12 @@ describe('laiko juosta', () => {
     const v = juosta([{ pav: 'A', pradzia: '2027-01', s }, { pav: 'B', pradzia: '2027-07', s }], 1000)!; expect(v.truksta).toBe(6000); expect(v.menesiai.at(-1)!.men).toBe(12); expect(v.pabaigoje).toBe(-3000);
   });
   it('kai pinigų užtenka, trūkumo nėra', () => { const j = juosta([{ pav: 'A', pradzia: '2027-01', s: piniguSrautas({ ...S, savi: 6000 }) }], 6000)!; expect(j).toMatchObject({ truksta: 0, kada: null, nuo: null, pabaigoje: 4000 }); expect(juosta([], 5)).toBeNull(); });
+  it('kai pirma perkama: prašymas – pasirinktą ar pirmą galimą mėnesį, tušti mėnesiai nerodomi', () => {
+    const T = { nuo: '2027-01-02', iki: '2027-03-31' };
+    expect(planas(T, true, 1, '2026-12-28')).toEqual({ menuo: '2027-01', srautoPradzia: '2026-12', teikimas: '2027-01', pavelavo: false });
+    expect(planas({ nuo: '2027-06-01', iki: null }, true, 3, '2026-12-28')).toMatchObject({ menuo: '2027-04', teikimas: '2027-06' });
+    expect(planas(T, true, 2, '2026-12-28', '2027-03')).toMatchObject({ teikimas: '2027-04', pavelavo: true }); expect(planas(T, false, 3, '2026-12-28', '2027-03')).toMatchObject({ srautoPradzia: '2027-03', pavelavo: false });
+    const j = juosta([{ pav: 'A', pradzia: '2026-12', s: piniguSrautas({ ...S, darbaiMen: 1, pirmaPirk: true }) }], 1000)!; expect(j.pirmas).toBe('2027-01'); expect(j.menesiai[0]).toMatchObject({ men: 0, islaidos: 5000 }); expect(j.menesiai[0]!.ivykiai.join()).toContain('Teikiate prašymą');
+  });
   it('teikimo mėnuo ir palūkanos', () => { expect(teikimoMenuo('2027-02-01', '2026-12-28')).toBe('2027-02'); expect(teikimoMenuo('2026-02-01', '2026-12-28')).toBe('2026-12'); expect(teikimoMenuo(null, '2026-12-28')).toBe('2026-12'); expect(tiltoKaina(4000, 9, 4)).toBe(120); });
 });

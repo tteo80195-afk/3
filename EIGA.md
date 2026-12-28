@@ -58,6 +58,8 @@
 | D. Žemėlapis | `#/zemelapis`: tikros 60 savivaldybių ribos, 4 būsenos (programa patikrinta / yra, sąlygų nepatikrinome / neradome / dar nepatikrinta), paspaudus – vietinės priemonės ir verdiktas, jei anketa pildyta. Tas pats – iš sąrašo klaviatūra | testas: visos 60; e2e: paspaudimas, sąrašas, įrašymas į anketą; nuotraukos | Ribos supaprastintos, 2017 m. OpenStreetMap duomenys (ODbL) |
 | E. Konsultanto režimas | `#/klientai`: klientų .xlsx ar CSV įkėlimas arba įklijavimas, šablonas, 30 išgalvotų klientų pavyzdys, sąrašas pagal skubumą arba pagal priemonę, kliento puslapis su priežastimis ir laišku, žyma „pasiūlyta“, CSV ir terminų kalendorius (.ics) atgal. Siauros paskirties priemonės – atskirai, į „siūlykite“ skaičių neįeina | testai (koduotės, skirtukai, 60 savivaldybių rašyba, klaidos), e2e: 30 klientų nuo failo iki sąrašo – apie 0,1 s | Seno .xls ir slaptažodžiu apsaugoto failo neskaito – pasako, ką daryti. Su tikra buhalterės lentele nebandyta |
 
+Nepriklausoma naujo kodo peržiūra rado 10 klaidų (klientų lentelės skaitymas – 8, grynųjų juosta – 2); visos pataisytos, kiekvienai yra testas. Svarbiausios: „25 tūkstančių“ buvo skaitoma kaip 25 €, stulpelis „Miestas“ nustelbdavo „Savivaldybę“, „baldų prekyba“ laikyta gamyba, antra lentelė ištrindavo pirmos atsakymus, o kai pirma perkama, juosta rodė prašymą vėliau, nei pasirinkta.
+
 ## 19–22 užduotys
 
 | Užduotis | Padaryta | Kaip patikrinta | Kas NEpadaryta |

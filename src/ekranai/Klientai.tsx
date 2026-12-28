@@ -3,7 +3,7 @@ import pavyzdys from '../../data/klientai-pavyzdys.csv?raw';
 import { useSiandien } from '../saugykla';
 import { istrinkKlientus, keiskKlientus, useKlientai } from '../klientuSaugykla';
 import { ics } from '../variklis/kalendorius';
-import { csv, importuok, importuokEilutes, isBaitu, STULPELIAI, type Bedos, type Importas } from '../variklis/klientai';
+import { csv, importuok, importuokEilutes, isBaitu, STULPELIAI, sujunkKlientus, type Bedos, type Importas } from '../variklis/klientai';
 import { arSenasXls, arXlsx, skaitykXlsx } from '../variklis/excel';
 import { BAIGIASI_PER, kadaTekstas, kiekDuotu, klientuIvykiai, laiskasKlientui, PRASIDEDA_PER, pasitikslinti, suTasku, visiKlientai, type KlientoSarasas, type Pasiulymas } from '../variklis/pasiulymai';
 import { atsakymoTekstas, atsakyta, KLAUSIMAI, klausimas } from '../variklis/klausimai';
@@ -43,7 +43,7 @@ function Ikelimas({ baigta }: { baigta?: () => void }) {
   const imk = (lentele: string | string[][]) => { const x = typeof lentele === 'string' ? importuok(lentele) : importuokEilutes(lentele); setKlaida(x.klaida ?? ''); if (x.klaida) { setR(null); return; } if (x.bedos.length || x.nepanaudoti.length || b.klientai.length) setR(x); else irasyk(x, false); };
   const irasyk = (x: Importas, prideti: boolean) => {
     const nauji = new Set(x.klientai.map((k) => k.id));
-    const ok = keiskKlientus((s) => ({ klientai: prideti ? [...s.klientai.filter((k) => !nauji.has(k.id)), ...x.klientai] : x.klientai, pasiulyta: prideti ? s.pasiulyta : Object.fromEntries(Object.entries(s.pasiulyta).filter(([k]) => nauji.has(k.split('|')[0]!))) }));
+    const ok = keiskKlientus((s) => ({ klientai: prideti ? sujunkKlientus(s.klientai, x.klientai) : x.klientai, pasiulyta: prideti ? s.pasiulyta : Object.fromEntries(Object.entries(s.pasiulyta).filter(([k]) => nauji.has(k.split('|')[0]!))) }));
     setR(null); setT(''); if (!ok) { setKlaida('Naršyklė neleido išsaugoti sąrašo. Uždarius puslapį jis dings.'); return; } baigta?.();
   };
   return (

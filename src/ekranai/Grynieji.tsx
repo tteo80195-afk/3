@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'preact/hooks';
 import { atsakyk, keisk, useBukle, useSiandien } from '../saugykla';
 import { eilutes, pakopa, type Eilute } from '../duomenys';
-import { juosta, menesiKada, menesioTrumpai, menesioVardas, pridekMenesiu, teikimoMenuo, tiltoKaina, type Juosta } from '../variklis/grynieji';
+import { juosta, menesiKada, menesioTrumpai, menesioVardas, planas, pridekMenesiu, tiltoKaina, type Juosta } from '../variklis/grynieji';
 import { derinys } from '../variklis/deriniai';
-import { menesiu } from '../variklis/datos';
+import { dataZodziais, menesiu } from '../variklis/datos';
 import { atsargiai, eurai } from '../variklis/formatai';
 import { SrautoGrafikas } from '../ui/SrautoGrafikas';
 import { pavadinimas, SkaiciausLaukas, Skelbia, sumosTekstas } from '../ui/bendri';
@@ -11,11 +11,14 @@ import { pavadinimas, SkaiciausLaukas, Skelbia, sumosTekstas } from '../ui/bendr
 export function Grynieji() {
   const b = useBukle(); const siandien = useSiandien(); const eil = useMemo(() => eilutes(b, siandien), [b, siandien]);
   const duoda = (e: Eilute) => pakopa(e.p) === 0; const plane = b.planas.map((id) => eil.find((e) => e.p.id === id)).filter((e): e is Eilute => !!e && duoda(e));
-  const kitos = eil.filter((e) => ['gali_dabar', 'ruoskis'].includes(e.grupe) && duoda(e) && !e.perDidele && (!e.p.tik_jei || e.tiketina) && !b.planas.includes(e.p.id)); const galimos = plane.length ? plane : kitos.slice(0, 5);
+  const kitos = eil.filter((e) => ['gali_dabar', 'ruoskis'].includes(e.grupe) && duoda(e) && !e.perDidele && (!e.p.tik_jei || e.tiketina) && !b.planas.includes(e.p.id)); 
+  // Sąrašą įsimename atidarius: rikiuotė priklauso nuo kainos, tad rašant ją eilutė neturi dingti iš po rankų.
+  const [ids] = useState<string[]>(() => (plane.length ? plane : kitos.slice(0, 5)).map((e) => e.p.id)); const galimos = ids.map((id) => eil.find((e) => e.p.id === id)).filter((e): e is Eilute => !!e);
   const [rinktos, setRinktos] = useState<string[]>(() => galimos.filter((e, i) => !i || b.skaiciuokles[e.p.id]?.projektas).map((e) => e.p.id));
   const mano = galimos.filter((e) => rinktos.includes(e.p.id)); const savi = atsargiai(b.atsakymai.nuosavos_lesos) ?? 0;
-  const pradzia = (e: Eilute) => { const x = b.skaiciuokles[e.p.id]?.pradzia; const t = x ? `${Math.floor(x / 100)}-${String(x % 100).padStart(2, '0')}` : ''; return t >= siandien.slice(0, 7) ? t : teikimoMenuo(e.p.terminas.nuo, siandien); };
-  const j = juosta(mano.filter((e) => e.srautas).map((e) => ({ pav: e.p.pavadinimas, pradzia: pradzia(e), s: e.srautas! })), savi);
+  const pirma = (e: Eilute) => e.p.tvarka === 'pirma_pirkti';
+  const pl = (e: Eilute) => { const x = b.skaiciuokles[e.p.id]?.pradzia; return planas(e.p.terminas, pirma(e), b.skaiciuokles[e.p.id]?.darbaiMen ?? 1, siandien, x ? `${Math.floor(x / 100)}-${String(x % 100).padStart(2, '0')}` : undefined); };
+  const j = juosta(mano.filter((e) => e.srautas).map((e) => ({ pav: e.p.pavadinimas, pradzia: pl(e).srautoPradzia, s: e.srautas! })), savi);
   const irasyk = (id: string, k: string, n: number | undefined) => keisk((s) => { const x = { ...s.skaiciuokles[id] }; if (n === undefined) delete x[k]; else x[k] = n; return { skaiciuokles: { ...s.skaiciuokles, [id]: x } }; });
   if (!galimos.length) return <section class="siauras"><h1 tabIndex={-1}>Kada išleisite, kada grįš</h1><p>Pirma pasirinkite, kokios paramos sieksite.</p><p><a class="mygtukas" href={b.eile.length ? '#/rezultatai' : '#/'}>{b.eile.length ? 'Mano rezultatai' : 'Pradėti patikrą'}</a></p></section>;
   return (
@@ -27,8 +30,9 @@ export function Grynieji() {
         <ul class="gr-dalys">{galimos.map((e) => { const yra = rinktos.includes(e.p.id); return (
           <li key={e.p.id}><label class="zymimas be-remo"><input type="checkbox" checked={yra} onChange={() => setRinktos((r) => (yra ? r.filter((x) => x !== e.p.id) : [...r, e.p.id]))} /><span>{pavadinimas(e.p)}<Skelbia p={e.p} /></span></label>
             {yra && <div class="laukai-dvi"><SkaiciausLaukas etikete="Kiek kainuos pirkinys" vienetas="€" reiksme={e.projektas ?? undefined} keisti={(n) => irasyk(e.p.id, 'projektas', n)} max={1e9} />
-              <div class="laukas"><label for={`pr-${e.p.id}`}>Kada teiksite</label><select id={`pr-${e.p.id}`} value={pradzia(e)} onChange={(x) => irasyk(e.p.id, 'pradzia', Number(x.currentTarget.value.replace('-', '')))}>{Array.from({ length: 24 }, (_, i) => pridekMenesiu(siandien.slice(0, 7), i)).map((m) => <option key={m} value={m}>{menesioVardas(m)}</option>)}</select></div></div>}
+              <div class="laukas"><label for={`pr-${e.p.id}`}>{pirma(e) ? 'Kada pirksite' : 'Kada teiksite'}</label><select id={`pr-${e.p.id}`} value={pl(e).menuo} onChange={(x) => irasyk(e.p.id, 'pradzia', Number(x.currentTarget.value.replace('-', '')))}>{Array.from({ length: 24 }, (_, i) => pridekMenesiu(siandien.slice(0, 7), i)).map((m) => <option key={m} value={m}>{menesioVardas(m)}</option>)}</select></div></div>}
             {yra && !e.srautas && <p class="pastaba">{e.projektas ? <>Šaltinyje neparašyta, kokią dalį dengia. <a href={`#/priemone/${e.p.id}`}>Įrašykite ją skaičiuoklėje</a>.</> : 'Įrašykite, kiek kainuos pirkinys.'}</p>}
+            {yra && pl(e).pavelavo && <p class="ispejimas"><strong>Pavėluotumėte.</strong> {pirma(e) ? `Prašymą teiktumėte ${menesiKada(pl(e).teikimas)}, o priėmimas` : 'Priėmimas'} baigiasi {dataZodziais(e.p.terminas.iki!)}</p>}
             {yra && (e.p.statusas === 'uzdarytas' || e.p.statusas === 'sustabdytas') && <p class="pastaba">Dabar uždaryta. Mėnesį, kai vėl priims, įrašykite patys.</p>}
             {yra && !e.p.terminas.nuo && e.p.statusas === 'planuojamas' && <p class="pastaba">Priėmimo pradžia nepaskelbta. Mėnesį pakeiskite patys.</p>}</li>); })}</ul>
         {mano.length > 1 && <p class="pastaba-pilka">Skaičiuojame atskirus pirkinius. To paties pirkinio dviem paramoms neteikite. <a href="#/deriniai">Ką galima kartu</a></p>}

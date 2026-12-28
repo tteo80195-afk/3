@@ -198,3 +198,7 @@ test('kopija: klientai atsisiunčiami ir atkuriami kartu', async ({ page }) => {
   await page.getByRole('button', { name: /Ištrinti mano duomenis/ }).click(); await expect(page.locator('main')).toContainText('klientų sąrašas (30)'); await page.getByRole('button', { name: 'Ištrinti viską' }).click();
   await page.locator('input[type=file]').setInputFiles(kelias); await expect(page.locator('main')).toContainText('Kopija įkelta'); await page.goto(`${T}#/klientai`); await expect(page.locator('.ivadas')).toContainText('Jau pasiūlyta: 1');
 });
+test('grynieji: rašant kainą eilutė nedingsta, pirkti pavėlavus – įspėjimas', async ({ page }) => {
+  await atverk(page, { ...ZMONES.siauliai, planas: ['siauliu-m-iranga'] }, 'pinigai'); await expect(page.locator('.laiko-juosta li').first()).toContainText(/2027 m\. sausis.*Sumokate/s); await expect(page.getByLabel('Kada pirksite')).toHaveValue('2027-01');
+  await atverk(page, { ...ZMONES.sodyba }, 'pinigai'); const n = await page.locator('.gr-dalys > li').count(); const l = page.getByLabel('Kiek kainuos pirkinys').first(); await l.fill('8'); await l.pressSequentially('0000'); await expect(l).toHaveValue(/80\s?000/); await expect(page.locator('.gr-dalys > li')).toHaveCount(n);
+});

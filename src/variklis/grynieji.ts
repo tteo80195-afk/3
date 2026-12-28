@@ -21,11 +21,23 @@ export const menesioTrumpai = (t: string) => ['saus', 'vas', 'kov', 'bal', 'geg'
 /** Paraišką teiksite, kai prasidės priėmimas; jei jau galima ar data nežinoma – šį mėnesį. */
 export const teikimoMenuo = (nuo: string | null, siandien: string) => (nuo && nuo > siandien ? nuo : siandien).slice(0, 7);
 
+/**
+ * Kai pirma perkama, žmogus renkasi pirkimo mėnesį. Numatytasis – toks, kad prašymą teiktų jau prasidėjus priėmimui,
+ * bet ne praeityje. Srauto nulinis mėnuo yra mėnuo prieš pirkimą.
+ */
+export function planas(p: { nuo: string | null; iki: string | null }, pirmaPirk: boolean, darbaiMen: number, siandien: string, pasirinkta?: string): { menuo: string; srautoPradzia: string; teikimas: string; pavelavo: boolean } {
+  const dabar = siandien.slice(0, 7); const teikti = teikimoMenuo(p.nuo, siandien); const D = Math.max(1, Math.round(darbaiMen)) - 1; const siulomas = pirmaPirk ? [dabar, pridekMenesiu(teikti, -D)].sort().at(-1)! : teikti;
+  const m = pasirinkta && pasirinkta >= dabar ? pasirinkta : siulomas; const teikimas = pirmaPirk ? pridekMenesiu(m, D) : m;
+  return { menuo: m, srautoPradzia: pirmaPirk ? pridekMenesiu(m, -1) : m, teikimas, pavelavo: !!p.iki && teikimas > p.iki.slice(0, 7) };
+}
+
 const apv = (n: number) => Math.round(n * 100) / 100;
 /** Kelių priemonių pinigai vienoje kalendoriaus juostoje. Savi pinigai bendri visoms. */
 export function juosta(dalys: JuostosDalis[], savi: number): Juosta | null {
   if (!dalys.length) return null;
-  const d = dalys.map((x) => ({ ...x, n: nr(x.pradzia), nulis: x.s.menesiai[0]!.likutis })); const nuo0 = Math.min(...d.map((x) => x.n)); const iki0 = Math.max(...d.map((x) => x.n + x.s.menesiai.length - 1));
+  const d = dalys.map((x) => ({ ...x, n: nr(x.pradzia), nulis: x.s.menesiai[0]!.likutis }));
+  // Tuščių mėnesių pradžioje nerodome.
+  const nuo0 = Math.min(...d.map((x) => x.n + Math.max(0, x.s.menesiai.findIndex((m) => m.ivykiai.length || m.islaidos || m.iplaukos)))); const iki0 = Math.max(...d.map((x) => x.n + x.s.menesiai.length - 1));
   const menesiai: Menuo[] = [];
   for (let n = nuo0; n <= iki0; n++) {
     const m: Menuo = { men: n - nuo0, islaidos: 0, iplaukos: 0, likutis: savi, dugnas: savi, ivykiai: [] };
