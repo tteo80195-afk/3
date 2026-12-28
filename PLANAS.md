@@ -93,6 +93,16 @@ Tikslas: per 3 minutes žmogus sužino, kokius pinigus realiai gali gauti, kiek 
 - [x] 29. Nauji duomenys
 - [x] 30. Naršyklės testas suskaidytas pagal ekranus
 
+## 14. Patikra 16:15
+- [x] Mygtukai ≥ 44 px, pirmas vaizdas ≤ 1,5 s, žemėlapis nuslenka prie atsakymo
+- [x] Parodomasis kelias buhalterei `#/pavyzdys`
+- [x] Dar trys tikros formos: Kauno r. ir dvi Kaišiadorių r.
+- [x] Savivaldybės be sąlygų: 8 naujos programos ir 91 LEADER kvietimas
+- [ ] 13 savivaldybių verslo programų sąlygos: reikia žmogaus su naršykle (403)
+
+## 15. Vadovo 31–37 užduotys
+- [x] 31–37, žr. `EIGA.md`
+
 ## Nuolat
 - [ ] Po kiekvieno gabalo: testai, nuotraukos 390x844 ir 1440x900, commit, push, `git fetch` (šaka `uzduotys`)
 - [x] Tikrų duomenų įkėlimas iš `DUOMENYS/`: `npm run duomenys` sulieja, `npm run nuorodos` patikrina citatas
