@@ -1,0 +1,182 @@
+:root {
+  --popierius: #eef1f7;
+  --lapas: #ffffff;
+  --rasalas: #171b34;
+  --rasalas-2: #545b7a;
+  --linija: #cdd3e4;
+  --melyna: #2436a8;
+  --melyna-t: #1a2780;
+  --melyna-s: #e4e8fa;
+  --zymeklis: #ffe05c;
+  --zalia: #0a6b41;
+  --zalia-s: #e2f3ea;
+  --gintaras: #8a5200;
+  --gintaras-s: #fdf0d9;
+  --raudona: #a62218;
+  --raudona-s: #fbe7e4;
+  --t: 'Sofia Sans Variable', system-ui, sans-serif;
+  --h: 'Sofia Sans Condensed Variable', 'Arial Narrow', sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--popierius); color: var(--rasalas); font: 400 1.0625rem/1.5 var(--t); }
+#app { min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; outline: none; }
+h1, h2, h3 { font-family: var(--h); font-weight: 800; line-height: 1.08; margin: 0 0 .5em; text-wrap: balance; letter-spacing: -.005em; }
+h1 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.5rem); outline: none; }
+h2 { font-size: clamp(1.45rem, 1.3rem + .7vw, 1.9rem); outline: none; }
+h3 { font-size: 1.35rem; }
+p, ul, ol, dl { margin: 0 0 1em; }
+a { color: var(--melyna); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--melyna-t); text-decoration-thickness: 2px; }
+small { font-size: .9rem; color: var(--rasalas-2); }
+mark { background: linear-gradient(transparent 12%, var(--zymeklis) 12% 92%, transparent 92%); color: inherit; padding: 0 .12em; }
+:focus-visible { outline: 3px solid var(--melyna); outline-offset: 2px; }
+h1:focus-visible, h2:focus-visible, main:focus-visible { outline: none; }
+.tik-skaitytuvui { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.praleisti { position: absolute; left: -999px; }
+.praleisti:focus { left: 8px; top: 8px; z-index: 20; background: var(--lapas); padding: 8px 12px; }
+
+/* Viršus ir meniu */
+.virsus { background: var(--melyna); color: #fff; display: flex; align-items: center; gap: 24px; padding: 10px max(16px, calc((100vw - 1180px) / 2 + 16px)); }
+.zenklas { color: #fff; font: 800 1.35rem/1 var(--h); text-decoration: none; display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.zenklas:hover { color: #fff; }
+.zenklas span { color: var(--zymeklis); font-size: 1.5rem; }
+.virsus nav { display: flex; gap: 4px; margin-left: auto; }
+.virsus nav a { color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 4px; font-weight: 600; }
+.virsus nav a:hover { background: var(--melyna-t); }
+.virsus nav a[aria-current] { background: #fff; color: var(--melyna); }
+.virsus :focus-visible { outline-color: var(--zymeklis); }
+.apacia { border-top: 1px solid var(--linija); padding: 20px max(16px, calc((100vw - 1180px) / 2 + 16px)) 28px; color: var(--rasalas-2); font-size: .95rem; display: flex; flex-wrap: wrap; gap: 4px 32px; justify-content: space-between; }
+.apacia p { margin: 0; }
+.apacia a { display: inline-block; padding: 8px 0; margin-right: 20px; }
+
+/* Mygtukai ir laukai */
+button, input, select, textarea { font: inherit; color: inherit; }
+.mygtukas { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 22px; border: 2px solid var(--melyna); background: var(--melyna); color: #fff; border-radius: 4px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.mygtukas:hover { background: var(--melyna-t); border-color: var(--melyna-t); color: #fff; }
+.mygtukas.antras { background: var(--lapas); color: var(--melyna); }
+.mygtukas.antras:hover { background: var(--melyna-s); }
+.mygtukas.pavojus { background: var(--raudona); border-color: var(--raudona); }
+.mygtukas:disabled { opacity: .5; cursor: default; }
+label.mygtukas:focus-within { outline: 3px solid var(--melyna); outline-offset: 2px; }
+.mygtukai { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.tylus, .nuoroda { background: none; border: 0; color: var(--melyna); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; padding: 10px 0; min-height: 44px; }
+.nuoroda { padding: 0; min-height: 0; }
+.laukas { display: grid; gap: 4px; margin-bottom: 16px; }
+.laukas > label, .laukas > .etikete { font-weight: 600; }
+.laukas input, .laukas select, .laukas textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid #8b93b0; border-radius: 4px; background: #fff; }
+.laukas textarea { resize: vertical; line-height: 1.45; }
+.laukas input[aria-invalid=true] { border-color: var(--raudona); }
+.su-vienetu { position: relative; }
+.su-vienetu span { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--rasalas-2); pointer-events: none; }
+.su-vienetu input { padding-right: 56px; font-variant-numeric: tabular-nums; }
+.klaida { color: var(--raudona); font-weight: 600; }
+input[type=checkbox], input[type=radio] { accent-color: var(--melyna); width: 22px; height: 22px; margin: 0; flex: none; }
+
+/* Pranešimai */
+.ispejimas { background: var(--gintaras-s); border: 1px solid #e6c58b; padding: 14px 16px; border-radius: 4px; margin: 0 0 20px; }
+.ispejimas > :last-child { margin-bottom: 0; }
+.demo { background: repeating-linear-gradient(-45deg, #ffe05c 0 8px, #fff0a8 8px 16px); color: #3b3000; font-weight: 700; font-size: .88rem; padding: 2px 8px; border-radius: 2px; }
+.demo-juosta { background: repeating-linear-gradient(-45deg, #fff3b8 0 14px, #fff8d8 14px 28px); border: 1px solid #e0c94c; padding: 12px 14px; border-radius: 4px; }
+.busena { font-weight: 700; font-size: .95rem; }
+.busena::before { content: ''; display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-right: .4em; background: currentColor; }
+.b-atvira { color: var(--zalia); } .b-planuojama { color: var(--melyna); } .b-uzdaryta { color: var(--rasalas-2); } .b-nepatikrinta { color: var(--gintaras); }
+.zymos { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin-bottom: .7em; font-size: .98rem; }
+.pastaba { color: var(--gintaras); font-weight: 500; }
+
+/* Antspaudas */
+.antspaudas { display: inline-block; font: 800 1.15rem/1 var(--h); letter-spacing: .02em; padding: 8px 10px 7px; border: 2.5px solid; outline: 1px solid; outline-offset: 2px; border-radius: 3px; transform: rotate(-4deg); white-space: nowrap; background: var(--lapas); }
+.antspaudas.didelis { font-size: 1.7rem; padding: 12px 16px 11px; }
+.a-tinka { color: var(--zalia); } .a-truksta { color: var(--melyna); } .a-kolkas { color: var(--gintaras); } .a-netinka { color: var(--raudona); }
+
+/* Anketa */
+.anketa { display: grid; gap: 32px; }
+.siauras { max-width: 640px; }
+.ivadas { font-size: 1.18rem; line-height: 1.45; max-width: 62ch; }
+.testi { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.kodel { color: var(--rasalas-2); max-width: 56ch; }
+.eiga { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 24px; color: var(--rasalas-2); font-variant-numeric: tabular-nums; }
+progress { appearance: none; flex: 1 0 60%; height: 8px; border: 0; background: #d5daea; border-radius: 4px; overflow: hidden; }
+progress::-webkit-progress-bar { background: #d5daea; } progress::-webkit-progress-value { background: var(--melyna); } progress::-moz-progress-bar { background: var(--melyna); }
+.variantai { display: grid; gap: 10px; margin-bottom: 20px; }
+.variantas { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; text-align: left; min-height: 56px; padding: 10px 16px; background: var(--lapas); border: 1.5px solid #a9b1cb; border-radius: 4px; cursor: pointer; }
+.variantas b { font-weight: 650; } .variantas small { flex-basis: 100%; }
+label.variantas { flex-wrap: nowrap; }
+.variantas:hover { border-color: var(--melyna); background: #f8f9ff; }
+.variantas[aria-pressed=true], .variantas:has(input:checked) { border-color: var(--melyna); background: var(--melyna-s); box-shadow: inset 0 0 0 1px var(--melyna); }
+.greiti { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.greiti .variantas { font-weight: 650; }
+.tikslus { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; max-width: 460px; }
+.tikslus .laukas { flex: 1 1 220px; margin: 0; }
+.zingsniai { display: flex; gap: 28px; margin-top: 16px; }
+.lapas { background: var(--lapas); border: 1px solid var(--linija); padding: 18px 18px 6px; align-self: start; border-top: 6px solid var(--melyna); }
+.lieka { display: flex; align-items: center; gap: 12px; line-height: 1.2; margin-bottom: 12px; }
+.lieka b { font: 800 3rem/1 var(--h); font-variant-numeric: tabular-nums; color: var(--melyna); }
+.radaras { list-style: none; padding: 0; }
+.radaras li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid #e4e8f2; font-size: .95rem; line-height: 1.3; }
+.radaras em { font-style: normal; font-weight: 650; white-space: nowrap; }
+.r-netinka span { text-decoration: line-through; color: var(--rasalas-2); } .r-netinka em { color: var(--raudona); }
+.r-tinka em { color: var(--zalia); } .r-kolkas em { color: var(--gintaras); } .r-truksta em { color: var(--rasalas-2); font-weight: 400; }
+.lapas dl div { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 6px 0; border-top: 1px solid #e4e8f2; font-size: .95rem; }
+.lapas dt { color: var(--rasalas-2); } .lapas dd { margin: 0; font-weight: 600; }
+
+/* Rezultatai */
+.rez-virsus { max-width: 820px; }
+.grupe { margin: 28px 0; }
+.kortele { background: var(--lapas); border: 1px solid var(--linija); padding: 18px 16px; margin-bottom: 14px; display: grid; gap: 14px; }
+.kortele h3 { font-size: 1.5rem; margin-bottom: .35em; }
+.kortele h3 a { color: inherit; } 
+.k-turinys > :last-child { margin-bottom: 0; }
+.nes { max-width: 68ch; }
+.skaiciai { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin: 14px 0; }
+.skaiciai dt { font-size: .92rem; color: var(--rasalas-2); line-height: 1.25; }
+.skaiciai dd { margin: 2px 0 0; font: 750 1.3rem/1.15 var(--h); font-variant-numeric: tabular-nums; }
+.skaiciai .blogai { color: var(--raudona); }
+.ka-daryti { padding-left: 1.2em; }
+.kitos { border-top: 1px solid var(--linija); padding: 6px 0; }
+.kitos summary { cursor: pointer; font-weight: 700; padding: 10px 0; min-height: 44px; }
+.trumpos { list-style: none; padding: 0; }
+.trumpos li { padding: 10px 0; border-top: 1px dashed var(--linija); } .trumpos p { margin: 2px 0 0; color: var(--rasalas-2); max-width: 80ch; }
+.trumpos a { font-weight: 650; }
+.kitos + .ispejimas, .grupe + .ispejimas { margin-top: 24px; }
+
+/* Priemonė */
+.priemone > section, .priemone > aside { margin-top: 28px; }
+.p-pav { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-bottom: 14px; }
+.p-pav h1 { margin: 0; flex: 0 1 auto; max-width: 18em; }
+.salygos { list-style: none; padding: 0; background: var(--lapas); border: 1px solid var(--linija); }
+.salygos li { display: grid; gap: 2px; padding: 12px 16px 12px 50px; position: relative; border-top: 1px solid #e4e8f2; }
+.salygos li:first-child { border: 0; }
+.salygos li::before { position: absolute; left: 14px; top: 11px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 800 .95rem/1 var(--t); color: #fff; }
+.s-taip::before { content: '✓'; background: var(--zalia); } .s-ne::before { content: '✕'; background: var(--raudona); } .s-nezinoma::before { content: '?'; background: var(--melyna); }
+.s-ne.privalumas::before { content: '–'; background: #7a819c; }
+.salygos b { font-weight: 650; } .salygos span { color: var(--rasalas-2); font-size: .98rem; } .salygos em { font-style: normal; color: var(--raudona); font-weight: 600; }
+
+/* Tekstiniai puslapiai */
+.tekstas { max-width: 760px; }
+.tekstas h2 { margin-top: 1.4em; }
+.tekstas li { margin-bottom: .5em; }
+.kryziukai { list-style: none; padding: 0; } .kryziukai li { padding-left: 30px; position: relative; }
+.kryziukai li::before { content: '✕'; position: absolute; left: 4px; color: var(--raudona); font-weight: 800; }
+.suvestine { background: var(--lapas); border: 1px solid var(--linija); padding: 4px 16px; }
+.suvestine div { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid #e4e8f2; } .suvestine div:first-child { border: 0; }
+.suvestine dt { color: var(--rasalas-2); } .suvestine dd { margin: 0; font-weight: 600; } .suvestine dd a { font-weight: 400; margin-left: 8px; }
+
+@media (min-width: 640px) {
+  .variantai { grid-template-columns: 1fr 1fr; }
+  .skaiciai { grid-template-columns: repeat(4, auto); justify-content: start; gap: 12px 44px; }
+  .kortele { grid-template-columns: 130px 1fr; padding: 24px; }
+}
+@media (min-width: 960px) {
+  main { padding: 48px 16px 72px; }
+  .anketa { grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: 64px; }
+}
+@media (min-width: 960px) { .tik-telefone { display: none; } }
+@media (max-width: 639px) {
+  .virsus { padding-top: 4px; padding-bottom: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .variantas, .mygtukas { transition: background-color .12s, border-color .12s; }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "paramu-radaras",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "tipai": "tsc --noEmit",
+    "duomenys": "tsx scripts/tikrinti-duomenis.ts",
+    "foto": "node scripts/foto.mjs",
+    "viskas": "npm run duomenys && npm test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/sofia-sans": "^6.0.0",
+    "@fontsource-variable/sofia-sans-condensed": "^6.0.0",
+    "docx": "^9.21.0",
+    "pdfmake": "^0.3.16",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.12",
+    "@types/pdfmake": "^0.3.6",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

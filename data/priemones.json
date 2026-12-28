@@ -1,0 +1,1493 @@
+[
+  {
+    "demo": true,
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "sekmesDalis": null,
+    "nuoroda": null,
+    "patikrinta": null,
+    "busena": "nepatikrinta",
+    "demoBusena": "atvira",
+    "atranka": "konkursas",
+    "id": "demo-iranga-kaimo-meistrams",
+    "pavadinimas": "DEMO: Įranga kaimo meistrams",
+    "kamSkirta": "Kaime ar miestelyje dirbantiems meistrams ir mažoms įmonėms",
+    "santrauka": "Bandomoji subsidija staklėms, įrankiams ir dirbtuvių įrangai.",
+    "rusis": "subsidija",
+    "suma": {
+      "nuo": 3000,
+      "iki": 40000
+    },
+    "intensyvumas": 0.6,
+    "intensyvumoIsimtys": [
+      {
+        "kai": {
+          "laukas": "amzius",
+          "op": "daugiausia",
+          "reiksme": 40
+        },
+        "intensyvumas": 0.7,
+        "tekstas": "Pareiškėjams iki 40 metų – 70 %"
+      }
+    ],
+    "ismokejimas": {
+      "budas": "po_islaidu"
+    },
+    "terminas": {
+      "tipas": "data",
+      "pradzia": "2026-12-01",
+      "pabaiga": "2027-02-26T17:00"
+    },
+    "darboValandos": {
+      "nuo": 16,
+      "iki": 28
+    },
+    "trukmes": {
+      "vertinimasMen": 3,
+      "ismokejimasMen": 2
+    },
+    "salygos": [
+      {
+        "id": "forma",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "forma",
+            "op": "vienas_is",
+            "reiksme": [
+              "individuali",
+              "imone"
+            ]
+          }
+        ],
+        "tekstas": "Dirbate pagal individualią veiklą arba turite įmonę"
+      },
+      {
+        "id": "vieta",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "vieta",
+            "op": "vienas_is",
+            "reiksme": [
+              "kaimas",
+              "miestelis"
+            ]
+          }
+        ],
+        "tekstas": "Veikla vyksta kaime arba miestelyje",
+        "kaipIstaisyti": "Pasitikrinkite, ar dirbtuves galėtumėte registruoti kaimo vietovėje."
+      },
+      {
+        "id": "tikslas",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "tikslai",
+            "op": "turi_bent_viena",
+            "reiksme": [
+              "iranga"
+            ]
+          }
+        ],
+        "tekstas": "Pinigai skirti įrangai"
+      },
+      {
+        "id": "dydis",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "darbuotojai",
+            "op": "daugiausia",
+            "reiksme": 9
+          }
+        ],
+        "tekstas": "Dirba ne daugiau kaip 9 žmonės"
+      },
+      {
+        "id": "nepradeta",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "pradeta",
+            "op": "lygu",
+            "reiksme": "ne"
+          }
+        ],
+        "tekstas": "Projektas dar nepradėtas"
+      },
+      {
+        "id": "skolos",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "skolos",
+            "op": "vienas_is",
+            "reiksme": [
+              "nera",
+              "isdestyta"
+            ]
+          }
+        ],
+        "tekstas": "Nėra nesumokėtų skolų VMI ir „Sodrai“",
+        "kaipIstaisyti": "Sumokėkite skolą arba sutarkite dėl išdėstymo dalimis, tada tikrinkite iš naujo."
+      },
+      {
+        "id": "patirtis",
+        "rusis": "privalumas",
+        "arba": [
+          {
+            "laukas": "veiklosMenesiai",
+            "op": "bent",
+            "reiksme": 12
+          }
+        ],
+        "tekstas": "Veikiate bent 12 mėnesių"
+      }
+    ],
+    "dokumentai": [
+      "registracija",
+      "finansai",
+      "mokesciai",
+      "pasiulymai",
+      "verslo_planas",
+      "finansavimas"
+    ],
+    "finansuojama": [
+      "Nauja įranga ir staklės",
+      "Įrankiai",
+      "Pristatymas ir montavimas"
+    ],
+    "nefinansuojama": [
+      "Naudota įranga",
+      "Lengvieji automobiliai",
+      "Atlyginimai"
+    ]
+  },
+  {
+    "demo": true,
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "sekmesDalis": null,
+    "nuoroda": null,
+    "patikrinta": null,
+    "busena": "nepatikrinta",
+    "demoBusena": "atvira",
+    "atranka": "eile",
+    "id": "demo-saules-elektrine-verslui",
+    "pavadinimas": "DEMO: Saulės elektrinė mažai įmonei",
+    "kamSkirta": "Mažoms įmonėms ir dirbantiems savarankiškai",
+    "santrauka": "Bandomoji kompensacija už elektrinę ant dirbtuvių ar sandėlio stogo.",
+    "rusis": "kompensacija",
+    "suma": {
+      "nuo": 1000,
+      "iki": 15000
+    },
+    "intensyvumas": 0.3,
+    "ismokejimas": {
+      "budas": "po_islaidu"
+    },
+    "terminas": {
+      "tipas": "data",
+      "pradzia": "2026-11-10",
+      "pabaiga": "2027-01-29"
+    },
+    "darboValandos": {
+      "nuo": 5,
+      "iki": 9
+    },
+    "trukmes": {
+      "vertinimasMen": 1,
+      "ismokejimasMen": 2
+    },
+    "salygos": [
+      {
+        "id": "forma",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "forma",
+            "op": "vienas_is",
+            "reiksme": [
+              "individuali",
+              "imone",
+              "ukininkas"
+            ]
+          }
+        ],
+        "tekstas": "Dirbate savarankiškai arba turite įmonę"
+      },
+      {
+        "id": "tikslas",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "tikslai",
+            "op": "turi_bent_viena",
+            "reiksme": [
+              "energija"
+            ]
+          }
+        ],
+        "tekstas": "Pinigai skirti energijai"
+      },
+      {
+        "id": "dydis",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "darbuotojai",
+            "op": "daugiausia",
+            "reiksme": 49
+          }
+        ],
+        "tekstas": "Dirba ne daugiau kaip 49 žmonės"
+      },
+      {
+        "id": "nepradeta",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "pradeta",
+            "op": "lygu",
+            "reiksme": "ne"
+          }
+        ],
+        "tekstas": "Projektas dar nepradėtas"
+      },
+      {
+        "id": "skolos",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "skolos",
+            "op": "vienas_is",
+            "reiksme": [
+              "nera",
+              "isdestyta"
+            ]
+          }
+        ],
+        "tekstas": "Nėra nesumokėtų skolų VMI ir „Sodrai“",
+        "kaipIstaisyti": "Sumokėkite skolą arba sutarkite dėl išdėstymo dalimis, tada tikrinkite iš naujo."
+      }
+    ],
+    "dokumentai": [
+      "registracija",
+      "mokesciai",
+      "pasiulymai",
+      "patalpos"
+    ],
+    "finansuojama": [
+      "Saulės moduliai ir inverteris",
+      "Montavimas"
+    ],
+    "nefinansuojama": [
+      "Stogo remontas",
+      "Naudota įranga"
+    ]
+  },
+  {
+    "demo": true,
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "sekmesDalis": null,
+    "nuoroda": null,
+    "patikrinta": null,
+    "busena": "nepatikrinta",
+    "demoBusena": "atvira",
+    "atranka": "konkursas",
+    "id": "demo-pirmas-verslas",
+    "pavadinimas": "DEMO: Pirmasis verslas",
+    "kamSkirta": "Dar nepradėjusiems arba veikiantiems iki metų",
+    "santrauka": "Bandomoji parama pirmai įrangai ir darbo vietai sau susikurti. Dalis išmokama iš karto.",
+    "rusis": "subsidija",
+    "suma": {
+      "nuo": 1000,
+      "iki": 12000
+    },
+    "intensyvumas": 0.75,
+    "ismokejimas": {
+      "budas": "avansas",
+      "avansas": 0.5
+    },
+    "terminas": {
+      "tipas": "data",
+      "pradzia": "2027-01-04",
+      "pabaiga": "2027-03-15T12:00"
+    },
+    "darboValandos": {
+      "nuo": 12,
+      "iki": 20
+    },
+    "trukmes": {
+      "vertinimasMen": 2,
+      "ismokejimasMen": 1
+    },
+    "salygos": [
+      {
+        "id": "forma",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "forma",
+            "op": "vienas_is",
+            "reiksme": [
+              "planuoja",
+              "individuali",
+              "imone"
+            ]
+          }
+        ],
+        "tekstas": "Planuojate veiklą, dirbate savarankiškai arba turite įmonę"
+      },
+      {
+        "id": "nauja",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "veiklosMenesiai",
+            "op": "daugiausia",
+            "reiksme": 12
+          }
+        ],
+        "tekstas": "Veikiate ne ilgiau kaip 12 mėnesių arba dar nepradėjote"
+      },
+      {
+        "id": "tikslas",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "tikslai",
+            "op": "turi_bent_viena",
+            "reiksme": [
+              "pradzia",
+              "iranga",
+              "patalpos"
+            ]
+          }
+        ],
+        "tekstas": "Pinigai skirti veiklos pradžiai ar įrangai"
+      },
+      {
+        "id": "dydis",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "darbuotojai",
+            "op": "daugiausia",
+            "reiksme": 4
+          }
+        ],
+        "tekstas": "Dirba ne daugiau kaip 4 žmonės"
+      },
+      {
+        "id": "skolos",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "skolos",
+            "op": "vienas_is",
+            "reiksme": [
+              "nera",
+              "isdestyta"
+            ]
+          }
+        ],
+        "tekstas": "Nėra nesumokėtų skolų VMI ir „Sodrai“",
+        "kaipIstaisyti": "Sumokėkite skolą arba sutarkite dėl išdėstymo dalimis, tada tikrinkite iš naujo."
+      },
+      {
+        "id": "jaunas",
+        "rusis": "privalumas",
+        "arba": [
+          {
+            "laukas": "amzius",
+            "op": "daugiausia",
+            "reiksme": 29
+          },
+          {
+            "laukas": "amzius",
+            "op": "bent",
+            "reiksme": 51
+          }
+        ],
+        "tekstas": "Jums iki 29 metų arba daugiau kaip 50"
+      }
+    ],
+    "dokumentai": [
+      "verslo_planas",
+      "biudzetas",
+      "cv",
+      "pasiulymai"
+    ],
+    "finansuojama": [
+      "Įranga",
+      "Patalpų pritaikymas"
+    ],
+    "nefinansuojama": [
+      "Skolų grąžinimas",
+      "Asmeninės išlaidos"
+    ]
+  },
+  {
+    "demo": true,
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "sekmesDalis": null,
+    "nuoroda": null,
+    "patikrinta": null,
+    "busena": "nepatikrinta",
+    "demoBusena": "atvira",
+    "atranka": "konkursas",
+    "id": "demo-smulkaus-ukio-technika",
+    "pavadinimas": "DEMO: Smulkaus ūkio technika",
+    "kamSkirta": "Ūkininkams, dirbantiems nuo 3 iki 50 ha",
+    "santrauka": "Bandomoji parama mažai technikai ir daržininkystės įrangai.",
+    "rusis": "subsidija",
+    "suma": {
+      "nuo": 5000,
+      "iki": 60000
+    },
+    "intensyvumas": 0.5,
+    "intensyvumoIsimtys": [
+      {
+        "kai": {
+          "laukas": "amzius",
+          "op": "daugiausia",
+          "reiksme": 40
+        },
+        "intensyvumas": 0.65,
+        "tekstas": "Jauniesiems ūkininkams iki 40 metų – 65 %"
+      }
+    ],
+    "ismokejimas": {
+      "budas": "po_islaidu"
+    },
+    "terminas": {
+      "tipas": "data",
+      "pradzia": "2027-02-01",
+      "pabaiga": "2027-03-31"
+    },
+    "darboValandos": {
+      "nuo": 20,
+      "iki": 36
+    },
+    "trukmes": {
+      "vertinimasMen": 5,
+      "ismokejimasMen": 3
+    },
+    "salygos": [
+      {
+        "id": "forma",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "forma",
+            "op": "vienas_is",
+            "reiksme": [
+              "ukininkas"
+            ]
+          }
+        ],
+        "tekstas": "Esate ūkininkas"
+      },
+      {
+        "id": "ha-nuo",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "hektarai",
+            "op": "bent",
+            "reiksme": 3
+          }
+        ],
+        "tekstas": "Dirbate bent 3 ha",
+        "kaipIstaisyti": "Pasidomėkite žemės nuoma – ribą galima pasiekti ir išsinuomojus."
+      },
+      {
+        "id": "ha-iki",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "hektarai",
+            "op": "daugiausia",
+            "reiksme": 50
+          }
+        ],
+        "tekstas": "Dirbate ne daugiau kaip 50 ha"
+      },
+      {
+        "id": "tikslas",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "tikslai",
+            "op": "turi_bent_viena",
+            "reiksme": [
+              "technika",
+              "iranga"
+            ]
+          }
+        ],
+        "tekstas": "Pinigai skirti technikai ar įrangai"
+      },
+      {
+        "id": "nepradeta",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "pradeta",
+            "op": "lygu",
+            "reiksme": "ne"
+          }
+        ],
+        "tekstas": "Projektas dar nepradėtas"
+      },
+      {
+        "id": "skolos",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "skolos",
+            "op": "vienas_is",
+            "reiksme": [
+              "nera",
+              "isdestyta"
+            ]
+          }
+        ],
+        "tekstas": "Nėra nesumokėtų skolų VMI ir „Sodrai“",
+        "kaipIstaisyti": "Sumokėkite skolą arba sutarkite dėl išdėstymo dalimis, tada tikrinkite iš naujo."
+      },
+      {
+        "id": "jaunas",
+        "rusis": "privalumas",
+        "arba": [
+          {
+            "laukas": "amzius",
+            "op": "daugiausia",
+            "reiksme": 40
+          }
+        ],
+        "tekstas": "Jums iki 40 metų"
+      }
+    ],
+    "dokumentai": [
+      "registracija",
+      "paseliai",
+      "pasiulymai",
+      "verslo_planas",
+      "finansavimas"
+    ],
+    "finansuojama": [
+      "Nauja technika",
+      "Šiltnamiai, laistymas"
+    ],
+    "nefinansuojama": [
+      "Žemės pirkimas",
+      "Naudota technika"
+    ]
+  },
+  {
+    "demo": true,
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "sekmesDalis": null,
+    "nuoroda": null,
+    "patikrinta": null,
+    "busena": "nepatikrinta",
+    "demoBusena": "planuojama",
+    "atranka": "konkursas",
+    "id": "demo-jaunasis-ukininkas",
+    "pavadinimas": "DEMO: Jaunojo ūkininko pradžia",
+    "kamSkirta": "Pradedantiems ūkininkauti iki 40 metų",
+    "santrauka": "Bandomoji išmoka ūkiui įkurti ir pirmiems pirkiniams.",
+    "rusis": "subsidija",
+    "suma": {
+      "nuo": 10000,
+      "iki": 35000
+    },
+    "intensyvumas": 0.9,
+    "ismokejimas": {
+      "budas": "avansas",
+      "avansas": 0.7
+    },
+    "terminas": {
+      "tipas": "data",
+      "pradzia": "2027-04-05",
+      "pabaiga": "2027-05-31"
+    },
+    "darboValandos": {
+      "nuo": 24,
+      "iki": 40
+    },
+    "trukmes": {
+      "vertinimasMen": 4,
+      "ismokejimasMen": 2
+    },
+    "salygos": [
+      {
+        "id": "forma",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "forma",
+            "op": "vienas_is",
+            "reiksme": [
+              "ukininkas",
+              "planuoja"
+            ]
+          }
+        ],
+        "tekstas": "Ūkininkaujate arba planuojate pradėti"
+      },
+      {
+        "id": "amzius",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "amzius",
+            "op": "daugiausia",
+            "reiksme": 40
+          }
+        ],
+        "tekstas": "Jums ne daugiau kaip 40 metų"
+      },
+      {
+        "id": "naujas",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "veiklosMenesiai",
+            "op": "daugiausia",
+            "reiksme": 24
+          }
+        ],
+        "tekstas": "Ūkininkaujate ne ilgiau kaip 24 mėnesius"
+      },
+      {
+        "id": "tikslas",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "tikslai",
+            "op": "turi_bent_viena",
+            "reiksme": [
+              "technika",
+              "iranga",
+              "pradzia"
+            ]
+          }
+        ],
+        "tekstas": "Pinigai skirti ūkiui"
+      },
+      {
+        "id": "skolos",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "skolos",
+            "op": "vienas_is",
+            "reiksme": [
+              "nera",
+              "isdestyta"
+            ]
+          }
+        ],
+        "tekstas": "Nėra nesumokėtų skolų VMI ir „Sodrai“",
+        "kaipIstaisyti": "Sumokėkite skolą arba sutarkite dėl išdėstymo dalimis, tada tikrinkite iš naujo."
+      }
+    ],
+    "dokumentai": [
+      "verslo_planas",
+      "cv",
+      "paseliai",
+      "biudzetas"
+    ],
+    "finansuojama": [
+      "Technika, gyvuliai, sodinukai",
+      "Ūkio pastatai"
+    ],
+    "nefinansuojama": [
+      "Žemės pirkimas"
+    ]
+  },
+  {
+    "demo": true,
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "sekmesDalis": null,
+    "nuoroda": null,
+    "patikrinta": null,
+    "busena": "nepatikrinta",
+    "demoBusena": "atvira",
+    "atranka": "konkursas",
+    "id": "demo-bendruomenes-erdve",
+    "pavadinimas": "DEMO: Gyva bendruomenės erdvė",
+    "kamSkirta": "Kaimo ir miestelių bendruomenėms",
+    "santrauka": "Bandomoji parama bendruomenės salei, aikštelei ar renginiams.",
+    "rusis": "subsidija",
+    "suma": {
+      "nuo": 500,
+      "iki": 8000
+    },
+    "intensyvumas": 0.95,
+    "ismokejimas": {
+      "budas": "avansas",
+      "avansas": 0.8
+    },
+    "terminas": {
+      "tipas": "data",
+      "pradzia": "2026-12-15",
+      "pabaiga": "2027-02-10T16:00"
+    },
+    "darboValandos": {
+      "nuo": 8,
+      "iki": 16
+    },
+    "trukmes": {
+      "vertinimasMen": 2,
+      "ismokejimasMen": 1
+    },
+    "salygos": [
+      {
+        "id": "forma",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "forma",
+            "op": "vienas_is",
+            "reiksme": [
+              "bendruomene"
+            ]
+          }
+        ],
+        "tekstas": "Atstovaujate bendruomenei ar kitai ne pelno organizacijai"
+      },
+      {
+        "id": "vieta",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "vieta",
+            "op": "vienas_is",
+            "reiksme": [
+              "kaimas",
+              "miestelis"
+            ]
+          }
+        ],
+        "tekstas": "Veikla vyksta kaime arba miestelyje"
+      },
+      {
+        "id": "tikslas",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "tikslai",
+            "op": "turi_bent_viena",
+            "reiksme": [
+              "erdve",
+              "patalpos"
+            ]
+          }
+        ],
+        "tekstas": "Pinigai skirti bendruomenės erdvei ar renginiams"
+      },
+      {
+        "id": "senumas",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "veiklosMenesiai",
+            "op": "bent",
+            "reiksme": 6
+          }
+        ],
+        "tekstas": "Organizacija veikia bent 6 mėnesius",
+        "kaipIstaisyti": "Palaukite, kol sukaks 6 mėnesiai, arba teikite kartu su senesne organizacija."
+      }
+    ],
+    "dokumentai": [
+      "registracija",
+      "igaliojimas",
+      "bendruomenes_pritarimas",
+      "biudzetas"
+    ],
+    "finansuojama": [
+      "Baldai, garso įranga",
+      "Medžiagos savanorių darbams"
+    ],
+    "nefinansuojama": [
+      "Alkoholis",
+      "Nuolatiniai atlyginimai"
+    ]
+  },
+  {
+    "demo": true,
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "sekmesDalis": null,
+    "nuoroda": null,
+    "patikrinta": null,
+    "busena": "nepatikrinta",
+    "demoBusena": "atvira",
+    "atranka": "eile",
+    "id": "demo-skaitmeninimas",
+    "pavadinimas": "DEMO: Skaitmeniniai įrankiai mažoms įmonėms",
+    "kamSkirta": "Įmonėms, veikiančioms bent metus",
+    "santrauka": "Bandomoji kompensacija e. parduotuvei, užsakymų ir apskaitos programoms.",
+    "rusis": "kompensacija",
+    "suma": {
+      "nuo": 1000,
+      "iki": 10000
+    },
+    "intensyvumas": 0.5,
+    "ismokejimas": {
+      "budas": "dalimis"
+    },
+    "terminas": {
+      "tipas": "testinis",
+      "pradzia": "2026-10-01",
+      "pabaiga": null
+    },
+    "darboValandos": {
+      "nuo": 6,
+      "iki": 12
+    },
+    "trukmes": {
+      "vertinimasMen": 1,
+      "ismokejimasMen": 1
+    },
+    "salygos": [
+      {
+        "id": "forma",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "forma",
+            "op": "vienas_is",
+            "reiksme": [
+              "imone"
+            ]
+          }
+        ],
+        "tekstas": "Turite įmonę"
+      },
+      {
+        "id": "senumas",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "veiklosMenesiai",
+            "op": "bent",
+            "reiksme": 12
+          }
+        ],
+        "tekstas": "Įmonė veikia bent 12 mėnesių",
+        "kaipIstaisyti": "Palaukite, kol įmonei sukaks 12 mėnesių."
+      },
+      {
+        "id": "pajamos",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "pajamos",
+            "op": "bent",
+            "reiksme": 20000
+          }
+        ],
+        "tekstas": "Metinės pajamos bent 20 000 €",
+        "kaipIstaisyti": "Tikrinkite iš naujo, kai pajamos pasieks ribą."
+      },
+      {
+        "id": "tikslas",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "tikslai",
+            "op": "turi_bent_viena",
+            "reiksme": [
+              "skaitmena"
+            ]
+          }
+        ],
+        "tekstas": "Pinigai skirti skaitmeniniams įrankiams"
+      },
+      {
+        "id": "skolos",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "skolos",
+            "op": "vienas_is",
+            "reiksme": [
+              "nera",
+              "isdestyta"
+            ]
+          }
+        ],
+        "tekstas": "Nėra nesumokėtų skolų VMI ir „Sodrai“",
+        "kaipIstaisyti": "Sumokėkite skolą arba sutarkite dėl išdėstymo dalimis, tada tikrinkite iš naujo."
+      }
+    ],
+    "dokumentai": [
+      "registracija",
+      "finansai",
+      "mokesciai",
+      "pasiulymai"
+    ],
+    "finansuojama": [
+      "Programų kūrimas ir diegimas",
+      "Pirmų metų prenumerata"
+    ],
+    "nefinansuojama": [
+      "Telefonai ir kompiuteriai be programos"
+    ]
+  },
+  {
+    "demo": true,
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "sekmesDalis": null,
+    "nuoroda": null,
+    "patikrinta": null,
+    "busena": "nepatikrinta",
+    "demoBusena": "atvira",
+    "atranka": "eile",
+    "id": "demo-pirmas-darbuotojas",
+    "pavadinimas": "DEMO: Pirmasis darbuotojas",
+    "kamSkirta": "Smulkiesiems, samdantiems naują žmogų",
+    "santrauka": "Bandomoji dalinė atlyginimo kompensacija pirmiems mėnesiams.",
+    "rusis": "kompensacija",
+    "suma": {
+      "nuo": null,
+      "iki": 6000
+    },
+    "intensyvumas": 0.5,
+    "ismokejimas": {
+      "budas": "dalimis"
+    },
+    "terminas": {
+      "tipas": "testinis",
+      "pradzia": "2026-09-01",
+      "pabaiga": null
+    },
+    "darboValandos": {
+      "nuo": 4,
+      "iki": 8
+    },
+    "trukmes": {
+      "vertinimasMen": 1,
+      "ismokejimasMen": 1
+    },
+    "salygos": [
+      {
+        "id": "forma",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "forma",
+            "op": "vienas_is",
+            "reiksme": [
+              "individuali",
+              "imone",
+              "ukininkas"
+            ]
+          }
+        ],
+        "tekstas": "Dirbate savarankiškai, ūkininkaujate arba turite įmonę"
+      },
+      {
+        "id": "tikslas",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "tikslai",
+            "op": "turi_bent_viena",
+            "reiksme": [
+              "darbuotojai"
+            ]
+          }
+        ],
+        "tekstas": "Norite įdarbinti žmogų"
+      },
+      {
+        "id": "dydis",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "darbuotojai",
+            "op": "daugiausia",
+            "reiksme": 9
+          }
+        ],
+        "tekstas": "Dirba ne daugiau kaip 9 žmonės"
+      },
+      {
+        "id": "skolos",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "skolos",
+            "op": "vienas_is",
+            "reiksme": [
+              "nera",
+              "isdestyta"
+            ]
+          }
+        ],
+        "tekstas": "Nėra nesumokėtų skolų VMI ir „Sodrai“",
+        "kaipIstaisyti": "Sumokėkite skolą arba sutarkite dėl išdėstymo dalimis, tada tikrinkite iš naujo."
+      }
+    ],
+    "dokumentai": [
+      "registracija",
+      "mokesciai",
+      "darbo_vieta"
+    ],
+    "finansuojama": [
+      "Dalis atlyginimo ir mokesčių"
+    ],
+    "nefinansuojama": [
+      "Esamų darbuotojų atlyginimai"
+    ]
+  },
+  {
+    "demo": true,
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "sekmesDalis": null,
+    "nuoroda": null,
+    "patikrinta": null,
+    "busena": "nepatikrinta",
+    "demoBusena": "atvira",
+    "atranka": "eile",
+    "id": "demo-lengvatine-paskola",
+    "pavadinimas": "DEMO: Lengvatinė paskola smulkiajam",
+    "kamSkirta": "Veikiantiems bent pusmetį",
+    "santrauka": "Bandomoji paskola įrangai arba apyvartai. Pinigus reikia grąžinti.",
+    "rusis": "lengvatine_paskola",
+    "suma": {
+      "nuo": 5000,
+      "iki": 50000
+    },
+    "intensyvumas": 0.9,
+    "ismokejimas": {
+      "budas": "avansas",
+      "avansas": 1,
+      "pastaba": "Pinigai pervedami prieš išlaidas, bet juos reikės grąžinti."
+    },
+    "terminas": {
+      "tipas": "testinis",
+      "pradzia": "2026-06-01",
+      "pabaiga": null
+    },
+    "darboValandos": {
+      "nuo": 6,
+      "iki": 12
+    },
+    "trukmes": {
+      "vertinimasMen": 1,
+      "ismokejimasMen": 0
+    },
+    "salygos": [
+      {
+        "id": "forma",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "forma",
+            "op": "vienas_is",
+            "reiksme": [
+              "individuali",
+              "imone",
+              "ukininkas"
+            ]
+          }
+        ],
+        "tekstas": "Dirbate savarankiškai, ūkininkaujate arba turite įmonę"
+      },
+      {
+        "id": "senumas",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "veiklosMenesiai",
+            "op": "bent",
+            "reiksme": 6
+          }
+        ],
+        "tekstas": "Veikiate bent 6 mėnesius",
+        "kaipIstaisyti": "Palaukite, kol sukaks 6 mėnesiai."
+      },
+      {
+        "id": "tikslas",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "tikslai",
+            "op": "turi_bent_viena",
+            "reiksme": [
+              "iranga",
+              "technika",
+              "patalpos",
+              "apyvarta",
+              "transportas"
+            ]
+          }
+        ],
+        "tekstas": "Pinigai skirti įrangai, technikai, patalpoms ar apyvartai"
+      },
+      {
+        "id": "skolos",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "skolos",
+            "op": "vienas_is",
+            "reiksme": [
+              "nera",
+              "isdestyta"
+            ]
+          }
+        ],
+        "tekstas": "Nėra nesumokėtų skolų VMI ir „Sodrai“",
+        "kaipIstaisyti": "Sumokėkite skolą arba sutarkite dėl išdėstymo dalimis, tada tikrinkite iš naujo."
+      },
+      {
+        "id": "pajamos",
+        "rusis": "privalumas",
+        "arba": [
+          {
+            "laukas": "pajamos",
+            "op": "bent",
+            "reiksme": 25000
+          }
+        ],
+        "tekstas": "Metinės pajamos bent 25 000 €"
+      }
+    ],
+    "dokumentai": [
+      "registracija",
+      "finansai",
+      "mokesciai",
+      "verslo_planas"
+    ],
+    "finansuojama": [
+      "Įranga",
+      "Apyvartinės lėšos"
+    ],
+    "nefinansuojama": [
+      "Skolų perfinansavimas"
+    ]
+  },
+  {
+    "demo": true,
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "sekmesDalis": null,
+    "nuoroda": null,
+    "patikrinta": null,
+    "busena": "nepatikrinta",
+    "demoBusena": "atvira",
+    "atranka": "konkursas",
+    "id": "demo-amatu-parodos",
+    "pavadinimas": "DEMO: Lietuviški gaminiai užsienio parodose",
+    "kamSkirta": "Gamintojams ir amatininkams",
+    "santrauka": "Bandomoji parama kelionei į parodą, stendui ir katalogui.",
+    "rusis": "subsidija",
+    "suma": {
+      "nuo": 1500,
+      "iki": 9000
+    },
+    "intensyvumas": 0.7,
+    "ismokejimas": {
+      "budas": "po_islaidu"
+    },
+    "terminas": {
+      "tipas": "data",
+      "pradzia": "2026-11-02",
+      "pabaiga": "2026-12-18"
+    },
+    "darboValandos": {
+      "nuo": 8,
+      "iki": 14
+    },
+    "trukmes": {
+      "vertinimasMen": 2,
+      "ismokejimasMen": 2
+    },
+    "salygos": [
+      {
+        "id": "forma",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "forma",
+            "op": "vienas_is",
+            "reiksme": [
+              "individuali",
+              "imone"
+            ]
+          }
+        ],
+        "tekstas": "Dirbate savarankiškai arba turite įmonę"
+      },
+      {
+        "id": "sritis",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "sritis",
+            "op": "vienas_is",
+            "reiksme": [
+              "gamyba",
+              "maisto_gamyba",
+              "kuryba"
+            ]
+          }
+        ],
+        "tekstas": "Patys gaminate produktus"
+      },
+      {
+        "id": "tikslas",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "tikslai",
+            "op": "turi_bent_viena",
+            "reiksme": [
+              "eksportas"
+            ]
+          }
+        ],
+        "tekstas": "Pinigai skirti pardavimams užsienyje"
+      },
+      {
+        "id": "skolos",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "skolos",
+            "op": "vienas_is",
+            "reiksme": [
+              "nera",
+              "isdestyta"
+            ]
+          }
+        ],
+        "tekstas": "Nėra nesumokėtų skolų VMI ir „Sodrai“",
+        "kaipIstaisyti": "Sumokėkite skolą arba sutarkite dėl išdėstymo dalimis, tada tikrinkite iš naujo."
+      }
+    ],
+    "dokumentai": [
+      "registracija",
+      "mokesciai",
+      "pasiulymai",
+      "biudzetas"
+    ],
+    "finansuojama": [
+      "Stendo nuoma",
+      "Kelionė",
+      "Katalogas"
+    ],
+    "nefinansuojama": [
+      "Maitinimas"
+    ]
+  },
+  {
+    "demo": true,
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "sekmesDalis": null,
+    "nuoroda": null,
+    "patikrinta": null,
+    "busena": "nepatikrinta",
+    "demoBusena": "atvira",
+    "atranka": "eile",
+    "id": "demo-mokymai-meistrams",
+    "pavadinimas": "DEMO: Mokymai meistrams",
+    "kamSkirta": "Statybos, gamybos ir remonto meistrams",
+    "santrauka": "Bandomoji kompensacija kvalifikacijos kursams ir pažymėjimams.",
+    "rusis": "kompensacija",
+    "suma": {
+      "nuo": 100,
+      "iki": 2000
+    },
+    "intensyvumas": 0.8,
+    "ismokejimas": {
+      "budas": "po_islaidu"
+    },
+    "terminas": {
+      "tipas": "data",
+      "pradzia": "2026-10-15",
+      "pabaiga": "2027-06-30"
+    },
+    "darboValandos": {
+      "nuo": 2,
+      "iki": 4
+    },
+    "trukmes": {
+      "vertinimasMen": 1,
+      "ismokejimasMen": 1
+    },
+    "salygos": [
+      {
+        "id": "forma",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "forma",
+            "op": "vienas_is",
+            "reiksme": [
+              "individuali",
+              "imone",
+              "ukininkas"
+            ]
+          }
+        ],
+        "tekstas": "Dirbate savarankiškai, ūkininkaujate arba turite įmonę"
+      },
+      {
+        "id": "sritis",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "sritis",
+            "op": "vienas_is",
+            "reiksme": [
+              "statyba",
+              "gamyba",
+              "auto"
+            ]
+          }
+        ],
+        "tekstas": "Dirbate statybos, gamybos arba remonto srityje"
+      },
+      {
+        "id": "tikslas",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "tikslai",
+            "op": "turi_bent_viena",
+            "reiksme": [
+              "mokymai"
+            ]
+          }
+        ],
+        "tekstas": "Pinigai skirti mokymams"
+      }
+    ],
+    "dokumentai": [
+      "registracija",
+      "pasiulymai"
+    ],
+    "finansuojama": [
+      "Kursų kaina",
+      "Egzamino mokestis"
+    ],
+    "nefinansuojama": [
+      "Kelionės išlaidos"
+    ]
+  },
+  {
+    "demo": true,
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "sekmesDalis": null,
+    "nuoroda": null,
+    "patikrinta": null,
+    "busena": "nepatikrinta",
+    "demoBusena": "atvira",
+    "atranka": "konkursas",
+    "id": "demo-savivaldybes-smulkiesiems",
+    "pavadinimas": "DEMO: Savivaldybės pagalba smulkiajam verslui",
+    "kamSkirta": "Smulkiesiems Ukmergės ir Utenos rajonuose",
+    "santrauka": "Bandomoji nedidelė vietos parama reklamai, įrangai ar palūkanoms.",
+    "rusis": "kompensacija",
+    "suma": {
+      "nuo": 200,
+      "iki": 3000
+    },
+    "intensyvumas": 0.5,
+    "ismokejimas": {
+      "budas": "po_islaidu"
+    },
+    "terminas": {
+      "tipas": "data",
+      "pradzia": "2027-01-11",
+      "pabaiga": "2027-03-01"
+    },
+    "darboValandos": {
+      "nuo": 3,
+      "iki": 6
+    },
+    "trukmes": {
+      "vertinimasMen": 2,
+      "ismokejimasMen": 1
+    },
+    "salygos": [
+      {
+        "id": "forma",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "forma",
+            "op": "vienas_is",
+            "reiksme": [
+              "individuali",
+              "imone"
+            ]
+          }
+        ],
+        "tekstas": "Dirbate savarankiškai arba turite įmonę"
+      },
+      {
+        "id": "savivaldybe",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "savivaldybe",
+            "op": "vienas_is",
+            "reiksme": [
+              "Ukmergės r.",
+              "Utenos r."
+            ]
+          }
+        ],
+        "tekstas": "Veikiate Ukmergės arba Utenos rajone"
+      },
+      {
+        "id": "dydis",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "darbuotojai",
+            "op": "daugiausia",
+            "reiksme": 9
+          }
+        ],
+        "tekstas": "Dirba ne daugiau kaip 9 žmonės"
+      },
+      {
+        "id": "skolos",
+        "rusis": "butina",
+        "arba": [
+          {
+            "laukas": "skolos",
+            "op": "vienas_is",
+            "reiksme": [
+              "nera",
+              "isdestyta"
+            ]
+          }
+        ],
+        "tekstas": "Nėra nesumokėtų skolų VMI ir „Sodrai“",
+        "kaipIstaisyti": "Sumokėkite skolą arba sutarkite dėl išdėstymo dalimis, tada tikrinkite iš naujo."
+      }
+    ],
+    "dokumentai": [
+      "registracija",
+      "mokesciai",
+      "pasiulymai"
+    ],
+    "finansuojama": [
+      "Reklama",
+      "Nedidelė įranga"
+    ],
+    "nefinansuojama": [
+      "Automobiliai"
+    ]
+  }
+]
