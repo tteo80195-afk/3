@@ -24,6 +24,16 @@ Code jo netaiso ranka, o pasiima: `git fetch origin && git show origin/uzduotys:
 | `patikimumas` | `patvirtinta` (sąlygos perskaitytos oficialiame šaltinyje) arba `dalinai` (dalis laukų nepatikrinta; `ko_nezinom` sako kurie) |
 | `ko_nezinom` | sąrašas; rodomas vartotojui, neslepiamas |
 
+### Nebūtini laukai (nuo 14:00)
+
+| Laukas | Reikšmė |
+|---|---|
+| `kontaktai` | tekstas: el. paštas ir telefonas |
+| `dokumentai` | sąrašas tekstų |
+| `avansas` | procentai, išmokami prieš išlaidas; `0` = grąžinama tik už jau sumokėtas išlaidas; lauko nėra = nežinoma |
+| `trukmes` | `{sprendimas_men, ismokejimas_men}`, kiekvienas gali būti `null` |
+| `konkurencija` | tekstas su tikrais skaičiais, pvz. „2026 m. gautos 568 paraiškos“ |
+
 ## Sąlyga
 
 `{"laukas": "formos", "op": "bent_viena", "reiksme": ["mb","uab"], "jei_ne": "netinka", "tekstas": "Tik juridiniams asmenims"}`
@@ -40,6 +50,8 @@ Code jo netaiso ranka, o pasiima: `git fetch origin && git show origin/uzduotys:
 4. Jei `tikslai` nesikerta su vartotojo tikslais, priemonė ne atmetama, o rodoma atskirai („tinka tau, bet ne šiam tikslui“).
 
 `atviras` su praėjusiu `terminas.iki` visada tampa `laukti`, kad pasenę duomenys nemeluotų.
+
+5. Jei `terminas.nuo` ateityje, `veiklos_men` skaičiuojamas kvietimo pradžios dienai, o ne šiandienai.
 
 ## Profilis
 
