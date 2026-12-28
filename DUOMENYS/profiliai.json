@@ -116,7 +116,8 @@
      "trumpos-grandines-2027",
      "jaunuju-ukininku-paskola",
      "jaunuju-ukininku-dotacija",
-     "labai-smulkiu-ukiu"
+     "labai-smulkiu-ukiu",
+     "ukio-peremimas"
     ],
     "patikslink": [],
     "laukti": [
@@ -417,7 +418,22 @@
      "svv-moletu-r",
      "svv-mazeikiu-r",
      "svv-anyksciu-r",
-     "vvg-sirvintu-verslas"
+     "vvg-sirvintu-verslas",
+     "svv-zarasu-r",
+     "svv-svencioniu-r",
+     "svv-plunges-r",
+     "svv-kazlu-rudos",
+     "svv-traku-r",
+     "svv-vilkaviskio-darbo-vieta",
+     "svv-vilkaviskio-nuolatine",
+     "svv-lazdiju-r",
+     "svv-ukmerges-r",
+     "svv-marijampoles",
+     "svv-marijampoles-projektai",
+     "svv-kedainiu-r",
+     "vvg-moletu-turizmas",
+     "vvg-moletu-verte",
+     "vvg-telsiu-verslas"
     ],
     "laukti": []
    }
@@ -453,7 +469,8 @@
     ],
     "ruoskis": [
      "trumpos-grandines-2027",
-     "labai-smulkiu-ukiu"
+     "labai-smulkiu-ukiu",
+     "vvg-telsiu-ukis"
     ],
     "patikslink": [],
     "laukti": [
@@ -461,6 +478,82 @@
      "investicijos-i-valdas"
     ]
    }
+  },
+  {
+   "id": "sodyba-moletai",
+   "aprasymas": "45 m. žmogus, dar be verslo, Molėtų r. kaime nori poilsio namelių",
+   "profilis": {
+    "formos": [
+     "gyventojas"
+    ],
+    "veiklos_men": 0,
+    "darbuotojai": 0,
+    "apyvarta": 0,
+    "savivaldybe": "Molėtų r.",
+    "kaimo_vietove": true,
+    "amzius": 45,
+    "uzt_registruotas": false,
+    "sektorius": "turizmas",
+    "tikslai": [
+     "steigimas",
+     "iranga"
+    ],
+    "skolos": false,
+    "de_minimis_3m": 0,
+    "nuosavos_lesos": 20000
+   },
+   "laukiama": {
+    "gali_dabar": [
+     "ilte-verslumas3",
+     "erasmus-verslininkams"
+    ],
+    "ruoskis": [
+     "vvg-moletu-turizmas",
+     "vvg-moletu-verte"
+    ],
+    "patikslink": [],
+    "laukti": []
+   },
+   "pastaba": "Geriausias atsakymas – Molėtų VVG turizmo kvietimas, kuris prasideda sausio 11 d. Paskola neturi būti pirma."
+  },
+  {
+   "id": "meistras-marijampole",
+   "aprasymas": "Santechnikas su pažyma, 7 metai, Marijampolė, skola VMI",
+   "profilis": {
+    "formos": [
+     "individuali_veikla"
+    ],
+    "veiklos_men": 84,
+    "darbuotojai": 0,
+    "apyvarta": 30000,
+    "savivaldybe": "Marijampolės",
+    "kaimo_vietove": false,
+    "amzius": 44,
+    "uzt_registruotas": false,
+    "sektorius": "statyba",
+    "tikslai": [
+     "iranga"
+    ],
+    "skolos": true,
+    "de_minimis_3m": 0,
+    "nuosavos_lesos": 1500
+   },
+   "laukiama": {
+    "gali_dabar": [
+     "uzt-subsidija",
+     "ilte-garantija-ind",
+     "ilte-portfelines3",
+     "svv-marijampoles",
+     "uzt-pameistryste"
+    ],
+    "ruoskis": [
+     "sme-fund-2027",
+     "svv-marijampoles-projektai"
+    ],
+    "patikslink": [],
+    "laukti": []
+   },
+   "pastaba": "Tinka 1 000 € už įrankius net su 7 metų veikla, bet pirma reikia sutvarkyti skolą."
   }
  ]
 }
