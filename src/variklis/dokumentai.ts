@@ -18,6 +18,13 @@ const D = {
   darbo_vieta: { pavadinimas: 'Darbo vietos aprašymas', kur: 'Pareigos, atlyginimas, darbo laikas ir reikalingos priemonės.', valandos: 1 },
 } satisfies Record<string, Omit<Dokumentas, 'id'>>;
 
+/** Raktas, kuriuo pažymimas skelbėjo prašomas dokumentas (`atlikta`). */
+export const skelbejoDok = (p: Priemone, d: string) => `${p.id}:dok:${d}`;
+/** Ko prašo pats skelbėjas; bendras sąrašas – tik kai tikslaus neturime. Tas pats visuose ekranuose. */
+export function reikalingi(p: Priemone, pr: Profilis): Dokumentas[] {
+  return p.dokumentai?.length ? p.dokumentai.map((d) => ({ id: skelbejoDok(p, d), pavadinimas: d, kur: '', valandos: /verslo plan|projekto apraš/i.test(d) ? 10 : /pasiūlym/i.test(d) ? 4 : 1 })) : dokumentai(p, pr);
+}
+
 export function dokumentai(p: Priemone, pr: Profilis): Dokumentas[] {
   const id = new Set<keyof typeof D>();
   const gyventojas = pr.formos?.length === 1 && pr.formos[0] === 'gyventojas';

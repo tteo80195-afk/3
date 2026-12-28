@@ -4,7 +4,7 @@ import { eilutes, type Eilute } from '../duomenys';
 import { ics, priemonesIvykiai, grafikas } from '../variklis/kalendorius';
 import { dataZodziais } from '../variklis/datos';
 import { beTasko, eurai, euruTarpas } from '../variklis/formatai';
-import { dokumentai } from '../variklis/dokumentai';
+import { reikalingi } from '../variklis/dokumentai';
 import { papildyk } from '../variklis/klausimai';
 import { kasPirma, pirmaDiena } from '../variklis/eiga';
 import { atsisiusti, pavadinimas, Skelbia, sumosTekstas, terminoTekstas, TIPU_PAV } from '../ui/bendri';
@@ -16,7 +16,7 @@ export function ManoPlanas() {
   const mano = b.planas.map((id) => eil.find((e) => e.p.id === id)).filter((e): e is Eilute => !!e);
   const siulomos = eil.filter((e) => (e.grupe === 'gali_dabar' || e.grupe === 'ruoskis') && !b.planas.includes(e.p.id)).slice(0, 5);
   const iv = mano.flatMap((e) => priemonesIvykiai(e.p, siandien, true));
-  const dok = [...new Map(mano.flatMap((e) => dokumentai(e.p, papildyk(b.atsakymai))).map((d) => [d.id, d])).values()];
+  const dok = [...new Map(mano.flatMap((e) => reikalingi(e.p, papildyk(b.atsakymai))).map((d) => [d.id, d])).values()];
   const nuoroda = `${location.href.split('#')[0]}#/atidaryti/${koduok(b)}`;
 
   return (
@@ -37,7 +37,7 @@ export function ManoPlanas() {
       {dok.length > 0 && (
         <section class="pl-dok">
           <h2>Dokumentai</h2>
-          <ul class="zymimi">{dok.map((d) => <li key={d.id}><label class="zymimas"><input type="checkbox" checked={b.turimiDokumentai.includes(d.id)} onChange={() => perjunk('turimiDokumentai', d.id)} /><span>{d.pavadinimas}</span></label></li>)}</ul>
+          <ul class="zymimi">{dok.map((d) => <li key={d.id}><label class="zymimas"><input type="checkbox" checked={b.turimiDokumentai.includes(d.id) || b.atlikta.includes(d.id)} onChange={() => perjunk(d.id.includes(':dok:') ? 'atlikta' : 'turimiDokumentai', d.id)} /><span>{d.pavadinimas}</span></label></li>)}</ul>
         </section>
       )}
       {siulomos.length > 0 && (

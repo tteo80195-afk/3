@@ -65,7 +65,7 @@ export function Rezultatai() {
         {pradeti && <p><a href={`#/santrauka/${pradeti.p.id}`}>Vieno puslapio santrauka buhalterei</a></p>}
         {__BANDOMIEJI__ && DEMO && <p class="bandomoji-juosta">Čia rodomi bandomieji įrašai, pažymėti DEMO. Tokių paramų nėra – jie tik parodo, kaip veikia patikra.</p>}
         <div class="projektas">
-          <SkaiciausLaukas etikete="Kiek iš viso kainuotų tai, ką planuojate?" vienetas="€" max={1e9} vietoj="pvz., 10 000" reiksme={b.projektoSuma ?? undefined} keisti={(n) => keisk(() => ({ projektoSuma: n && n > 0 ? n : null }))}
+          <SkaiciausLaukas etikete="Kiek iš viso kainuotų tai, ką planuojate?" vienetas="€" max={1e9} teigiamas vietoj="pvz., 10 000" reiksme={b.projektoSuma ?? undefined} keisti={(n) => keisk(() => ({ projektoSuma: n && n > 0 ? n : null }))}
             pagalba="Įrašius parodysime, kiek duotų parama, kiek reikės savų ir kiek teks sumokėti iš anksto." />
         </div>
       </header>

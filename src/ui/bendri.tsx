@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useId, useState } from 'preact/hooks';
+import { useEffect, useId, useRef, useState } from 'preact/hooks';
 import type { Verdiktas, Vertinimas } from '../variklis/vertink';
 import type { Priemone, Tipas } from '../tipai';
 import { dataZodziais, dienu } from '../variklis/datos';
@@ -93,14 +93,16 @@ export const rasytiSkaiciu = (n: number) => n.toLocaleString('lt-LT', { maximumF
 
 export function SkaiciausLaukas(props: {
   etikete: ComponentChildren; reiksme: number | undefined; keisti: (n: number | undefined) => void;
-  vienetas?: string; max?: number; pagalba?: ComponentChildren; slepti?: boolean; vietoj?: string; autoFocus?: boolean;
+  vienetas?: string; max?: number; pagalba?: ComponentChildren; slepti?: boolean; vietoj?: string; autoFocus?: boolean; /** Nulis – klaida. */ teigiamas?: boolean;
 }) {
   const id = useId();
   const [t, setT] = useState(props.reiksme === undefined ? '' : rasytiSkaiciu(props.reiksme));
   const [aktyvus, setAktyvus] = useState(false);
-  useEffect(() => { if (!aktyvus) setT(props.reiksme === undefined ? '' : rasytiSkaiciu(props.reiksme)); }, [props.reiksme, aktyvus]);
   const sk = skaitytiSkaiciu(t);
-  const klaida = t.trim() && sk === null ? 'Įrašykite skaičių, pvz., 2500' : sk !== null && props.max !== undefined && sk > props.max ? `Daugiausia ${rasytiSkaiciu(props.max)}` : '';
+  const klaida = t.trim() && sk === null ? 'Įrašykite skaičių, pvz., 2500' : sk === 0 && props.teigiamas ? 'Įrašykite daugiau nei 0' : sk !== null && props.max !== undefined && sk > props.max ? `Daugiausia ${rasytiSkaiciu(props.max)}` : '';
+  // Išėjus iš lauko klaidingas tekstas lieka su paaiškinimu; perrašome tik kai reikšmę pakeitė kas nors kitas.
+  const sena = useRef(props.reiksme);
+  useEffect(() => { const pasikeite = sena.current !== props.reiksme; sena.current = props.reiksme; if (!aktyvus && (pasikeite || !klaida)) setT(props.reiksme === undefined ? '' : rasytiSkaiciu(props.reiksme)); }, [props.reiksme, aktyvus]);
   return (
     <div class="laukas">
       <label for={id} class={props.slepti ? 'tik-skaitytuvui' : ''}>{props.etikete}</label>

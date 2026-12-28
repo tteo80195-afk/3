@@ -8,7 +8,12 @@ import { menesiKada, juosta, pridekMenesiu, priemonesPlanas } from '../src/varik
 import { grafikas } from '../src/variklis/kalendorius';
 import { pirmaDiena, pirmasZingsnis } from '../src/variklis/eiga';
 import { skaiciuokPriemone, tiksloDalis } from '../src/variklis/pinigai';
-import { eurai } from '../src/variklis/formatai';
+import { eurai, skaitytiSkaiciu } from '../src/variklis/formatai';
+import { arVerta, naujasPasiulymas } from '../src/variklis/pirkimai';
+import { reikalingi } from '../src/variklis/dokumentai';
+import { tekstu } from '../src/variklis/dokumentas';
+import { dokumentas, naujasJuodrastis, paramaIs, patikra, skyrius, suderinkJuodrasti } from '../src/variklis/juodrastis';
+import { PIRMA_PIRKTI, zenklu } from '../src/ekranai/Paraiskos';
 import { priemone } from './profiliai';
 import vadovo from './vadovo-profiliai.json';
 import type { Profilis } from '../src/tipai';
@@ -108,5 +113,33 @@ describe('fiksuota ir mėnesinė išmoka, ribos pagal kryptį', () => {
   it('nuo krypties priklausančios didesnės ribos nežadame – ji „gali būti“', () => {
     const p = priemone({ pakopos: [{ tikslai: ['iranga'], procentai: 95, riba: 3500, tekstas: 'Turtui' }, { tikslai: ['iranga'], procentai: 95, riba: 5500, tekstas: 'Viešosioms erdvėms', klausti: true }] });
     expect(tiksloDalis(p, ['iranga'], { projektas: 8000 })).toMatchObject({ riba: 3500, gali: { suma: 5500, vienetas: null } }); expect(eurai(8000 - 3500)).toMatch(/4.500/);
+  });
+});
+
+describe('paraiškos juodraštis', () => {
+  const j = { ...naujasJuodrastis('j', pr('jaunuju-ukininku-dotacija'), '', { iki: null, riba: 60000 }), pirkiniai: [{ pav: 'Traktorius', kiekis: 1, kaina: 20000, kam: 'Laukui', pasiulymas: true }] };
+  it('fiksuotai išmokai prašo sumos, o ne procento', () => {
+    const p = pr('jaunuju-ukininku-dotacija'); const t = (x: typeof j) => patikra(x, {}, p).map((y) => y.tekstas).join(' ');
+    expect(t(j)).toContain('Įrašykite, kokios išmokos prašote.'); expect(t(j)).not.toContain('kokią dalį'); expect(t({ ...j, prasoma: 50000 })).not.toContain('kokios išmokos'); expect(paramaIs({ ...j, prasoma: 50000 })).toEqual({ parama: 50000, savi: 0, apribota: false });
+    expect(suderinkJuodrasti({ ...j, prasoma: 50000 })!.prasoma).toBe(50000); expect(suderinkJuodrasti({ id: 'senas' })!.prasoma).toBeNull();
+  });
+  it('kai pirma perkama, grafikas skaičiuojamas nuo pirkimo ir be sutarties', () => {
+    const darbai = PIRMA_PIRKTI.map(([pav, nuo, trukme]) => ({ pav, nuo, trukme })); const t = (p: string) => tekstu(skyrius('grafikas', { ...j, darbai }, {}, pr(p)));
+    expect(t('svv-radviliskio-r')).toContain('nuo pirkimo'); expect(t('svv-radviliskio-r')).not.toMatch(/sutart/i); expect(t('jaunuju-ukininku-dotacija')).toContain('nuo sutarties');
+    expect(JSON.stringify(dokumentas({ ...j, darbai }, {}, pr('svv-radviliskio-r'), 'x'))).not.toMatch(/nuo sutarties/);
+  });
+  it('tuščias rizikų skyrius – ne „užpildytas“', () => { const s = (n: number) => patikra({ ...j, rizikos: Array(n).fill({ rizika: 'Vėluos', atsakas: 'Palauksime' }) }, {}, null).filter((x) => x.z === 'rizikos').map((x) => x.svarbi); expect([s(0), s(1), s(2)]).toEqual([[true], [false], []]); });
+  it('ženklų skaičius linksniuojamas', () => { expect([1, 41, 52, 263, 11, 20].map(zenklu)).toEqual(['1 ženklas', '41 ženklas', '52 ženklai', '263 ženklai', '11 ženklų', '20 ženklų']); });
+});
+
+describe('dokumentai ir smulkmenos', () => {
+  it('plane – tie patys dokumentai kaip priemonės puslapyje, pažymėtų į darbą neskaičiuojame', () => {
+    const p = pr('svv-radviliskio-r'); const d = reikalingi(p, stogdengys); expect(d.map((x) => x.pavadinimas)).toEqual(p.dokumentai);
+    expect(reikalingi(pr('jaunuju-ukininku-dotacija'), ukis).length).toBeGreaterThan(3);
+    const e = eilute(p, b(stogdengys), S); expect(e.valandos.sudetis[1]!.tekstas).toContain(`(${p.dokumentai!.length})`); expect(eilute(p, b(stogdengys, { atlikta: d.map((x) => x.id) }), S).valandos.sudetis.map((x) => x.tekstas).join()).not.toContain('Dokumentai');
+  });
+  it('„4000 eurų“ suprantama, „abc“ – ne; praėjusio termino sakinyje vienas taškas', () => {
+    expect([skaitytiSkaiciu('4000 eurų'), skaitytiSkaiciu('4 000 eur.'), skaitytiSkaiciu('abc'), skaitytiSkaiciu('eurų')]).toEqual([4000, 4000, null, null]);
+    expect(arVerta({ ...naujasPasiulymas('x', S), terminas: '2026-12-20' }, S).priezastys[0]!.tekstas).not.toMatch(/\.\./);
   });
 });

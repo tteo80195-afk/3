@@ -161,7 +161,7 @@ export function arVerta(p: Pasiulymas, siandien: string, savi?: number): { verdi
   const dek = (r: Priezastis['r'], tekstas: string, minksta = false) => pr.push({ r, tekstas, ...(minksta ? { minksta } : {}) });
   if (p.terminas) {
     const liko = dienuSkirtumas(siandien, p.terminas);
-    if (liko < 0) dek('NE', `Terminas baigėsi ${dataZodziais(p.terminas)}. Pavėluotų pasiūlymų sistema nepriima.`);
+    if (liko < 0) dek('NE', `Terminas baigėsi ${beTasko(dataZodziais(p.terminas))}. Pavėluotų pasiūlymų sistema nepriima.`);
     else if (liko < 3) dek('NE', `Liko tik ${liko === 0 ? 'šiandiena' : dienu(liko)}. Teikite iš karto: sistema paskutinę valandą gali strigti.`, true);
     else dek('TAIP', `Iki termino liko ${dienu(liko)}.`);
   } else dek('NEZINOMA', 'Neįrašėte, iki kada teikti pasiūlymą.');

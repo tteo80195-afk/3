@@ -27,7 +27,7 @@ export function Skaiciuokle({ p, atskiras }: { p: Priemone; atskiras: boolean })
   return (
     <div class="skaiciuokle">
       <div class="sk-laukai">
-        <SkaiciausLaukas etikete="Viso projekto kaina" vienetas="€" max={1e9} vietoj="pvz., 10 000" reiksme={projektas || undefined} keisti={atskiras ? (n) => set('projektas')(n && n > 0 ? n : undefined) : (n) => keisk(() => ({ projektoSuma: n && n > 0 ? n : null }))}
+        <SkaiciausLaukas etikete="Viso projekto kaina" teigiamas vienetas="€" max={1e9} vietoj="pvz., 10 000" reiksme={projektas || undefined} keisti={atskiras ? (n) => set('projektas')(n && n > 0 ? n : undefined) : (n) => keisk(() => ({ projektoSuma: n && n > 0 ? n : null }))}
           pagalba={atskiras ? 'Jūsų planuojamam pirkiniui ši priemonė neskirta. Įrašykite atskiro projekto kainą.' : undefined} />
         <SkaiciausLaukas etikete="Savų pinigų turite" vienetas="€" max={1e9} vietoj="0" reiksme={savi} keisti={set('savi')}
           pagalba={mano.savi === undefined && typeof b.atsakymai.nuosavos_lesos === 'object' && b.atsakymai.nuosavos_lesos ? `Anketoje nurodėte ${atsakymoTekstas('nuosavos_lesos', b.atsakymai)}. Skaičiuojame nuo mažesnės sumos.` : undefined} />
