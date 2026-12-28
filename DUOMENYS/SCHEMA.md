@@ -1,0 +1,61 @@
+# Duomenų schema (v1)
+
+Vienintelis tiesos šaltinis: `DUOMENYS/priemones.json` šakoje `uzduotys`. Jį keičia tik projekto vadovas.
+Code jo netaiso ranka, o pasiima: `git fetch origin && git show origin/uzduotys:DUOMENYS/priemones.json > <programos duomenų vieta>`.
+
+## Priemonė
+
+| Laukas | Reikšmė |
+|---|---|
+| `id` | pastovus trumpas kodas |
+| `pavadinimas`, `skelbia` | kaip oficialiame šaltinyje |
+| `tipas` | `dotacija`, `subsidija`, `paskola`, `garantija`, `investicija`, `ismoka`, `paslauga` (pinigų neduoda) |
+| `statusas` | `atviras`, `nuolatinis`, `planuojamas`, `uzdarytas`, `sustabdytas` |
+| `suma` | `{min, max, tekstas}` eurais; `null` = šaltinyje nenurodyta |
+| `intensyvumas` | `{max, tekstas}`; `max` procentais; `null` = nenurodyta |
+| `terminas` | `{nuo, iki, tekstas}`; datos `YYYY-MM-DD` arba `null` |
+| `tikslai` | kam galima naudoti pinigus (reikšmės žemiau) |
+| `salygos` | mašininės sąlygos (žemiau) |
+| `rankines_salygos` | sakiniai, kurių variklis patikrinti negali; rodomi kaip „pasitikrink pats“ |
+| `pirma_diena` | 1–5 konkretūs žingsniai |
+| `atmetimo_rizika` | dėl ko šitą priemonę realiausiai prarastum |
+| `saltiniai` | `[{pavadinimas, url, oficialus}]` |
+| `patikrinta` | data, kada vadovas pats atidarė šaltinį |
+| `patikimumas` | `patvirtinta` (sąlygos perskaitytos oficialiame šaltinyje) arba `dalinai` (dalis laukų nepatikrinta; `ko_nezinom` sako kurie) |
+| `ko_nezinom` | sąrašas; rodomas vartotojui, neslepiamas |
+
+## Sąlyga
+
+`{"laukas": "formos", "op": "bent_viena", "reiksme": ["mb","uab"], "jei_ne": "netinka", "tekstas": "Tik juridiniams asmenims"}`
+
+- `op`: `bent_viena` (masyvų sankirta), `yra` (reikšmė sąraše), `lygu`, `ne_maziau`, `ne_daugiau`
+- `jei_ne`: `netinka` (kieta) arba `ispeja` (minkšta, neatmeta)
+- Rezultatas trireikšmis: TAIP / NE / NEŽINOMA. Jei profilyje laukas `null` arba neatsakytas, rezultatas NEŽINOMA. **Niekada netylėti ir nelaikyti „tinka“.**
+
+## Verdiktas
+
+1. Bent viena kieta NE → `netinka` (rodyti visas NE priežastis, ne tik pirmą)
+2. Kitaip bent viena kieta NEŽINOMA → `patikslink` (rodyti, kurio atsakymo trūksta)
+3. Kitaip pagal statusą ir terminą šiandien: `atviras`/`nuolatinis` ir terminas nepraėjęs → `gali_dabar`; `planuojamas` arba `nuo` ateityje → `ruoskis`; `uzdarytas`, `sustabdytas` ar praėjęs terminas → `laukti`
+4. Jei `tikslai` nesikerta su vartotojo tikslais, priemonė ne atmetama, o rodoma atskirai („tinka tau, bet ne šiam tikslui“).
+
+`atviras` su praėjusiu `terminas.iki` visada tampa `laukti`, kad pasenę duomenys nemeluotų.
+
+## Profilis
+
+| Laukas | Tipas |
+|---|---|
+| `formos` | masyvas: `gyventojas`, `individuali_veikla`, `verslo_liudijimas`, `mb`, `uab`, `ii`, `kooperatyvas`, `asociacija`, `bendruomene`, `vsi`, `ukininkas` |
+| `veiklos_men` | mėnesiai nuo įregistravimo; 0 = dar nepradėta |
+| `darbuotojai` | skaičius |
+| `apyvarta` | € per paskutinius metus |
+| `savivaldybe` | oficialus pavadinimas, pvz. `Kauno m.`, `Šiaulių r.` |
+| `regionas` | išvedamas: Vilniaus apskritis → `sostines`, kita → `vvl` |
+| `kaimo_vietove` | taip / ne |
+| `amzius` | asmens metai |
+| `uzt_registruotas` | registruotas Užimtumo tarnyboje |
+| `sektorius` | `statyba`, `gamyba`, `paslaugos`, `prekyba`, `it`, `zemes_ukis`, `maistas`, `turizmas`, `kultura`, `socialine`, `sveikata`, `gynyba`, `transportas`, `kita` |
+| `tikslai` | masyvas: `steigimas`, `iranga`, `skaitmeninimas`, `di`, `mtep`, `eksportas`, `idarbinimas`, `mokymai`, `energetika`, `patalpos`, `apyvartines`, `intelektine_nuosavybe`, `rinkodara`, `bendruomenes_veikla`, `ukio_modernizavimas`, `transportas` |
+| `skolos` | skola VMI ar Sodrai |
+| `de_minimis_3m` | € gauta per 3 metus |
+| `nuosavos_lesos` | € kiek gali įdėti pats |
