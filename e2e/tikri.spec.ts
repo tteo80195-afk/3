@@ -81,7 +81,7 @@ test('nė viename ekrane nėra DEMO nei tikimybės procentų', async ({ page }) 
 
 const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 for (const e of TIKRI) test(`prieinamumas, tikri duomenys: ${e.vardas}`, async ({ page }) => {
-  await atverk(page, e.busena, e.kelias); await page.addScriptTag({ path: axe });
+  await atverk(page, e.busena, e.kelias); await (e as { veiksmas?: (p: Page) => Promise<void> }).veiksmas?.(page); await page.addScriptTag({ path: axe });
   const r = await page.evaluate(async () => (await (window as unknown as { axe: { run: (d: Document, o: object) => Promise<{ violations: { id: string; nodes: { target: unknown }[] }[] }> } }).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((v) => `${v.id} ${JSON.stringify(v.nodes[0]!.target)}`));
   expect(r).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
@@ -153,4 +153,23 @@ test('žemėlapis: paspaudus rajoną matyti jo programa, kur neturime – pasaky
   await page.locator('path[data-sav="Raseinių r."]').click({ position: { x: 20, y: 15 } }); await expect(page.getByRole('heading', { level: 2 })).toHaveText('Raseinių r. savivaldybė'); await expect(page.locator('.z-rajonas li').first()).toBeVisible();
   await page.getByLabel(/pasirinkite iš sąrašo/).selectOption('Šalčininkų r.'); await expect(page.locator('.z-rajonas')).toContainText('dar nepatikrinome');
   await page.getByRole('button', { name: /Dirbu čia/ }).click(); await expect(page).toHaveURL(/rezultatai/); await expect(page.locator('.sav-zinia')).toContainText('Šalčininkų r.');
+});
+test('30 klientų CSV: įkeliama, sąrašas atsiranda greitai, pažymima, atsisiunčiama, išlieka perkrovus', async ({ page }) => {
+  await atverk(page, {}, 'klientai'); const t = Date.now();
+  await page.locator('input[type=file]').setInputFiles('data/klientai-pavyzdys.csv');
+  await expect(h1(page)).toHaveText(/Šį mėnesį siūlykite \d+ iš 30 klientų/); const s = (Date.now() - t) / 1000; console.log(`30 klientų: ${s} s`); expect(s).toBeLessThan(10);
+  await expect(page.locator('.kl-eilutes > li').filter({ hasText: '01 elektrikas' })).toContainText(/vasario/);
+  await page.locator('.kl-eilutes input').first().check(); await expect(page.locator('.ivadas')).toContainText('Jau pasiūlyta: 1');
+  const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Atsisiųsti lentelę/ }).click()]); expect(f.suggestedFilename()).toBe('kam-siulyti-2026-12.csv');
+  await page.reload(); await expect(page.locator('.ivadas')).toContainText('Jau pasiūlyta: 1');
+  await page.getByRole('link', { name: 'Pvz. 01 elektrikas' }).first().click(); await expect(h1(page)).toHaveText('Pvz. 01 elektrikas'); await expect(page.getByLabel('Galite pataisyti')).toHaveValue(/pažadėti negaliu/);
+});
+test('klientų CSV su klaidomis: eilutė įvardijama, nežinomi stulpeliai neįrašomi, ištrinama', async ({ page }) => {
+  await atverk(page, {}, 'klientai');
+  const ikelk = (t: string) => page.locator('input[type=file]').setInputFiles({ name: 'k.csv', mimeType: 'text/csv', buffer: Buffer.from(t) });
+  await ikelk('a;b\n1;2'); await expect(page.getByRole('alert')).toContainText('neradome stulpelių');
+  await ikelk('Klientas;Forma;Savivaldybė;El. paštas\nK-1;MB;Vilniaus;x@y.lt\nK-2;UAB;Trakų r.;'); await expect(page.locator('.ikelimas')).toContainText('2 eilutė, K-1'); await expect(page.locator('.ikelimas')).toContainText('El. paštas');
+  await page.getByRole('button', { name: 'Tęsti' }).click(); await expect(h1(page)).not.toContainText('Kam iš klientų');
+  expect(await page.evaluate(() => localStorage.getItem('paramu-radaras-klientai'))).not.toContain('x@y.lt');
+  await page.getByRole('button', { name: 'Keisti klientus' }).click(); await page.getByRole('button', { name: /Ištrinti klientų sąrašą/ }).click(); await page.getByRole('button', { name: 'Ištrinti klientus' }).click(); await expect(h1(page)).toContainText('Kam iš klientų');
 });

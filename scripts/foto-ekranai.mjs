@@ -68,6 +68,7 @@ export const ZMONES = {
 const VISOS = JSON.parse(readFileSync(new URL('../data/priemones.json', import.meta.url), 'utf8'));
 const MATYTA = { data: '2026-11-28', p: Object.fromEntries(VISOS.filter((p) => p.id !== 'svv-siauliu-r').map((p) => [p.id, { s: p.statusas, nuo: p.terminas.nuo, iki: p.id === 'uzt-subsidija' ? '2026-12-20' : p.terminas.iki, max: p.id === 'ilte-startuok' ? 50000 : p.suma.max, pav: p.pavadinimas }])) };
 MATYTA.p.isgalvota = { s: 'atviras', nuo: null, iki: '2027-03-01', max: 1000, pav: 'Išgalvota priemonė, kurios nebėra' };
+const PAVYZDINIAI = async (p) => { await p.getByRole('button', { name: /Išbandyti su 30/ }).click(); await p.waitForSelector('.klientai h1 mark'); };
 export const TIKRI = [
   { vardas: 't-pokyciai', kelias: 'pokyciai', busena: { ...ZMONES.elektrikas, matyta: MATYTA, planas: ['isgalvota', 'uzt-subsidija'] } },
   { vardas: 't-elektrikas', kelias: 'rezultatai', busena: ZMONES.elektrikas },
@@ -85,5 +86,9 @@ export const TIKRI = [
   { vardas: 't-zemelapis', kelias: 'zemelapis', busena: ZMONES.elektrikas },
   { vardas: 't-zemelapis-utena', kelias: 'zemelapis/Visagino', busena: TUSCIA },
   { vardas: 't-savivaldybe', kelias: 'savivaldybe', busena: ZMONES.jurbarkas },
+  { vardas: 't-klientai-tuscia', kelias: 'klientai', busena: TUSCIA },
+  { vardas: 't-klientai', kelias: 'klientai', busena: TUSCIA, veiksmas: PAVYZDINIAI },
+  { vardas: 't-klientai-priemones', kelias: 'klientai', busena: TUSCIA, veiksmas: async (p) => { await PAVYZDINIAI(p); await p.getByRole('button', { name: 'Pagal priemonę' }).click(); } },
+  { vardas: 't-klientas', kelias: 'klientai', busena: TUSCIA, veiksmas: async (p) => { await PAVYZDINIAI(p); await p.getByRole('link', { name: 'Pvz. 01 elektrikas' }).first().click(); await p.waitForSelector('.klientas'); } },
   { vardas: 't-pirkimai', kelias: 'pirkimai', busena: { ...ZMONES.elektrikas, pirkimai: { nustatymai: { amatas: 'elektra' } } } },
 ];

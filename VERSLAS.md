@@ -8,9 +8,26 @@
 |---|---|---|
 | Patikra, skaičiuoklė, juodraštis, pirkimų paieška | 0 € | Tai priežastis ateiti. Veikia naršyklėje, todėl papildomas lankytojas beveik nieko nekainuoja |
 | Paraiškos peržiūra | 149 € už paraišką | Žmogus sutikrina juodraštį su kvietimo aprašu ir raštu pasako, ką taisyti |
+| **Klientų sąrašas buhalteriams ir konsultantams** | 29 € per mėnesį, iki 100 klientų | Vienas failas – ir matyti, kuriam klientui ką šį mėnesį siūlyti. Tikėtina, kad tai pirmasis tikras mokantis klientas |
 | Priminimai | 4 € per mėnesį | Laiškas, kai atsiranda tinkama parama ar pasikeičia terminas |
 
 Sėkmės mokesčio (procento nuo paramos) neimame: jis skatintų žadėti ir kelti sumas.
+
+## Kodėl pirmas mokantis klientas – buhalterė
+
+- Meistrui parama aktuali kartą per kelerius metus, buhalterei su 30 klientų – kas mėnesį. Prenumerata jai logiška, meistrui – ne.
+- Ji jau turi duomenis: formą, savivaldybę, pajamas, darbuotojus. Meistras juos vestų pats.
+- Ji pati uždirba: už paraiškos parengimą klientui sąskaitą išrašo ji, ne mes.
+
+**Kas veikia dabar** (`#/klientai`): CSV iš „Excel“ (kabliataškiai, kableliai, abi lietuviškos koduotės), nesuprastų langelių sąrašas su eilutės numeriu, klientai pagal skubumą, vaizdas pagal priemonę, laiškas klientui, žyma „pasiūlyta“, lentelė atgal į „Excel“. Pavyzdinis 30 išgalvotų klientų failas naršyklėje apdorojamas greičiau nei per sekundę; žmogaus laikas failui parengti nematuotas.
+
+**Kas nemokama, kas mokama (planas).** Iki 5 klientų – nemokamai. 29 € per mėnesį – iki 100 klientų ir mėnesio pradžios laiškas „kas pasikeitė jūsų klientams“. Šiandien ribų nėra ir nieko neapmokestiname.
+
+**Ar jai apsimoka.** Jei per metus bent vienas klientas užsako paraišką už 350 € (apie pusę rinkos vidurkio, prielaida), padengiama 29 × 12 = 348 € prenumerata.
+
+**Rizikos.** Klientų duomenys lieka jos naršyklėje, todėl duomenų tvarkymo sutarties su mumis nereikia tik tol, kol nėra serverio. Priminimams laiškais jo reikėtų – tai kitas etapas, su teisininku. Rekomenduojame vietoj vardų naudoti kodus.
+
+**Patikrinti pirmiausia:** 5 buhalterėms duoti savo tikrą lentelę (su kodais) ir pamatuoti, kiek laiko užtrunka iki sąrašo ir kiek pasiūlymų jos laiko vertais išsiųsti.
 
 ## Su kuo lygins
 
@@ -32,6 +49,7 @@ Prielaidos: vienai peržiūrai reikia 3,5 val., valanda kainuoja 20 €; duomen�
 - Pastovios išlaidos: 400 + 100 = **500 € per mėnesį**.
 - Atsipirkimas vien iš peržiūrų: 500 ÷ 79 ≈ **7 peržiūros per mėnesį**.
 - Atsipirkimas vien iš priminimų: 500 ÷ 4 = **125 prenumeratoriai**.
+- Atsipirkimas vien iš buhalterių: 500 ÷ 29 ≈ **18 prenumeratų**.
 - Mišriai: 4 peržiūros (316 €) ir 46 prenumeratoriai (184 €) = 500 €.
 
 Jei peržiūra užtruktų 6 val., liktų tik 29 € ir reikėtų 18 peržiūrų. Todėl laikas svarbiausias: jį mažina tvarkingas juodraštis.

@@ -1,6 +1,7 @@
 const PLANAI = [
   { pav: 'Patikra', kaina: '0 €', kam: 'visada', kas: ['Kas jums tinka ir kodėl', 'Skaičiuoklė ir pinigų grafikas', 'Dokumentų sąrašas ir terminai', 'Viešųjų pirkimų paieška'], dabar: 'Veikia jau dabar.', nuoroda: ['#/', 'Pradėti patikrą'] },
   { pav: 'Paraiškos rengimas', kaina: '149 €', kam: 'už vieną paraišką', kas: ['Žmogus perskaito jūsų juodraštį', 'Sutikrina jį su kvietimo aprašu', 'Raštu pasako, ką taisyti', 'Antra peržiūra po pataisymų'], dabar: 'Kol kas tokios paslaugos nėra. Juodraštį galite parengti patys nemokamai.', nuoroda: ['#/paraiskos', 'Rengti patiems'] },
+  { pav: 'Buhalteriams', kaina: '29 €', kam: 'per mėnesį, iki 100 klientų', kas: ['Klientų lentelė iš „Excel“', 'Kam ką siūlyti šį mėnesį ir iki kada', 'Paruoštas laiškas klientui', 'Mėnesio pradžioje – kas pasikeitė'], dabar: 'Sąrašas veikia jau dabar ir nemokamas. Mėnesio laiško dar nėra.', nuoroda: ['#/klientai', 'Įkelti klientus'] },
   { pav: 'Priminimai', kaina: '4 €', kam: 'per mėnesį', kas: ['Laiškas, kai atsiranda jums tinkama parama', 'Laiškas, kai pasikeičia terminas ar sąlygos', 'Priminimas prieš terminą'], dabar: 'Kol kas laiškų nesiunčiame. Terminus galite įsidėti į savo kalendorių nemokamai.', nuoroda: ['#/terminai', 'Terminai kalendoriui'] },
 ] as const;
 

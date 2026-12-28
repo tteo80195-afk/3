@@ -1,10 +1,11 @@
 import { useState } from 'preact/hooks';
 import { gauk, istrinkViska, keisk, suderink, TUSCIA, useBukle, type Bukle } from '../saugykla';
+import { istrinkKlientus, useKlientai } from '../klientuSaugykla';
 import { atsakymoTekstas, atsakyta, KLAUSIMAI } from '../variklis/klausimai';
 import { atsisiusti } from '../ui/bendri';
 
 export function ManoDuomenys() {
-  const b = useBukle();
+  const b = useBukle(); const klientu = useKlientai().klientai.length;
   const [klausia, setKlausia] = useState(false);
   const [zinute, setZinute] = useState('');
   const [kopija, setKopija] = useState<Bukle | null>(null);
@@ -50,9 +51,9 @@ export function ManoDuomenys() {
       <h2>Ištrinti</h2>
       {klausia ? (
         <div class="ispejimas">
-          <p>Bus ištrinti atsakymai, skaičiavimai ir juodraščiai. Atkurti nepavyks.</p>
+          <p>Bus ištrinti atsakymai, skaičiavimai, juodraščiai{klientu > 0 && ` ir klientų sąrašas (${klientu})`}. Atkurti nepavyks.</p>
           <p class="mygtukai">
-            <button type="button" class="mygtukas pavojus" onClick={() => { istrinkViska(); setKlausia(false); setZinute('Viskas ištrinta.'); }}>Ištrinti viską</button>
+            <button type="button" class="mygtukas pavojus" onClick={() => { istrinkViska(); istrinkKlientus(); setKlausia(false); setZinute('Viskas ištrinta.'); }}>Ištrinti viską</button>
             <button type="button" class="mygtukas antras" onClick={() => setKlausia(false)}>Palikti</button>
           </p>
         </div>

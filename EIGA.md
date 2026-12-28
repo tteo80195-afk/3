@@ -54,6 +54,7 @@
 | 3. Neoficiali data | Prie datos parašyta „(data iš pienoukis.lt, neoficialu)“ – kortelėje, plane, santraukoje, terminuose, kalendoriaus faile; 8 priemonės | testai, e2e | |
 | A. Kas pasikeitė | Pirmą kartą pamačius rezultatus įsimenama, kokios buvo datos, sumos ir statusai. Grįžus kitą dieną ar vėliau pradžioje ir rezultatuose – viena eilutė, `#/pokyciai` – tik žmogui tinkamos: naujos, artėja ar prasidėjo, pasikeitė, baigėsi. Jei sąrašo nuo to laiko neatnaujinome, taip ir parašyta | `testai/pokyciai.test.ts`, e2e: gruodžio 28 → vasario 3 d., nuotrauka | Pranešimo žmogus negauna, turi pats atsidaryti programą: serverio nėra |
 | D. Žemėlapis | `#/zemelapis`: tikros 60 savivaldybių ribos, 4 būsenos (programa patikrinta / yra, sąlygų nepatikrinome / neradome / dar nepatikrinta), paspaudus – vietinės priemonės ir verdiktas, jei anketa pildyta. Tas pats – iš sąrašo klaviatūra | testas: visos 60; e2e: paspaudimas, sąrašas, įrašymas į anketą; nuotraukos | Ribos supaprastintos, 2017 m. OpenStreetMap duomenys (ODbL) |
+| E. Konsultanto režimas | `#/klientai`: klientų CSV įkėlimas ar įklijavimas, šablonas, 30 išgalvotų klientų pavyzdys, sąrašas pagal skubumą arba pagal priemonę, kliento puslapis su priežastimis ir laišku, žyma „pasiūlyta“, CSV atgal. Siauros paskirties priemonės – atskirai, į „siūlykite“ skaičių neįeina | testai (koduotės, skirtukai, 60 savivaldybių rašyba, klaidos), e2e: 30 klientų nuo failo iki sąrašo – apie 0,1 s | Skaito CSV ir įklijuotą lentelę, ne .xlsx. Su tikra buhalterės lentele nebandyta |
 
 ## 19–22 užduotys
 

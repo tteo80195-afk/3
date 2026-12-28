@@ -67,7 +67,7 @@ Tikslas: per 3 minutes žmogus sužino, kokius pinigus realiai gali gauti, kiek 
 - [ ] B. Deriniai ir de minimis skaitiklis
 - [ ] C. Grynieji: kada išleidžiu, kada grįžta, tiltas
 - [x] D. Savivaldybių žemėlapis
-- [ ] E. Konsultanto režimas: 30 klientų iš CSV per 2 min.
+- [x] E. Konsultanto režimas: 30 klientų iš CSV per 2 min.
 
 ## 11. Vadovo 19–22 užduotys
 - [x] 19. Antraštė visiems 15 vadovo profilių

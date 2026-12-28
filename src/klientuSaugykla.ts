@@ -1,0 +1,30 @@
+import { useEffect, useState } from 'preact/hooks';
+import { valykProfili } from './saugykla';
+import type { Klientas } from './variklis/klientai';
+
+/** Klientų sąrašas laikomas atskirai nuo žmogaus paties atsakymų ir taip pat tik šioje naršyklėje. */
+export interface KlientuBukle { v: 1; klientai: Klientas[]; /** `klientas|priemonė` → kada pasiūlyta. */ pasiulyta: Record<string, string> }
+export const KLIENTU_RAKTAS = 'paramu-radaras-klientai';
+const TUSCIA: KlientuBukle = { v: 1, klientai: [], pasiulyta: {} };
+
+export function suderinkKlientus(x: unknown): KlientuBukle {
+  const o = x as KlientuBukle | null; if (!o || typeof o !== 'object' || o.v !== 1 || !Array.isArray(o.klientai)) return TUSCIA;
+  const klientai = o.klientai.filter((k) => k && typeof k.id === 'string' && typeof k.vardas === 'string').map((k) => ({ id: k.id, vardas: k.vardas, atsakymai: valykProfili(k.atsakymai), projektoSuma: typeof k.projektoSuma === 'number' && k.projektoSuma > 0 ? k.projektoSuma : null }));
+  const pasiulyta = Object.fromEntries(Object.entries(o.pasiulyta && typeof o.pasiulyta === 'object' ? o.pasiulyta : {}).filter(([, d]) => /^\d{4}-\d{2}-\d{2}$/.test(String(d))));
+  return { v: 1, klientai, pasiulyta };
+}
+const skaityk = () => { try { return suderinkKlientus(JSON.parse(localStorage.getItem(KLIENTU_RAKTAS) ?? 'null')); } catch { return TUSCIA; } };
+let dabar = skaityk(); const klausytojai = new Set<() => void>(); const pranesk = () => klausytojai.forEach((f) => f());
+/** Grąžina `false`, jei naršyklė neleido įrašyti – tada sąrašas dings uždarius puslapį. */
+export function keiskKlientus(f: (b: KlientuBukle) => Partial<KlientuBukle>): boolean {
+  dabar = { ...dabar, ...f(dabar) }; let gerai = true;
+  try { localStorage.setItem(KLIENTU_RAKTAS, JSON.stringify(dabar)); } catch { gerai = false; }
+  pranesk(); return gerai;
+}
+export function istrinkKlientus() { dabar = TUSCIA; try { localStorage.removeItem(KLIENTU_RAKTAS); } catch { /* nėra ko trinti */ } pranesk(); }
+if (typeof window !== 'undefined') window.addEventListener('storage', (e) => { if (e.key === KLIENTU_RAKTAS || e.key === null) { dabar = skaityk(); pranesk(); } });
+export function useKlientai(): KlientuBukle {
+  const [, p] = useState(0);
+  useEffect(() => { const f = () => p((n) => n + 1); klausytojai.add(f); return () => { klausytojai.delete(f); }; }, []);
+  return dabar;
+}

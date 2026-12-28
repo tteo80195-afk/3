@@ -12,6 +12,7 @@ import { Pirkimai } from './ekranai/Pirkimai';
 import { PasiulymoVedlys } from './ekranai/Pasiulymas';
 import { Kainos } from './ekranai/Kainos';
 import { Pokyciai } from './ekranai/Pokyciai';
+import { Klientai } from './ekranai/Klientai';
 import { Zemelapis } from './ekranai/Zemelapis';
 import { Savivaldybe } from './ekranai/Savivaldybe';
 import { Apsauga } from './ekranai/Apsauga';
@@ -50,7 +51,7 @@ export function App() {
       </main>
       <footer class="apacia">
         <p>Atsakymai lieka jūsų įrenginyje. Sprendimą dėl paramos priima tik skelbėjas.</p>
-        <p><a href="#/zemelapis">Savivaldybių žemėlapis</a> <a href="#/apsauga">Kaip atpažinti sukčius</a> <a href="#/kainos">Kainos</a> <a href="#/duomenys">Mano duomenys</a></p>
+        <p><a href="#/zemelapis">Savivaldybių žemėlapis</a> <a href="#/apsauga">Kaip atpažinti sukčius</a> <a href="#/klientai">Buhalteriams</a> <a href="#/kainos">Kainos</a> <a href="#/duomenys">Mano duomenys</a></p>
       </footer>
     </>
   );
@@ -72,6 +73,7 @@ function Ekranas({ pirmas, antras, trecias }: { pirmas: string; antras?: string;
     case 'santrauka': return <Santrauka id={antras ?? ''} />;
     case 'kainos': return <Kainos />;
     case 'pokyciai': return <Pokyciai />;
+    case 'klientai': return <Klientai id={antras} />;
     case 'zemelapis': return <Zemelapis sav={antras} />;
     case 'savivaldybe': return <Savivaldybe />;
     case 'apsauga': return <Apsauga />;
