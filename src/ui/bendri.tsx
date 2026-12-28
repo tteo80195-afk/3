@@ -4,7 +4,7 @@ import type { Verdiktas, Vertinimas } from '../variklis/vertink';
 import type { Priemone, Tipas } from '../tipai';
 import { dataZodziais, dienu } from '../variklis/datos';
 import { didzioji, eurai, skaicius, skaitytiSkaiciu } from '../variklis/formatai';
-import { duodaPinigu, grazinama, perMenesi } from '../variklis/pinigai';
+import { duodaPinigu, grazinama, NEDUODA, perMenesi } from '../variklis/pinigai';
 import type { Eilute } from '../duomenys';
 import { PATIKRA } from '../patikros-duomenys';
 import { patvirtinta, senatis } from '../variklis/patikra';
@@ -56,8 +56,9 @@ function terminas(p: Priemone, v: Vertinimas, siandien: string): string {
 }
 const liko = (n: number) => `liko ${dienu(n)}`;
 
-/** `riba` – kiek daugiausia šiam žmogaus tikslui; be jos rodome visos programos ribą. */
-export function sumosTekstas(p: Priemone, riba = p.suma.max): string {
+/** `riba` – kiek daugiausia šiam žmogaus tikslui; be jos rodome visos programos ribą, nebent tikrai žinome, kad šiam tikslui neduoda. */
+export function sumosTekstas(p: Priemone, riba = p.suma.max, neduoda = false): string {
+  if (neduoda) return NEDUODA;
   const { min, tekstas: t } = p.suma; const max = riba ?? p.suma.max; const tekstas = t && didzioji(t);
   if (max !== null) return `${min && min < max ? `${skaicius(min)}–` : min === max ? '' : 'iki '}${eurai(max)}${perMenesi(p)}`;
   return tekstas ?? 'šaltinyje nenurodyta';

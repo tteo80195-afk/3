@@ -22,9 +22,15 @@ it('perskaityta žinia turi šaltinį ir ištrauką iki 15 žodžių', () => {
     if (z.lygis === 'skaityta') { expect(z.saltinis!.url).toMatch(/^https:/); expect(z.citata!.split(' ').length, z.savivaldybe).toBeLessThanOrEqual(15); } else expect(z.saltinis).toBeUndefined();
   }
 });
-it('Kaunas, Utena ir Visaginas – trys skirtingi sakiniai, Šiaulių rajonui – nieko', () => {
-  const t = ['Kauno m.', 'Utenos r.', 'Visagino'].map((s) => savSakinys(savZinia(s, ['mb'])!));
-  expect(new Set(t).size).toBe(3); expect(t[0]).toContain('neradome'); expect(t[1]).toContain('turi programą'); expect(t[2]).toContain('nežinome');
+it('mūsų patikrintas įrašas savivaldybę paverčia „yra“; Rietavas ir Elektrėnai – be sąlygų', () => {
+  const b = (s: string) => S.find((x) => x.savivaldybe === s)!;
+  for (const s of ['Prienų r.', 'Šakių r.', 'Visagino', 'Kupiškio r.']) { expect(b(s).verslo_programa, s).toBe('yra'); expect(b(s).priemones.some((p) => p.startsWith('svv-')), s).toBe(true); expect(savZinia(s, ['mb'])).toBeUndefined(); }
+  for (const s of ['Rietavo', 'Elektrėnų']) { expect(b(s).verslo_programa, s).toBe('yra_be_salygu'); expect(b(s).zinia!.puslapis).toMatch(/rietavas|elektrenai/); }
+  expect(b('Visagino').priemones).toContain('uzt-vui');
+});
+it('Kaunas, Utena ir Širvintos – trys skirtingi sakiniai, Šiaulių rajonui – nieko', () => {
+  const t = ['Kauno m.', 'Utenos r.', 'Širvintų r.'].map((s) => savSakinys(savZinia(s, ['mb'])!));
+  expect(new Set(t).size).toBe(3); expect(t[0]).toContain('neradome'); expect(t[1]).toContain('turi programą'); expect(t[2]).toContain('dar nepatikrinome');
   expect(savZinia('Šiaulių r.', ['mb'])).toBeUndefined(); expect(savZinia('Kauno m.', ['bendruomene'])).toBeUndefined();
 });
 it('suliejant vadovas laimi, nebent netikrino, o mes perskaitėme', () => {

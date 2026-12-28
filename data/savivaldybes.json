@@ -79,7 +79,7 @@
   "patikrinta": "2026-12-28",
   "zinia": {
    "lygis": "skaityta",
-   "puslapis": "https://www.elektrenai.lt/",
+   "puslapis": "https://www.elektrenai.lt/go.php/lit/Smulkiojo-verslo-ir-kaimo-pletros-programa/3",
    "kas": "2026 m. priėmė vos dvi savaites: gegužės 4–17 d. Skirta įmonėms iki 10 darbuotojų, individualiai veiklai ir ūkininkams.",
    "saltinis": {
     "pavadinimas": "Infoerdvė",
@@ -274,15 +274,12 @@
  },
  {
   "savivaldybe": "Kupiškio r.",
-  "verslo_programa": "yra_be_salygu",
-  "priemones": [],
-  "pastaba": "Programa minima 2026 m. savivaldybės analizėje, sąlygų neperskaitėme.",
-  "patikrinta": "2026-12-28",
-  "zinia": {
-   "lygis": "neradome",
-   "puslapis": "https://www.kupiskis.lt/",
-   "patikrinta": "2026-12-28"
-  }
+  "verslo_programa": "yra",
+  "priemones": [
+   "svv-kupiskio-r",
+   "svv-kupiskio-darbo-vieta"
+  ],
+  "patikrinta": "2026-12-28"
  },
  {
   "savivaldybe": "Lazdijų r.",
@@ -419,23 +416,11 @@
  },
  {
   "savivaldybe": "Prienų r.",
-  "verslo_programa": "yra_be_salygu",
-  "priemones": [],
-  "pastaba": "Pagal antrinį šaltinį paraiškos priimamos visus metus. Sąlygų oficialiame puslapyje neradome, paklauskite savivaldybės.",
-  "patikrinta": "2026-12-28",
-  "zinia": {
-   "lygis": "skaityta",
-   "puslapis": "https://www.prienai.lt/",
-   "kas": "Paraiškas priima visus metus ir kompensuoja jau patirtas išlaidas.",
-   "pirma_pirkti": true,
-   "saltinis": {
-    "pavadinimas": "Kauno prekybos, pramonės ir amatų rūmai",
-    "url": "https://chamber.lt/naujienos/prienu-rajono-savivaldybes-mero-pusryciuose-su-verslininkais-investiciju-galimybes-verslo-aktualijos-ir-prienu-krasto-pletros-perspektyvos/",
-    "oficialus": false
-   },
-   "citata": "Paraiškos priimamos visus metus",
-   "patikrinta": "2026-12-28"
-  }
+  "verslo_programa": "yra",
+  "priemones": [
+   "svv-prienu-r"
+  ],
+  "patikrinta": "2026-12-28"
  },
  {
   "savivaldybe": "Radviliškio r.",
@@ -456,16 +441,22 @@
  },
  {
   "savivaldybe": "Rietavo",
-  "verslo_programa": "netikrinta",
+  "verslo_programa": "yra_be_salygu",
   "priemones": [
    "vvg-telsiu-verslas",
    "vvg-telsiu-ukis"
   ],
-  "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą.",
   "patikrinta": "2026-12-28",
   "zinia": {
-   "lygis": "puslapis",
+   "lygis": "skaityta",
    "puslapis": "https://rietavas.lt/verslui/informacija-verslui/",
+   "kas": "Subsidijuoja pradines steigimo išlaidas mažoms įmonėms, dalį naujos darbo vietos ir technikos išlaidų. Sumų ir datų puslapyje nėra.",
+   "saltinis": {
+    "pavadinimas": "Globalus Rietavas, Rietavo savivaldybė",
+    "url": "https://globalus.rietavas.lt/dirbti/",
+    "oficialus": true
+   },
+   "citata": "subsidijuoja pradines steigimosi išlaidas mažoms ir labai mažoms verslo įmonėms",
    "patikrinta": "2026-12-28"
   }
  },
@@ -498,22 +489,13 @@
  },
  {
   "savivaldybe": "Šakių r.",
-  "verslo_programa": "yra_be_salygu",
-  "priemones": [],
-  "pastaba": "2026 m. paraiškos rinktos balandį ir spalį. Sąlygų neperskaitėme.",
-  "patikrinta": "2026-12-28",
-  "zinia": {
-   "lygis": "skaityta",
-   "puslapis": "https://www.visitsakiai.lt/verslo-pletros-fondas-1/",
-   "kas": "Smulkaus ir vidutinio verslo plėtros fondo paraiškas renka balandį ir spalį, paskoloms – kovą ir rugpjūtį.",
-   "saltinis": {
-    "pavadinimas": "Šakių turizmo ir verslo informacijos centras",
-    "url": "https://www.visitsakiai.lt/verslo-pletros-fondas-1/",
-    "oficialus": true
-   },
-   "citata": "Balandžio mėn. Visoms priemonėms",
-   "patikrinta": "2026-12-28"
-  }
+  "verslo_programa": "yra",
+  "priemones": [
+   "svv-sakiu-r",
+   "svv-sakiu-paskola",
+   "svv-sakiu-ideja"
+  ],
+  "patikrinta": "2026-12-28"
  },
  {
   "savivaldybe": "Šalčininkų r.",
@@ -687,17 +669,12 @@
  },
  {
   "savivaldybe": "Visagino",
-  "verslo_programa": "netikrinta",
+  "verslo_programa": "yra",
   "priemones": [
-   "uzt-vui"
+   "uzt-vui",
+   "svv-visagino"
   ],
-  "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą.",
-  "patikrinta": "2026-12-28",
-  "zinia": {
-   "lygis": "puslapis",
-   "puslapis": "https://www.visaginas.lt/naujienos/kvieciame-teikti-paraiskas-pagal-visagino-savivaldybes-smulkiojo-ir-vidutinio-verslo-pletros-priemones/11304",
-   "patikrinta": "2026-12-28"
-  }
+  "patikrinta": "2026-12-28"
  },
  {
   "savivaldybe": "Zarasų r.",

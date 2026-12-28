@@ -109,7 +109,7 @@ describe('fiksuota ir mėnesinė išmoka, ribos pagal kryptį', () => {
     const f = (mano: Record<string, number>) => skaiciuokPriemone(pr('jaunuju-ukininku-dotacija'), 20000, 3000, mano, ['iranga']).parama;
     expect(f({ procentai: 100 })).toBeNull(); expect(f({ suma: 60000 })).toEqual({ parama: 60000, savi: 0, apribota: false }); expect(f({ suma: 90000 })).toMatchObject({ parama: 60000, apribota: true }); expect(f({ suma: 15000 })!.savi).toBe(5000);
   });
-  it('„per mėnesį“ prie sumos nedingsta', () => { expect(T(sumosTekstas(pr('erasmus-verslininkams')))).toBe('600–1 200 € per mėnesį'); expect(T(sumosTekstas(pr('svv-radviliskio-r')))).not.toMatch(/mėnesį/); });
+  it('„per mėnesį“ prie sumos nedingsta', () => { expect(T(sumosTekstas(priemone({ suma: { min: 600, max: 1200, tekstas: '600–1 200 € per mėnesį' } })))).toBe('600–1 200 € per mėnesį'); expect(T(sumosTekstas(pr('erasmus-verslininkams')))).toBe('600–7 200 €'); expect(T(sumosTekstas(pr('svv-radviliskio-r')))).not.toMatch(/mėnesį/); });
   it('nuo krypties priklausančios didesnės ribos nežadame – ji „gali būti“', () => {
     const p = priemone({ pakopos: [{ tikslai: ['iranga'], procentai: 95, riba: 3500, tekstas: 'Turtui' }, { tikslai: ['iranga'], procentai: 95, riba: 5500, tekstas: 'Viešosioms erdvėms', klausti: true }] });
     expect(tiksloDalis(p, ['iranga'], { projektas: 8000 })).toMatchObject({ riba: 3500, gali: { suma: 5500, vienetas: null } }); expect(eurai(8000 - 3500)).toMatch(/4.500/);

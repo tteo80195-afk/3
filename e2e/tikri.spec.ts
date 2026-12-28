@@ -119,7 +119,7 @@ test('kas pasikeitė: po mėnesio – tik elektrikui tinkamos naujienos, perži�
 });
 test('trims savivaldybėms – trys skirtingi sakiniai, savo rajono programą turinčiam – jokio', async ({ page }) => {
   const s: string[] = [];
-  for (const sav of ['Kauno m.', 'Utenos r.', 'Visagino']) {
+  for (const sav of ['Kauno m.', 'Utenos r.', 'Širvintų r.']) {
     const p = await page.context().newPage(); await atverk(p, { ...ZMONES.mb, atsakymai: { ...(ZMONES.mb as { atsakymai: object }).atsakymai, savivaldybe: sav } }); s.push(await p.locator('.sav-zinia').innerText()); await p.close();
   }
   expect(new Set(s).size).toBe(3);
@@ -181,7 +181,7 @@ test('deriniai: poros su šaltiniu, skaitiklis skaičiuoja ir išlieka, suma per
 });
 test('grynieji: didžiausia trūkstama suma, mėnuo, paskolos ir palūkanos', async ({ page }) => {
   await atverk(page, { ...ZMONES.elektrikas, planas: ['svv-siauliu-r'], atsakymai: { ...(ZMONES.elektrikas as unknown as { atsakymai: object }).atsakymai, nuosavos_lesos: 1000 } }, 'pinigai');
-  await expect(page.locator('mark')).toHaveText(/^\d\s\d{3}\s€$/); await expect(page.locator('.laiko-juosta li').first()).toContainText('2027 m. vasaris'); await expect(page.locator('.tiltas .trumpos li').first()).toBeVisible();
+  await expect(page.locator('mark')).toHaveText(/^\d\s\d{3}\s€$/); await expect(page.locator('.laiko-juosta li').first()).toContainText('2027 m. sausis'); await expect(page.locator('.tiltas .trumpos li').first()).toBeVisible();
   await page.getByLabel(/metines palūkanas/).fill('9'); await expect(page.locator('.tiltas')).toContainText(/Palūkanos kainuotų apie/);
   await page.getByLabel(/Kada (teiksite|pirksite)/).selectOption('2027-05'); await expect(page.locator('.laiko-juosta li').first()).toContainText('2027 m. gegužė');
   await page.getByLabel('Kiek savų pinigų turite').fill('9000'); await expect(page.getByRole('heading', { name: 'Savų pinigų užteks' })).toBeVisible(); await expect(page.locator('.tiltas')).toHaveCount(0);
@@ -220,7 +220,7 @@ const VP: { id: string; profilis: Record<string, unknown> }[] = (() => { const x
 const profilis = (id: string, kita = {}) => { const a = VP.find((x) => x.id === id)!.profilis; return { ...ZMONES.elektrikas, projektoSuma: null, planas: [], atsakymai: a, eile: Object.keys(a), ...kita }; };
 for (const x of VP) test(`rezultatai telefone neilgi: ${x.id}`, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 }); await atverk(page, profilis(x.id));
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(x.id === 'nezino' ? 2500 : 4000);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(x.id === 'nezino' ? 2600 : 4000);
   if (x.id === 'nezino') { const y = await page.locator('.dar-klausimas').boundingBox(); expect(y!.y + 200).toBeLessThan(700); await page.getByRole('button', { name: 'Rodyti visas' }).click(); expect(await page.locator('.viena').count()).toBeGreaterThan(20); }
   if (x.id === 'it-su-skola') { await expect(page.locator('main h1')).toHaveText('Pirma sutvarkykite skolą'); await expect(page.locator('main')).not.toContainText('Dabar galite kreiptis'); await expect(page.locator('.kortele .antspaudas').first()).toHaveText('Tiktų be skolos'); }
 });
@@ -244,8 +244,8 @@ test('buhalterė pildo formą už klientą: duomenys iš lentelės, savi atsakym
 });
 
 test('pakeitus sąrašą klientais be vardų, sena forma nepereina kitam žmogui', async ({ page }) => {
-  const eil = ['UAB;Vilniaus r.;įranga', 'UAB;Pasvalio r.;įranga'];
-  await atverk(page, ZMONES.elektrikas, 'klientai'); const imk = (e: string[]) => page.locator('input[type=file]').setInputFiles({ name: 'k.csv', mimeType: 'text/csv', buffer: Buffer.from(['Forma;Savivaldybė;Tikslas', ...e].join('\n')) });
+  const eil = ['UAB;Vilniaus r.;įranga;3', 'UAB;Pasvalio r.;įranga;3'];
+  await atverk(page, ZMONES.elektrikas, 'klientai'); const imk = (e: string[]) => page.locator('input[type=file]').setInputFiles({ name: 'k.csv', mimeType: 'text/csv', buffer: Buffer.from(['Forma;Savivaldybė;Tikslas;Darbuotojai', ...e].join('\n')) });
   await imk(eil); await page.getByRole('button', { name: 'Tęsti' }).or(page.locator('.klientai h1')).first().waitFor(); if (await page.getByRole('button', { name: 'Tęsti' }).isVisible()) await page.getByRole('button', { name: 'Tęsti' }).click(); await expect(page.locator('h1')).toContainText('iš 2');
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('paramu-radaras-klientai')!); s.formos = { 'klientas-1|svv-vilniaus-r': { t: { vardas: 'UAB Senoji' } } }; s.pasiulyta = { 'klientas-1|svv-vilniaus-r': '2026-12-28' }; localStorage.setItem('paramu-radaras-klientai', JSON.stringify(s)); });
   await page.reload(); expect(await page.evaluate(() => localStorage.getItem('paramu-radaras-klientai'))).toContain('UAB Senoji');

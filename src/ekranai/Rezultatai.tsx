@@ -11,7 +11,7 @@ import { dataZodziais, dienu, kiek } from '../variklis/datos';
 import { kasPirma, pirmaDiena, pirmasZingsnis } from '../variklis/eiga';
 import { derinys } from '../variklis/deriniai';
 import { darboTrukme } from '../variklis/ivertis';
-import { duodaPinigu, grazinama, perMenesi } from '../variklis/pinigai';
+import { duodaPinigu, grazinama, NEDUODA, perMenesi } from '../variklis/pinigai';
 import { Antspaudas, DemoZyma, pavadinimas, Saltinis, SkaiciausLaukas, Skelbia, SukciuIspejimas, sumosTekstas, terminoTekstas, TipoZyma } from '../ui/bendri';
 import { GalButiDaugiau } from '../ui/GalButiDaugiau';
 import type { Laukas } from '../tipai';
@@ -202,7 +202,7 @@ function Skyrius({ pav, paaiskinimas, eil, pirma, pilnu = 2 }: { pav: string; pa
 }
 /** Viena eilutė: pavadinimas, skelbėjas, suma, data. Paspaudus – visa kortelė. */
 function Viena({ e }: { e: Eilute }) {
-  const siandien = useSiandien(); const [atverta, setAtverta] = useState(false); const suma = duodaPinigu(e.p) || e.p.suma.max !== null ? (e.parama ? `iki ${eurai(e.parama.parama)}` : e.dalis.riba !== null ? `iki ${eurai(e.dalis.riba)}${perMenesi(e.p)}` : 'suma nenurodyta') : 'pinigų neduoda';
+  const siandien = useSiandien(); const [atverta, setAtverta] = useState(false); const suma = duodaPinigu(e.p) || e.p.suma.max !== null ? (e.parama ? `iki ${eurai(e.parama.parama)}` : e.dalis.neduoda ? NEDUODA : e.dalis.riba !== null ? `iki ${eurai(e.dalis.riba)}${perMenesi(e.p)}` : 'suma nenurodyta') : 'pinigų neduoda';
   return <details class="viena" onToggle={(x) => setAtverta(x.currentTarget.open)}><summary><b>{pavadinimas(e.p)}</b><span>{e.p.skelbia}. {didzioji(suma)}. {beTasko(terminoTekstas(e.p, e.v, siandien))}.</span></summary>{atverta && <Kortele e={e} trumpai />}</details>;
 }
 function Suskleista({ pav, paaiskinimas, eil, atverta }: { pav: string; paaiskinimas?: string; eil: Eilute[]; atverta?: boolean }) {
@@ -299,8 +299,8 @@ export function Skaiciai({ e }: { e: Eilute }) {
           <div><dt>Jūsų dalis</dt><dd>{euruTarpas(parama.savi, (m ?? parama).savi)}</dd></div>
           <div><dt>Sumokėti iš anksto</dt><dd class={e.aplinkybes.trukstaPinigu ? 'blogai' : ''}>{eurai(srautas!.isAnksto)}</dd></div>
         </> : <>
-          <div><dt>Suma</dt><dd class={grazinama(p) || (p.suma.tekstas?.length ?? 0) > 24 ? 'paprasta' : ''}>{duodaPinigu(p) || p.suma.max !== null ? sumosTekstas(p, e.dalis.riba) : 'pinigų neduoda'}</dd></div>
-          {duodaPinigu(p) && <div><dt>{paskola ? 'Dengia' : 'Paramos dalis'}</dt><dd>{daliesTekstas(e)}</dd></div>}
+          <div><dt>Suma</dt><dd class={grazinama(p) || (p.suma.tekstas?.length ?? 0) > 24 ? 'paprasta' : ''}>{duodaPinigu(p) || p.suma.max !== null ? sumosTekstas(p, e.dalis.riba, e.dalis.neduoda) : 'pinigų neduoda'}</dd></div>
+          {duodaPinigu(p) && !e.dalis.neduoda && <div><dt>{paskola ? 'Dengia' : 'Paramos dalis'}</dt><dd>{daliesTekstas(e)}</dd></div>}
         </>}
         <div><dt>Darbas paraiškai</dt><dd>{darboTrukme(valandos)}</dd></div>
       </dl>
@@ -308,10 +308,10 @@ export function Skaiciai({ e }: { e: Eilute }) {
       {p.konkurencija && <p>Konkurencija: {p.konkurencija}.</p>}
       {pirma && <p class={`eiga-eilute kp-${pirma.kas}`}><b>{pirma.antraste}.</b> {p.saskaita?.men ? `Sąskaita – ne senesnė kaip ${kiek(p.saskaita.men, 'mėnesio', 'mėnesių', 'mėnesių')}.` : p.saskaita?.pastaba ?? pirma.tekstas}</p>}
       {m && <p>Tiksli suma priklauso nuo to, kam leisite: {beTasko(p.intensyvumas.tekstas ?? '')}.</p>}
-      {!parama && p.avansas === 0 && p.tvarka !== 'pirma_pirkti' && !kitam && duodaPinigu(p) && <p class="pastaba">Pinigai grąžinami tik po išlaidų: iš anksto sumokėti teks {b.projektoSuma ? <>visą projekto sumą – {eurai(b.projektoSuma)}</> : 'patiems viską'}.</p>}
+      {!parama && p.avansas === 0 && p.tvarka !== 'pirma_pirkti' && !kitam && !e.dalis.neduoda && duodaPinigu(p) && <p class="pastaba">Pinigai grąžinami tik po išlaidų: iš anksto sumokėti teks {b.projektoSuma ? <>visą projekto sumą – {eurai(b.projektoSuma)}</> : 'patiems viską'}.</p>}
       {kitam && !parama && duodaPinigu(p) && <p class="pastaba">Šiai priemonei reikia atskiro projekto.</p>}
       {p.fiksuota && <p>Tai fiksuota išmoka, o ne dalis nuo išlaidų.</p>}
-      {b.projektoSuma && !parama && !kitam && !p.fiksuota && !e.reikiaProjekto && p.intensyvumas.tekstas === null && duodaPinigu(p) && <p class="pastaba">Kiek duotų jūsų projektui, pasakyti negalime: paramos dalis šaltinyje nenurodyta.</p>}
+      {b.projektoSuma && !parama && !kitam && !e.dalis.neduoda && !p.fiksuota && !e.reikiaProjekto && p.intensyvumas.tekstas === null && duodaPinigu(p) && <p class="pastaba">Kiek duotų jūsų projektui, pasakyti negalime: paramos dalis šaltinyje nenurodyta.</p>}
       {e.perDidele && !parama && <p class="pastaba">Ši galimybė skirta gerokai didesniems projektams, nei įprasta jūsų pajamų dydžio verslui.</p>}
       {e.reikiaProjekto && <p class="pastaba"><b>Reikia didesnio projekto: bent {eurai(e.reikiaProjekto)}.</b> Mažiausia galima suma – {eurai(p.suma.min!)}.</p>}
       {e.aplinkybes.trukstaPinigu && <p class="klaida">Savų pinigų neužteks: laukiant išmokos trūks apie {eurai(srautas!.truksta)}.</p>}

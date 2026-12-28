@@ -8,6 +8,8 @@ export interface SavivaldybesZinia {
   /** `skaityta` – radome ir perskaitėme pranešimą; `puslapis` – radome tik nuorodą, puslapis mums neatsidarė; `neradome` – ieškojome be rezultato. */
   lygis: 'skaityta' | 'puslapis' | 'neradome';
   puslapis: string; kas?: string; pirma_pirkti?: boolean;
+  /** Mūsų patikrinti šios programos įrašai (data/surinkta.json). */
+  priemones?: string[];
   saltinis?: { pavadinimas: string; url: string; oficialus: boolean };
   /** Trumpa ištrauka, pagal kurią galima pasitikrinti. */
   citata?: string; patikrinta: string;
@@ -18,10 +20,11 @@ export interface VadovoSavivaldybes { patikrinta: string; savivaldybes: Record<s
 /** Abu kartu (data/savivaldybes.json) – tai rodo programa. */
 export interface Savivaldybe { savivaldybe: string; verslo_programa: Programa; priemones: string[]; pastaba?: string; patikrinta: string; zinia?: Omit<SavivaldybesZinia, 'savivaldybe'> }
 
-/** Vadovo statusas ir pastaba laimi. Išimtis viena: jis netikrino, o mes pranešimą apie programą perskaitėme. */
+/** Vadovo statusas ir pastaba laimi. Išimtys dvi: jis netikrino, o mes pranešimą apie programą perskaitėme; mes patikrinome sąlygas ir turime įrašą. */
 export function suliekSavivaldybes(v: VadovoSavivaldybes, mano: SavivaldybesZinia[]): Savivaldybe[] {
   return Object.entries(v.savivaldybes).map(([savivaldybe, x]) => {
     const m = x.verslo_programa === 'yra' ? undefined : mano.find((y) => y.savivaldybe === savivaldybe);
+    if (m?.priemones?.length) return { savivaldybe, verslo_programa: 'yra' as const, priemones: [...new Set([...x.priemones, ...m.priemones])], patikrinta: m.patikrinta };
     const radome = x.verslo_programa === 'netikrinta' && m?.lygis === 'skaityta';
     const { savivaldybe: _, ...zinia } = m ?? {} as SavivaldybesZinia;
     return { savivaldybe, verslo_programa: radome ? 'yra_be_salygu' as const : x.verslo_programa, priemones: x.priemones, ...(x.pastaba && !radome ? { pastaba: x.pastaba } : {}), patikrinta: v.patikrinta, ...(m ? { zinia } : {}) };

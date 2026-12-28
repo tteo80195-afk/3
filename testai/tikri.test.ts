@@ -36,18 +36,12 @@ describe('tikri duomenys', () => {
   });
 });
 
-/** Kur mūsų faktų auditas (data/pataisos.json) paneigė vadovo rankinį atsakymą. Kiekvienas – su šaltinio citata pataisoje; vadovui pranešta EIGA.md. */
-const PO_AUDITO: Record<string, Record<string, { yra?: string[]; nera?: string[] }>> = {
-  'it-su-skola': { gali_dabar: { yra: ['ilte-startuok'] } }, // šaltinyje – patikimo mokesčių mokėtojo reikalavimai, ne „jokių skolų“
-  kooperatyvas: { ruoskis: { nera: ['vvg-telsiu-ukis'] } }, // kvietime – tik savo vardu ūkį įregistravęs ūkininkas
-  'sodyba-moletai': { ruoskis: { nera: ['vvg-moletu-verte'] } }, // kvietime – tik jau veikiantis verslas
-};
 describe('vadovo profiliai: rankinis atsakymas', () => {
   const idai = new Set(vadovo.profiliai.flatMap((x) => Object.values(x.laukiama).flat() as string[]));
   for (const x of vadovo.profiliai) it(x.aprasymas, () => {
     const g: Record<string, string[]> = { gali_dabar: [], ruoskis: [], patikslink: [], laukti: [] };
     for (const p of P) if (idai.has(p.id)) { const v = vertink(x.profilis as Profilis, p, DIENA).verdiktas; if (v !== 'netinka') g[v]!.push(p.id); }
-    for (const k of Object.keys(g)) { const d = PO_AUDITO[x.id]?.[k]; expect(g[k]!.sort(), k).toEqual([...(x.laukiama as Record<string, string[]>)[k]!.filter((y) => !d?.nera?.includes(y)), ...(d?.yra ?? [])].sort()); }
+    for (const k of Object.keys(g)) expect(g[k]!.sort(), k).toEqual([...(x.laukiama as Record<string, string[]>)[k]!].sort());
   });
 });
 
