@@ -40,8 +40,10 @@ export function pildykXml(x: string, irasai: Irasas[], zenklai: Zenklas[]): stri
   for (const i of irasai) {
     const m = rask(kunas, i.v);
     if ('pazymek' in i) { const c = visi(m, 'w:checkBox')[0]; if (!c) throw new Error('nėra žymimojo langelio'); const d = visi(c, 'w:default')[0]; keitimai.push({ a: d ? d.g : c.vg, g: d ? d.g : c.vg, t: '<w:checked/>' }); continue; }
-    if (!i.tekstas.trim()) continue;
-    const p = pastraipa(m, i.v.p ?? 0); const ppr = vaikai(p, 'w:pPr')[0]; const r0 = vaikai(p, 'w:r').find((r) => vaikai(r, 'w:t').length); const rpr = (r0 && vaikai(r0, 'w:rPr')[0]) ?? (ppr && vaikai(ppr, 'w:rPr')[0]);
+    const p = pastraipa(m, i.v.p ?? 0);
+    // Tuščias atsakymas pavyzdžio vietoje: savivaldybės pavyzdį ištriname, kad neliktų žmogaus prašyme.
+    if (!i.tekstas.trim()) { const pirmas = i.vietoj && p.vaikai.find((y) => y.z !== 'w:pPr'); if (pirmas) keitimai.push({ a: pirmas.a, g: p.vg, t: '' }); continue; }
+    const ppr = vaikai(p, 'w:pPr')[0]; const r0 = vaikai(p, 'w:r').find((r) => vaikai(r, 'w:t').length); const rpr = (r0 && vaikai(r0, 'w:rPr')[0]) ?? (ppr && vaikai(ppr, 'w:rPr')[0]);
     // Šriftas ir dydis – formos; pavyzdžio kursyvo ir „(data)“ pakėlimo neperimame.
     const stilius = rpr ? x.slice(rpr.va, rpr.vg).replace(/<w:(vertAlign|i|iCs|ins|del|lang)\b[^>]*\/>/g, '') : '';
     const [r, ...kitos] = i.tekstas.trim().split(/\r?\n/).map((t) => `<w:r>${stilius ? `<w:rPr>${stilius}</w:rPr>` : ''}${t.split('\t').map((y) => (y ? `<w:t xml:space="preserve">${saugus(y)}</w:t>` : '')).join('<w:tab/>')}</w:r>`) as [string, ...string[]];

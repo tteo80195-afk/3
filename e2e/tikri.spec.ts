@@ -242,3 +242,13 @@ test('buhalterė pildo formą už klientą: duomenys iš lentelės, savi atsakym
   const s = await page.evaluate(() => [localStorage.getItem('paramu-radaras'), localStorage.getItem('paramu-radaras-klientai')]); expect(s[0]).not.toContain('UAB Pavyzdys'); expect(s[1]).toContain('UAB Pavyzdys');
   await page.reload(); await page.getByRole('navigation', { name: 'Formos dalys' }).getByRole('link').first().click(); await expect(page.getByLabel('Kas teikia prašymą?')).toHaveValue('UAB Pavyzdys');
 });
+
+test('pakeitus sąrašą klientais be vardų, sena forma nepereina kitam žmogui', async ({ page }) => {
+  const eil = ['UAB;Vilniaus r.;įranga', 'UAB;Pasvalio r.;įranga'];
+  await atverk(page, ZMONES.elektrikas, 'klientai'); const imk = (e: string[]) => page.locator('input[type=file]').setInputFiles({ name: 'k.csv', mimeType: 'text/csv', buffer: Buffer.from(['Forma;Savivaldybė;Tikslas', ...e].join('\n')) });
+  await imk(eil); await page.getByRole('button', { name: 'Tęsti' }).or(page.locator('.klientai h1')).first().waitFor(); if (await page.getByRole('button', { name: 'Tęsti' }).isVisible()) await page.getByRole('button', { name: 'Tęsti' }).click(); await expect(page.locator('h1')).toContainText('iš 2');
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('paramu-radaras-klientai')!); s.formos = { 'klientas-1|svv-vilniaus-r': { t: { vardas: 'UAB Senoji' } } }; s.pasiulyta = { 'klientas-1|svv-vilniaus-r': '2026-12-28' }; localStorage.setItem('paramu-radaras-klientai', JSON.stringify(s)); });
+  await page.reload(); expect(await page.evaluate(() => localStorage.getItem('paramu-radaras-klientai'))).toContain('UAB Senoji');
+  await page.getByRole('button', { name: 'Keisti klientus' }).click(); await imk([...eil].reverse()); await page.getByRole('button', { name: 'Pakeisti visą sąrašą' }).click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('paramu-radaras-klientai'))).not.toContain('UAB Senoji'); expect(await page.evaluate(() => JSON.parse(localStorage.getItem('paramu-radaras-klientai')!).pasiulyta)).toEqual({});
+});

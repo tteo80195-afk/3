@@ -54,9 +54,10 @@ function terminas(p: Priemone, v: Vertinimas, siandien: string): string {
 }
 const liko = (n: number) => `liko ${dienu(n)}`;
 
-export function sumosTekstas(p: Priemone): string {
-  const { min, max, tekstas: t } = p.suma; const tekstas = t && didzioji(t);
-  if (max !== null) return `${min ? `${skaicius(min)}–` : 'iki '}${eurai(max)}`;
+/** `riba` – kiek daugiausia šiam žmogaus tikslui; be jos rodome visos programos ribą. */
+export function sumosTekstas(p: Priemone, riba = p.suma.max): string {
+  const { min, tekstas: t } = p.suma; const max = riba ?? p.suma.max; const tekstas = t && didzioji(t);
+  if (max !== null) return `${min && min < max ? `${skaicius(min)}–` : 'iki '}${eurai(max)}`;
   return tekstas ?? 'šaltinyje nenurodyta';
 }
 

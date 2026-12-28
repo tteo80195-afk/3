@@ -3,7 +3,7 @@ import type { Patikra } from './variklis/patikra';
 import zali from 'virtual:priemones';
 import type { Priemone, Profilis } from './tipai';
 import { ikelk, nepatikrinta } from './variklis/schema';
-import { vertink, type Vertinimas } from './variklis/vertink';
+import { busimasProfilis, vertink, type Vertinimas } from './variklis/vertink';
 import { papildyk } from './variklis/klausimai';
 import { atsargiai } from './variklis/formatai';
 import { darboValandos, sansai, vietine, type Aplinkybes, type Sansai, type Valandos } from './variklis/ivertis';
@@ -49,8 +49,9 @@ export function eilute(p: Priemone, b: Bukle, siandien: string): Eilute {
   const v = vertink(profilis, p, siandien);
   const grupe: Grupe = v.verdiktas === 'netinka' ? 'netinka' : nepatikrinta(p) ? 'nepatikrinta' : v.verdiktas === 'laukti' ? 'laukti' : v.tikslasSutampa === false ? 'kitam_tikslui' : p.reikia_pirma ? 'pirma_kita' : v.verdiktas;
   const projektas = b.skaiciuokles[p.id]?.projektas ?? (v.tikslasSutampa === false ? null : b.projektoSuma);
-  const { parama, srautas, savi, maziausiai, gali } = duodaPinigu(p) ? skaiciuokPriemone(p, projektas ?? 0, atsargiai(profilis.nuosavos_lesos), b.skaiciuokles[p.id], b.atsakymai.tikslai ?? [], profilis) : { parama: null, srautas: null, savi: undefined, maziausiai: null, gali: null };
-  const dalis = tiksloDalis(p, b.atsakymai.tikslai ?? [], { profilis, projektas, mano: b.skaiciuokles[p.id] });
+  const tada = busimasProfilis(profilis, p, siandien).profilis; // pakopos pagal veiklos trukmę – priėmimo pradžiai, kaip ir sąlygos
+  const { parama, srautas, savi, maziausiai, gali } = duodaPinigu(p) ? skaiciuokPriemone(p, projektas ?? 0, atsargiai(profilis.nuosavos_lesos), b.skaiciuokles[p.id], b.atsakymai.tikslai ?? [], tada) : { parama: null, srautas: null, savi: undefined, maziausiai: null, gali: null };
+  const dalis = tiksloDalis(p, b.atsakymai.tikslai ?? [], { profilis: tada, projektas, mano: b.skaiciuokles[p.id] });
   const aplinkybes: Aplinkybes = { patirtis: b.patirtis, turimi: new Set(b.turimiDokumentai), trukstaPinigu: savi !== undefined && !!srautas && srautas.truksta > 0 };
   return { p, v, grupe, parama, srautas, maziausiai, dalis, gali, projektas, turejoPrasideti: turejoPrasideti(p, siandien), aplinkybes, sansai: grupe === 'nepatikrinta' ? null : sansai(p, v, profilis, aplinkybes), valandos: darboValandos(p, profilis, aplinkybes), perDidele: perDidele(p, virsutine(profilis.apyvarta)), tiketina: !!p.tiketina?.includes(profilis.sektorius ?? '') };
 }

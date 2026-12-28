@@ -145,8 +145,8 @@ export const PASVALIO_R: Forma = {
       ...([[0, r.t.vardas], [2, r.t.adresas], [4, r.t.kodas], [6, r.t.vadovas], [8, r.t.telefonas], [10, r.t.pastas], [12, [r.t.bankas, r.t.saskaita].filter(Boolean).join(', ')], [14, r.t.isteigta], [16, sk(r.n.pajamos)], [18, sk(r.n.turtas)], [20, r.t.evrk], [22, r.t.veiklosAdresas], [24, sk(r.n.darbuotojai)], [26, sk(r.n.amzius)]] as const).flatMap(([e, t]) => tx(c(25, e), t)), ...tx(c(25, 29, 0), r.t.aprasymas, true),
       ...['nauja', 'vietosKuriamos', 'jaunas', 'paslaugos', 'netradicinis', 'inovacijos', 'vietiniai'].flatMap((k, i) => taipNe(29, i, r.b[k])), ...taipNe(31, 0, r.b.gavo), ...(r.b.gavo ? tx(c(31, 1, 0), r.t.gavoKada) : []), ...taipNe(31, 3, r.b.vmi), ...taipNe(31, 4, r.b.sodra), ...taipNe(31, 5, r.b.skolingas),
       ...(viso > 0 ? [...tx(c(33, 0), cen(viso)), ...tx(c(37, 9), cen(viso))] : []), ...(r.n.prasoma ? tx(c(33, 2), cen(r.n.prasoma)) : []),
-      // Pirmoje eilutėje – savivaldybės pavyzdys: jį pakeičiame pirma tikra išlaida.
-      ...r.samata.filter((x) => x.pav.trim() || x.suma).slice(0, 8).flatMap((x, i) => { const e = i + 1; return [...tx(c(37, e, 0), `${e}.`, true), ...tx(c(37, e, 1), x.pav, true), ...(x.suma ? tx(c(37, e, 2), cen(x.suma), true) : [])]; }),
+      // Pirmoje eilutėje – savivaldybės pavyzdys: jį pakeičiame pirma tikra išlaida, o ko žmogus neįrašė, paliekame tuščia.
+      ...(() => { const s = r.samata.filter((x) => x.pav.trim() || x.suma).slice(0, 8); return s.length ? s : [{ pav: '', suma: 0 }]; })().flatMap((x, i): Irasas[] => [`${i + 1}.`, x.pav.trim(), x.suma ? cen(x.suma) : ''].map((tekstas, l) => ({ v: c(37, i + 1, l), tekstas, vietoj: true }))),
       ...PASVALIO_R.priedai.filter((p) => r.priedai[p.id]).map((p): Irasas => ({ v: p.v, pazymek: true })), ...(r.priedai.kiti ? tx({ b: 44 }, r.t.kitas) : []), ...(r.b.susipazines ? [{ v: c(46, 0, 0), pazymek: true } as Irasas] : []), ...(r.b.teisinga ? [{ v: c(46, 1, 0), pazymek: true } as Irasas] : []),
       ...tx({ ...c(48, 0), p: 1 }, ilgaData(siandien), true), ...tx(c(50, 0, 0), r.t.pareigos), ...tx(c(50, 0, 4), r.t.pasirasys),
     ];
@@ -158,6 +158,11 @@ export const formaPagal = (priemone: string) => FORMOS.find((f) => f.priemone ==
 
 export const arImone = (pr: Profilis) => !!pr.formos?.some((f) => ['mb', 'uab', 'ii', 'kooperatyvas', 'vsi', 'asociacija', 'bendruomene'].includes(f));
 export const klausimaiKam = (f: Forma, imone: boolean, r: Reiksmes) => f.klausimai.filter((k) => (!k.kam || k.kam === (imone ? 'imone' : 'zmogus')) && (!k.jei || k.jei(r)));
+/** Kas įrašoma į failą: tik į dabar matomus klausimus. Perjungus „Žmogus / Įmonė“ senas atsakymas lieka atmintyje, bet ne formoje. */
+export function formosIrasai(f: Forma, r: Reiksmes, imone: boolean, siandien: string): Irasas[] {
+  const id = new Set(klausimaiKam(f, imone, r).map((k) => k.id)); const like = <T,>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).filter(([k]) => id.has(k)));
+  return f.irasai({ ...r, t: like(r.t), n: like(r.n), b: like(r.b) }, siandien);
+}
 export const reikiaPriedo = (p: Priedas, r: Reiksmes, imone: boolean) => (p.kada === undefined ? true : p.kada === 'zmogus' ? !imone : p.kada.some((x) => x in r.rusys));
 
 /** Ką jau žinome iš anketos ir juodraščio – kad to paties neklaustume dukart. Tik tikslius skaičius: intervalo į formą nerašome. */
@@ -166,25 +171,28 @@ export function pradinesReiksmes(f: Forma, pr: Profilis, projektas: number | nul
   const n = (k: string, v: number | undefined) => { if (v !== undefined && f.klausimai.some((x) => x.id === k)) r.n[k] = v; }; const b = (k: string, v: boolean | undefined) => { if (v !== undefined && f.klausimai.some((x) => x.id === k)) r.b[k] = v; }; const t = (k: string, v: string | undefined) => { if (v?.trim() && f.klausimai.some((x) => x.id === k)) r.t[k] = v.trim(); };
   n('darbuotojai', tikslus('darbuotojai')); n('pajamos', tikslus('apyvarta')); n('amzius', tikslus('amzius'));
   b('nauja', nuo === undefined || (typeof pr.veiklos_men === 'object' && pr.veiklos_men && nuo < 24 && (pr.veiklos_men.iki ?? 99) >= 24) ? undefined : nuo < 24); b('jaunas', r.n.amzius === undefined ? undefined : r.n.amzius >= 18 && r.n.amzius <= 29); b('paslaugos', pr.sektorius ? ['paslaugos', 'gamyba', 'statyba', 'it'].includes(pr.sektorius) || undefined : undefined);
-  const tinka = f.rusys.filter((x) => x.tikslai.some((y) => (pr.tikslai as string[] | undefined)?.includes(y))).slice(0, f.daugiausiaRusiu?.n ?? 9); for (const x of tinka) r.rusys[x.id] = tinka.length === 1 && projektas ? projektas : 0;
+  const tinka = f.rusys.filter((x) => x.tikslai.some((y) => (pr.tikslai as string[] | undefined)?.includes(y))).slice(0, f.daugiausiaRusiu?.n ?? 9); for (const x of tinka) r.rusys[x.id] = !f.samatosEiluciu && tinka.length === 1 && projektas ? projektas : 0;
   if (j) {
     t('vardas', j.vardas); t('problema', [j.problema, j.zala].filter((x) => x.trim()).join(' ')); t('sprendimas', [j.sprendimas, j.nauda].filter((x) => x.trim()).join(' ')); t('aprasymas', [j.veikla, j.problema, j.sprendimas].filter((x) => x.trim()).join(' '));
     if (f.samatosEiluciu) r.samata = j.pirkiniai.filter((x) => x.pav.trim()).slice(0, f.samatosEiluciu).map((x) => ({ pav: x.pav, suma: Math.round(x.kiekis * x.kaina * 100) / 100 }));
   }
   return r;
 }
+/** Ilgesnio už tiek ženklų atsakymo neišmetame, tik nukerpame galą. */
+const ILGIS = 50_000;
 /** Tik žinomi laukai ir tinkami tipai: įrašas gali būti iš senos ar svetimos kopijos. */
 export function suderinkReiksmes(f: Forma, x: unknown): Reiksmes | null {
   if (!x || typeof x !== 'object') return null; const o = x as Record<string, unknown>;
   const im = <T>(v: unknown, zinomi: string[], ar: (y: unknown) => y is T): Record<string, T> => Object.fromEntries(Object.entries(v && typeof v === 'object' ? v : {}).filter(([k, y]) => zinomi.includes(k) && ar(y))) as Record<string, T>;
   const sk0 = (y: unknown): y is number => typeof y === 'number' && Number.isFinite(y) && y >= 0; const id = f.klausimai.filter((k) => !k.jautrus).map((k) => k.id);
-  return { t: im(o.t, id, (y): y is string => typeof y === 'string' && y.length < 6000), n: im(o.n, id, sk0), b: im(o.b, id, (y): y is boolean => typeof y === 'boolean'), rusys: im(o.rusys, f.rusys.map((q) => q.id), sk0), priedai: im(o.priedai, f.priedai.map((q) => q.id), sk0),
+  const t = im(o.t, id, (y): y is string => typeof y === 'string'); for (const k in t) t[k] = t[k]!.slice(0, ILGIS);
+  return { t, n: im(o.n, id, sk0), b: im(o.b, id, (y): y is boolean => typeof y === 'boolean'), rusys: im(o.rusys, f.rusys.map((q) => q.id), sk0), priedai: im(o.priedai, f.priedai.map((q) => q.id), sk0),
     samata: Array.isArray(o.samata) ? o.samata.filter((y): y is Samata => !!y && typeof y === 'object' && typeof (y as Samata).pav === 'string' && sk0((y as Samata).suma)).slice(0, f.samatosEiluciu) : [] };
 }
 
 /** Kiek daugiausia leidžia puslapyje nurodytos ribos. */
 export function daugiausia(f: Forma, r: Reiksmes): number {
-  const s = f.rusys.filter((x) => x.id in r.rusys).reduce((n, x) => n + Math.min(x.riba, r.rusys[x.id]! > 0 ? r.rusys[x.id]! * (x.procentai ?? 100) / 100 : f.samatosEiluciu ? x.riba : 0), 0);
+  const s = f.rusys.filter((x) => x.id in r.rusys).reduce((n, x) => n + Math.min(x.riba, f.samatosEiluciu ? x.riba : r.rusys[x.id]! * (x.procentai ?? 100) / 100), 0);
   return Math.min(f.didziausia, s, f.samatosEiluciu && r.samata.length ? r.samata.reduce((n, x) => n + x.suma, 0) || Infinity : Infinity);
 }
 export interface Truksta { z: Zingsnis; tekstas: string; svarbu: boolean; /** Įrašyta, bet netinka – rodome iškart prie laukų. */ klaida?: true }
@@ -194,7 +202,7 @@ export function patikraForma(f: Forma, r: Reiksmes, imone: boolean): Truksta[] {
   const yra = f.rusys.filter((x) => x.id in r.rusys); if (!yra.length) p('parama', 'Pažymėkite, už ką prašote pinigų.');
   if (f.daugiausiaRusiu && yra.length > f.daugiausiaRusiu.n) p('parama', `Pažymėjote ${yra.length}. ${f.daugiausiaRusiu.tekstas}`, true, true);
   if (!f.samatosEiluciu) for (const x of yra) if (!r.rusys[x.id]) p('parama', `Kiek sumokėjote: ${x.pav.toLowerCase()}?`);
-  if (f.samatosEiluciu) { const e = r.samata.filter((x) => x.pav.trim() && x.suma > 0); if (!e.length) p('parama', 'Surašykite bent vieną išlaidą su suma.'); const m = daugiausia(f, r); if (r.n.prasoma && yra.length && r.n.prasoma > m) p('parama', `Prašote ${eurai(r.n.prasoma)}, o pagal ribas galima daugiausia ${eurai(m)}.`, true, true); }
+  if (f.samatosEiluciu) { const e = r.samata.filter((x) => x.pav.trim() && x.suma > 0); if (!e.length) p('parama', 'Surašykite bent vieną išlaidą su suma.'); r.samata.forEach((x, i) => { if (!!x.pav.trim() !== x.suma > 0) p('parama', x.suma > 0 ? `Išlaida ${i + 1}: parašykite, ką pirkote ar pirksite.` : `Išlaida ${i + 1}: įrašykite sumą.`); }); const m = daugiausia(f, r); if (r.n.prasoma && yra.length && r.n.prasoma > m) p('parama', `Prašote ${eurai(r.n.prasoma)}, o pagal ribas galima daugiausia ${eurai(m)}.`, true, true); }
   if (r.b.vmi === false || r.b.sodra === false || r.b.skolingas === true) p('kodel', 'Su skola prašymą greičiausiai atmes. Pirma sumokėkite.', true, true);
   if (r.b.gavo) p('kodel', 'Parama duodama kartą per 2 metus. Pasitikrinkite, ar jau praėjo.', false, true);
   if (!Object.values(r.priedai).some(Boolean)) p('failas', 'Pažymėkite, kokius dokumentus pridedate.');

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { FORMOS, PASVALIO_R, patikraForma, pradinesReiksmes, suderinkReiksmes, TUSCIOS, VILNIAUS_R, daugiausia, type Forma, type Reiksmes } from '../src/variklis/formos';
+import { FORMOS, formosIrasai, PASVALIO_R, patikraForma, pradinesReiksmes, suderinkReiksmes, TUSCIOS, VILNIAUS_R, daugiausia, type Forma, type Reiksmes } from '../src/variklis/formos';
 import { medis, pildykDocx, pildykXml, tekstasIs } from '../src/variklis/docxforma';
 import { rasykZip, zipFailai } from '../src/variklis/zip';
 import priemones from '../data/priemones.json';
@@ -47,9 +47,22 @@ describe('tikros savivaldybių formos', () => {
   });
   it('iš anketos paima tik tikslius skaičius', () => {
     const r = pradinesReiksmes(PASVALIO_R, { formos: ['mb'], amzius: 25, darbuotojai: { nuo: 1, iki: 9 }, tikslai: ['iranga'], veiklos_men: { nuo: 12, iki: 23 } } as never, 3000, null);
-    expect(r.n).toEqual({ amzius: 25 }); expect(r.b).toMatchObject({ jaunas: true, nauja: true }); expect(r.rusys).toEqual({ vietos: 3000 });
+    expect(r.n).toEqual({ amzius: 25 }); expect(r.b).toMatchObject({ jaunas: true, nauja: true }); expect(r.rusys).toEqual({ vietos: 0 });
   });
   it('ZIP: kas įrašyta, tas perskaitoma', async () => {
     const z = zipFailai(rasykZip([['a.xml', new TextEncoder().encode('ąžuolas')], ['b/c.txt', new Uint8Array(0)]])); expect(new TextDecoder().decode(await z.get('a.xml')!())).toBe('ąžuolas'); expect(z.size).toBe(2);
   });
+  it('Pasvalio r.: savivaldybės pavyzdžio formoje nelieka, o pusiau užpildyta eilutė pranešama', async () => {
+    const eil = async (samata: Reiksmes['samata']) => { const x = await xmlIs(await pildykDocx(failas(PASVALIO_R), PASVALIO_R.irasai({ ...PV, samata }, '2026-12-28'), PASVALIO_R.zenklai)); medis(x); return [0, 1, 2].map((l) => langelis(x, 37, 1, l).t); };
+    expect(await eil([{ pav: 'Aparatas', suma: 0 }, { pav: 'Stalas', suma: 300 }])).toEqual(['1.', 'Aparatas', '']); expect((await eil([{ pav: '', suma: 500 }, { pav: 'Stalas', suma: 300 }])).slice(0, 2)).toEqual(['1.', '']); expect(await eil([])).toEqual(['1.', '', '']);
+    const t = patikraForma(PASVALIO_R, { ...PV, samata: [{ pav: 'Aparatas', suma: 0 }, { pav: '', suma: 500 }, { pav: 'Stalas', suma: 300 }] }, true).map((x) => x.tekstas); expect(t).toContain('Išlaida 1: įrašykite sumą.'); expect(t).toContain('Išlaida 2: parašykite, ką pirkote ar pirksite.');
+  });
+  it('Pasvalio r.: anketos projekto suma prašomos sumos neriboja', () => {
+    const r = { ...PV, rusys: { vietos: 1000 }, samata: [{ pav: 'Aparatas', suma: 2500 }], n: { ...PV.n, prasoma: 2500 } }; expect(daugiausia(PASVALIO_R, r)).toBe(2500); expect(patikraForma(PASVALIO_R, r, true).some((x) => x.tekstas.includes('daugiausia'))).toBe(false);
+  });
+  it('į failą patenka tik dabar matomi atsakymai', async () => {
+    const r = { ...VR, t: { ...VR.t, kodas: '302000000' } }; const gauk = async (imone: boolean) => { const x = await xmlIs(await pildykDocx(failas(VILNIAUS_R), formosIrasai(VILNIAUS_R, r, imone, '2026-12-28'), VILNIAUS_R.zenklai)); return [langelis(x, 14, 2, 1).t, langelis(x, 14, 3, 1).t]; };
+    expect(await gauk(false)).toEqual(['00000000000', 'IV-1']); expect(await gauk(true)).toEqual(['302000000', '']);
+  });
+  it('ilgas tekstas neišmetamas', () => { expect(suderinkReiksmes(VILNIAUS_R, { ...VR, t: { problema: 'a'.repeat(7000) } })!.t.problema).toHaveLength(7000); });
 });

@@ -108,6 +108,22 @@ Klaida – žmogui rodyta neteisinga suma, procentas, terminas arba kam skirta. 
 | 29. Duomenys | 106 įrašai, `nvo-kauno-m-*` išimti | `npm run duomenys` be perspėjimų | |
 | 30. Testas | Suskaidytas po vieną ekraną | `npm run e2e` tris kartus iš eilės dviem branduoliais: 143 iš 143 kiekvieną kartą | |
 
+### Nepriklausoma kodo peržiūra (16:00): 9 klaidos, visos ištaisytos
+
+| Kas buvo negerai | Kaip dabar |
+|---|---|
+| Klientui (sąraše, laiške, CSV) kai kur rodyta visos programos riba, o ne jo tikslo: Pasvalio r. patalpoms „iki 3 000 €“, nors riba 500 € | Rodoma tikslo riba; testas tikrina visas pinigus duodančias priemones ir visus jų tikslus |
+| Pasvalio r. formoje pusiau užpildytoje išlaidų eilutėje likdavo savivaldybės pavyzdys (300 €, „Reklaminio stendo gamyba“) | Pavyzdys ištrinamas visada, o neužpildyta eilutė pranešama |
+| Pasvalio r. formoje anketos projekto suma klaidingai ribojo prašomą sumą | Riboja tik programos ribos ir surašytos išlaidos |
+| Paraiškos juodraštis ėmė didžiausią programos procentą (80 %), nors priemonės puslapis rodė 50 % | Naujas juodraštis pradeda nuo tos pačios dalies. Anksčiau sukurti juodraščiai nepakeisti |
+| Didesnė dalis jaunam verslui skaičiuota šiandienai, o ne priėmimo pradžiai | Skaičiuojama priėmimo pradžiai, kaip ir kitos sąlygos |
+| Perjungus „Žmogus / Įmonė“ į failą patekdavo paslėpti seni atsakymai | Į failą patenka tik matomi atsakymai |
+| Savaitinėje patikroje „pasikeitė“ dingdavo, jei kitą savaitę puslapis neatsivėrė | Lieka, kol įrašas peržiūrimas arba citata vėl randama |
+| 6 000 ir daugiau ženklų atsakymas formoje dingdavo | Lieka (iki 50 000 ženklų) |
+| Pakeitus klientų be vardų sąrašą, pradėta forma galėjo atitekti kitam klientui | Tokiems klientams senos formos ir žymos neperkeliamos |
+
+Patikrinta: 264 variklio ir 147 naršyklės testai. Pasvalio r. ir Vilniaus r. failai atverti programiškai, pačioje „Word“ programoje – ne.
+
 ### Pasiūlymas savininkui dėl kainų (programoje nerodoma)
 
 Paraiškos peržiūra – 149 € (tik kai parama nuo 1 500 €), klientų sąrašas buhalteriams – 29 € per mėnesį, priminimai – 4 € per mėnesį. Tai mūsų prielaidos, skaičiavimai – `VERSLAS.md`. Tokių paslaugų dar nėra; reikia jūsų sprendimo.

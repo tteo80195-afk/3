@@ -13,7 +13,7 @@ import type { Priemone } from '../src/tipai';
 import { FORMOS } from '../src/variklis/formos';
 import { vilniausData } from '../src/variklis/datos';
 import { zipFailai } from '../src/variklis/zip';
-import type { Patikra, PatikrosBusena } from '../src/variklis/patikra';
+import { kitaBusena, type Patikra, type PatikrosBusena } from '../src/variklis/patikra';
 
 const id = process.argv.slice(2);
 const visi = (JSON.parse(readFileSync('data/priemones.json', 'utf8')) as Priemone[]).filter((p) => p.patikrinta && (!id.length || id.includes(p.id)));
@@ -60,7 +60,7 @@ for (let i = 0; i < visi.length; i += 8) {
     const f = FORMOS.find((y) => y.priemone === p.id);
     if (f) try { if (createHash('sha256').update(await gaukBaitus(f.failoUrl)).digest('hex') !== f.failoSha256) { nesutapo++; eil.push(`  ✗ savivaldybė pakeitė prašymo formą: peržiūrėkite src/variklis/formos.ts\n    ${f.failoUrl}`); } } catch (e) { neatverta++; eil.push(`  ? prašymo forma: ${(e as Error).message}\n    ${f.failoUrl}`); }
     const b: PatikrosBusena = nesutapo ? 'pasikeite' : sutapo ? 'sutampa' : gyva ? 'atverta' : 'neatverta';
-    suv[b].push(p.id); nauja.priemones[p.id] = { b, kada: siandien };
+    const irasas = kitaBusena(sena.priemones[p.id], b, siandien, p.patikrinta ?? null); suv[irasas.b].push(p.id); nauja.priemones[p.id] = irasas;
     if (eil.length || b === 'pasikeite') console.log(`${b === 'pasikeite' ? '✗' : '?'} ${p.id}\n${eil.join('\n')}`);
   }));
 }

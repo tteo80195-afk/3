@@ -44,7 +44,8 @@ function Ikelimas({ baigta }: { baigta?: () => void }) {
   const b = useKlientai(); const [t, setT] = useState(''); const [klaida, setKlaida] = useState(''); const [r, setR] = useState<Importas | null>(null);
   const imk = (lentele: string | string[][]) => { const x = typeof lentele === 'string' ? importuok(lentele) : importuokEilutes(lentele); setKlaida(x.klaida ?? ''); if (x.klaida) { setR(null); return; } if (x.bedos.length || x.nepanaudoti.length || b.klientai.length) setR(x); else irasyk(x, false); };
   const irasyk = (x: Importas, prideti: boolean) => {
-    const nauji = new Set(x.klientai.map((k) => k.id));
+    // Bevardžio id yra eilutės numeris: naujame sąraše tuo numeriu gali būti kitas žmogus.
+    const nauji = new Set(x.klientai.filter((k) => !k.bevardis).map((k) => k.id));
     const like = <T,>(o: Record<string, T>): Record<string, T> => (prideti ? o : Object.fromEntries(Object.entries(o).filter(([k]) => nauji.has(k.slice(0, k.lastIndexOf('|'))))));
     const ok = keiskKlientus((s) => ({ klientai: prideti ? sujunkKlientus(s.klientai, x.klientai) : x.klientai, pasiulyta: like(s.pasiulyta), formos: like(s.formos) }));
     setR(null); setT(''); if (!ok) { setKlaida('Naršyklė neleido išsaugoti sąrašo. Uždarius puslapį jis dings.'); return; } baigta?.();

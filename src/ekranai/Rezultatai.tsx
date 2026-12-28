@@ -279,7 +279,7 @@ export function Skaiciai({ e }: { e: Eilute }) {
           <div><dt>Jūsų dalis</dt><dd>{euruTarpas(parama.savi, (m ?? parama).savi)}</dd></div>
           <div><dt>Sumokėti iš anksto</dt><dd class={e.aplinkybes.trukstaPinigu ? 'blogai' : ''}>{eurai(srautas!.isAnksto)}</dd></div>
         </> : <>
-          <div><dt>Suma</dt><dd class={grazinama(p) || (p.suma.tekstas?.length ?? 0) > 24 ? 'paprasta' : ''}>{duodaPinigu(p) || p.suma.max !== null ? sumosTekstas(p) : 'pinigų neduoda'}</dd></div>
+          <div><dt>Suma</dt><dd class={grazinama(p) || (p.suma.tekstas?.length ?? 0) > 24 ? 'paprasta' : ''}>{duodaPinigu(p) || p.suma.max !== null ? sumosTekstas(p, e.dalis.riba) : 'pinigų neduoda'}</dd></div>
           {duodaPinigu(p) && <div><dt>{paskola ? 'Dengia' : 'Paramos dalis'}</dt><dd>{daliesTekstas(e)}</dd></div>}
         </>}
         <div><dt>Darbas paraiškai</dt><dd>{darboTrukme(valandos)}</dd></div>

@@ -5,6 +5,10 @@ import { dienuSkirtumas } from './vertink';
 export type PatikrosBusena = 'sutampa' | 'pasikeite' | 'atverta' | 'neatverta';
 export interface Patikra { kada: string; priemones: Record<string, { b: PatikrosBusena; kada: string }> }
 
+/** „Pasikeitė“ lieka, kol žmogus peržiūri įrašą arba citata vėl randama: laikinai neatsivėręs puslapis nieko nepaneigia. */
+export const kitaBusena = (sena: Patikra['priemones'][string] | undefined, b: PatikrosBusena, kada: string, tikrinta: string | null) =>
+  (sena?.b === 'pasikeite' && sena.kada >= (tikrinta ?? '') && (b === 'neatverta' || b === 'atverta') ? sena : { b, kada });
+
 /** Tiek dienų po patikros šaltiniu pasitikime be įspėjimo. */
 export const SENA_PO = 45;
 /** Paskutinė diena, kai suma ar terminas sutapo su šaltiniu: ranka arba automatiškai. */

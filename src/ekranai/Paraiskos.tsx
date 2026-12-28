@@ -1,8 +1,8 @@
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { keisk, perjunk, useBukle, useSiandien } from '../saugykla';
-import { eilutes, PRIEMONES } from '../duomenys';
-import { dataZodziais } from '../variklis/datos';
+import { eilute, eilutes, PRIEMONES } from '../duomenys';
+import { dataZodziais, vilniausData } from '../variklis/datos';
 import { eurai, euraiCentais } from '../variklis/formatai';
 import { tekstu } from '../variklis/dokumentas';
 import { papildyk } from '../variklis/klausimai';
@@ -19,7 +19,7 @@ const visi = (x: Record<string, unknown>) => Object.values(x).map(suderinkJuodra
 export function sukurkJuodrasti(priemonesId: string | null) {
   const id = `j${Date.now().toString(36)}`;
   const p = PRIEMONES.find((x) => x.id === priemonesId) ?? null;
-  keisk((b) => ({ juodrasciai: { ...b.juodrasciai, [id]: naujasJuodrastis(id, p, new Date().toISOString()) } }));
+  keisk((b) => ({ juodrasciai: { ...b.juodrasciai, [id]: naujasJuodrastis(id, p, new Date().toISOString(), p ? eilute(p, b, vilniausData(new Date())).dalis : undefined) } }));
   eiti(`paraiska/${id}/pareiskejas`);
 }
 

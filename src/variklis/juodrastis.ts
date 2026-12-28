@@ -34,9 +34,10 @@ export interface Juodrastis {
   keista: string;
 }
 
-export const naujasJuodrastis = (id: string, p: Priemone | null, data: string): Juodrastis => ({
+/** `dalis` – procentas ir riba būtent šio žmogaus tikslui; be jos imame visos programos. */
+export const naujasJuodrastis = (id: string, p: Priemone | null, data: string, dalis?: { iki: number | null; riba: number | null }): Juodrastis => ({
   id, priemone: p?.id ?? null, pavadinimas: '', vardas: '', veikla: '', patirtis: '', problema: '', zala: '', sprendimas: '', kodel: '', pirkiniai: [],
-  procentai: p?.intensyvumas.max ?? null, riba: p?.suma.max ?? null, rodikliai: [], nauda: '', darbai: [], savoLesos: '', testinumas: '', rizikos: [], keista: data,
+  procentai: dalis ? dalis.iki : p?.intensyvumas.max ?? null, riba: dalis ? dalis.riba : p?.suma.max ?? null, rodikliai: [], nauda: '', darbai: [], savoLesos: '', testinumas: '', rizikos: [], keista: data,
 });
 
 const tx = (x: unknown) => (typeof x === 'string' ? x : '');

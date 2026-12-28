@@ -65,7 +65,7 @@ export const tikJei = (p: Pasiulymas) => !!p.e.p.tik_jei && !p.e.tiketina;
 export const pasitikslinti = (p: Pasiulymas) => tikJei(p) || p.truksta.length > 0;
 export const suTasku = (t: string) => (/ d$/.test(t) ? `${t}.` : t.replace(/\u00a0d$/, '\u00a0d.'));
 export const kadaTekstas = (p: Pasiulymas): string => { const d = p.data && beTasko(dataZodziais(p.data, false)); return p.e.turejoPrasideti ? 'Turėjo prasidėti, pasitikrinkite skelbimą' : p.kada === 'prasideda' ? `Prasideda ${d}` : p.kada === 'baigiasi' ? `Baigiasi ${d}` : d ? `Atvira iki ${d}` : 'Atvira, be termino'; };
-export const kiekDuotu = (e: Eilute): string => (e.parama ? `iki ${eurai(e.parama.parama)}` : e.p.suma.max !== null ? `iki ${eurai(e.p.suma.max)}` : didzioji(e.p.suma.tekstas ?? 'suma nenurodyta'));
+export const kiekDuotu = (e: Eilute): string => (e.parama ? `iki ${eurai(e.parama.parama)}` : e.dalis.riba !== null ? `iki ${eurai(e.dalis.riba)}` : didzioji(e.p.suma.tekstas ?? 'suma nenurodyta'));
 
 /** Paruoštas laiškas klientui: ką siūlome, kada ir ko dar reikia paklausti. */
 export function laiskasKlientui(s: KlientoSarasas, klausimas1: string | null = null): string {

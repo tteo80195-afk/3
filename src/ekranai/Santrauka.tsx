@@ -45,7 +45,7 @@ export function Santrauka({ id }: { id: string }) {
           {e.grupe === 'nepatikrinta' && <p><strong>Oficialus šaltinis nepatikrintas.</strong></p>}
         </header>
         <dl class="s-faktai">
-          <div><dt>Suma</dt><dd>{sumosTekstas(p)}</dd></div>
+          <div><dt>Suma</dt><dd>{sumosTekstas(p, e.dalis.riba)}</dd></div>
           <div><dt>Terminas</dt><dd>{terminoTekstas(p, v, siandien)}</dd></div>
           {pirma && <div><dt>Kas pirma</dt><dd>{pirma.antraste}{p.saskaita?.men && <small>sąskaita ne senesnė kaip {p.saskaita.men} mėn.</small>}</dd></div>}
           {parama && <div><dt>Mūsų projektas</dt><dd>{eurai(e.projektas!)}</dd></div>}

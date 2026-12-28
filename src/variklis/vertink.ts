@@ -99,7 +99,7 @@ export function menesiuSkirtumas(nuo: string, iki: string): number {
  * Kol priėmimas prasidės, veikla „pasens“: šiandien 10 mėnesių veikiantis ūkis rugsėjį atitiks 12 mėnesių reikalavimą.
  * Dar nepradėtai veiklai (lygiai 0) mėnesių nepridedame.
  */
-function busimasProfilis(p: Profilis, priemone: Priemone, siandien: string): { profilis: Profilis; prideta: number } {
+export function busimasProfilis(p: Profilis, priemone: Priemone, siandien: string): { profilis: Profilis; prideta: number } {
   const { nuo } = priemone.terminas; const v = p.veiklos_men;
   const prideta = nuo && nuo > siandien && v !== null && v !== undefined && v !== 0 ? menesiuSkirtumas(siandien, nuo) : 0;
   if (!prideta) return { profilis: p, prideta: 0 };
