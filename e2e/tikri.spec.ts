@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { expect, test } from './bendra';
 import { TIKRI, ZMONES } from '../scripts/foto-ekranai.mjs';
@@ -130,7 +131,6 @@ test('trims savivaldybėms – trys skirtingi sakiniai, savo rajono programą tu
 test('skelbėjas matomas terminuose ir kalendoriaus faile', async ({ page }) => {
   await atverk(page, ZMONES.elektrikas, 'terminai'); await expect(page.locator('main')).toContainText('Šiaulių rajono savivaldybė');
   const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Įsidėti visas datas/ }).click()]);
-  const { readFileSync } = await import('node:fs');
   expect(readFileSync((await f.path())!, 'utf8').replace(/\r\n /g, '')).toMatch(/SUMMARY:[^\r]*Šiaulių rajono savivaldybė/);
 });
 for (const rusis of ['priemone', 'santrauka']) test(`visi puslapiai „${rusis}“ 360 px: telpa, be „undefined“, „NaN“ ir „null“`, async ({ page }) => {
@@ -169,7 +169,7 @@ test('klientų CSV su klaidomis: eilutė įvardijama, nežinomi stulpeliai neįr
   const ikelk = (t: string) => page.locator('input[type=file]').setInputFiles({ name: 'k.csv', mimeType: 'text/csv', buffer: Buffer.from(t) });
   await ikelk('a;b\n1;2'); await expect(page.getByRole('alert')).toContainText('Neradome stulpelių');
   await ikelk('Klientas;Forma;Savivaldybė;El. paštas\nK-1;MB;Vilniaus;x@y.lt\nK-2;UAB;Trakų r.;'); await expect(page.locator('.ikelimas')).toContainText('2 eilutė, K-1'); await expect(page.locator('.ikelimas')).toContainText('El. paštas');
-  await page.getByRole('button', { name: 'Tęsti' }).click(); await expect(h1(page)).toContainText('Pirma pasitikslinkite'); await expect(page.locator('.kl-eilutes > li').first()).toContainText('Paklauskite');
+  await page.getByRole('button', { name: 'Tęsti' }).click(); await expect(h1(page)).toContainText('Pirma pasitikslinkite'); await expect(page.locator('.kl-eilutes > li').first()).toContainText('Sužinokite');
   expect(await page.evaluate(() => localStorage.getItem('paramu-radaras-klientai'))).not.toContain('x@y.lt');
   await page.getByRole('button', { name: 'Keisti klientus' }).click(); await page.getByRole('button', { name: /Ištrinti klientų sąrašą/ }).click(); await page.getByRole('button', { name: 'Ištrinti klientus' }).click(); await expect(h1(page)).toContainText('Kam iš klientų');
 });
@@ -185,7 +185,7 @@ test('grynieji: didžiausia trūkstama suma, mėnuo, paskolos ir palūkanos', as
   await atverk(page, { ...ZMONES.elektrikas, planas: ['svv-siauliu-r'], atsakymai: { ...(ZMONES.elektrikas as unknown as { atsakymai: object }).atsakymai, nuosavos_lesos: 1000 } }, 'pinigai');
   await expect(page.locator('mark')).toHaveText(/^\d\s\d{3}\s€$/); await expect(page.locator('.laiko-juosta li').first()).toContainText('2027 m. vasaris'); await expect(page.locator('.tiltas .trumpos li').first()).toBeVisible();
   await page.getByLabel(/metines palūkanas/).fill('9'); await expect(page.locator('.tiltas')).toContainText(/Palūkanos kainuotų apie/);
-  await page.getByLabel('Kada teiksite').selectOption('2027-05'); await expect(page.locator('.laiko-juosta li').first()).toContainText('2027 m. gegužė');
+  await page.getByLabel(/Kada (teiksite|pirksite)/).selectOption('2027-05'); await expect(page.locator('.laiko-juosta li').first()).toContainText('2027 m. gegužė');
   await page.getByLabel('Kiek savų pinigų turite').fill('9000'); await expect(page.getByRole('heading', { name: 'Savų pinigų užteks' })).toBeVisible(); await expect(page.locator('.tiltas')).toHaveCount(0);
 });
 test('klientai iš „Excel“ failo naršyklėje', async ({ page }) => {
@@ -201,4 +201,19 @@ test('kopija: klientai atsisiunčiami ir atkuriami kartu', async ({ page }) => {
 test('grynieji: rašant kainą eilutė nedingsta, pirkti pavėlavus – įspėjimas', async ({ page }) => {
   await atverk(page, { ...ZMONES.siauliai, planas: ['siauliu-m-iranga'] }, 'pinigai'); await expect(page.locator('.laiko-juosta li').first()).toContainText(/2027 m\. sausis.*Sumokate/s); await expect(page.getByLabel('Kada pirksite')).toHaveValue('2027-01');
   await atverk(page, { ...ZMONES.sodyba }, 'pinigai'); const n = await page.locator('.gr-dalys > li').count(); const l = page.getByLabel('Kiek kainuos pirkinys').first(); await l.fill('8'); await l.pressSequentially('0000'); await expect(l).toHaveValue(/80\s?000/); await expect(page.locator('.gr-dalys > li')).toHaveCount(n);
+});
+
+test('tikra forma: atsakymai atsiduria savivaldybės .docx faile, asmens kodas neišsaugomas', async ({ page }) => {
+  await page.goto(`${T}#/forma/svv-vilniaus-r/jus`);
+  await page.getByLabel('Kas teikia prašymą?').fill('Vardenis Pavardenis'); await page.getByLabel('Asmens kodas').fill('00000000000');
+  await page.getByRole('link', { name: 'Toliau: už ką prašote' }).click();
+  await page.getByLabel('Įranga ir įrankiai').first().check(); await page.getByLabel('Kiek sumokėjote: įranga ir įrankiai').fill('2600');
+  await expect(page.getByText('Pagal ribas galima prašyti iki 2 600 €')).toBeVisible();
+  for (const x of ['Reklama', 'Patalpų nuoma']) await page.getByLabel(x).first().check();
+  await expect(page.getByText('Pažymėjote 3.')).toBeVisible();
+  await page.getByRole('navigation', { name: 'Formos dalys' }).getByRole('link', { name: 'Priedai ir failas' }).click();
+  const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Atsisiųsti nebaigtą formą/ }).click()]);
+  expect(f.suggestedFilename()).toBe('paraiska-vilniaus-r.docx'); const kelias = await f.path(); const b = readFileSync(kelias).toString('utf8');
+  expect(b).toContain('Vardenis Pavardenis'); expect(b).toContain('00000000000'); expect(b).toContain('2 600,00');
+  expect(await page.evaluate(() => localStorage.getItem('paramu-radaras'))).not.toContain('00000000000');
 });

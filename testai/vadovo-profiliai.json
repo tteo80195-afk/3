@@ -72,7 +72,6 @@
      "ilte-garantija-ind",
      "ilte-portfelines3",
      "ilte-startuok",
-     "di-vystymas-2",
      "uzt-pameistryste",
      "erasmus-verslininkams",
      "eic-accelerator",
@@ -416,7 +415,6 @@
      "svv-silutes-r",
      "ilte-startuok",
      "ilte-verslumas3",
-     "di-vystymas-2",
      "zaliasis-eksperimentas",
      "erasmus-verslininkams",
      "invest-mtep",
@@ -458,7 +456,9 @@
      "svv-varenos-r",
      "svv-kaisiadoriu-ideja",
      "svv-kaisiadoriu-islaidos",
-     "vvg-varenos-pradzia"
+     "vvg-varenos-pradzia",
+     "svv-skuodo-r",
+     "vvg-salcininku-verslas"
     ],
     "laukti": []
    }

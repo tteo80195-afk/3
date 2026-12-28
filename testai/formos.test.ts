@@ -1,0 +1,55 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { FORMOS, PASVALIO_R, patikraForma, pradinesReiksmes, suderinkReiksmes, TUSCIOS, VILNIAUS_R, daugiausia, type Forma, type Reiksmes } from '../src/variklis/formos';
+import { medis, pildykDocx, pildykXml, tekstasIs } from '../src/variklis/docxforma';
+import { rasykZip, zipFailai } from '../src/variklis/zip';
+import priemones from '../data/priemones.json';
+
+const failas = (f: Forma) => new Uint8Array(readFileSync(`data/formos/${f.failas}.docx`));
+const xmlIs = async (b: Uint8Array) => new TextDecoder().decode(await zipFailai(b).get('word/document.xml')!());
+const kunas = (x: string) => medis(x).vaikai[0]!.vaikai.find((m) => m.z === 'w:body')!.vaikai.filter((m) => m.z === 'w:p' || m.z === 'w:tbl');
+const langelis = (x: string, b: number, e: number, l: number) => { const t = kunas(x)[b]!; const tc = t.vaikai.filter((m) => m.z === 'w:tr')[e]!.vaikai.filter((m) => m.z === 'w:tc')[l]!; return { t: tekstasIs(x, tc), zymeta: x.slice(tc.a, tc.g).includes('<w:checked/>') }; };
+
+const VR: Reiksmes = { t: { vardas: 'Jonas <Pavyzdys> & Ko', asmensKodas: '00000000000', pazyma: 'IV-1', adresas: 'Pavyzdžio g. 1, Nemenčinė', veiklosAdresas: 'ten pat', telefonas: '+370 600 00000', pastas: 'jonas@example.lt', bankas: 'Pavyzdžio bankas', saskaita: 'LT00', evrk: '43.21', problema: 'Senas įrankis.\nGenda.', sprendimas: 'Naujas įrankis.', vieta: 'Nemenčinė', pasirasys: 'Jonas Pavyzdys' }, n: { darbuotojai: 2, vietiniai: 1, pajamos: 12000 }, b: {}, rusys: { iranga: 2500.5, nuoma: 4000 }, priedai: { saskaitos: 2 }, samata: [] };
+const PV: Reiksmes = { ...TUSCIOS, t: { vardas: 'MB Pavyzdys', kodas: '000000000', aprasymas: 'Taisau techniką.', isteigta: '2026-01-05', pareigos: 'direktorius', pasirasys: 'Ona Pavyzdė' }, n: { prasoma: 1200, amzius: 27 }, b: { nauja: true, gavo: false, vmi: true, sodra: true, skolingas: false, susipazines: true }, rusys: { vietos: 0 }, priedai: { pasiulymai: 1 }, samata: [{ pav: 'Suvirinimo aparatas', suma: 1500 }, { pav: 'Stalas', suma: 300.4 }] };
+
+describe('tikros savivaldybių formos', () => {
+  it.each(FORMOS.map((f) => [f.failas, f] as const))('%s: visos vietos sutampa su formos tekstu, o tuščia forma nepasikeičia', async (_, f) => {
+    const pries = await xmlIs(failas(f)); const po = await xmlIs(await pildykDocx(failas(f), [], f.zenklai)); expect(po).toBe(pries);
+    expect(priemones.some((p) => p.id === f.priemone)).toBe(true);
+  });
+  it.each(FORMOS.map((f) => [f.failas, f] as const))('%s: faile nėra autoriaus vardo', async (_, f) => {
+    const t = new TextDecoder().decode(await zipFailai(failas(f)).get('docProps/core.xml')!()); expect(t).not.toMatch(/<dc:creator>[^<]+/); expect(t).not.toMatch(/<cp:lastModifiedBy>[^<]+/);
+  });
+  it('Vilniaus r.: atsakymai patenka į savo langelius, savivaldybės tekstas lieka', async () => {
+    const x = await xmlIs(await pildykDocx(failas(VILNIAUS_R), VILNIAUS_R.irasai(VR, '2026-12-28'), VILNIAUS_R.zenklai)); medis(x);
+    expect(langelis(x, 14, 1, 1).t).toBe('Jonas <Pavyzdys> & Ko'); expect(langelis(x, 14, 2, 1).t).toBe('00000000000'); expect(langelis(x, 14, 9, 1).t).toBe('Pavyzdžio bankas, LT00');
+    expect(langelis(x, 14, 11, 1).t).toContain('iš jų Vilniaus rajono gyventojų – 1'); expect(langelis(x, 18, 5, 1).t).toBe('X'); expect(langelis(x, 18, 5, 2).t).toContain('2 500,50'); expect(langelis(x, 18, 1, 1).t).toBe('');
+    expect(langelis(x, 20, 1, 0).t).toContain('Senas įrankis.'); expect(langelis(x, 25, 3, 2).t).toBe('2'); expect(tekstasIs(x, kunas(x)[10]!)).toBe('2026 m. gruodžio 28 d.'); expect(tekstasIs(x, kunas(x)[34]!)).toContain('Jonas Pavyzdys');
+  });
+  it('Pasvalio r.: varnelės, sąmata vietoj pavyzdžio ir abi sumos', async () => {
+    const x = await xmlIs(await pildykDocx(failas(PASVALIO_R), PASVALIO_R.irasai(PV, '2026-12-28'), PASVALIO_R.zenklai)); medis(x);
+    expect(langelis(x, 21, 6, 0).zymeta).toBe(true); expect(langelis(x, 21, 5, 0).zymeta).toBe(false); expect(langelis(x, 25, 0, 1).t).toBe('MB Pavyzdys'); expect(langelis(x, 25, 26, 1).t).toBe('27'); expect(langelis(x, 25, 29, 0).t).toBe('Taisau techniką.');
+    expect(langelis(x, 29, 0, 1).zymeta).toBe(true); expect(langelis(x, 29, 0, 2).zymeta).toBe(false); expect(langelis(x, 31, 0, 2).zymeta).toBe(true); expect(langelis(x, 31, 5, 2).zymeta).toBe(true);
+    expect(langelis(x, 37, 1, 1).t).toBe('Suvirinimo aparatas'); expect(langelis(x, 37, 2, 1).t).toBe('Stalas'); expect(langelis(x, 37, 9, 1).t).toContain('1 800,40'); expect(langelis(x, 33, 2, 1).t).toContain('1 200'); expect(x).not.toContain('Parodos stendo');
+    expect(langelis(x, 42, 9, 1).zymeta).toBe(true); expect(langelis(x, 46, 0, 0).zymeta).toBe(true); expect(langelis(x, 46, 1, 0).zymeta).toBe(false); expect(langelis(x, 50, 0, 4).t).toBe('Ona Pavyzdė');
+  });
+  it('pasikeitusios formos nepildo', async () => {
+    const x = await xmlIs(failas(VILNIAUS_R)); expect(() => pildykXml(x, [], [{ v: { b: 14, e: 1, l: 0 }, yra: 'Kitas klausimas' }])).toThrow('forma pasikeitė');
+  });
+  it('asmens kodas ir sąskaita nesaugomi', () => {
+    for (const f of FORMOS) { const s = JSON.stringify(suderinkReiksmes(f, VR)); expect(s).not.toContain('00000000000'); expect(s).not.toContain('LT00'); }
+  });
+  it('ribos: ne daugiau dviejų formų, dalis ir lubos', () => {
+    expect(daugiausia(VILNIAUS_R, VR)).toBe(2500.5 + 1500); const trys = { ...VR, rusys: { ...VR.rusys, reklama: 100 } };
+    expect(patikraForma(VILNIAUS_R, trys, false).some((x) => x.tekstas.includes('Pažymėjote 3'))).toBe(true); expect(patikraForma(VILNIAUS_R, { ...VR, t: { ...VR.t } }, false).filter((x) => x.svarbu)).toEqual([]);
+    expect(patikraForma(PASVALIO_R, { ...PV, n: { ...PV.n, prasoma: 2500 } }, true).some((x) => x.tekstas.includes('daugiausia'))).toBe(true); expect(patikraForma(PASVALIO_R, { ...PV, b: { ...PV.b, sodra: false } }, true).some((x) => x.tekstas.includes('skola'))).toBe(true);
+  });
+  it('iš anketos paima tik tikslius skaičius', () => {
+    const r = pradinesReiksmes(PASVALIO_R, { formos: ['mb'], amzius: 25, darbuotojai: { nuo: 1, iki: 9 }, tikslai: ['iranga'], veiklos_men: { nuo: 12, iki: 23 } } as never, 3000, null);
+    expect(r.n).toEqual({ amzius: 25 }); expect(r.b).toMatchObject({ jaunas: true, nauja: true }); expect(r.rusys).toEqual({ vietos: 3000 });
+  });
+  it('ZIP: kas įrašyta, tas perskaitoma', async () => {
+    const z = zipFailai(rasykZip([['a.xml', new TextEncoder().encode('ąžuolas')], ['b/c.txt', new Uint8Array(0)]])); expect(new TextDecoder().decode(await z.get('a.xml')!())).toBe('ąžuolas'); expect(z.size).toBe(2);
+  });
+});

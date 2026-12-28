@@ -25,6 +25,8 @@ export interface Bukle {
   atlikta: string[];
   juodrasciai: Record<string, unknown>;
   pirkimai: Record<string, unknown>;
+  /** Pildomos savivaldybių formos: priemonės id → atsakymai (be asmens kodo ir sąskaitos). */
+  formos: Record<string, unknown>;
   /** Ką matė paskutinį kartą – kad grįžus parodytume tik pokyčius. */
   matyta: Matyta | null;
   /** Jau gauta smulkioji (de minimis) pagalba – trejų metų skaitikliui. */
@@ -33,7 +35,7 @@ export interface Bukle {
 
 const RAKTAS = 'paramu-radaras';
 export const TUSCIA: Bukle = {
-  v: 2, atsakymai: {}, nezinau: {}, eile: [], projektoSuma: null, patirtis: null, turimiDokumentai: [], skaiciuokles: {}, planas: [], atlikta: [], juodrasciai: {}, pirkimai: {}, matyta: null, gauta: [],
+  v: 2, atsakymai: {}, nezinau: {}, eile: [], projektoSuma: null, patirtis: null, turimiDokumentai: [], skaiciuokles: {}, planas: [], atlikta: [], juodrasciai: {}, pirkimai: {}, formos: {}, matyta: null, gauta: [],
 };
 
 export let saugojimasVeikia = true;

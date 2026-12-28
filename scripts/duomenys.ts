@@ -2,12 +2,15 @@
  * Sudeda data/priemones.json iš dviejų šaltinių ir patikrina pagal schemą:
  *   1) DUOMENYS/priemones.json šakoje `uzduotys` – projekto vadovo patikrinti įrašai, jie visada laimi;
  *   2) data/surinkta.json – šioje šakoje surinkti įrašai, papildo tai, ko vadovo faile nėra.
+ *   3) data/pataisos.json – mūsų faktų audito pataisos: taikomos paskutinės, bet tik kol vadovo įrašas nepasikeitė.
  *   npm run duomenys                 – parsisiųsti, sulieti, patikrinti ir įrašyti
  *   npm run duomenys -- kelias.json  – tik patikrinti nurodytą failą
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { nepatikrinta, sarasas, tikrinkPriemones } from '../src/variklis/schema';
+import { createHash } from 'node:crypto';
+import { pritaikyk, type Pataisos } from '../src/variklis/pataisos';
 import { suderinkStatusa, suliek } from '../src/variklis/suliejimas';
 import { laikoVerdiktas } from '../src/variklis/vertink';
 import { vilniausData } from '../src/variklis/datos';
@@ -44,7 +47,12 @@ else {
   // Mūsų laukai (`tik_jei`, `saskaita`, `dalys`, `fiksuota`): tų pačių šaltinio sąlygų santrauka, kurios vadovo schemoje nėra. `tvarka` – tik kur jos nenurodė vadovas.
   const papildymai = JSON.parse(readFileSync('data/papildymai.json', 'utf8')) as Record<string, Partial<Priemone>>;
   for (const id of Object.keys(papildymai)) if (!r.priemones.some((p) => p.id === id)) console.log(`? data/papildymai.json: priemonės „${id}“ nebėra`);
-  s = skaityk(JSON.stringify(r.priemones.map((p) => ({ ...papildymai[p.id], ...p }))), 'Sulietas sąrašas');
+  const pataisos = JSON.parse(readFileSync('data/pataisos.json', 'utf8')) as Pataisos;
+  const t = pritaikyk(r.priemones.map((p) => ({ ...papildymai[p.id], ...p })), pataisos, (x) => createHash('sha256').update(x).digest('hex').slice(0, 12));
+  for (const x of t.pritaikyta) console.log(`~ ${x.id}: pataisyta pagal ${x.kada} auditą (${x.laukai.join(', ')})`);
+  for (const x of t.pasikeite) console.log(`! ${x}: vadovas įrašą pakeitė po audito, todėl mūsų pataisos netaikau. Peržiūrėkite ir ištrinkite ją iš data/pataisos.json`);
+  for (const x of t.nera) console.log(`? data/pataisos.json: priemonės „${x}“ nebėra`);
+  s = skaityk(JSON.stringify(t.priemones), 'Sulietas sąrašas');
   writeFileSync(VIETA, `${JSON.stringify(s, null, 2)}\n`);
 }
 // Vadovo profiliai su rankiniu atsakymu – testams (testai/tikri.test.ts).

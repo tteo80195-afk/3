@@ -68,6 +68,11 @@ export const ZMONES = {
 const VISOS = JSON.parse(readFileSync(new URL('../data/priemones.json', import.meta.url), 'utf8'));
 const MATYTA = { data: '2026-11-28', p: Object.fromEntries(VISOS.filter((p) => p.id !== 'svv-siauliu-r').map((p) => [p.id, { s: p.statusas, nuo: p.terminas.nuo, iki: p.id === 'uzt-subsidija' ? '2026-12-20' : p.terminas.iki, max: p.id === 'ilte-startuok' ? 50000 : p.suma.max, pav: p.pavadinimas }])) };
 MATYTA.p.isgalvota = { s: 'atviras', nuo: null, iki: '2027-03-01', max: 1000, pav: 'Išgalvota priemonė, kurios nebėra' };
+/** Pildoma tikra forma. Asmuo ir adresas išgalvoti. */
+const FORMA = { ...zmogus({ formos: ['individuali_veikla'], savivaldybe: 'Vilniaus r.', veiklos_men: 18, darbuotojai: 0, apyvarta: 22000, amzius: 34, sektorius: 'statyba', tikslai: ['iranga'] }, { projektoSuma: 2600 }), formos: {
+  'svv-vilniaus-r': { t: { vardas: 'Vardenis Pavardenis', pazyma: 'IV-000', adresas: 'Pavyzdžio g. 1, Nemenčinė', veiklosAdresas: 'Pavyzdžio g. 1, Nemenčinė', telefonas: '+370 600 00000', pastas: 'vardenis@example.lt', evrk: 'Elektros instaliacijos įrengimas, 43.21', problema: 'Senas matavimo prietaisas klysta.', vieta: 'Nemenčinė' }, n: { darbuotojai: 0, pajamos: 22000 }, b: {}, rusys: { iranga: 2600 }, priedai: { saskaitos: 2, apmokejimas: 1 }, samata: [] },
+  'svv-pasvalio-r': { t: { vardas: 'Vardenis Pavardenis', aprasymas: 'Montuoju elektrą Pasvalio rajone. Prašau dalies įrankių kainos.' }, n: { amzius: 34, prasoma: 3400 }, b: { nauja: true, vmi: true, sodra: true, gavo: true }, rusys: { vietos: 0 }, priedai: { pasiulymai: 1 }, samata: [{ pav: 'Kabelių klojimo įrankiai', suma: 2100 }, { pav: 'Matavimo prietaisas', suma: 900 }] },
+} };
 const PAVYZDINIAI = async (p) => { await p.getByRole('button', { name: /Išbandyti su 30/ }).click(); await p.waitForSelector('.klientai h1 mark'); };
 export const TIKRI = [
   { vardas: 't-pokyciai', kelias: 'pokyciai', busena: { ...ZMONES.elektrikas, matyta: MATYTA, planas: ['isgalvota', 'uzt-subsidija'] } },
@@ -90,6 +95,11 @@ export const TIKRI = [
   { vardas: 't-deriniai-tuscia', kelias: 'deriniai', busena: TUSCIA },
   { vardas: 't-pinigai', kelias: 'pinigai', busena: { ...ZMONES.sodyba, planas: ['vvg-moletu-turizmas'], } },
   { vardas: 't-pinigai-du', kelias: 'pinigai', busena: { ...ZMONES.siauliai, planas: ['siauliu-m-iranga', 'siauliu-m-reklama'], skaiciuokles: { 'siauliu-m-reklama': { projektas: 2500, pradzia: 202704 } }, atsakymai: { ...ZMONES.siauliai.atsakymai, nuosavos_lesos: 1000 } } },
+  { vardas: 't-forma-jus', kelias: 'forma/svv-vilniaus-r/jus', busena: FORMA },
+  { vardas: 't-forma-parama', kelias: 'forma/svv-vilniaus-r/parama', busena: FORMA },
+  { vardas: 't-forma-kodel', kelias: 'forma/svv-pasvalio-r/kodel', busena: FORMA },
+  { vardas: 't-forma-samata', kelias: 'forma/svv-pasvalio-r/parama', busena: FORMA },
+  { vardas: 't-forma-failas', kelias: 'forma/svv-vilniaus-r/failas', busena: FORMA },
   { vardas: 't-klientai-tuscia', kelias: 'klientai', busena: TUSCIA },
   { vardas: 't-klientai', kelias: 'klientai', busena: TUSCIA, veiksmas: PAVYZDINIAI },
   { vardas: 't-klientai-priemones', kelias: 'klientai', busena: TUSCIA, veiksmas: async (p) => { await PAVYZDINIAI(p); await p.getByRole('button', { name: 'Pagal priemonę' }).click(); } },

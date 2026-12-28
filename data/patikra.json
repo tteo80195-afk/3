@@ -1,0 +1,425 @@
+{
+ "kada": "2026-12-28",
+ "priemones": {
+  "bendruomenine-veikla": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "di-vystymas-2": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "eic-accelerator": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "erasmus-verslininkams": {
+   "b": "atverta",
+   "kada": "2026-12-28"
+  },
+  "esfa-darbo-uzmokestis": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "eurostars-12": {
+   "b": "atverta",
+   "kada": "2026-12-28"
+  },
+  "ilte-akf3": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "ilte-apyvartines-verslui": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "ilte-aviete": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "ilte-garantija-ind": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "ilte-garantijos-ukiui": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "ilte-investicines-verslui": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "ilte-likvidumui": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "ilte-nma-investicijoms": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "ilte-palukanu-kompensavimas-ukiui": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "ilte-perdirbimas": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "ilte-pokytis": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "ilte-portfelines3": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "ilte-startuok": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "ilte-tikslines-apyvartines-ukiui": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "ilte-tvarus-ukininkavimas": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "ilte-verslumas3": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "iniciatyvos-kaunui": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "inomokymai": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "invest-mtep": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "investicijos-i-valdas": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "jaunuju-ukininku-dotacija": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "jaunuju-ukininku-paskola": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "jav-rinka": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "kaimo-bendruomenes": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "kam-nvo-2027": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "kulturos-stipendija": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "kurybines-konsultacijos": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "labai-smulkiu-ukiu": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "mentoriai": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "nvo-kaisiadoriu-r": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "nvo-pasvalio-r": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "nvo-skuodo-r": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "nvo-taurages-r": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "siauliu-m-inovatyvus": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "siauliu-m-iranga": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "siauliu-m-konkursas-18-29": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "siauliu-m-konkursas-45": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "siauliu-m-nuoma": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "siauliu-m-reklama": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "sildymo-irenginiai": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "skaitmeniniu-inovaciju-centrai": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "sme-fund-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "socialinis-verslas": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "spiecius": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "step-defence": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-alytaus-m": {
+   "b": "atverta",
+   "kada": "2026-12-28"
+  },
+  "svv-alytaus-r": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-anyksciu-r": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-birzu-r": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-druskininku": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-kaisiadoriu-ideja": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-kaisiadoriu-islaidos": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-kauno-r": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-kazlu-rudos": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-kedainiu-r": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-klaipedos-m": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-klaipedos-r": {
+   "b": "atverta",
+   "kada": "2026-12-28"
+  },
+  "svv-lazdiju-r": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-marijampoles": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-marijampoles-projektai": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-mazeikiu-r": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-moletu-r": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-panevezio-r": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-pasvalio-r": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-plunges-r": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-radviliskio-r": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-raseiniu-r": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-siauliu-r": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-silutes-r": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-skuodo-r": {
+   "b": "atverta",
+   "kada": "2026-12-28"
+  },
+  "svv-svencioniu-r": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-telsiu-r": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-traku-r": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-ukmerges-r": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-varenos-r": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-vilkaviskio-darbo-vieta": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-vilkaviskio-nuolatine": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "svv-vilniaus-r": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-zarasu-r": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "tarptautines-parodos": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "tautinis-paveldas": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "trumpos-grandines-2026": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "trumpos-grandines-2027": {
+   "b": "atverta",
+   "kada": "2026-12-28"
+  },
+  "ukiai-taurages-r": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "ukio-peremimas": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "uzt-pameistryste": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "uzt-subsidija": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "uzt-vui": {
+   "b": "neatverta",
+   "kada": "2026-12-28"
+  },
+  "verslo-diagnostika": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-moletu-turizmas": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-moletu-verte": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-salcininku-verslas": {
+   "b": "atverta",
+   "kada": "2026-12-28"
+  },
+  "vvg-sirvintu-bendruomenes": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-sirvintu-verslas": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-telsiu-ukis": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-telsiu-verslas": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-varenos-bendruomenes": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-varenos-pradzia": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "zaliasis-eksperimentas": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  }
+ }
+}

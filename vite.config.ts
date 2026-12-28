@@ -16,6 +16,8 @@ const duomenys = () => {
 // `VIENAS=1` surenka vieną .html failą, kurį galima atidaryti be serverio.
 export default defineConfig({
   base: './',
+  // Savivaldybių formos įdedamos į programą kaip duomenys (`?inline`).
+  assetsInclude: ['**/*.docx'],
   // Bandomųjų įrašų kodas ir užrašai į surinktą programą nepatenka.
   define: { __BANDOMIEJI__: JSON.stringify(!!process.env.DEMO || !!process.env.VITEST) },
   plugins: [duomenys(), ...(process.env.VIENAS ? [viteSingleFile()] : [])],

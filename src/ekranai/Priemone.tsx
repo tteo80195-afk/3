@@ -12,6 +12,7 @@ import { dokumentai } from '../variklis/dokumentai';
 import { beTasko, didzioji } from '../variklis/formatai';
 import { duodaPinigu } from '../variklis/pinigai';
 import { Nezinom, Turejo } from './Rezultatai';
+import { formaPagal } from '../variklis/formos';
 import { sukurkJuodrasti } from './Paraiskos';
 import { Skaiciuokle } from './Skaiciuokle';
 import type { Laukas } from '../tipai';
@@ -35,7 +36,7 @@ export function PriemonesPuslapis({ id }: { id: string }) {
         {p.reikia_pirma && v.verdiktas !== 'netinka' && <p class="ispejimas">Tinka tik tiems, kas jau gavo kitą paramą: <a href={`#/priemone/${p.reikia_pirma}`}>{PRIEMONES.find((x) => x.id === p.reikia_pirma)?.pavadinimas ?? p.reikia_pirma}</a>. Jei jos neturite, pradėkite nuo jos.</p>}
         {p.tik_jei && v.verdiktas !== 'netinka' && <p class="ispejimas">Tinka tik jei {p.tik_jei}.</p>}
         {e.turejoPrasideti && v.verdiktas !== 'netinka' ? <Turejo e={e} /> : v.laikas && <p class="pastaba">{v.laikas}</p>}
-        <p class="mygtukai"><button type="button" class="mygtukas" aria-pressed={itraukta} onClick={() => perjunk('planas', p.id)}>{itraukta ? 'Plane ✓' : 'Į mano planą'}</button>{duodaPinigu(p) && v.verdiktas !== 'netinka' && <button type="button" class="mygtukas antras" onClick={() => sukurkJuodrasti(p.id)}>Rengti paraišką</button>}{itraukta && <a href="#/planas">Atidaryti planą</a>}<a href={`#/santrauka/${p.id}`}>Santrauka buhalterei</a></p>
+        <p class="mygtukai"><button type="button" class="mygtukas" aria-pressed={itraukta} onClick={() => perjunk('planas', p.id)}>{itraukta ? 'Plane ✓' : 'Į mano planą'}</button>{duodaPinigu(p) && v.verdiktas !== 'netinka' && (formaPagal(p.id) ? <a class="mygtukas antras" href={`#/forma/${p.id}/jus`}>Pildyti tikrą formą</a> : <button type="button" class="mygtukas antras" onClick={() => sukurkJuodrasti(p.id)}>Rengti paraišką</button>)}{itraukta && <a href="#/planas">Atidaryti planą</a>}<a href={`#/santrauka/${p.id}`}>Santrauka buhalterei</a></p>
       </header>
       {v.verdiktas !== 'netinka' && <KasPirma e={e} siandien={siandien} />}
       <PirmaDiena e={e} />

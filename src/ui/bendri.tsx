@@ -5,7 +5,9 @@ import type { Priemone, Tipas } from '../tipai';
 import { dataZodziais, dienu } from '../variklis/datos';
 import { didzioji, eurai, skaicius, skaitytiSkaiciu } from '../variklis/formatai';
 import { grazinama } from '../variklis/pinigai';
-import { patikrintaPries, SENA_PO } from '../duomenys';
+import { PATIKRA } from '../duomenys';
+import { patvirtinta, senatis } from '../variklis/patikra';
+import { useSiandien } from '../saugykla';
 
 /** Nukirpta ar sugadinta nuoroda („abc%“) neturi sustabdyti programos. */
 const iskoduokDali = (t: string) => { try { return decodeURIComponent(t); } catch { return t; } };
@@ -58,12 +60,12 @@ export function sumosTekstas(p: Priemone): string {
 
 export function Saltinis({ p, siandien }: { p: Priemone; siandien: string }) {
   if (__BANDOMIEJI__ && p.demo) return <p class="saltinis">Šaltinio nėra: tai bandomasis įrašas.</p>;
-  const pries = patikrintaPries(p, siandien);
+  const d = patvirtinta(p, PATIKRA); const sena = senatis(p, PATIKRA, siandien);
   return (
     <p class="saltinis">
       {p.saltiniai.length ? <>Šaltinis: {p.saltiniai.map((s, i) => <>{i > 0 && ', '}<a key={s.url} href={s.url} target="_blank" rel="noreferrer noopener">{s.pavadinimas}{p.saltiniai.findIndex((x) => x.pavadinimas === s.pavadinimas) < i && ` (${p.saltiniai.slice(0, i + 1).filter((x) => x.pavadinimas === s.pavadinimas).length})`}</a>{!s.oficialus && ' (neoficialus)'}</>)}. </> : 'Šaltinio nėra. '}
-      {p.patikrinta ? `Tikrinta ${dataZodziais(p.patikrinta)}` : 'Netikrinta.'}
-      {pries !== null && pries > SENA_PO && <strong class="pastaba"> Tikrinta seniai – pasitikrinkite šaltinyje.</strong>}
+      {d ? `Tikrinta ${dataZodziais(d)}` : 'Netikrinta.'}
+      {sena && <strong class="pastaba"> {sena}</strong>}
     </p>
   );
 }
@@ -162,7 +164,8 @@ export function pavadinimas(p: Priemone): string {
 }
 
 /** Kieno programa: dešimtys savivaldybių programų vadinasi beveik vienodai. */
-export const Skelbia = ({ p }: { p: Priemone }) => <span class="skelbia">{p.skelbia}</span>;
+/** Sąrašuose: kas skelbia, o jei šaltinis senokai tikrintas – iškart ir įspėjimas. */
+export function Skelbia({ p }: { p: Priemone }) { const s = senatis(p, PATIKRA, useSiandien()); return <span class="skelbia">{p.skelbia}{s && <strong class="pastaba">. {s}</strong>}</span>; }
 
 /** Telefonas ir el. paštas – paspaudžiami. */
 export function Kontaktai({ t }: { t: string }) {

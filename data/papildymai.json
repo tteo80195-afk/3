@@ -9,8 +9,7 @@
   ]
  },
  "eic-accelerator": {
-  "tik_jei": "turite proveržio technologiją su jau išbandytu prototipu",
-  "terminas_is": "https://evolutioneurope.eu/blog/eic-work-programme-2027-draft/"
+  "tik_jei": "turite proveržio technologiją su jau išbandytu prototipu"
  },
  "eurostars-12": {
   "tik_jei": "kuriate naują technologiją kartu su partneriu kitoje šalyje",
@@ -46,57 +45,32 @@
   }
  },
  "svv-radviliskio-r": {
-  "tvarka": "pirma_pirkti",
   "saskaita": {
    "men": 12
-  },
-  "dalys": {
-   "iranga": {
-    "nuo": 10,
-    "iki": 50,
-    "riba": 3000
-   },
-   "skaitmeninimas": {
-    "iki": 50,
-    "riba": 500
-   },
-   "steigimas": {
-    "riba": 300,
-    "iki": null
-   },
-   "idarbinimas": {
-    "riba": 400,
-    "iki": null
-   }
   }
  },
  "svv-silutes-r": {
-  "tvarka": "pirma_pirkti",
   "saskaita": {
    "men": 12
   }
  },
  "siauliu-m-iranga": {
-  "tvarka": "pirma_pirkti",
   "saskaita": {
    "men": 9
   }
  },
  "siauliu-m-reklama": {
-  "tvarka": "pirma_pirkti",
   "saskaita": {
    "men": 9
   }
  },
  "siauliu-m-nuoma": {
   "tik_jei": "patalpos yra Vilniaus gatvėje tarp Žemaitės g. ir Draugystės pr.",
-  "tvarka": "pirma_pirkti",
   "saskaita": {
    "men": 9
   }
  },
  "svv-telsiu-r": {
-  "tvarka": "pirma_pirkti",
   "saskaita": {
    "men": 12
   },
@@ -122,7 +96,6 @@
   }
  },
  "svv-plunges-r": {
-  "tvarka": "pirma_pirkti",
   "saskaita": {
    "men": 12
   },
@@ -150,7 +123,6 @@
   }
  },
  "svv-vilkaviskio-nuolatine": {
-  "tvarka": "pirma_pirkti",
   "saskaita": {
    "men": 12
   },
@@ -170,7 +142,6 @@
   }
  },
  "svv-lazdiju-r": {
-  "tvarka": "pirma_pirkti",
   "saskaita": {
    "men": 15
   },
@@ -198,7 +169,6 @@
   }
  },
  "svv-marijampoles": {
-  "tvarka": "pirma_pirkti",
   "saskaita": {
    "men": 24
   },
@@ -230,7 +200,6 @@
   }
  },
  "svv-kedainiu-r": {
-  "tvarka": "pirma_pirkti",
   "saskaita": {
    "men": 3
   },
@@ -262,13 +231,11 @@
   }
  },
  "svv-moletu-r": {
-  "tvarka": "pirma_pirkti",
   "saskaita": {
    "men": 12
   }
  },
  "svv-raseiniu-r": {
-  "tvarka": "pirma_pirkti",
   "saskaita": {
    "pastaba": "Tinka šių ir praėjusių kalendorinių metų išlaidos."
   },
@@ -300,13 +267,11 @@
   }
  },
  "svv-panevezio-r": {
-  "tvarka": "pirma_pirkti",
   "saskaita": {
    "pastaba": "Lapkričio ir gruodžio išlaidoms prašoma kitais metais."
   }
  },
  "svv-birzu-r": {
-  "tvarka": "pirma_pirkti",
   "saskaita": {
    "pastaba": "2026 m. tiko išlaidos nuo 2025 m. balandžio 1 d. 2027 m. laikotarpis dar nepaskelbtas."
   },
@@ -335,17 +300,10 @@
    }
   }
  },
- "svv-anyksciu-r": {
-  "tvarka": "pirma_pirkti"
- },
- "svv-traku-r": {
-  "tvarka": "pirma_pirkti"
- },
  "sildymo-irenginiai": {
   "tvarka": "pirma_pirkti"
  },
  "sme-fund-2027": {
-  "tvarka": "pirma_teikti",
   "saskaita": {
    "pastaba": "Pirma gaunate čekį, tik tada mokate mokestį."
   }
@@ -359,14 +317,6 @@
  "svv-siauliu-r": {
   "saskaita": {
    "pastaba": "Prašymą teikite tais pačiais kalendoriniais metais, kai sumokėjote."
-  },
-  "dalys": {
-   "rinkodara": {
-    "iki": 80
-   },
-   "skaitmeninimas": {
-    "iki": 50
-   }
   }
  },
  "svv-vilniaus-r": {
@@ -512,9 +462,6 @@
   "fiksuota": true,
   "terminas_is": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/"
  },
- "ilte-verslumas3": {
-  "terminas_is": "https://probaltic.lt/lt/paskolos-verslumo-skatinimas-3/"
- },
  "trumpos-grandines-2027": {
   "terminas_is": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/"
  },
@@ -523,11 +470,5 @@
  },
  "labai-smulkiu-ukiu": {
   "terminas_is": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/"
- },
- "nvo-kauno-m-paslaugos": {
-  "dalis_is": "iniciatyvos-kaunui"
- },
- "nvo-kauno-m-kultura": {
-  "dalis_is": "iniciatyvos-kaunui"
  }
 }

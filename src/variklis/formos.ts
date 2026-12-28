@@ -1,0 +1,203 @@
+import type { Laukas, Profilis } from '../tipai';
+import type { Irasas, Vieta, Zenklas } from './docxforma';
+import { MENESIAI_KILM } from './datos';
+import { atsargiai, eurai, euraiCentais } from './formatai';
+import type { Juodrastis } from './juodrastis';
+
+/**
+ * Tikros savivaldybių prašymų formos. Klausiame paprastai, o atsakymai įrašomi į pačios savivaldybės .docx failą.
+ * Visos ribos – iš savivaldybės puslapio (`saltinis`), langelių vietos – iš failo (`failoSha256`).
+ */
+export type Zingsnis = 'jus' | 'parama' | 'kodel' | 'failas';
+export const ZINGSNIAI: { id: Zingsnis; pav: string }[] = [{ id: 'jus', pav: 'Kas prašo' }, { id: 'parama', pav: 'Už ką prašote' }, { id: 'kodel', pav: 'Kodėl reikia' }, { id: 'failas', pav: 'Priedai ir failas' }];
+
+export interface Rusis { id: string; pav: string; /** Dalis ir riba iš savivaldybės puslapio. */ procentai: number | null; riba: number; pastaba?: string; tikslai: string[]; v: Vieta }
+export interface Klausimas {
+  id: string; z: Zingsnis; rusis: 'tekstas' | 'ilgas' | 'skaicius' | 'data' | 'taipne' | 'patvirtinu';
+  klausimas: string; /** Kaip šis langelis vadinasi formoje. */ formoje: string; pagalba?: string; pvz?: string; vienetas?: string;
+  /** Asmens kodas, banko sąskaita: neišsaugome net naršyklėje. */ jautrus?: true; privaloma?: true; kam?: 'imone' | 'zmogus'; jei?: (r: Reiksmes) => boolean;
+}
+export interface Priedas { id: string; pav: string; v: Vieta; /** Kada reikia: visada, tik pagal pasirinktą paramą arba tik žmogui. */ kada?: string[] | 'zmogus' }
+export interface Samata { pav: string; suma: number }
+export interface Reiksmes { t: Record<string, string>; n: Record<string, number>; b: Record<string, boolean>; rusys: Record<string, number>; priedai: Record<string, number>; samata: Samata[] }
+export interface Forma {
+  priemone: string; pav: string; puslapis: string; failoUrl: string; failoSha256: string; tikrinta: string; failas: string;
+  kurSiusti: string; didziausia: number; /** Kiek metų galioja bendra riba. */ ribaPer: string; daugiausiaRusiu?: { n: number; tekstas: string };
+  rusys: Rusis[]; klausimai: Klausimas[]; priedai: Priedas[]; priedoLapai: boolean; samatosEiluciu: number; zinotina: string[];
+  zenklai: Zenklas[]; irasai: (r: Reiksmes, siandien: string) => Irasas[];
+}
+export const TUSCIOS: Reiksmes = { t: {}, n: {}, b: {}, rusys: {}, priedai: {}, samata: [] };
+
+const tx = (v: Vieta, tekstas: string | undefined, vietoj = false): Irasas[] => (tekstas?.trim() ? [{ v, tekstas: tekstas.trim(), ...(vietoj ? { vietoj } : {}) }] : []);
+const sk = (n: number | undefined) => (n === undefined ? undefined : n.toLocaleString('lt-LT', { maximumFractionDigits: 2 }).replace(/\u00a0/g, ' '));
+const cen = (n: number) => euraiCentais(n).replace(/\s*€$/, '').replace(/\u00a0/g, ' ');
+const ilgaData = (d: string) => { const [m, men, dd] = d.split('-'); return `${m} m. ${MENESIAI_KILM[Number(men) - 1]} ${Number(dd)} d.`; };
+export const rusiuSuma = (r: Reiksmes) => Object.values(r.rusys).reduce((n, x) => n + x, 0);
+
+const BENDRI = {
+  vardas: { id: 'vardas', z: 'jus', rusis: 'tekstas', klausimas: 'Kas teikia prašymą?', pagalba: 'Įmonės pavadinimas arba jūsų vardas ir pavardė.', privaloma: true },
+  kodasI: { id: 'kodas', z: 'jus', rusis: 'tekstas', klausimas: 'Įmonės kodas', kam: 'imone', privaloma: true },
+  kodasZ: { id: 'asmensKodas', z: 'jus', rusis: 'tekstas', klausimas: 'Asmens kodas', kam: 'zmogus', jautrus: true, pagalba: 'Neišsaugome. Galite palikti tuščią ir įrašyti ranka atsispausdinę.' },
+  adresas: { id: 'adresas', z: 'jus', rusis: 'tekstas', klausimas: 'Kur registruota įmonė arba kur deklaravote gyvenamąją vietą?', privaloma: true },
+  veiklosAdresas: { id: 'veiklosAdresas', z: 'jus', rusis: 'tekstas', klausimas: 'Kur iš tikrųjų dirbate?', privaloma: true },
+  telefonas: { id: 'telefonas', z: 'jus', rusis: 'tekstas', klausimas: 'Telefonas', privaloma: true },
+  pastas: { id: 'pastas', z: 'jus', rusis: 'tekstas', klausimas: 'El. paštas', privaloma: true },
+  bankas: { id: 'bankas', z: 'jus', rusis: 'tekstas', klausimas: 'Kokiame banke jūsų sąskaita?', privaloma: true },
+  saskaita: { id: 'saskaita', z: 'jus', rusis: 'tekstas', klausimas: 'Sąskaitos numeris', jautrus: true, pagalba: 'Neišsaugome: uždarius puslapį reikės įrašyti iš naujo.' },
+  evrk: { id: 'evrk', z: 'jus', rusis: 'tekstas', klausimas: 'Ką darote ir koks veiklos kodas (EVRK)?', pvz: 'Pvz., Elektros instaliacijos įrengimas, 43.21', pagalba: 'Kodą rasite individualios veiklos pažymoje arba Registrų centro išraše.', privaloma: true },
+  darbuotojai: { id: 'darbuotojai', z: 'jus', rusis: 'skaicius', klausimas: 'Kiek turite darbuotojų?', vienetas: 'žm.' },
+  pajamos: { id: 'pajamos', z: 'jus', rusis: 'skaicius', klausimas: 'Kiek pajamų gavote per metus?', vienetas: '€' },
+  turtas: { id: 'turtas', z: 'jus', rusis: 'skaicius', klausimas: 'Kokia turto vertė balanse?', vienetas: '€', kam: 'imone' },
+  pareigos: { id: 'pareigos', z: 'failas', rusis: 'tekstas', klausimas: 'Kas pasirašys: pareigos', pagalba: 'Pvz., direktorius. Jei veikiate pats, palikite tuščią.' },
+  pasirasys: { id: 'pasirasys', z: 'failas', rusis: 'tekstas', klausimas: 'Kas pasirašys: vardas ir pavardė' },
+} satisfies Record<string, Omit<Klausimas, 'formoje'>>;
+
+/** Vilniaus r. formoje parašo stulpeliai išlygiuoti tabuliatoriais (po 36 pt): tiek jų ir dedame, kad vardas liktų virš savo užrašo. */
+const parasoEilute = (pareigos = '', vardas = '') => { const p = pareigos.trim() || '_'.repeat(20); return `${p}${'\t'.repeat(Math.max(1, 5 - Math.floor(p.length * 5.5 / 36)))}${'_'.repeat(14)}\t\t${vardas.trim() || '_'.repeat(22)}`; };
+
+const VR = 'https://vrsa.lt/verslui/vilniaus-rajono-savivaldybes-smulkiojo-ir-vidutinio-verslo-remimo-fondas/50';
+const c = (b: number, e: number, l = 1): Vieta => ({ b, e, l });
+
+export const VILNIAUS_R: Forma = {
+  priemone: 'svv-vilniaus-r', pav: 'Paraiška skirti paramą iš Vilniaus rajono savivaldybės smulkiojo ir vidutinio verslo rėmimo fondo', failas: 'vilniaus-r', puslapis: VR, tikrinta: '2026-12-28',
+  failoUrl: 'https://vrsa.lt/data/public/uploads/2026/07/svvparaiska2026.docx', failoSha256: '0dc5ebc2c6e398f775560fac2e628893af4307012356c13df092fa0318eecd54',
+  kurSiusti: 'Paklauskite savivaldybės, kaip pateikti: tel. +370 5 275 5064. Puslapyje to neparašyta.', didziausia: 6000, ribaPer: 'per 3 metus', daugiausiaRusiu: { n: 2, tekstas: 'Per metus vienam verslui duodamos ne daugiau kaip dvi paramos formos.' },
+  rusys: [
+    { id: 'kvalifikacija', pav: 'Mokymai ir kvalifikacija', procentai: 100, riba: 1000, tikslai: ['mokymai'], v: c(18, 1) }, { id: 'parodos', pav: 'Parodos Lietuvoje ar užsienyje', procentai: 50, riba: 1500, tikslai: ['eksportas'], v: c(18, 2) },
+    { id: 'reklama', pav: 'Reklama', procentai: 100, riba: 1500, tikslai: ['rinkodara'], v: c(18, 3) }, { id: 'svetaine', pav: 'Svetainė ar el. parduotuvė', procentai: 100, riba: 2000, tikslai: ['skaitmeninimas'], v: c(18, 4) },
+    { id: 'iranga', pav: 'Įranga ir įrankiai', procentai: 100, riba: 3000, tikslai: ['iranga'], v: c(18, 5) }, { id: 'programos', pav: 'Speciali programinė įranga', procentai: 100, riba: 1500, tikslai: [], v: c(18, 6) },
+    { id: 'nuoma', pav: 'Patalpų nuoma', procentai: 50, riba: 1500, pastaba: 'Valstybės ir savivaldybės patalpos netinka.', tikslai: ['patalpos'], v: c(18, 7) }, { id: 'knygos', pav: 'Knygų leidyba', procentai: 100, riba: 2000, tikslai: [], v: c(18, 8) },
+    { id: 'sertifikatai', pav: 'Gaminių ar paslaugų sertifikavimas', procentai: 100, riba: 1000, tikslai: [], v: c(18, 9) },
+  ],
+  klausimai: [
+    { ...BENDRI.vardas, formoje: 'Pareiškėjo pavadinimas / vardas, pavardė' }, { ...BENDRI.kodasI, formoje: 'Juridinio / fizinio asmens kodas' }, { ...BENDRI.kodasZ, formoje: 'Juridinio / fizinio asmens kodas' },
+    { id: 'pazyma', z: 'jus', rusis: 'tekstas', klausimas: 'Verslo liudijimo arba individualios veiklos pažymos numeris', formoje: 'Verslo liudijimo / individualios pažymos numeris', kam: 'zmogus', privaloma: true },
+    { ...BENDRI.adresas, formoje: 'Įmonės registracijos adresas / fizinio asmens deklaruotos vietos adresas' }, { ...BENDRI.veiklosAdresas, formoje: 'Veiklos vykdymo adresas' }, { ...BENDRI.telefonas, formoje: 'Telefonas' }, { ...BENDRI.pastas, formoje: 'Elektroninis paštas' },
+    { id: 'svetaine', z: 'jus', rusis: 'tekstas', klausimas: 'Interneto svetainė, jei turite', formoje: 'Interneto svetainė' }, { ...BENDRI.bankas, formoje: 'Banko duomenys' }, { ...BENDRI.saskaita, formoje: 'Banko duomenys' }, { ...BENDRI.evrk, formoje: 'Veiklos pobūdis (EVRK kodas)' },
+    { ...BENDRI.darbuotojai, formoje: 'SVV subjekto darbuotojų skaičius' }, { id: 'vietiniai', z: 'jus', rusis: 'skaicius', vienetas: 'žm.', klausimas: 'Kiek iš jų gyvena Vilniaus rajone?', formoje: 'iš jų Vilniaus rajono gyventojų', jei: (r) => (r.n.darbuotojai ?? 0) > 0 },
+    { ...BENDRI.pajamos, formoje: 'SVV subjekto metinės pajamos, Eur' }, { ...BENDRI.turtas, formoje: 'SVV subjekto balanse nurodyta turto vertė, Eur' },
+    { id: 'problema', z: 'kodel', rusis: 'ilgas', klausimas: 'Kas šiandien trukdo dirbti?', formoje: '4. Problema ar situacijos analizė', pagalba: 'Paprastai, su bent vienu skaičiumi: valandos, eurai, prarasti klientai.', pvz: 'Senas pjovimo stalas stringa, vienam užsakymui sugaištu 6 valandas. Pernai atsisakiau 14 užsakymų.', privaloma: true },
+    { id: 'sprendimas', z: 'kodel', rusis: 'ilgas', klausimas: 'Ką įsigijote ar įsigysite ir kas dėl to pasikeis?', formoje: '5. Trumpas įgyvendintos priemonės pristatymas', pagalba: 'Paminėkite, jei veikiate rajone ilgiau nei 4 metus, kuriate darbo vietas kaime, puoselėjate tradicinį amatą: už tai pirmenybė. Reikia bent 45 balų iš 100.', pvz: 'Nusipirkau naujas stakles. Užsakymui užteks 3 valandų, per metus padarysiu apie 20 darbų daugiau.', privaloma: true },
+    { id: 'kitas', z: 'failas', rusis: 'tekstas', klausimas: 'Kitas dokumentas, kurį pridėsite', formoje: '6. (Kiti dokumentai)', pvz: 'Pvz., „Vienos įmonės“ deklaracija' },
+    { id: 'vieta', z: 'failas', rusis: 'tekstas', klausimas: 'Kur pildote prašymą?', formoje: '(sudarymo vieta)', pvz: 'Pvz., Nemenčinė' }, { ...BENDRI.pareigos, formoje: '(pareigos)' }, { ...BENDRI.pasirasys, formoje: '(vardas, pavardė)' },
+  ],
+  priedai: [
+    { id: 'sodra', pav: '„Sodros“ pažyma, kad nėra skolų', v: c(25, 2, 2), kada: 'zmogus' }, { id: 'saskaitos', pav: 'Sąskaitų kopijos', v: c(25, 3, 2) }, { id: 'apmokejimas', pav: 'Apmokėjimo įrodymai: banko išrašai, kvitai', v: c(25, 4, 2) },
+    { id: 'irodymai', pav: 'Įrodymai, kad padaryta: sutartis, pažymėjimas, nuotraukos', v: c(25, 5, 2) }, { id: 'igaliojimas', pav: 'Įgaliojimas, jei prašymą teikia kitas žmogus', v: c(25, 6, 2), kada: [] }, { id: 'kitas', pav: 'Kitas dokumentas', v: c(25, 7, 2), kada: [] },
+  ],
+  priedoLapai: true, samatosEiluciu: 0,
+  zinotina: ['Atskirai užpildykite „Vienos įmonės“ deklaraciją – jos forma yra tame pačiame puslapyje.', 'Tos pačios išlaidos negali būti apmokėtos iš kitos paramos.', 'Skolų VMI, „Sodrai“ ar savivaldybei turėti negalima.'],
+  zenklai: [
+    { v: { b: 11 }, yra: '(data)' }, { v: { b: 13 }, yra: '(sudarymo vieta)' }, { v: c(14, 1, 0), yra: 'Pareiškėjo pavadinimas' }, { v: c(14, 2, 0), yra: 'asmens kodas' }, { v: c(14, 3, 0), yra: 'Verslo liudijimo' }, { v: c(14, 4, 0), yra: 'registracijos adresas' }, { v: c(14, 5, 0), yra: 'Veiklos vykdymo adresas' }, { v: c(14, 6, 0), yra: 'Telefonas' }, { v: c(14, 7, 0), yra: 'Elektroninis paštas' }, { v: c(14, 8, 0), yra: 'svetainė' }, { v: c(14, 9, 0), yra: 'Banko duomenys' }, { v: c(14, 11, 0), yra: 'darbuotojų skaičius' }, { v: c(14, 12, 0), yra: 'metinės pajamos' }, { v: c(14, 13, 0), yra: 'turto vertė' },
+    { v: c(16, 2, 0), yra: 'EVRK' }, ...['47.1', '47.2', '47.3', '47.4', '47.5', '47.6', '47.7', '47.8', '47.9'].map((n, i) => ({ v: c(18, i + 1, 0), yra: n })), { v: c(18, 0, 2), yra: 'Patirtų išlaidų suma' }, { v: c(20, 0, 0), yra: '4. Problema' }, { v: c(22, 0, 0), yra: '5. Trumpas' }, { v: c(25, 2, 1), yra: 'draudimo' }, { v: c(25, 3, 1), yra: 'Patirtas išlaidas' }, { v: c(25, 4, 1), yra: 'apmokėjimą' }, { v: c(25, 5, 1), yra: 'Įgyvendinimą' }, { v: c(25, 6, 1), yra: 'Įgaliojimas' }, { v: c(25, 7, 1), yra: 'Kiti dokumentai' }, { v: { b: 35 }, yra: '(pareigos)' },
+  ],
+  irasai: (r, siandien) => [
+    ...tx({ b: 10 }, ilgaData(siandien)), ...tx({ b: 12 }, r.t.vieta), ...tx(c(14, 1), r.t.vardas), ...tx(c(14, 2), r.t.kodas || r.t.asmensKodas), ...tx(c(14, 3), r.t.pazyma), ...tx(c(14, 4), r.t.adresas), ...tx(c(14, 5), r.t.veiklosAdresas), ...tx(c(14, 6), r.t.telefonas), ...tx(c(14, 7), r.t.pastas), ...tx(c(14, 8), r.t.svetaine), ...tx(c(14, 9), [r.t.bankas, r.t.saskaita].filter(Boolean).join(', ')),
+    ...tx(c(14, 11), r.n.darbuotojai === undefined ? undefined : `${sk(r.n.darbuotojai)}${r.n.darbuotojai ? `, iš jų Vilniaus rajono gyventojų – ${sk(r.n.vietiniai) ?? '…'}` : ''}`), ...tx(c(14, 12), sk(r.n.pajamos)), ...tx(c(14, 13), sk(r.n.turtas)), ...tx(c(16, 2), r.t.evrk),
+    ...VILNIAUS_R.rusys.filter((x) => x.id in r.rusys).flatMap((x) => [...tx(x.v, 'X'), ...(r.rusys[x.id]! > 0 ? tx({ ...x.v, l: 2 }, cen(r.rusys[x.id]!)) : [])]),
+    ...tx(c(20, 1, 0), r.t.problema), ...tx(c(22, 1, 0), r.t.sprendimas), ...VILNIAUS_R.priedai.flatMap((p) => (r.priedai[p.id] ? tx(p.v, String(r.priedai[p.id])) : [])), ...tx(c(25, 7), r.t.kitas, true),
+    ...tx({ b: 34 }, r.t.pareigos || r.t.pasirasys ? parasoEilute(r.t.pareigos, r.t.pasirasys) : undefined, true),
+  ],
+};
+
+const taipNe = (b: number, e: number, x: boolean | undefined): Irasas[] => (x === undefined ? [] : [{ v: c(b, e, x ? 1 : 2), pazymek: true }]);
+const PV = 'https://www.pasvalys.lt/nvo/savivaldybes-biudzeto-lesomis-finansuojamos-programos-projektai/smulkaus-verslo-remimo-programa/3105';
+export const PASVALIO_R: Forma = {
+  priemone: 'svv-pasvalio-r', pav: 'Paraiška dėl lėšų skyrimo iš Pasvalio rajono savivaldybės Smulkaus verslo rėmimo programos', failas: 'pasvalio-r', puslapis: PV, tikrinta: '2026-12-28',
+  failoUrl: 'https://www.pasvalys.lt/data/public/uploads/2022/04/smulkaus-verslo-lesu-paraiskos-forma.docx', failoSha256: 'bfd832be0706a8d4e4f8a633b0c7c70d11eda55edea635ef320a0091135a35c0',
+  kurSiusti: 'Pasirašytą siųskite el. paštu dokumentai@pasvalys.lt, paštu Vytauto Didžiojo a. 1, LT-39143 Pasvalys, arba atneškite į savivaldybę.', didziausia: 3000, ribaPer: 'vienam pareiškėjui', 
+  rusys: [
+    { id: 'steigimas', pav: 'Įmonės įregistravimas', procentai: null, riba: 100, tikslai: ['steigimas'], v: c(21, 0, 0) }, { id: 'palukanos', pav: 'Banko paskolos palūkanos', procentai: null, riba: 500, tikslai: [], v: c(21, 1, 0) }, { id: 'parodos', pav: 'Parodos ir mugės', procentai: null, riba: 3000, pastaba: 'Lietuvoje iki 1 000 €, užsienyje iki 3 000 €.', tikslai: ['eksportas'], v: c(21, 2, 0) },
+    { id: 'nuoma', pav: 'Patalpų nuoma', procentai: null, riba: 500, tikslai: ['patalpos'], v: c(21, 3, 0) }, { id: 'reklama', pav: 'Svetainė ir reklama', procentai: null, riba: 500, tikslai: ['skaitmeninimas', 'rinkodara'], v: c(21, 4, 0) }, { id: 'planas', pav: 'Verslo planas ar investicinis projektas', procentai: null, riba: 1000, tikslai: [], v: c(21, 5, 0) },
+    { id: 'vietos', pav: 'Nauja darbo vieta: įrankiai ir įranga', procentai: null, riba: 3000, tikslai: ['iranga', 'idarbinimas'], v: c(21, 6, 0) }, { id: 'aplinka', pav: 'Projektas, gerinantis rajono verslo aplinką', procentai: null, riba: 2000, tikslai: [], v: c(21, 7, 0) },
+  ],
+  klausimai: [
+    { ...BENDRI.vardas, formoje: 'Įmonės pavadinimas (fizinio asmens vardas, pavardė)' }, { ...BENDRI.adresas, formoje: 'Įmonės buveinės adresas (fizinio asmens deklaruota gyvenamoji vieta)' }, { ...BENDRI.kodasI, formoje: 'Įmonės kodas' },
+    { id: 'vadovas', z: 'jus', rusis: 'tekstas', klausimas: 'Įmonės vadovo vardas ir pavardė', formoje: 'Įmonės vadovo vardas, pavardė', kam: 'imone', privaloma: true }, { ...BENDRI.telefonas, formoje: 'Telefono numeris (-iai)' }, { ...BENDRI.pastas, formoje: 'Elektroninio pašto adresas (-ai)' }, { ...BENDRI.bankas, formoje: 'Banko pavadinimas, sąskaitos Nr.' }, { ...BENDRI.saskaita, formoje: 'Banko pavadinimas, sąskaitos Nr.' },
+    { id: 'isteigta', z: 'jus', rusis: 'data', klausimas: 'Kada pradėjote veiklą?', formoje: 'Įmonės įsteigimo data', privaloma: true }, { ...BENDRI.pajamos, formoje: 'Įmonės metinės pajamos, Eur' }, { ...BENDRI.turtas, formoje: 'Įmonės balanse nurodyto turto vertė, Eur' }, { ...BENDRI.evrk, formoje: 'Pagrindinė pareiškėjo vykdoma veikla (EVRK)' },
+    { ...BENDRI.veiklosAdresas, formoje: 'Pagrindinės veiklos vykdymo vieta' }, { ...BENDRI.darbuotojai, formoje: 'Įmonės darbuotojų skaičius paraiškos teikimo dieną' }, { id: 'amzius', z: 'jus', rusis: 'skaicius', vienetas: 'm.', klausimas: 'Kiek jums metų?', formoje: 'Pareiškėjo amžius paraiškos pateikimo dieną', privaloma: true },
+    { id: 'prasoma', z: 'parama', rusis: 'skaicius', vienetas: '€', klausimas: 'Kiek prašote?', formoje: 'Prašoma SVV rėmimo lėšų suma, Eur', privaloma: true },
+    { id: 'aprasymas', z: 'kodel', rusis: 'ilgas', klausimas: 'Už ką prašote pinigų, kodėl to reikia ir kaip tai susiję su jūsų darbu?', formoje: 'Trumpai aprašykite, kodėl prašoma tokios paramos', pagalba: '3–5 sakiniai. Pradėkite tuo, ką darote.', pvz: 'Taisau žemės ūkio techniką Pasvalio rajone. Prašau kompensuoti dalį suvirinimo aparato kainos: senas sugedo, dėl to pernai atsisakiau 9 remontų.', privaloma: true },
+    { id: 'nauja', z: 'kodel', rusis: 'taipne', klausimas: 'Ar veikiate pirmus arba antrus metus?', formoje: '1. Veikla vykdoma pirmaisiais ar antraisiais veiklos metais' }, { id: 'vietosKuriamos', z: 'kodel', rusis: 'taipne', klausimas: 'Ar kuriate naujų darbo vietų?', formoje: '2. Kuriamos naujos darbo vietos' }, { id: 'jaunas', z: 'kodel', rusis: 'taipne', klausimas: 'Ar jums 18–29 metai?', formoje: '3. Pareiškėjo amžius 18–29 metai' },
+    { id: 'paslaugos', z: 'kodel', rusis: 'taipne', klausimas: 'Ar pagrindinė veikla – paslaugos arba gamyba?', formoje: '4. Pagrindinė veiklos sritis yra paslaugos arba gamyba' }, { id: 'netradicinis', z: 'kodel', rusis: 'taipne', klausimas: 'Ar toks verslas rajone naujas, neįprastas?', formoje: '5. Plėtojamas naujas, netradicinis verslas' }, { id: 'inovacijos', z: 'kodel', rusis: 'taipne', klausimas: 'Ar diegiate naujoves?', formoje: '6. Versle diegiamos inovacijos' }, { id: 'vietiniai', z: 'kodel', rusis: 'taipne', klausimas: 'Ar įdarbinate Pasvalio rajono gyventojus?', formoje: '7. Įdarbinami gyventojai, deklaravę gyvenamąją vietą Pasvalio rajone' },
+    { id: 'gavo', z: 'kodel', rusis: 'taipne', klausimas: 'Ar jau esate gavę šios programos pinigų?', formoje: 'Ar įmonė anksčiau naudojosi SVV rėmimo lėšomis?', privaloma: true, pagalba: 'Parama duodama kartą per 2 metus.' }, { id: 'gavoKada', z: 'kodel', rusis: 'tekstas', klausimas: 'Kada ir už ką?', formoje: 'Jei taip, nurodykite datą, paramos formą', jei: (r) => r.b.gavo === true },
+    { id: 'vmi', z: 'kodel', rusis: 'taipne', klausimas: 'Ar sumokėjote visus mokesčius VMI?', formoje: 'Ar esate atsiskaitęs su Valstybine mokesčių inspekcija?', privaloma: true }, { id: 'sodra', z: 'kodel', rusis: 'taipne', klausimas: 'Ar sumokėjote visas įmokas „Sodrai“?', formoje: 'Ar esate atsiskaitęs su Valstybiniu socialinio draudimo fondu?', privaloma: true }, { id: 'skolingas', z: 'kodel', rusis: 'taipne', klausimas: 'Ar esate skolingi valstybei ar savivaldybei?', formoje: 'Ar esate skolingas valstybės ir (ar) savivaldybės biudžetams?', privaloma: true },
+    { id: 'kitas', z: 'failas', rusis: 'tekstas', klausimas: 'Kiti dokumentai, kuriuos pridėsite', formoje: '7. Kiti dokumentai, pagrindžiantys lėšų poreikį', jei: (r) => !!r.priedai.kiti }, { ...BENDRI.pareigos, formoje: '(pareigos)' }, { ...BENDRI.pasirasys, formoje: '(vardas, pavardė)' },
+    { id: 'susipazines', z: 'failas', rusis: 'patvirtinu', klausimas: 'Perskaičiau programos sąlygas ir žinau, kokie įsipareigojimai iš jų kyla.', formoje: 'Su Programos rėmimo lėšų gavimo sąlygomis … esu susipažinęs (-usi)', privaloma: true }, { id: 'teisinga', z: 'failas', rusis: 'patvirtinu', klausimas: 'Duomenys teisingi, savivaldybė gali juos patikrinti.', formoje: 'Tvirtinu, kad visi šioje paraiškoje … pateikti duomenys yra teisingi', privaloma: true },
+  ],
+  priedai: [
+    { id: 'saskaitos', pav: 'Sąskaitų ir apmokėjimo kopijos', v: c(42, 0) }, { id: 'kreditas', pav: 'Kredito sutartis ir pažyma apie sumokėtas palūkanas', v: c(42, 1), kada: ['palukanos'] }, { id: 'nuoma', pav: 'Nuomos sutartis ir Registrų centro išrašas', v: c(42, 2), kada: ['nuoma'] }, { id: 'es', pav: 'ES ar kito fondo paramos sutartis', v: c(42, 3), kada: [] },
+    { id: 'darbo', pav: 'Darbo sutarčių kopijos, jei jau įdarbinote', v: c(42, 5), kada: ['vietos'] }, { id: 'turtas', pav: 'Turto apskaitos kortelės, jei jau nusipirkote', v: c(42, 6), kada: ['vietos'] }, { id: 'draudimas', pav: 'Turto draudimo dokumentai, jei jau nusipirkote', v: c(42, 7), kada: ['vietos'] }, { id: 'darboAprasymas', pav: 'Darbo vietos pareigų ir įrangos aprašymas', v: c(42, 8), kada: ['vietos'] }, { id: 'pasiulymai', pav: 'Trys tiekėjų pasiūlymai, jei dar nenusipirkote', v: c(42, 9), kada: ['vietos'] },
+    { id: 'santrauka', pav: 'Projekto santrauka', v: c(42, 10), kada: ['aplinka'] }, { id: 'kiti', pav: 'Kiti dokumentai', v: c(42, 11), kada: [] },
+  ],
+  priedoLapai: false, samatosEiluciu: 8,
+  zinotina: ['Paramą galima gauti kartą per 2 metus, todėl prašykite už viską iš karto.', 'Formoje sumos rašomos be PVM.', 'Jei metų pabaigoje pinigai baigiasi, prašymą grąžina.'],
+  zenklai: [
+    { v: { b: 7 }, yra: 'Įmonės pavadinimas, kodas' }, { v: { b: 17 }, yra: '(data)' }, ...['įregistravimo', 'Palūkanų', 'parodose', 'nuomos', 'svetainės', 'Verslo planų', 'darbo vietų', 'aplinkos gerinimo'].map((yra, i) => ({ v: c(21, i), yra })),
+    ...([[0, 'Įmonės pavadinimas'], [2, 'buveinės adresas'], [4, 'Įmonės kodas'], [6, 'vadovo vardas'], [8, 'Telefono'], [10, 'pašto adresas'], [12, 'Banko pavadinimas'], [14, 'įsteigimo data'], [16, 'metinės pajamos'], [18, 'turto vertė'], [20, 'EVRK'], [22, 'vykdymo vieta'], [24, 'darbuotojų skaičius'], [26, 'amžius'], [29, 'Pvz.']] as const).map(([e, yra]) => ({ v: c(25, e, 0), yra })),
+    ...['pirmaisiais', 'darbo vietos', '18–29', 'paslaugos arba gamyba', 'netradicinis', 'inovacijos', 'Įdarbinami'].map((yra, i) => ({ v: c(29, i, 0), yra })), { v: c(31, 0, 0), yra: 'anksčiau naudojosi' }, { v: c(31, 3, 0), yra: 'mokesčių inspekcija' }, { v: c(31, 4, 0), yra: 'draudimo fondu' }, { v: c(31, 5, 0), yra: 'skolingas' }, { v: c(33, 0, 0), yra: 'patirtų išlaidų suma' }, { v: c(33, 2, 0), yra: 'Prašoma' }, { v: c(37, 1, 1), yra: 'stendo' }, { v: c(37, 9, 0), yra: 'BENDRA SUMA' },
+    ...([[0, 'Patirtų išlaidų'], [1, 'Kredito'], [2, 'nuomos'], [3, 'ES ar kito'], [5, '5.1'], [6, '5.2'], [7, '5.3'], [8, '5.4'], [9, '5.5'], [10, 'santrauka'], [11, 'Kiti dokumentai']] as const).map(([e, yra]) => ({ v: c(42, e, 0), yra })), { v: c(46, 0), yra: 'susipažinęs' }, { v: c(46, 1), yra: 'Tvirtinu' }, { v: c(48, 0, 0), yra: 'užpildymo data' }, { v: c(50, 1, 0), yra: '(pareigos)' }, { v: c(50, 1, 4), yra: '(vardas, pavardė)' },
+  ],
+  irasai: (r, siandien) => {
+    const viso = r.samata.reduce((n, x) => n + (x.suma || 0), 0);
+    return [
+      ...tx(c(6, 0, 0), [r.t.vardas, r.t.kodas].filter(Boolean).join(', ')), ...tx(c(15, 0, 0), siandien), ...PASVALIO_R.rusys.filter((x) => x.id in r.rusys).map((x): Irasas => ({ v: x.v, pazymek: true })),
+      ...([[0, r.t.vardas], [2, r.t.adresas], [4, r.t.kodas], [6, r.t.vadovas], [8, r.t.telefonas], [10, r.t.pastas], [12, [r.t.bankas, r.t.saskaita].filter(Boolean).join(', ')], [14, r.t.isteigta], [16, sk(r.n.pajamos)], [18, sk(r.n.turtas)], [20, r.t.evrk], [22, r.t.veiklosAdresas], [24, sk(r.n.darbuotojai)], [26, sk(r.n.amzius)]] as const).flatMap(([e, t]) => tx(c(25, e), t)), ...tx(c(25, 29, 0), r.t.aprasymas, true),
+      ...['nauja', 'vietosKuriamos', 'jaunas', 'paslaugos', 'netradicinis', 'inovacijos', 'vietiniai'].flatMap((k, i) => taipNe(29, i, r.b[k])), ...taipNe(31, 0, r.b.gavo), ...(r.b.gavo ? tx(c(31, 1, 0), r.t.gavoKada) : []), ...taipNe(31, 3, r.b.vmi), ...taipNe(31, 4, r.b.sodra), ...taipNe(31, 5, r.b.skolingas),
+      ...(viso > 0 ? [...tx(c(33, 0), cen(viso)), ...tx(c(37, 9), cen(viso))] : []), ...(r.n.prasoma ? tx(c(33, 2), cen(r.n.prasoma)) : []),
+      // Pirmoje eilutėje – savivaldybės pavyzdys: jį pakeičiame pirma tikra išlaida.
+      ...r.samata.filter((x) => x.pav.trim() || x.suma).slice(0, 8).flatMap((x, i) => { const e = i + 1; return [...tx(c(37, e, 0), `${e}.`, true), ...tx(c(37, e, 1), x.pav, true), ...(x.suma ? tx(c(37, e, 2), cen(x.suma), true) : [])]; }),
+      ...PASVALIO_R.priedai.filter((p) => r.priedai[p.id]).map((p): Irasas => ({ v: p.v, pazymek: true })), ...(r.priedai.kiti ? tx({ b: 44 }, r.t.kitas) : []), ...(r.b.susipazines ? [{ v: c(46, 0, 0), pazymek: true } as Irasas] : []), ...(r.b.teisinga ? [{ v: c(46, 1, 0), pazymek: true } as Irasas] : []),
+      ...tx({ ...c(48, 0), p: 1 }, ilgaData(siandien), true), ...tx(c(50, 0, 0), r.t.pareigos), ...tx(c(50, 0, 4), r.t.pasirasys),
+    ];
+  },
+};
+
+export const FORMOS: Forma[] = [VILNIAUS_R, PASVALIO_R];
+export const formaPagal = (priemone: string) => FORMOS.find((f) => f.priemone === priemone) ?? null;
+
+export const arImone = (pr: Profilis) => !!pr.formos?.some((f) => ['mb', 'uab', 'ii', 'kooperatyvas', 'vsi', 'asociacija', 'bendruomene'].includes(f));
+export const klausimaiKam = (f: Forma, imone: boolean, r: Reiksmes) => f.klausimai.filter((k) => (!k.kam || k.kam === (imone ? 'imone' : 'zmogus')) && (!k.jei || k.jei(r)));
+export const reikiaPriedo = (p: Priedas, r: Reiksmes, imone: boolean) => (p.kada === undefined ? true : p.kada === 'zmogus' ? !imone : p.kada.some((x) => x in r.rusys));
+
+/** Ką jau žinome iš anketos ir juodraščio – kad to paties neklaustume dukart. Tik tikslius skaičius: intervalo į formą nerašome. */
+export function pradinesReiksmes(f: Forma, pr: Profilis, projektas: number | null, j: Juodrastis | null): Reiksmes {
+  const tikslus = (l: Laukas) => { const v = pr[l] as unknown; return typeof v === 'number' ? v : undefined; }; const nuo = atsargiai(pr.veiklos_men); const r: Reiksmes = structuredClone(TUSCIOS);
+  const n = (k: string, v: number | undefined) => { if (v !== undefined && f.klausimai.some((x) => x.id === k)) r.n[k] = v; }; const b = (k: string, v: boolean | undefined) => { if (v !== undefined && f.klausimai.some((x) => x.id === k)) r.b[k] = v; }; const t = (k: string, v: string | undefined) => { if (v?.trim() && f.klausimai.some((x) => x.id === k)) r.t[k] = v.trim(); };
+  n('darbuotojai', tikslus('darbuotojai')); n('pajamos', tikslus('apyvarta')); n('amzius', tikslus('amzius'));
+  b('nauja', nuo === undefined || (typeof pr.veiklos_men === 'object' && pr.veiklos_men && nuo < 24 && (pr.veiklos_men.iki ?? 99) >= 24) ? undefined : nuo < 24); b('jaunas', r.n.amzius === undefined ? undefined : r.n.amzius >= 18 && r.n.amzius <= 29); b('paslaugos', pr.sektorius ? ['paslaugos', 'gamyba', 'statyba', 'it'].includes(pr.sektorius) || undefined : undefined);
+  const tinka = f.rusys.filter((x) => x.tikslai.some((y) => (pr.tikslai as string[] | undefined)?.includes(y))).slice(0, f.daugiausiaRusiu?.n ?? 9); for (const x of tinka) r.rusys[x.id] = tinka.length === 1 && projektas ? projektas : 0;
+  if (j) {
+    t('vardas', j.vardas); t('problema', [j.problema, j.zala].filter((x) => x.trim()).join(' ')); t('sprendimas', [j.sprendimas, j.nauda].filter((x) => x.trim()).join(' ')); t('aprasymas', [j.veikla, j.problema, j.sprendimas].filter((x) => x.trim()).join(' '));
+    if (f.samatosEiluciu) r.samata = j.pirkiniai.filter((x) => x.pav.trim()).slice(0, f.samatosEiluciu).map((x) => ({ pav: x.pav, suma: Math.round(x.kiekis * x.kaina * 100) / 100 }));
+  }
+  return r;
+}
+/** Tik žinomi laukai ir tinkami tipai: įrašas gali būti iš senos ar svetimos kopijos. */
+export function suderinkReiksmes(f: Forma, x: unknown): Reiksmes | null {
+  if (!x || typeof x !== 'object') return null; const o = x as Record<string, unknown>;
+  const im = <T>(v: unknown, zinomi: string[], ar: (y: unknown) => y is T): Record<string, T> => Object.fromEntries(Object.entries(v && typeof v === 'object' ? v : {}).filter(([k, y]) => zinomi.includes(k) && ar(y))) as Record<string, T>;
+  const sk0 = (y: unknown): y is number => typeof y === 'number' && Number.isFinite(y) && y >= 0; const id = f.klausimai.filter((k) => !k.jautrus).map((k) => k.id);
+  return { t: im(o.t, id, (y): y is string => typeof y === 'string' && y.length < 6000), n: im(o.n, id, sk0), b: im(o.b, id, (y): y is boolean => typeof y === 'boolean'), rusys: im(o.rusys, f.rusys.map((q) => q.id), sk0), priedai: im(o.priedai, f.priedai.map((q) => q.id), sk0),
+    samata: Array.isArray(o.samata) ? o.samata.filter((y): y is Samata => !!y && typeof y === 'object' && typeof (y as Samata).pav === 'string' && sk0((y as Samata).suma)).slice(0, f.samatosEiluciu) : [] };
+}
+
+/** Kiek daugiausia leidžia puslapyje nurodytos ribos. */
+export function daugiausia(f: Forma, r: Reiksmes): number {
+  const s = f.rusys.filter((x) => x.id in r.rusys).reduce((n, x) => n + Math.min(x.riba, r.rusys[x.id]! > 0 ? r.rusys[x.id]! * (x.procentai ?? 100) / 100 : f.samatosEiluciu ? x.riba : 0), 0);
+  return Math.min(f.didziausia, s, f.samatosEiluciu && r.samata.length ? r.samata.reduce((n, x) => n + x.suma, 0) || Infinity : Infinity);
+}
+export interface Truksta { z: Zingsnis; tekstas: string; svarbu: boolean; /** Įrašyta, bet netinka – rodome iškart prie laukų. */ klaida?: true }
+export function patikraForma(f: Forma, r: Reiksmes, imone: boolean): Truksta[] {
+  const s: Truksta[] = []; const p = (z: Zingsnis, tekstas: string, svarbu = true, klaida?: true) => s.push({ z, tekstas, svarbu, ...(klaida ? { klaida } : {}) });
+  for (const k of klausimaiKam(f, imone, r)) { const yra = k.rusis === 'skaicius' ? r.n[k.id] !== undefined : k.rusis === 'taipne' ? r.b[k.id] !== undefined : k.rusis === 'patvirtinu' ? r.b[k.id] === true : !!r.t[k.id]?.trim(); if (k.privaloma && !yra) p(k.z, k.rusis === 'patvirtinu' ? `Nepatvirtinta: ${k.klausimas.charAt(0).toLowerCase()}${k.klausimas.slice(1)}` : k.klausimas); }
+  const yra = f.rusys.filter((x) => x.id in r.rusys); if (!yra.length) p('parama', 'Pažymėkite, už ką prašote pinigų.');
+  if (f.daugiausiaRusiu && yra.length > f.daugiausiaRusiu.n) p('parama', `Pažymėjote ${yra.length}. ${f.daugiausiaRusiu.tekstas}`, true, true);
+  if (!f.samatosEiluciu) for (const x of yra) if (!r.rusys[x.id]) p('parama', `Kiek sumokėjote: ${x.pav.toLowerCase()}?`);
+  if (f.samatosEiluciu) { const e = r.samata.filter((x) => x.pav.trim() && x.suma > 0); if (!e.length) p('parama', 'Surašykite bent vieną išlaidą su suma.'); const m = daugiausia(f, r); if (r.n.prasoma && yra.length && r.n.prasoma > m) p('parama', `Prašote ${eurai(r.n.prasoma)}, o pagal ribas galima daugiausia ${eurai(m)}.`, true, true); }
+  if (r.b.vmi === false || r.b.sodra === false || r.b.skolingas === true) p('kodel', 'Su skola prašymą greičiausiai atmes. Pirma sumokėkite.', true, true);
+  if (r.b.gavo) p('kodel', 'Parama duodama kartą per 2 metus. Pasitikrinkite, ar jau praėjo.', false, true);
+  if (!Object.values(r.priedai).some(Boolean)) p('failas', 'Pažymėkite, kokius dokumentus pridedate.');
+  for (const k of f.klausimai.filter((q) => q.jautrus && (!q.kam || q.kam === (imone ? 'imone' : 'zmogus')))) if (!r.t[k.id]?.trim()) p('jus', `${k.klausimas}: liks tuščia, įrašysite ranka.`, false);
+  return s;
+}

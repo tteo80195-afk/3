@@ -15,6 +15,7 @@ import { Pokyciai } from './ekranai/Pokyciai';
 import { Deriniai } from './ekranai/Deriniai';
 import { Grynieji } from './ekranai/Grynieji';
 import { Klientai } from './ekranai/Klientai';
+import { FormosVedlys } from './ekranai/Forma';
 import { Zemelapis } from './ekranai/Zemelapis';
 import { Savivaldybe } from './ekranai/Savivaldybe';
 import { Apsauga } from './ekranai/Apsauga';
@@ -22,7 +23,7 @@ import { ManoDuomenys } from './ekranai/ManoDuomenys';
 
 const MENIU = [
   { kelias: '', tekstas: 'Patikra', aktyvus: ['', 'anketa', 'formos', 'rezultatai', 'priemone', 'santrauka', 'savivaldybe', 'pokyciai', 'zemelapis'] },
-  { kelias: 'paraiskos', tekstas: 'Paraiškos', aktyvus: ['paraiskos', 'paraiska'] },
+  { kelias: 'paraiskos', tekstas: 'Paraiškos', aktyvus: ['paraiskos', 'paraiska', 'forma'] },
   { kelias: 'pirkimai', tekstas: 'Pirkimai', aktyvus: ['pirkimai', 'pasiulymas'] },
   { kelias: 'terminai', tekstas: 'Terminai', aktyvus: ['terminai'] },
   { kelias: 'planas', tekstas: 'Planas', aktyvus: ['planas', 'deriniai', 'pinigai'] },
@@ -64,6 +65,7 @@ function Ekranas({ pirmas, antras, trecias }: { pirmas: string; antras?: string;
     case '': case 'anketa': return <Anketa pradzia={pirmas === ''} klausimoId={antras} />;
     case 'formos': return <KeliosFormos />;
     case 'paraiskos': return <Paraiskos />;
+    case 'forma': return <FormosVedlys id={antras ?? ''} zingsnis={trecias} />;
     case 'paraiska': return <Paraiska id={antras ?? ''} zingsnis={trecias} />;
     case 'pirkimai': return <Pirkimai skiltis={antras} />;
     case 'pasiulymas': return <PasiulymoVedlys id={antras ?? ''} zingsnis={trecias} />;

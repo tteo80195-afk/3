@@ -66,6 +66,6 @@ it('prieš išsiunčiant: sąrašas pagal tai, kas teikia ir kuri priemonė', ()
   const ids = (formos: string[], x: Priemone | null) => priesSiunciant({ formos } as Profilis, x).map((y) => y.id);
   expect(ids(['uab'], p('svv-marijampoles'))).toEqual(['pirkta', 'skolos', 'susijusios', 'deminimis', 'sumos', 'parasas', 'patikslinimai']);
   expect(ids(['bendruomene'], null)).toEqual(['skolos', 'nvo', 'sumos', 'parasas', 'patikslinimai']);
-  expect(ids(['iv_pazyma'], p('sme-fund-2027'))[0]).toBe('nepirkta'); expect(ids(['iv_pazyma'], p('svv-siauliu-r'))[0]).toBe('paklausta');
+  expect(ids(['iv_pazyma'], p('sme-fund-2027'))[0]).toBe('nepirkta'); expect(ids(['iv_pazyma'], p('vvg-moletu-turizmas'))[0]).toBe('paklausta');
   expect(ids([], null)).toEqual(['skolos', 'sumos', 'parasas', 'patikslinimai']);
 });

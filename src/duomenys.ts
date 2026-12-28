@@ -1,3 +1,5 @@
+import patikraJson from '../data/patikra.json';
+import type { Patikra } from './variklis/patikra';
 import zali from 'virtual:priemones';
 import type { Priemone, Profilis } from './tipai';
 import { ikelk, nepatikrinta } from './variklis/schema';
@@ -87,7 +89,7 @@ export function svarbiausia(eil: Eilute[], siandien: string): Eilute | null {
   const tinka = eil.filter((e) => (e.grupe === 'gali_dabar' || e.grupe === 'ruoskis') && !nebespes(e));
   const tiksli = (e: Eilute) => !e.perDidele && (!e.p.tik_jei || e.tiketina); const pirma = tinka.find(tiksli) ?? tinka[0] ?? null;
   // Kvietimo be datos ar tolimo nesiūlome pirma, kol yra negrąžinamų pinigų, kurių galima prašyti jau dabar.
-  if (pirma && pakopa(pirma.p) === 0 && pirma.grupe === 'ruoskis' && !pirma.turejoPrasideti && !greit(pirma.p, siandien)) return tinka.find((e) => tiksli(e) && e.grupe === 'gali_dabar' && pakopa(e.p) === 0) ?? pirma;
+  if (pirma && pakopa(pirma.p) === 0 && pirma.grupe === 'ruoskis' && !pirma.turejoPrasideti && !greit(pirma.p, siandien)) return tinka.find((e) => tiksli(e) && e.grupe === 'gali_dabar' && pakopa(e.p) === 0 && e.p.tipas !== 'ismoka') ?? pirma;
   return pirma;
 }
 
@@ -96,11 +98,10 @@ export function eilutes(b: Bukle, siandien: string, priemones = PRIEMONES): Eilu
   const tikslai = b.atsakymai.tikslai ?? [];
   // Stipendija kelionei nėra pinigai įrankiams: jei išmoka dengia ne visus tikslus, ji eina po paskolų.
   const laiptas = ({ p }: Eilute) => (p.tipas === 'ismoka' && tikslai.some((t) => !p.tikslai.includes(t)) ? 1.5 : pakopa(p));
-  // Siauros paskirties priemonė savo pakopoje eina po tų, kurios tinka be papildomo „tik jei“.
+  // Siauros paskirties priemonė savo pakopoje eina po tų, kurios tinka be papildomo „tik jei“, nebent pagal sritį „tik jei“ greičiausiai tenkinamas.
+  const siaura = (e: Eilute) => Number(!!e.p.tik_jei && !e.tiketina);
   return priemones.map((p) => eilute(p, b, siandien)).map((e) => ({ e, n: nauda(e, b) }))
-    .sort((x, y) => Number(skubu(y.e)) - Number(skubu(x.e)) || laiptas(x.e) - laiptas(y.e) || Number(!!x.e.p.tik_jei) - Number(!!y.e.p.tik_jei) || y.n - x.n || x.e.p.pavadinimas.localeCompare(y.e.p.pavadinimas, 'lt')).map((x) => x.e);
+    .sort((x, y) => Number(skubu(y.e)) - Number(skubu(x.e)) || laiptas(x.e) - laiptas(y.e) || siaura(x.e) - siaura(y.e) || y.n - x.n || x.e.p.pavadinimas.localeCompare(y.e.p.pavadinimas, 'lt')).map((x) => x.e);
 }
 
-/** Kiek dienų praėjo nuo patikrinimo; po 30 d. prašome pasitikrinti. */
-export const SENA_PO = 30;
-export const patikrintaPries = (p: Priemone, siandien: string) => (p.patikrinta ? dienuSkirtumas(p.patikrinta, siandien) : null);
+export const PATIKRA = patikraJson as Patikra;

@@ -16,7 +16,7 @@ describe('deriniai', () => {
   });
   it('žinomos poros, tvarka nesvarbi', () => {
     const l: [string, string, string][] = [['jaunuju-ukininku-dotacija', 'jaunuju-ukininku-paskola', 'galima'], ['ilte-garantijos-ukiui', 'jaunuju-ukininku-paskola', 'negalima'], ['ilte-tvarus-ukininkavimas', 'ilte-palukanu-kompensavimas-ukiui', 'negalima'], ['esfa-darbo-uzmokestis', 'ilte-verslumas3', 'eile'],
-      ['uzt-subsidija', 'esfa-darbo-uzmokestis', 'skirtingoms'], ['svv-kazlu-rudos', 'sme-fund-2027', 'skirtingoms'], ['svv-moletu-r', 'vvg-moletu-turizmas', 'galima'], ['siauliu-m-iranga', 'siauliu-m-reklama', 'skirtingoms'], ['svv-siauliu-r', 'ilte-verslumas3', 'klauskite'], ['iniciatyvos-kaunui', 'nvo-kauno-m-kultura', 'klauskite']];
+      ['uzt-subsidija', 'esfa-darbo-uzmokestis', 'skirtingoms'], ['svv-kazlu-rudos', 'sme-fund-2027', 'skirtingoms'], ['svv-moletu-r', 'vvg-moletu-turizmas', 'galima'], ['siauliu-m-iranga', 'siauliu-m-reklama', 'skirtingoms'], ['svv-siauliu-r', 'ilte-verslumas3', 'klauskite']];
     for (const [a, b, i] of l) { expect(derinys(p(a), p(b)).isvada, `${a} + ${b}`).toBe(i); expect(derinys(p(b), p(a))).toBe(derinys(p(a), p(b))); }
   });
   it('visos poros turi atsakymą, draudimai rodomi pirmi', () => {

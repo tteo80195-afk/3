@@ -5,7 +5,8 @@ import { ikelk } from '../src/variklis/schema';
 import { SAVIVALDYBES } from '../src/variklis/savivaldybes';
 import { arSenasXls, arXlsx, skaitykXlsx } from '../src/variklis/excel';
 import { csv, importuok, importuokEilutes, sujunkKlientus, isBaitu, langelis, rastiSavivaldybe, skaidyk } from '../src/variklis/klientai';
-import { klientuIvykiai, kadaTekstas, laiskasKlientui, visiKlientai } from '../src/variklis/pasiulymai';
+import { isViso, kodelNieko } from '../src/variklis/kodel';
+import { klientuIvykiai, kadaTekstas, laiskasKlientui, pasitikslinti, svoris, visiKlientai } from '../src/variklis/pasiulymai';
 
 const D = '2026-12-28'; const P = ikelk(tikri); const PVZ = readFileSync('data/klientai-pavyzdys.csv', 'utf8');
 const vienas = (h: string, e: string) => importuok(`Klientas;Forma;Savivaldybė;${h}\nA;MB;Utenos r.;${e}`, D);
@@ -114,5 +115,25 @@ describe('buhalterių lentelių spąstai', () => {
     const p = importuok('Klientas;Forma;Savivaldybė;Skolos;Ko reikia;Projekto suma\nK-1;MB;Trakų r.;taip;įranga;9000', D).klientai; const s = sujunkKlientus(p, importuok('Klientas;Forma;Savivaldybė;Metų pajamos\nK-1;UAB;Trakų r.;5000', D).klientai);
     expect(s).toHaveLength(1); expect(s[0]).toMatchObject({ projektoSuma: 9000, atsakymai: { formos: ['uab'], skolos: true, tikslai: ['iranga'], apyvarta: 5000 } });
     const n = (f: string) => importuok(`Forma;Savivaldybė\n${f};Trakų r.\n${f};Utenos r.`, D).klientai; const v = sujunkKlientus(n('MB'), n('UAB')); expect(v.map((k) => k.id)).toEqual(['klientas-1', 'klientas-2', 'klientas-3', 'klientas-4']); expect(v[0]!.atsakymai.formos).toEqual(['mb']);
+  });
+});
+
+describe('kodėl nieko ir kiek iš viso', () => {
+  const s = visiKlientai(importuok(PVZ, D).klientai, D, P);
+  it('kiekvienas klientas be pasiūlymo gauna priežastį ir vieną klausimą', () => {
+    const be = s.filter((x) => !x.siulyti[0] || pasitikslinti(x.siulyti[0])); expect(be.length).toBeGreaterThan(5);
+    for (const x of be) { const y = kodelNieko(x, D)!; expect(y.kodel.length, x.k.vardas).toBeGreaterThan(15); expect(y.suzinok, x.k.vardas).toMatch(/[?.]$/); expect(`${y.kodel} ${y.suzinok}`).not.toMatch(/undefined|null|\.\.|\?\?/); }
+    for (const x of s.filter((x) => !be.includes(x))) expect(kodelNieko(x, D)).toBeNull();
+  });
+  it('trūkstamas atsakymas įvardijamas ir patenka į laišką', () => {
+    const [x] = visiKlientai(importuok('Klientas;Forma;Savivaldybė\nMeistras;MB;Šiaulių r.', D).klientai, D, P); const y = kodelNieko(x!, D)!; expect(y.rusis).toBe('truksta'); expect(laiskasKlientui(x!, y.klientui)).toContain(y.klientui!);
+  });
+  it('bendra suma – ne didesnė už klientų projektus ir skaičiuojama tik tikriems pasiūlymams', () => {
+    const v = isViso(s); expect(v.suma).toBeGreaterThan(0); const yra = s.filter((x) => x.siulyti[0] && !pasitikslinti(x.siulyti[0])); expect(v.klientu + v.beSumos).toBe(yra.length);
+    const x = yra.find((q) => q.k.projektoSuma)!; expect(isViso([x]).suma).toBeLessThanOrEqual(x.k.projektoSuma!);
+  });
+  it('rikiuoja pagal pinigus ir laiką, bet pirma tuos, kuriems jau galima siūlyti', () => {
+    const lygis = s.map((x) => (x.siulyti[0] ? (pasitikslinti(x.siulyti[0]) ? 1 : 0) : 2)); expect(lygis).toEqual([...lygis].sort());
+    const sv = s.filter((x) => x.siulyti[0] && !pasitikslinti(x.siulyti[0])).map((x) => svoris(x.siulyti[0]!, D)); expect(sv).toEqual([...sv].sort((a, b) => b - a));
   });
 });

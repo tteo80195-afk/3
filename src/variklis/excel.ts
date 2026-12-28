@@ -2,29 +2,10 @@
  * Pirmo .xlsx lapo skaitymas naršyklėje, be išorinių bibliotekų: .xlsx yra ZIP su XML failais.
  * Skaitome tik reikšmes. Formulės nevykdomos – imame „Excel“ jau išsaugotą rezultatą.
  */
-const DIDZIAUSIAS = 40e6;
+import { zipFailai } from './zip';
+
 export const arXlsx = (b: Uint8Array) => b[0] === 0x50 && b[1] === 0x4b && b[2] === 3 && b[3] === 4;
 export const arSenasXls = (b: Uint8Array) => b[0] === 0xd0 && b[1] === 0xcf && b[2] === 0x11 && b[3] === 0xe0;
-
-async function isskleisk(d: Uint8Array, dydis: number): Promise<string> {
-  const r = new Blob([d as BlobPart]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(); const dek = new TextDecoder(); let t = ''; let n = 0;
-  for (;;) { const { done, value } = await r.read(); if (done) return t + dek.decode(); n += value.length; if (n > DIDZIAUSIAS || n > dydis + 1024) { await r.cancel(); throw new Error('per didelis'); } t += dek.decode(value, { stream: true }); }
-}
-/** ZIP turinio sąrašas failo gale: vardas → kaip perskaityti. */
-function failai(b: Uint8Array): Map<string, () => Promise<string>> {
-  const v = new DataView(b.buffer, b.byteOffset, b.byteLength); let g = b.length - 22; while (g >= 0 && g > b.length - 66_000 && v.getUint32(g, true) !== 0x06054b50) g--;
-  if (g < 0 || v.getUint32(g, true) !== 0x06054b50) throw new Error('ne ZIP');
-  const r = new Map<string, () => Promise<string>>(); let i = v.getUint32(g + 16, true);
-  for (let k = v.getUint16(g + 10, true); k > 0 && v.getUint32(i, true) === 0x02014b50; k--) {
-    const budas = v.getUint16(i + 10, true); const suspaustas = v.getUint32(i + 20, true); const dydis = v.getUint32(i + 24, true); const [nl, xl, cl] = [v.getUint16(i + 28, true), v.getUint16(i + 30, true), v.getUint16(i + 32, true)]; const vieta = v.getUint32(i + 42, true);
-    r.set(new TextDecoder().decode(b.subarray(i + 46, i + 46 + nl)).replace(/^\//, ''), async () => {
-      if (dydis > DIDZIAUSIAS) throw new Error('per didelis'); const p = vieta + 30 + v.getUint16(vieta + 26, true) + v.getUint16(vieta + 28, true); const d = b.subarray(p, p + suspaustas);
-      if (budas === 0) return new TextDecoder().decode(d); if (budas !== 8) throw new Error('nežinomas glaudinimas'); return isskleisk(d, dydis);
-    });
-    i += 46 + nl + xl + cl;
-  }
-  return r;
-}
 
 const ZENKLAI: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
 const tekstas = (t: string) => t.replace(/_x000D_/g, '').replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (m, k: string) => (k[0] === '#' ? String.fromCodePoint(Math.min(0x10ffff, Number(k[1]!.toLowerCase() === 'x' ? `0${k.slice(1)}` : k.slice(1)) || 32)) : ZENKLAI[k] ?? m));
@@ -44,7 +25,7 @@ function datuStiliai(x: string): Set<number> {
 }
 
 export async function skaitykXlsx(b: Uint8Array): Promise<string[][]> {
-  const f = failai(b); const gauk = async (v: string) => (await f.get(v)?.()) ?? '';
+  const f = zipFailai(b); const gauk = async (v: string) => new TextDecoder().decode(await f.get(v)?.());
   const knyga = await gauk('xl/workbook.xml'); const rysiai = await gauk('xl/_rels/workbook.xml.rels'); if (!knyga) throw new Error('ne knyga');
   // Pirmas matomas lapas.
   const lapas = zyma(knyga, 'sheet').find((s) => !/hidden/i.test(savybe(s.a, 'state') ?? '')); const id = lapas && /(?:^|\s)\w+:id="([^"]*)"/.exec(lapas.a)?.[1];

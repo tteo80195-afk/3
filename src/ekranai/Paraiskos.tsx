@@ -9,6 +9,7 @@ import { papildyk } from '../variklis/klausimai';
 import {
   dokumentas, isViso, priesSiunciant, naujasJuodrastis, paramaIs, patikra, skyrius, suderinkJuodrasti, ZINGSNIAI, type Juodrastis, type Pastaba, type Zingsnis,
 } from '../variklis/juodrastis';
+import { FORMOS } from '../variklis/formos';
 import { eiti, SkaiciausLaukas, TekstoLaukas } from '../ui/bendri';
 import { Blokai, DokumentoPerziura } from '../ui/DokumentoPerziura';
 import { Atsisiuntimas } from '../ui/Atsisiuntimas';
@@ -50,7 +51,12 @@ export function Paraiskos() {
         </section>
       )}
       <section>
-        <h2>Pradėti naują</h2>
+        <h2>Pildyti tikrą savivaldybės formą</h2>
+        <p>Atsakote paprastai, o gaunate užpildytą pačios savivaldybės dokumentą.</p>
+        <ul class="trumpos">{FORMOS.map((f) => { const p = PRIEMONES.find((x) => x.id === f.priemone); return p && <li key={f.priemone}><a href={`#/forma/${f.priemone}/jus`}>{p.skelbia}</a><p>{p.pavadinimas}{b.formos[f.priemone] ? '. Jau pradėjote pildyti' : ''}</p></li>; })}</ul>
+      </section>
+      <section>
+        <h2>Pradėti juodraštį</h2>
         {siulomos.length > 0 && <div class="variantai">{siulomos.map((e) => <button type="button" key={e.p.id} class="variantas" onClick={() => sukurkJuodrasti(e.p.id)}><b>{e.p.pavadinimas}</b></button>)}</div>}
         <p><button type="button" class="mygtukas antras" onClick={() => sukurkJuodrasti(null)}>Juodraštis be konkrečios galimybės</button></p>
       </section>

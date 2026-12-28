@@ -6,6 +6,7 @@ import { ics } from '../variklis/kalendorius';
 import { csv, importuok, importuokEilutes, isBaitu, STULPELIAI, sujunkKlientus, type Bedos, type Importas } from '../variklis/klientai';
 import { arSenasXls, arXlsx, skaitykXlsx } from '../variklis/excel';
 import { BAIGIASI_PER, kadaTekstas, kiekDuotu, klientuIvykiai, laiskasKlientui, PRASIDEDA_PER, pasitikslinti, suTasku, visiKlientai, type KlientoSarasas, type Pasiulymas } from '../variklis/pasiulymai';
+import { ATSAKYMO, isViso, isVisoTekstas, KODEL, kodelNieko, type Kodel } from '../variklis/kodel';
 import { atsakymoTekstas, atsakyta, KLAUSIMAI, klausimas } from '../variklis/klausimai';
 import { dataZodziais, kiek } from '../variklis/datos';
 import { beTasko, didzioji, sujungti } from '../variklis/formatai';
@@ -18,7 +19,7 @@ export function Klientai({ id }: { id?: string }) {
   const b = useKlientai(); const siandien = useSiandien();
   const s = useMemo(() => visiKlientai(b.klientai, siandien), [b.klientai, siandien]);
   if (!b.klientai.length) return <Pradzia />;
-  if (id) { const k = s.find((x) => x.k.id === id); return k ? <Klientas key={id} s={k} /> : <section class="siauras"><h1 tabIndex={-1}>Tokio kliento nėra</h1><p><a class="mygtukas" href="#/klientai">Visi klientai</a></p></section>; }
+  if (id) { const k = s.find((x) => x.k.id === id); return k ? <Klientas key={id} s={k} siandien={siandien} /> : <section class="siauras"><h1 tabIndex={-1}>Tokio kliento nėra</h1><p><a class="mygtukas" href="#/klientai">Visi klientai</a></p></section>; }
   return <Sarasas s={s} siandien={siandien} />;
 }
 
@@ -83,21 +84,25 @@ function Zyma({ k, p, kas }: { k: string; p: string; kas: string }) {
 
 function Sarasas({ s, siandien }: { s: KlientoSarasas[]; siandien: string }) {
   const b = useKlientai(); const [pagal, setPagal] = useState<'klientas' | 'priemone'>('klientas'); const [ikelti, setIkelti] = useState(false); const [trinti, setTrinti] = useState(false);
-  const yra = s.filter((x) => x.siulyti[0] && !pasitikslinti(x.siulyti[0])); const galbut = s.filter((x) => x.siulyti[0] && pasitikslinti(x.siulyti[0])); const nera = s.filter((x) => !x.siulyti.length); const visi = [...yra, ...galbut]; const pasiulyta = visi.filter((x) => x.siulyti.some((p) => b.pasiulyta[raktas(x.k.id, p.e.p.id)])).length;
+  const yra = s.filter((x) => x.siulyti[0] && !pasitikslinti(x.siulyti[0])); const like = s.filter((x) => !yra.includes(x)); const visi = s.filter((x) => x.siulyti.length); const pasiulyta = visi.filter((x) => x.siulyti.some((p) => b.pasiulyta[raktas(x.k.id, p.e.p.id)])).length;
   const priemones = useMemo(() => {
     const m = new Map<string, { p: Pasiulymas; k: { s: KlientoSarasas; p: Pasiulymas }[] }>();
     for (const x of visi) for (const p of x.siulyti) { const e = m.get(p.e.p.id) ?? { p, k: [] }; e.k.push({ s: x, p }); m.set(p.e.p.id, e); }
     const eile = { baigiasi: 0, prasideda: 1, atvira: 2 }; return [...m.values()].sort((x, y) => eile[x.p.kada] - eile[y.p.kada] || (x.p.data ?? '9').localeCompare(y.p.data ?? '9') || y.k.length - x.k.length);
   }, [s]);
+  const v = useMemo(() => isViso(s), [s]); const kodel = useMemo(() => new Map(like.map((x) => [x.k.id, kodelNieko(x, siandien)] as const)), [s, siandien]);
+  const galbut = like.filter((x) => ATSAKYMO.has(kodel.get(x.k.id)?.rusis ?? 'netinka')); const nera = like.filter((x) => !galbut.includes(x));
   const iv = useMemo(() => klientuIvykiai(s, siandien), [s, siandien]);
-  const lentele = () => atsisiusti(csv([['Klientas', 'Savivaldybė', 'Priemonė', 'Skelbia', 'Kada', 'Data', 'Kiek duotų', 'Tinka tik jei', 'Ko paklausti', 'Pasiūlyta', 'Šaltinis'],
-    ...visi.flatMap((x) => x.siulyti.map((p) => [x.k.vardas, x.k.atsakymai.savivaldybe ?? '', p.e.p.pavadinimas, p.e.p.skelbia, suTasku(kadaTekstas(p)), p.data ?? '', kiekDuotu(p.e), p.e.p.tik_jei ?? '', p.truksta.map((l) => klausimas(l).trumpai).join(', '), b.pasiulyta[raktas(x.k.id, p.e.p.id)] ?? '', p.e.p.saltiniai.find((y) => y.oficialus)?.url ?? '']))]), `kam-siulyti-${siandien.slice(0, 7)}.csv`, 'text/csv;charset=utf-8');
+  const lentele = () => atsisiusti(csv([['Klientas', 'Savivaldybė', 'Priemonė', 'Skelbia', 'Kada', 'Data', 'Kiek duotų', 'Tinka tik jei', 'Ko paklausti', 'Pasiūlyta', 'Šaltinis', 'Kodėl nieko', 'Ką sužinoti'],
+    ...visi.flatMap((x) => x.siulyti.map((p) => [x.k.vardas, x.k.atsakymai.savivaldybe ?? '', p.e.p.pavadinimas, p.e.p.skelbia, suTasku(kadaTekstas(p)), p.data ?? '', kiekDuotu(p.e), p.e.p.tik_jei ?? '', p.truksta.map((l) => klausimas(l).trumpai).join(', '), b.pasiulyta[raktas(x.k.id, p.e.p.id)] ?? '', p.e.p.saltiniai.find((y) => y.oficialus)?.url ?? '', '', ''])),
+    ...s.filter((x) => !x.siulyti.length).map((x) => { const y = kodel.get(x.k.id); return [x.k.vardas, x.k.atsakymai.savivaldybe ?? '', '', '', '', '', '', '', '', '', '', y ? `${KODEL[y.rusis]}. ${y.kodel}` : '', y?.suzinok ?? '']; })]), `kam-siulyti-${siandien.slice(0, 7)}.csv`, 'text/csv;charset=utf-8');
   return (
     <div class="klientai">
       <h1 tabIndex={-1}>{yra.length ? <>Šį mėnesį siūlykite <mark>{yra.length}</mark> iš {klientu(s.length).replace(/klientas$/, 'kliento').replace(/klientai$/, 'klientų')}</> : galbut.length ? <>Pirma pasitikslinkite: {klientu(galbut.length)}</> : 'Šį mėnesį siūlyti nėra ko'}</h1>
-      <p class="ivadas">Baigiasi per {BAIGIASI_PER} dieną, prasideda per {PRASIDEDA_PER} dienas arba atvira dabar. Tik pinigai, kurių grąžinti nereikia.{pasiulyta > 0 && ` Jau pasiūlyta: ${pasiulyta}.`}</p>
+      {v.suma > 0 && <p class="kl-viso"><b>{isVisoTekstas(v)}.</b> Tai didžiausios skelbimuose nurodytos sumos, ne laukiamos: sprendžia skelbėjas, dalį išlaidų klientas dengia pats.{v.beSumos > 0 && ` Dar ${kiek(v.beSumos, 'klientui', 'klientams', 'klientų')} suma skelbime nenurodyta.`}</p>}
+      <p class="ivadas">Baigiasi per {BAIGIASI_PER} dieną, prasideda per {PRASIDEDA_PER} dienas arba atvira dabar. Tik pinigai, kurių grąžinti nereikia. Viršuje – didesnės sumos ir artimesni terminai.{pasiulyta > 0 && ` Jau pasiūlyta: ${pasiulyta}.`}</p>
       <div class="mygtukai nespausdinti">
-        <button type="button" class="mygtukas" onClick={lentele} disabled={!visi.length}>Atsisiųsti lentelę (.csv)</button>
+        <button type="button" class="mygtukas" onClick={lentele} >Atsisiųsti lentelę (.csv)</button>
         {iv.length > 0 && <button type="button" class="mygtukas antras" onClick={() => atsisiusti(ics(iv, new Date()), 'klientu-terminai.ics', 'text/calendar;charset=utf-8')}>Datos kalendoriui (.ics)</button>}
         <button type="button" class="mygtukas antras" onClick={() => window.print()}>Spausdinti</button>
         <button type="button" class="mygtukas antras" aria-expanded={ikelti} onClick={() => setIkelti(!ikelti)}>Keisti klientus</button>
@@ -107,15 +112,19 @@ function Sarasas({ s, siandien }: { s: KlientoSarasas[]; siandien: string }) {
           : <p><button type="button" class="nuoroda" onClick={() => setTrinti(true)}>Ištrinti klientų sąrašą…</button></p>}</section>}
       {visi.length > 0 && <div class="perjungti nespausdinti" role="group" aria-label="Rodyti pagal"><button type="button" aria-pressed={pagal === 'klientas'} onClick={() => setPagal('klientas')}>Pagal klientą</button><button type="button" aria-pressed={pagal === 'priemone'} onClick={() => setPagal('priemone')}>Pagal priemonę</button></div>}
       {pagal === 'klientas' ? <>{yra.length > 0 && <ol class="kl-eilutes">{yra.map((x) => <Eilute key={x.k.id} s={x} />)}</ol>}
-        {galbut.length > 0 && <><h2>Pirma pasitikslinkite <span class="kiekis">{galbut.length}</span></h2><p>Trūksta atsakymų arba priemonė skirta siauram tikslui. Prie kiekvieno parašyta, ko paklausti.</p><ol class="kl-eilutes">{galbut.map((x) => <Eilute key={x.k.id} s={x} />)}</ol></>}</>
+        {galbut.length > 0 && <><h2>Pirma pasitikslinkite <span class="kiekis">{galbut.length}</span></h2><p>Vienas kliento atsakymas gali tai pakeisti.</p><KodelSarasas s={galbut} kodel={kodel} /></>}</>
         : priemones.map((x) => (
           <section key={x.p.e.p.id} class="kl-priemone"><h2><a href={`#/priemone/${x.p.e.p.id}`}>{pavadinimas(x.p.e.p)}</a></h2><Skelbia p={x.p.e.p} />
             <p>{beTasko(kadaTekstas(x.p))}. {x.p.e.p.tik_jei && `Tinka tik jei ${x.p.e.p.tik_jei}.`}</p>
             <ul class="trumpos">{x.k.map((y) => <li key={y.s.k.id} class="su-mygtuku"><span><a href={`#/klientai/${y.s.k.id}`}>{y.s.k.vardas}</a><p>{didzioji(kiekDuotu(y.p.e))}{y.p.truksta.length > 0 && `. Paklauskite: ${truksta(y.p)}`}</p></span><Zyma k={y.s.k.id} p={x.p.e.p.id} kas={`${y.s.k.vardas}, ${x.p.e.p.pavadinimas}`} /></li>)}</ul></section>))}
-      {nera.length > 0 && <section><h2>Šį mėnesį nieko <span class="kiekis">{nera.length}</span></h2><ul class="trumpos">{nera.map((x) => <li key={x.k.id}><a href={`#/klientai/${x.k.id}`}>{x.k.vardas}</a><p>{x.veliau[0] ? `Vėliau: ${pavadinimas(x.veliau[0].p)}` : 'Negrąžinamos paramos mūsų sąraše nėra'}{x.paskolu > 0 && `. Tinka paskolų: ${x.paskolu}`}</p></li>)}</ul></section>}
+      {nera.length > 0 && <section><h2>Šį mėnesį nieko <span class="kiekis">{nera.length}</span></h2><p>Priėmimas dar neprasidėjo, jau baigėsi arba savivaldybės dar nepatikrinome.</p><KodelSarasas s={nera} kodel={kodel} /></section>}
       <p class="saltinis">Sprendimą priima tik skelbėjas. Prieš siūlydami atverkite priemonės šaltinį.</p>
     </div>
   );
+}
+
+function KodelSarasas({ s, kodel }: { s: KlientoSarasas[]; kodel: Map<string, Kodel | null> }) {
+  return <ol class="kl-eilutes kl-kodel">{s.map((x) => { const y = kodel.get(x.k.id); return <li key={x.k.id}><h2><a href={`#/klientai/${x.k.id}`}>{x.k.vardas}</a></h2>{y && <><p><b class="kl-zyma">{KODEL[y.rusis]}.</b> {y.kodel}</p><p class="kl-suzinok"><b>Sužinokite:</b> {y.suzinok}</p></>}</li>; })}</ol>;
 }
 
 function Eilute({ s }: { s: KlientoSarasas }) {
@@ -130,14 +139,16 @@ function Eilute({ s }: { s: KlientoSarasas }) {
   );
 }
 
-function Klientas({ s }: { s: KlientoSarasas }) {
-  const [t, setT] = useState(() => laiskasKlientui(s)); const [z, setZ] = useState(''); useEffect(() => setT(laiskasKlientui(s)), [s]);
+function Klientas({ s, siandien }: { s: KlientoSarasas; siandien: string }) {
+  const kodel = useMemo(() => kodelNieko(s, siandien), [s, siandien]); const laiskas = laiskasKlientui(s, kodel?.klientui ?? null);
+  const [t, setT] = useState(laiskas); const [z, setZ] = useState(''); useEffect(() => setT(laiskas), [laiskas]);
   const at = KLAUSIMAI.filter((k) => atsakyta(k.id, s.k.atsakymai, {}));
   return (
     <div class="klientas">
       <p><a href="#/klientai">Visi klientai</a></p>
       <h1 tabIndex={-1}>{s.k.vardas}</h1>
       <div class="par-dvi"><div>
+        {kodel && <div class="kl-paaiskinimas"><p><b>{KODEL[kodel.rusis]}.</b> {kodel.kodel}{kodel.atsirastu && <> <a href={`#/priemone/${kodel.atsirastu.p.id}`}>Žiūrėti priemonę</a></>}</p><p><b>Sužinokite:</b> {kodel.suzinok}</p></div>}
         {s.siulyti.length ? <ul class="trumpos">{s.siulyti.map((p) => <li key={p.e.p.id}><h2><a href={`#/priemone/${p.e.p.id}`}>{pavadinimas(p.e.p)}</a></h2><TipoZyma p={p.e.p} /><Skelbia p={p.e.p} />
           <p><b>{beTasko(kadaTekstas(p))}.</b> {didzioji(beTasko(kiekDuotu(p.e)))}.</p>{p.e.p.tik_jei && <p class="pastaba">Tinka tik jei {p.e.p.tik_jei}.</p>}{p.truksta.length > 0 && <p class="pastaba">Kad žinotume tikrai, paklauskite: {truksta(p)}.</p>}
           {p.e.v.isvados.some((i) => i.rezultatas === 'TAIP' && i.salyga.jei_ne === 'netinka') && <ul class="varneles">{p.e.v.isvados.filter((i) => i.rezultatas === 'TAIP' && i.salyga.jei_ne === 'netinka').map((i) => <li key={i.salyga.tekstas}>{i.salyga.tekstas}</li>)}</ul>}<Zyma k={s.k.id} p={p.e.p.id} kas={`${s.k.vardas}, ${p.e.p.pavadinimas}`} /></li>)}</ul>

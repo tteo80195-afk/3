@@ -19,7 +19,7 @@ describe('kas pirma', () => {
     expect(kasPirma(p('svv-plunges-r'))!.tekstas).toContain('per 12 mėnesių nuo išlaidų');
     expect(kasPirma(p('sme-fund-2027'))).toMatchObject({ kas: 'teik' });
     expect(kasPirma(p('vvg-moletu-turizmas'))).toMatchObject({ kas: 'nezinoma', antraste: 'Prieš pirkdami paklauskite' });
-    expect([p('svv-marijampoles'), p('sme-fund-2027'), p('svv-siauliu-r')].map((x) => kasPirma(x)!.kas)).toEqual(['pirk', 'teik', 'nezinoma']);
+    expect([p('svv-marijampoles'), p('sme-fund-2027'), p('svv-siauliu-r')].map((x) => kasPirma(x)!.kas)).toEqual(['pirk', 'teik', 'pirk']);
     expect(kasPirma(p('ilte-startuok'))).toBeNull(); expect(kasPirma(p('uzt-subsidija'))!.antraste).toBe('Neįdarbinkite, kol negavote patvirtinimo');
   });
   it('sąskaitos data', () => {

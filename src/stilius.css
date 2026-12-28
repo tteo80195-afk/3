@@ -380,9 +380,11 @@ main { overflow-wrap: break-word; } .priemone p, .priemone li, .kontaktai, .k-tu
 .kl-eilutes { list-style: none; padding: 0; margin: 16px 0 32px; background: var(--lapas); border: 1px solid var(--linija); }
 .kl-eilutes > li { display: grid; gap: 4px 24px; padding: 14px 16px; border-top: 1px solid var(--linija); } .kl-eilutes > li:first-child { border-top: 0; }
 .kl-eilutes h2 { font-size: 1.25rem; margin: 0 0 2px; } .kl-eilutes p { margin: 0; } .kl-kada { font-weight: 700; } .kl-baigiasi .kl-kada { color: var(--raudona); } .kl-prasideda .kl-kada { color: var(--gintaras); } .kl-atvira .kl-kada { color: var(--zalia); }
+.kl-viso { font-size: 1.12rem; margin: 0 0 10px; max-width: 46em; } .kl-viso b { font-family: var(--h); font-size: 1.45rem; display: block; }
+.kl-kodel > li { display: block; } .kl-kodel h2 { font-size: 1.12rem; } .kl-kodel .kl-suzinok { margin-top: 4px; } .kl-paaiskinimas { border-left: 5px solid var(--gintaras); padding: 2px 0 2px 16px; margin: 0 0 24px; } .kl-paaiskinimas p { margin: 0 0 6px; }
 .pasiulyta.zymimas { align-self: center; white-space: nowrap; padding: 10px 0; } .pasiulyta.zymimas:has(input:checked) > span { text-decoration: none; }
 .ikelimas .mygtukas:focus-within { outline: 3px solid var(--rasalas); outline-offset: 2px; }
-@media (min-width: 720px) { .kl-eilutes > li { grid-template-columns: 190px minmax(0, 1fr) 210px; } }
+@media (min-width: 720px) { .kl-kodel > li { display: grid; } .kl-kodel > li > h2 { grid-row: span 2; } .kl-eilutes.kl-kodel > li { grid-template-columns: 250px minmax(0, 1fr); } .kl-eilutes > li { grid-template-columns: 190px minmax(0, 1fr) 210px; } }
 .kl-priemone { margin-top: 28px; } .kl-priemone h2 { margin-bottom: 0; } .kl-priemone h2 + .skelbia { margin: 2px 0 6px; } .klientas .trumpos h2 { font-size: 1.3rem; margin-bottom: 4px; } .klientas textarea { min-height: 340px; }
 @media print { .pasiulyta { display: none; } .kl-eilutes > li { grid-template-columns: 34mm 1fr; padding: 4pt 0; break-inside: avoid; } .kl-eilutes { border: 0; } .kl-eilutes h2 { font-size: 10.5pt; } }
 
@@ -399,3 +401,7 @@ main { overflow-wrap: break-word; } .priemone p, .priemone li, .kontaktai, .k-tu
 .nuorodos a { display: inline-block; margin-right: 24px; padding: 4px 0; } .gr-dalys { list-style: none; padding: 0; } .gr-dalys > li { border-top: 1px dashed #b9c0da; padding: 6px 0 10px; } .gr-dalys .zymimas { padding: 10px 0; } .gr-dalys .skelbia { margin: 0; }
 .laiko-juosta { list-style: none; padding: 0; margin: 0 0 16px; } .laiko-juosta li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 16px; padding: 8px 0 8px 14px; border-left: 3px solid var(--melyna); } .laiko-juosta p { margin: 0; } .lj-minus { font-weight: 700; color: var(--raudona); } .lj-plius { font-weight: 700; color: var(--zalia); }
 .zymimi .zymimas.be-remo { padding: 10px 14px; } .zymimi .skelbia { margin: 0; } .poros h3 + h3 { margin-top: -2px; }
+
+/* Tikros formos vedlys */
+.formoje { margin: 0; } .formoje > div { border-top: 1px solid var(--linija); padding: 8px 0; } .formoje dt { font-size: .95rem; color: var(--rasalas-2); } .formoje dd { margin: 2px 0 0; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; } .tuscia { color: var(--gintaras); font-weight: 400; }
+.formos-rusys > li { padding: 4px 14px 8px; } .formos-rusys .zymimas.be-remo { padding: 6px 0; align-items: flex-start; } .formos-rusys .laukas { margin: 4px 0 8px 36px; } .priedai { list-style: none; padding: 0; } .priedai .laukas { margin-bottom: 12px; }
