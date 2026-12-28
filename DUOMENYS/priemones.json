@@ -6321,5 +6321,164 @@
    "Projekto sumos (kiekviename kvietime atskirai)"
   ],
   "kontaktai": "iniciatyvos@kaunas.lt"
+ },
+ {
+  "id": "svv-skuodo-r",
+  "pavadinimas": "Verslo išlaidų kompensavimas",
+  "skelbia": "Skuodo rajono savivaldybė",
+  "tipas": "dotacija",
+  "statusas": "uzdarytas",
+  "suma": {
+   "min": null,
+   "max": null,
+   "tekstas": "suma tvarkos apraše"
+  },
+  "intensyvumas": {
+   "max": null,
+   "tekstas": null
+  },
+  "terminas": {
+   "nuo": "2026-08-07",
+   "iki": "2026-09-05",
+   "tekstas": "2026 m. priimta liepą ir nuo rugpjūčio 7 d. iki rugsėjo 5 d. 2027 m. datos nepaskelbtos"
+  },
+  "tikslai": [
+   "iranga",
+   "rinkodara",
+   "skaitmeninimas",
+   "steigimas"
+  ],
+  "salygos": [
+   {
+    "laukas": "savivaldybe",
+    "op": "lygu",
+    "reiksme": "Skuodo r.",
+    "jei_ne": "netinka",
+    "tekstas": "Veikla turi būti Skuodo r. savivaldybėje"
+   },
+   {
+    "laukas": "formos",
+    "op": "bent_viena",
+    "reiksme": [
+     "individuali_veikla",
+     "verslo_liudijimas",
+     "mb",
+     "uab",
+     "ii"
+    ],
+    "jei_ne": "netinka",
+    "tekstas": "Mažam verslui: įmonei arba savarankiškai dirbančiam"
+   }
+  ],
+  "rankines_salygos": [
+   "Grąžinamos jau patirtos išlaidos, todėl sąskaitas ir banko išrašus saugokite visus metus"
+  ],
+  "pirma_diena": [
+   "Paskambinkite +370 440 73932 ir paklauskite, kada kvietimas bus 2027 m.",
+   "Iš savivaldybės puslapio atsisiųskite tvarkos aprašą ir prašymo formą",
+   "Susidėkite į vieną aplanką šių metų verslo sąskaitas"
+  ],
+  "atmetimo_rizika": "Praleistas trumpas, maždaug mėnesio, priėmimas.",
+  "saltiniai": [
+   {
+    "pavadinimas": "Skuodo rajono savivaldybė",
+    "url": "https://skuodas.lt/skuodo-rajono-savivaldybes-administracija-skelbia-kvietima-teikti-prasymus-del-verslo-islaidu-kompensavimo-2/",
+    "oficialus": true
+   }
+  ],
+  "patikrinta": "2026-12-28",
+  "patikimumas": "dalinai",
+  "ko_nezinom": [
+   "Suma ir procentas: jie tik tvarkos apraše, kurio atidaryti nepavyko",
+   "Kurios išlaidos tinka",
+   "Ar tikrai tinka dirbantiems pagal individualią veiklą"
+  ],
+  "kontaktai": "savivaldybe@skuodas.lt, +370 440 73932",
+  "tvarka": "pirma_pirkti",
+  "dokumentai": [
+   "Prašymo forma",
+   "Sutikimas dėl asmens duomenų tvarkymo"
+  ]
+ },
+ {
+  "id": "vvg-salcininku-verslas",
+  "pavadinimas": "Aplinkai palankaus smulkaus verslo kūrimas ir plėtra (LEADER)",
+  "skelbia": "Šalčininkų rajono vietos veiklos grupė",
+  "tipas": "dotacija",
+  "statusas": "uzdarytas",
+  "suma": {
+   "min": null,
+   "max": 70000,
+   "tekstas": "iki 70 000 €"
+  },
+  "intensyvumas": {
+   "max": 65,
+   "tekstas": "iki 65 %"
+  },
+  "terminas": {
+   "nuo": "2026-10-12",
+   "iki": "2026-11-30",
+   "tekstas": "2026 m. buvo du kvietimai: vasario 12 – kovo 31 d. ir spalio 12 – lapkričio 30 d. 2027 m. nepaskelbta"
+  },
+  "tikslai": [
+   "steigimas",
+   "iranga",
+   "patalpos",
+   "idarbinimas",
+   "skaitmeninimas"
+  ],
+  "salygos": [
+   {
+    "laukas": "savivaldybe",
+    "op": "lygu",
+    "reiksme": "Šalčininkų r.",
+    "jei_ne": "netinka",
+    "tekstas": "Veikla turi būti Šalčininkų r. savivaldybėje"
+   },
+   {
+    "laukas": "formos",
+    "op": "bent_viena",
+    "reiksme": [
+     "uab",
+     "mb",
+     "ukininkas",
+     "individuali_veikla",
+     "verslo_liudijimas",
+     "gyventojas"
+    ],
+    "jei_ne": "netinka",
+    "tekstas": "UAB, MB, ūkininkui arba fiziniam asmeniui"
+   },
+   {
+    "laukas": "kaimo_vietove",
+    "op": "lygu",
+    "reiksme": true,
+    "jei_ne": "ispeja",
+    "tekstas": "Projektas turi būti kaimo vietovėje"
+   }
+  ],
+  "rankines_salygos": [
+   "Reikia sukurti bent vieną darbo vietą",
+   "Partnerių būti negali"
+  ],
+  "pirma_diena": [
+   "Parašykite vvg@salcininkai.lt ir paklauskite, ar 2027 m. bus kitas kvietimas",
+   "Atsisiųskite kvietimo Nr. 7 verslo plano formą ir pradėkite pildyti"
+  ],
+  "atmetimo_rizika": "Verslo plane nėra naujos darbo vietos.",
+  "saltiniai": [
+   {
+    "pavadinimas": "Šalčininkų rajono VVG, kvietimas Nr. 7",
+    "url": "http://www.salcininkuvvg.lt/lt/soninis-meniu/product/56/kvietimas-nr-7/",
+    "oficialus": true
+   }
+  ],
+  "patikrinta": "2026-12-28",
+  "patikimumas": "patvirtinta",
+  "ko_nezinom": [
+   "Ar 2027 m. bus kitas kvietimas"
+  ],
+  "kontaktai": "vvg@salcininkai.lt",
+  "konkurencija": "Kvietimui skirta 140 000 €: užteks dviem didžiausiems projektams"
  }
 ]

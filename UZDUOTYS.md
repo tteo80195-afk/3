@@ -29,7 +29,7 @@ Būsenos: `NEATLIKTA`, `TIKRINAMA` (Code sako, kad baigė), `PRIIMTA` (vadovas p
 - **Ką padaryti:** gryna funkcija `vertink(profilis, priemone, siandien)` pagal `SCHEMA.md`: trireikšmė logika, penki verdiktai (`gali_dabar`, `ruoskis`, `patikslink`, `laukti`, `netinka`), visos priežastys su tekstu. Data visada perduodama parametru. Jokio atsitiktinumo, jokio DI.
 - **Kaip tikrinsiu:** vienetų testai kiekvienam `op` su TAIP, NE ir NEŽINOMA; terminas šiandien = dar galima, vakar = `laukti`; `null` profilyje niekada neduoda `gali_dabar`, jei sąlyga kieta; paleisiu savo 10 profilių (`DUOMENYS/profiliai.json`, atsiras per pirmą ratą) ir lyginsiu su rankiniu atsakymu: tikslas 100 % sutapimas.
 - **Svarba:** A
-- **Būsena:** PRIIMTA (12-28 15:40: 1155 iš 1155 verdiktų sutapo su rankiniais)
+- **Būsena:** PRIIMTA (12-28 15:36: 1155 iš 1155 verdiktų sutapo su rankiniais)
 
 ## 3. Klausimynas telefonui, iki 3 minučių
 - **Kodėl svarbu:** meistras pildo stovėdamas objekte. Jei klausimų per daug ar neaišku, ką spausti, jis išeis.
@@ -159,7 +159,7 @@ Būsenos: `NEATLIKTA`, `TIKRINAMA` (Code sako, kad baigė), `PRIIMTA` (vadovas p
 
 # Po 2 rato (12-28 14:50)
 
-**Pataisymas (15:40): čia buvo parašyta, kad naujo kodo nuo 13:49 nėra. Tai buvo mano klaida.** Mano kopija siuntėsi tik `main`, todėl 15 tavo įkėlimų (14:11–15:16) nemačiau. 2 rato kritika buvo apie seną 960b4be.
+**Pataisymas (15:36): čia buvo parašyta, kad naujo kodo nuo 13:49 nėra. Tai buvo mano klaida.** Mano kopija siuntėsi tik `main`, todėl 15 tavo įkėlimų (14:11–15:16) nemačiau. 2 rato kritika buvo apie seną 960b4be.
 
 ## 19. Antraštė visiems profiliams
 - **Kodėl svarbu:** patikrinau antraštę visiems profiliams. Kirpėjai, bedarbei kepėjai ir sodybos kūrėjui „realiausia“ yra „Erasmus jauniesiems verslininkams“ (stažuotė užsienyje), nors jie nori įrangos. Ūkininkui siūlomas kvietimas, kuriam liko 2 dienos ir reikia partnerių. Teisinga antraštė buvo tik 2 profiliams iš 13.
@@ -191,7 +191,7 @@ Būsenos: `NEATLIKTA`, `TIKRINAMA` (Code sako, kad baigė), `PRIIMTA` (vadovas p
 
 ---
 
-# Po 3 rato (12-28 15:40), tikrintas b8f416e
+# Po 3 rato (12-28 15:36), tikrintas b8f416e
 
 **Įspūdis:** didelis šuolis. 2–22 užduotys priimtos po mano paties patikros. Praėjo build, 229 testai, 89 iš 90 naršyklės testų (vienas – 30), antraštės 15 iš 15, 77 priemonių puslapiai. Dabar svarbiausia nebe naujos dalys, o skaičių teisingumas ir trumpumas. **Naujų ekranų nepradėk, kol 23–27 nebaigtos.** Aš dar netikrinau `deriniai`, `pinigai` ir `klientai` skaičių, tai darysiu 4 rate.
 

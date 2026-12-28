@@ -78,11 +78,11 @@
    ]
   },
   "Kalvarijos": {
-   "verslo_programa": "netikrinta",
+   "verslo_programa": "yra_be_salygu",
    "priemones": [
     "uzt-vui"
    ],
-   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
+   "pastaba": "Paraiškos 2026 m. rinktos pavasarį ir rudenį (iki spalio 30 d.). Sumų oficialiame puslapyje neperskaitėme."
   },
   "Kauno m.": {
    "verslo_programa": "nerasta",
@@ -209,9 +209,9 @@
    ]
   },
   "Prienų r.": {
-   "verslo_programa": "netikrinta",
+   "verslo_programa": "yra_be_salygu",
    "priemones": [],
-   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
+   "pastaba": "Pagal antrinį šaltinį paraiškos priimamos visus metus. Sąlygų oficialiame puslapyje neradome, paklauskite savivaldybės."
   },
   "Radviliškio r.": {
    "verslo_programa": "yra",
@@ -240,9 +240,10 @@
    "pastaba": "Priimta 2026 m. balandžio 7 – gegužės 7 d. Skambinkite +370 659 34153."
   },
   "Skuodo r.": {
-   "verslo_programa": "netikrinta",
-   "priemones": [],
-   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-skuodo-r"
+   ]
   },
   "Šakių r.": {
    "verslo_programa": "yra_be_salygu",
@@ -251,7 +252,9 @@
   },
   "Šalčininkų r.": {
    "verslo_programa": "netikrinta",
-   "priemones": [],
+   "priemones": [
+    "vvg-salcininku-verslas"
+   ],
    "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
   },
   "Šiaulių m.": {
