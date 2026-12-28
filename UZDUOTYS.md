@@ -323,39 +323,78 @@ Būsenos: `NEATLIKTA`, `TIKRINAMA` (Code sako, kad baigė), `PRIIMTA` (vadovas p
 - **Ką padaryti:** `pirma_pirkti` antraštė: „Grąžina dalį už pirkinį: X“. Po ja pirmas sakinys: „Prieš pirkdami paskambinkite ir paklauskite, ar pirkinys tinka ir ar dar yra pinigų.“ Trūkstamą sumą rodyti kitame sakinyje kaip įspėjimą, ne kaip veiksmą. Kai savų pinigų trūksta: „Pirkti skolintais pinigais dėl paramos neverta: grąžintų tik iki N €“. Kortelėje ir plane tvarka „pirma pirkite“ lieka.
 - **Kaip tikrinsiu:** nė vienos antraštės (15 profilių, su projekto kaina ir be jos) nėra žodžio „nusipirkite“; `kirpeja-liudijimas` su 5 000 € pirmame ekrane mato raginimą paskambinti; `pirmoji` 15 iš 15.
 - **Svarba:** A
-- **Būsena:** NEATLIKTA
+- **Būsena:** PRIIMTA (12-28 17:46, 65f17a3): 15 profilių, nė vienoje antraštėje nėra „nusipirkite“
 
 ## 39. Kai žmogus nepasakė, ko nori
 - **Kodėl svarbu:** į viską atsakius „Nežinau“ antraštė sako „Dabar galite kreiptis: Įdarbinimas subsidijuojant“, o elektrikui be tikslo – „Erasmus jauniesiems verslininkams. Skirta būtent tokiems kaip jūs“. Nei vienas to neprašė.
 - **Ką padaryti:** kai tikslas nežinomas, antraštė – klausimas „Kam reikia pinigų?“ su pasirinkimais vietoje, o ne priemonė. „Skirta būtent tokiems kaip jūs“ rodyti tik kai tikslas pasirinktas ir sutampa. `erasmus-verslininkams` mano faile gavo `tik_jei`.
 - **Kaip tikrinsiu:** 10 kartų „Nežinau“ nuo pradžios: antraštėje nėra „Dabar galite kreiptis“; `elektrikas` be tikslo – klausimas; `nezino` ir kiti 14 profilių nepasikeitė.
 - **Svarba:** A
-- **Būsena:** NEATLIKTA
+- **Būsena:** PRIIMTA (12-28 17:46, 65f17a3): „Nežinau“ kelias baigiasi klausimu „Kam reikia pinigų?“
 
 ## 40. Paskutinis duomenų suliejimas
 - **Kodėl svarbu:** visas 38 tavo pataisas perkėliau į savo failą. Pridėjau Jurbarko r. fondą (oficialus nuostatų PDF): dabar 80 įrašų.
 - **Ką padaryti:** `npm run duomenys`, iš `pataisos.json` išimti mano priemones. Mano `jaunuju-ukininku-dotacija` ir `labai-smulkiu-ukiu` turi po kelias papildomas sąlygas, jos lieka. Savivaldybių žemėlapyje Jurbarkas – „sąlygas patikrinome“.
 - **Kaip tikrinsiu:** `npm test` žalias, `npm run duomenys` be klaidų, Jurbarko r. įrankiams 5 000 € → 2 490 €.
 - **Svarba:** A
-- **Būsena:** NEATLIKTA
+- **Būsena:** PRIIMTA (12-28 17:46, 65f17a3): suliejimas be klaidų; Jurbarko r. įrankiams 2 490 €, iš viso iki 3 735 €
 
 ## 41. Laiške klientui – pirkimo tvarka
 - **Kodėl svarbu:** buhalterės laiške apie Vilniaus r. fondą nieko nepasakyta, ar pirkti prieš prašymą, ar po jo. Klientas nupirks ne tada ir kaltins ją. Tai brangiausia paraiškų klaida.
 - **Ką padaryti:** prie kiekvienos priemonės laiške viena eilutė iš `tvarka`: „Pirmiausia perkama, tada prašoma. Prieš pirkdami pasitarkite su manimi“ arba „Nieko nepirkite, kol negautas patvirtinimas“, arba „Prieš pirkdami paklauskite“. Tas pats CSV stulpelyje.
 - **Kaip tikrinsiu:** `#/pavyzdys` laiške ir kliento puslapio laiške eilutė yra; testas visoms trims reikšmėms.
 - **Svarba:** A
-- **Būsena:** NEATLIKTA
+- **Būsena:** PRIIMTA (12-28 17:46, 65f17a3): laiške ir CSV stulpelyje „Pirkimo tvarka“ yra
 
 ## 42. Pradžios ekrano sąrašas
 - **Kodėl svarbu:** pradžioje po klausimu rodoma „180 iš 180“ ir 12 eilučių „dar tikriname“, kai žmogus dar nieko neatsakė. Tai tik ilgina puslapį.
 - **Ką padaryti:** iki pirmo atsakymo rodyti vieną eilutę: „Tikriname N galimybių: dotacijos, paskolos, nemokama pagalba“. Sąrašas – tik po atsakymo.
 - **Kaip tikrinsiu:** pradžia 390 px pločiu ≤ 1 400 px.
 - **Svarba:** C
-- **Būsena:** NEATLIKTA
+- **Būsena:** PRIIMTA (12-28 17:46, 65f17a3): pagrindinė dalis 1 385 px, sąrašas tik po pirmo atsakymo
 
 ## 43. Švari pabaiga
 - **Kodėl svarbu:** savininkas atsidarys šaką be mūsų.
 - **Ką padaryti:** `README.md`: paleidimas trimis komandomis, kas veikia, kas ne, kas neišbandyta. `EIGA.md` skaičiai sutampa su tikrove (įrašų, testų, savivaldybių). Darbo medis švarus, visi įkėlimai šakoje.
 - **Kaip tikrinsiu:** švari kopija: `npm ci && npm run build && npm test && npm run e2e`; `README.md` skaičiai lygūs mano suskaičiuotiems.
+- **Svarba:** A
+- **Būsena:** PRIIMTA (12-28 17:46, 65f17a3): švarioje kopijoje `npm ci`, surinkimas, 376 testai praėjo; naršyklės 158 iš 159, žr. 44 ir 45
+
+# Po galutinio rato (12-28 17:47), tikrintas 65f17a3
+
+Šie darbai lieka po 17:50. Pirmi du – programai, kiti – žmogui su naršykle ar telefonu.
+
+## 44. Be interneto puslapis kartais tuščias
+- **Kodėl svarbu:** paleidus taip, kaip rašo README (`npx vite preview`), ir išjungus internetą, perkrautas puslapis visiškai tuščias. Priežastis: serveris siunčia `Vary: Origin`, `<script crossorigin>` siunčia `Origin`, o talpykla pildoma be jo, todėl `caches.match` neranda. Serveryje be `Vary` veikia. Code testas to nemato, nes jo serveris tos antraštės nesiunčia.
+- **Ką padaryti:** `src/sw/sw.js` ieškoti su `{ ignoreVary: true }`.
+- **Kaip tikrinsiu:** `vite preview`, atidaryti, palaukti 3 s, išjungti internetą, perkrauti: matyti antraštė ir „Nėra interneto“. Naršyklės testas su serveriu, kuris siunčia `Vary: Origin`.
+- **Svarba:** A
+- **Būsena:** NEATLIKTA
+
+## 45. Testas „klientų lentelė įkeliama išjungus internetą“ krinta apkrautame kompiuteryje
+- **Kodėl svarbu:** pilname paleidime krito (20 s), atskirai 3 iš 3 praėjo. Kartais krentančiu testu nustojama tikėti.
+- **Ką padaryti:** prieš išjungiant internetą sulaukti, kol puslapio „Klientai“ failai tikrai atsisiųsti.
+- **Kaip tikrinsiu:** trys pilni `npm run e2e` iš eilės be klaidų.
+- **Svarba:** B
+- **Būsena:** NEATLIKTA
+
+## 46. Paskutinės vadovo pataisos
+- **Kodėl svarbu:** Šiaulių r. kortelė sako ir „pirma nusipirkite“, ir „nežinome“. Sprendimas: `pirma_pirkti` teisinga – siauliurajonas.lt rašo, kad grąžinamos einamaisiais metais patirtos išlaidos. Neaiškumas iš įrašo išimtas, 10 jūsų pataisų priimta.
+- **Ką padaryti:** `npm run duomenys`, iš `pataisos.json` išimti mano priimtus įrašus.
+- **Kaip tikrinsiu:** Šiaulių r. kortelėje nebėra „nežinome“ apie pirkimo tvarką; visi testai praeina.
+- **Svarba:** B
+- **Būsena:** NEATLIKTA
+
+## 47. 15 savivaldybių sąlygos (žmogui su naršykle)
+- **Kodėl svarbu:** jų programos yra, bet svetainės mūsų įrankių neįsileidžia (403), todėl vietos žmogus gauna „sąlygų nežinome“.
+- **Ką padaryti:** atverti puslapius iš `data/savivaldybiu-zinios.json` ir surašyti sumą, procentą, terminą, kam skirta.
+- **Kaip tikrinsiu:** kiekvienas naujas įrašas su nuoroda ir data praeina `npm run duomenys`.
+- **Svarba:** A
+- **Būsena:** NEATLIKTA
+
+## 48. Tikras žmogus ir tikras telefonas
+- **Kodėl svarbu:** visi „žmonės“ iki šiol išgalvoti.
+- **Ką padaryti:** viena buhalterė su savo klientų lentele (be pavardžių) ir vienas meistras pereina programą savo telefone; užpildyta forma atverta „Word“; kalendoriaus failas įkeltas į „Google“ kalendorių.
+- **Kaip tikrinsiu:** užrašyta, kur sustojo ir ko nesuprato.
 - **Svarba:** A
 - **Būsena:** NEATLIKTA

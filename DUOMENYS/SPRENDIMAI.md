@@ -28,3 +28,7 @@
 | 12-28 | Priimtos dar 38 Code pataisos vadovo įrašams | Dauguma – sąlygos, kurios buvo tik tekste, todėl variklis jų nematė (dydis, skolos, „tik pirmais metais“). Šalčininkų kvietimo Nr. 9 datų pats patvirtinti negalėjau: puslapis neatsidarė, remiuosi Code citata iš oficialaus šaltinio. |
 | 12-28 | „Erasmus jauniesiems verslininkams“ gavo `tik_jei` | Tai stažuotė užsienyje. Ji neturi būti pirmas patarimas pradedančiam verslą Lietuvoje. |
 | 12-28 | Jurbarko sumos eurais pagal 2027 m. minimalią algą (1 245 €) | Nuostatuose ribos nurodytos minimaliomis algomis. |
+
+## 12-28 17:47 galutinis ratas
+- **Šiaulių r.: pirma pirkti.** Oficialus siauliurajonas.lt rašo, kad grąžinamos einamaisiais kalendoriniais metais patirtos išlaidos, todėl `pirma_pirkti` lieka, o neaiškumas išimtas.
+- **Priimta 10 Code pataisų** po dvigubos patikros (svarbiausia: `invest-mtep` iki 1 500 000 €, ne 1 800 000 €). Dalies jų pats iš naujo neskaičiau, remiuosi Code nurodytais šaltiniais.
