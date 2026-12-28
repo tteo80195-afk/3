@@ -1,7 +1,7 @@
 import type { Laukas, Profilis } from '../tipai';
 import type { Irasas, Vieta, Zenklas } from './docxforma';
 import { MENESIAI_KILM } from './datos';
-import { atsargiai, eurai, euraiCentais } from './formatai';
+import { atsargiai, euraiCentais } from './formatai';
 import type { Juodrastis } from './juodrastis';
 
 /**
@@ -337,8 +337,8 @@ export function patikraForma(f: Forma, r: Reiksmes, imone: boolean): Truksta[] {
   const yra = f.rusys.filter((x) => x.id in r.rusys); if (!yra.length) p('parama', 'Pažymėkite, už ką prašote pinigų.');
   if (f.daugiausiaRusiu && yra.length > f.daugiausiaRusiu.n) p('parama', `Pažymėjote ${yra.length}. ${f.daugiausiaRusiu.tekstas}`, true, true);
   if (!f.samatosEiluciu) for (const x of yra) if (!r.rusys[x.id]) p('parama', `${f.kiekEtikete ?? 'Kiek sumokėjote'}: ${x.pav.toLowerCase()}?`);
-  if (f.samatosEiluciu) { const e = r.samata.filter((x) => x.pav.trim() && x.suma > 0); if (!e.length) p('parama', 'Surašykite bent vieną išlaidą su suma.'); r.samata.forEach((x, i) => { if (!!x.pav.trim() !== x.suma > 0) p('parama', x.suma > 0 ? `Išlaida ${i + 1}: parašykite, ką pirkote ar pirksite.` : `Išlaida ${i + 1}: įrašykite sumą.`); }); const m = daugiausia(f, r); if (r.n.prasoma && yra.length && r.n.prasoma > m) p('parama', `Prašote ${eurai(r.n.prasoma)}, o pagal ribas galima daugiausia ${eurai(m)}.`, true, true); }
-  const viso = r.n.bendraSuma ?? 0; const praso = yra.reduce((n, x) => n + (r.rusys[x.id] ?? 0), 0); if (viso > 0 && praso > viso) p('parama', `Prašote ${euraiCentais(praso)}, o visa idėja kainuos ${euraiCentais(viso)}. Prašyti daugiau, nei kainuoja, negalima.`, true, true);
+  if (f.samatosEiluciu) { const e = r.samata.filter((x) => x.pav.trim() && x.suma > 0); if (!e.length) p('parama', 'Surašykite bent vieną išlaidą su suma.'); r.samata.forEach((x, i) => { if (!!x.pav.trim() !== x.suma > 0) p('parama', x.suma > 0 ? `Išlaida ${i + 1}: parašykite, ką pirkote ar pirksite.` : `Išlaida ${i + 1}: įrašykite sumą.`); }); const m = daugiausia(f, r); if (r.n.prasoma && yra.length && r.n.prasoma > m) p('parama', `Prašote ${euraiCentais(r.n.prasoma)}, o pagal ribas galima daugiausia ${euraiCentais(m)}.`, true, true); }
+  const viso = r.n.bendraSuma ?? 0; const praso = yra.reduce((n, x) => n + (f.prasoma ? prasomaDalis(f, x, r.rusys[x.id] ?? 0) : r.rusys[x.id] ?? 0), 0); if (viso > 0 && praso > viso) p('parama', `Prašote ${euraiCentais(praso)}, o visa idėja kainuos ${euraiCentais(viso)}. Prašyti daugiau, nei kainuoja, negalima.`, true, true);
   for (const k of klausimaiKam(f, imone, r)) if (k.rusis === 'skaicius' && ['žm.', 'm.'].includes(k.vienetas ?? '') && !Number.isInteger(r.n[k.id] ?? 0)) p(k.z, `${k.klausimas} Įrašykite sveiką skaičių.`, true, true);
   if ((r.n.vietiniai ?? 0) > (r.n.darbuotojai ?? Infinity)) p('jus', `Darbuotojų ${r.n.darbuotojai}, o gyvenančių rajone – ${r.n.vietiniai}. Pasitikrinkite skaičius.`, true, true);
   if (r.b.vmi === false || r.b.sodra === false || r.b.skolingas === true) p('kodel', 'Su skola prašymą greičiausiai atmes. Pirma sumokėkite.', true, true);

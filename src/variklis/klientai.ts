@@ -18,6 +18,8 @@ export const paprastai = (t: string) => t.toLowerCase().normalize('NFD').replace
 
 /** „Excel“ lietuviškame „Windows“ CSV dažnai įrašo ne UTF-8, o senąja baltų koduote. */
 export function isBaitu(b: ArrayBuffer | Uint8Array): string {
+  // „Excel“ įrašius kaip „Unicode tekstą“ – UTF-16 su ženklu pradžioje.
+  const [x, y] = b instanceof Uint8Array ? b : new Uint8Array(b, 0, Math.min(2, b.byteLength)); if (x === 0xff && y === 0xfe) return new TextDecoder('utf-16le').decode(b); if (x === 0xfe && y === 0xff) return new TextDecoder('utf-16be').decode(b);
   try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { return new TextDecoder('windows-1257').decode(b); }
 }
 const SKIRTUKAI = [';', '\t', ',', '|'];

@@ -120,7 +120,8 @@ export function SkaiciausLaukas(props: {
             const v = e.currentTarget.value; setT(v);
             const n = skaitytiSkaiciu(v);
             if (!v.trim()) props.keisti(undefined);
-            else if (n !== null && (props.max === undefined || n <= props.max)) props.keisti(n);
+            // Klaidingo skaičiaus nepaliekame „beveik teisingo“: iš „5000-60000“ formoje atsirastų 5 000.
+            else props.keisti(n !== null && (props.max === undefined || n <= props.max) ? n : undefined);
           }}
         />
         {props.vienetas && <span aria-hidden="true">{props.vienetas}</span>}

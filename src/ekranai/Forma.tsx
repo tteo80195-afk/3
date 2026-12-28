@@ -110,7 +110,7 @@ function Rusys({ f, r, set }: { f: Forma; r: Reiksmes; set: Set }) {
             <button type="button" class="tylus" aria-label={`Pašalinti: Išlaida ${i + 1}`} onClick={() => set((s) => ({ samata: s.samata.filter((_, n) => n !== i) }))}>Pašalinti</button></fieldset>); })}
         {r.samata.length < f.samatosEiluciu ? <p><button type="button" class="mygtukas antras" onClick={() => set((s) => ({ samata: [...s.samata, { pav: '', suma: 0 }] }))}>Pridėti išlaidą</button></p> : <p>Formoje telpa {f.samatosEiluciu} eilutės. Panašias išlaidas sujunkite.</p>}
       </>}
-      {zymeta > 0 && viso > 0 && riba > 0 && <p class="gerai" role="status">{f.kiekEtikete ? <>Formoje įrašysime <b>{euraiCentais(riba)}</b>.</> : <>Išlaidų {euraiCentais(viso)}. Pagal ribas galima prašyti iki <b>{eurai(riba)}</b>.</>}</p>}
+      {zymeta > 0 && viso > 0 && riba > 0 && <p class="gerai" role="status">{f.kiekEtikete ? <>Formoje įrašysime <b>{euraiCentais(riba)}</b>.</> : <>Išlaidų {euraiCentais(viso)}. Pagal ribas galima prašyti iki <b>{riba % 1 ? euraiCentais(riba) : eurai(riba)}</b>.</>}</p>}
     </>
   );
 }

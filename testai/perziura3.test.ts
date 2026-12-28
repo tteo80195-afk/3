@@ -9,7 +9,7 @@ import { FORMU_KLAUSIMAI, pasiruosimoTekstas } from '../src/variklis/ivertis';
 import { reikalingi } from '../src/variklis/dokumentai';
 import { biudzetoTekstas, uzteks } from '../src/variklis/pinigai';
 import { senumoTekstas } from '../src/ui/Senumas';
-import type { Klientas } from '../src/variklis/klientai';
+import { importuok, isBaitu, type Klientas } from '../src/variklis/klientai';
 import type { Profilis } from '../src/tipai';
 
 /** Bandymo su 24 išgalvotais žmonėmis radiniai (LEADER kvietimai). */
@@ -88,5 +88,13 @@ describe('antro bandymo radiniai', () => {
     expect(n).toBeGreaterThan(0);
     const f = FORMOS.find((x) => x.klausimai.some((k) => k.id === 'bendraSuma'))!; const r = f.rusys[0]!.id;
     const praso = (suma: number) => patikraForma(f, { ...TUSCIOS, n: { bendraSuma: 1000 }, rusys: { [r]: suma } }, false).some((x) => /daugiau, nei kainuoja/.test(x.tekstas)); expect(praso(1500)).toBe(true); expect(praso(900)).toBe(false);
+  });
+  it('prašoma suma lyginama tokia, kokia bus formoje; ribos centai nedingsta', () => {
+    const f = FORMOS.find((x) => x.prasoma && x.klausimai.some((k) => k.id === 'bendraSuma'))!; const r = f.rusys[0]!;
+    expect(patikraForma(f, { ...TUSCIOS, n: { bendraSuma: r.riba + 1000 }, rusys: { [r.id]: r.riba * 3 } }, false).some((x) => /daugiau, nei kainuoja/.test(x.tekstas))).toBe(false);
+  });
+  it('„Excel“ „Unicode tekstas“ perskaitomas', () => {
+    const t = 'Klientas\tForma\tSavivaldybė\nK-1\tUAB\tŠiaulių r.\n'; const b = new Uint8Array(2 + t.length * 2); b.set([0xff, 0xfe]); [...t].forEach((c, i) => b.set([c.charCodeAt(0) & 255, c.charCodeAt(0) >> 8], 2 + i * 2));
+    const k = importuok(isBaitu(b), S).klientai; expect(k[0]!.atsakymai.savivaldybe).toBe('Šiaulių r.');
   });
 });
