@@ -102,7 +102,7 @@
    "kada": "2026-12-28"
   },
   "investicijos-i-valdas": {
-   "b": "neatverta",
+   "b": "atverta",
    "kada": "2026-12-28"
   },
   "jaunuju-ukininku-dotacija": {
@@ -253,6 +253,14 @@
    "b": "atverta",
    "kada": "2026-12-28"
   },
+  "svv-kupiskio-darbo-vieta": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-kupiskio-r": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
   "svv-lazdiju-r": {
    "b": "neatverta",
    "kada": "2026-12-28"
@@ -285,6 +293,10 @@
    "b": "sutampa",
    "kada": "2026-12-28"
   },
+  "svv-prienu-r": {
+   "b": "atverta",
+   "kada": "2026-12-28"
+  },
   "svv-radviliskio-r": {
    "b": "neatverta",
    "kada": "2026-12-28"
@@ -293,8 +305,20 @@
    "b": "sutampa",
    "kada": "2026-12-28"
   },
+  "svv-sakiu-ideja": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-sakiu-paskola": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-sakiu-r": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
   "svv-siauliu-r": {
-   "b": "neatverta",
+   "b": "atverta",
    "kada": "2026-12-28"
   },
   "svv-silutes-r": {
@@ -306,7 +330,7 @@
    "kada": "2026-12-28"
   },
   "svv-svencioniu-r": {
-   "b": "neatverta",
+   "b": "sutampa",
    "kada": "2026-12-28"
   },
   "svv-telsiu-r": {
@@ -334,6 +358,10 @@
    "kada": "2026-12-28"
   },
   "svv-vilniaus-r": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "svv-visagino": {
    "b": "sutampa",
    "kada": "2026-12-28"
   },
@@ -381,6 +409,190 @@
    "b": "sutampa",
    "kada": "2026-12-28"
   },
+  "vvg-akmenes-tradicijos-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-akmenes-turizmas-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-akmenes-verslas-12": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-alytaus-jaunimas-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-alytaus-paslaugos-21": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-alytaus-sveikatinimas-22": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-alytaus-teminiai-kaimai-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-alytaus-teminiai-kaimai-23": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-anyksciu-aktyvinimas-2027-birzelis": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-anyksciu-aktyvinimas-2027-sausis": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-anyksciu-nvo-stiprinimas-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-anyksciu-socialinis-verslas-10": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-anyksciu-verslas-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-anyksciu-viesosios-paslaugos-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-birzu-veiklos-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-birzu-verslas-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-ignalinos-identitetas-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-ignalinos-paslaugos-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-ignalinos-socialinis-verslas-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-ignalinos-verslas-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-ignalinos-zuvininkyste-9": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-jonavos-aktyvumas-26": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-jonavos-nvo-stiprinimas-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-jonavos-socialinis-verslas-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-jonavos-verslas-25": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-joniskio-iniciatyvos-19": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-jurbarko-trumpos-grandines-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-kalvarijos-bendruomeninis-verslas-2027": {
+   "b": "atverta",
+   "kada": "2026-12-28"
+  },
+  "vvg-kalvarijos-bendruomeniskumas-2027": {
+   "b": "atverta",
+   "kada": "2026-12-28"
+  },
+  "vvg-kalvarijos-turizmas-2027": {
+   "b": "atverta",
+   "kada": "2026-12-28"
+  },
+  "vvg-kalvarijos-verslas-2027": {
+   "b": "atverta",
+   "kada": "2026-12-28"
+  },
+  "vvg-kauno-nvo-veikla-10": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-kauno-paslaugos-9": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-kedainiu-bendruomeninis-verslas-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-kedainiu-kultura-2027-balandis": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-kedainiu-kultura-2027-sausis": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-kedainiu-turizmas-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-kedainiu-ukis-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-kedainiu-verslas-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-kelmes-kultura-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-kelmes-nvo-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-klaipedos-sumanus-kaimas-2027": {
+   "b": "atverta",
+   "kada": "2026-12-28"
+  },
+  "vvg-lazdiju-aktyvumas-24": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-marijampoles-bendruomeninis-16": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-marijampoles-socialinis-17": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-marijampoles-verslas-15": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
   "vvg-moletu-turizmas": {
    "b": "sutampa",
    "kada": "2026-12-28"
@@ -389,8 +601,148 @@
    "b": "sutampa",
    "kada": "2026-12-28"
   },
+  "vvg-pagegiu-bendruomeninis-verslas-11": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-pagegiu-verslas-12": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-pakruojo-bendruomenes-29": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-pakruojo-skaitmenines-paslaugos-30": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-pakruojo-ukiu-skaitmeninimas-28": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-pakruojo-verslo-pletra-27": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-pakruojo-verslo-pradzia-26": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-panevezio-bendruomenes-12": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-panevezio-socialinis-verslas-11": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-panevezio-verslas-10": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-pasvalio-bendruomenes": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-pasvalio-socialinis-verslas": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-pasvalio-ukis": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-pasvalio-verslas": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-radviliskio-bendruomenes-19": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-radviliskio-bendruomeninis-verslas-20": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-radviliskio-kooperacija-18": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-radviliskio-verslas-21": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-raseiniu-bendruomeninis-verslas": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-raseiniu-kultura": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-raseiniu-mokymai": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-raseiniu-socialinis-verslas": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-raseiniu-ukiu-skaitmeninimas": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-raseiniu-viesosios-paslaugos": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-sakiu-verslo-pletra-23": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-sakiu-verslo-pradzia-22": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-salcininku-socialinis": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
   "vvg-salcininku-verslas": {
-   "b": "atverta",
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-silales-gerove-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-silales-gerove-24": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-silales-socialinis-verslas-23": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-silutes-bendruomenes": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-silutes-mokymai": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-silutes-socialinis-verslas": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-silutes-ukis": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-silutes-verslas": {
+   "b": "sutampa",
    "kada": "2026-12-28"
   },
   "vvg-sirvintu-bendruomenes": {
@@ -398,6 +750,26 @@
    "kada": "2026-12-28"
   },
   "vvg-sirvintu-verslas": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-skuodo-verslo-pletra": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-suduvos-bendruomenes-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-suduvos-socialinis-verslas-17": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-suduvos-verslas-2027": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-taurages-ukis-19": {
    "b": "sutampa",
    "kada": "2026-12-28"
   },
@@ -409,11 +781,31 @@
    "b": "sutampa",
    "kada": "2026-12-28"
   },
+  "vvg-ukmerges-socialinis-verslas-12": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-ukmerges-tradicijos-13": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-ukmerges-verslas-14": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
   "vvg-varenos-bendruomenes": {
    "b": "sutampa",
    "kada": "2026-12-28"
   },
   "vvg-varenos-pradzia": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-zarasu-bendradarbiavimas-10": {
+   "b": "sutampa",
+   "kada": "2026-12-28"
+  },
+  "vvg-zarasu-verslas-11": {
    "b": "sutampa",
    "kada": "2026-12-28"
   },

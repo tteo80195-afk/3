@@ -13,6 +13,7 @@ import type { Priemone } from '../src/tipai';
 import { FORMOS } from '../src/variklis/formos';
 import { vilniausData } from '../src/variklis/datos';
 import { zipFailai } from '../src/variklis/zip';
+import { skaitykXlsx } from '../src/variklis/excel';
 import { kitaBusena, type Patikra, type PatikrosBusena } from '../src/variklis/patikra';
 
 const id = process.argv.slice(2);
@@ -24,8 +25,17 @@ const tekstas = (h: string) => lygink(h.replace(/<(script|style)\b[\s\S]*?<\/\1>
 
 const VIETA = 'data/patikra.json'; const siandien = vilniausData(new Date());
 const talpykla = new Map<string, Promise<Buffer>>();
+/** „Google“ peržiūros puslapyje dokumento teksto nėra; tas pats viešas failas atsisiunčiamas šiais adresais. */
+const failas = (u: string) => u.replace(/^https:\/\/docs\.google\.com\/document\/d\/([\w-]+).*$/, 'https://docs.google.com/document/d/$1/export?format=txt').replace(/^https:\/\/docs\.google\.com\/spreadsheets\/d\/([\w-]+).*$/, 'https://docs.google.com/spreadsheets/d/$1/export?format=csv')
+  .replace(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+).*$/, 'https://drive.google.com/uc?export=download&id=$1');
+/** Lentelėse „nuo“ ir „iki“ būna atskiruose langeliuose, todėl datas lyginame po vieną: 2027-01-04, 2027 01 04, 2027.01.04. */
+const datos = (t: string) => [...t.matchAll(/(20\d\d)\s?[-–. ]\s?\.?(\d\d)\s?[-–. ]\s?(\d\d)(?!\d)/g)].map((m) => `${m[1]}${m[2]}${m[3]}`);
+const yraCitata = (t: string, citata: string) => {
+  const c = lygink(citata); if (t.includes(c) || t.replace(/\s/g, '').includes(c.replace(/\s/g, ''))) return true;
+  const d = datos(c); const puslapyje = new Set(datos(t)); return d.length >= 2 && d.every((x) => puslapyje.has(x));
+};
 const gaukBaitus = (url: string) => {
-  const u = url.split('#')[0]!;
+  const u = failas(url.split('#')[0]!);
   if (!talpykla.has(u)) talpykla.set(u, (async () => {
     const bandyk = () => fetch(u, { headers: { 'user-agent': 'Mozilla/5.0 (saltiniu patikra)' }, signal: AbortSignal.timeout(45_000) });
     const r = await bandyk().catch(async () => { await new Promise((k) => setTimeout(k, 2000)); return bandyk(); });
@@ -39,7 +49,10 @@ async function gaukTeksta(url: string): Promise<string> {
   if (pradzia === '%PDF') {
     try { return lygink(execFileSync('pdftotext', ['-layout', '-', '-'], { input: b, encoding: 'utf8', maxBuffer: 64e6, stdio: ['pipe', 'pipe', 'ignore'] })); } catch { throw new Error('PDF neperskaitytas (reikia programos pdftotext)'); }
   }
+  if (/^(\x89PNG|\xff\xd8\xff|GIF8|\xd0\xcf\x11)/.test(pradzia)) throw new Error('paveikslėlis arba senas .doc: perskaitykite akimis');
+  if (pradzia.startsWith('PK') && !zipFailai(new Uint8Array(b)).has('word/document.xml')) return lygink((await skaitykXlsx(new Uint8Array(b))).map((e) => e.join(' ')).join(' '));
   if (pradzia.startsWith('PK')) return tekstas(new TextDecoder().decode(await zipFailai(new Uint8Array(b)).get('word/document.xml')?.() ?? new Uint8Array()));
+  if (failas(url).endsWith('format=csv')) return lygink(b.toString('utf8').replace(/"?,"|","?|"/g, ' '));
   return tekstas(b.toString('utf8'));
 }
 
@@ -53,7 +66,7 @@ for (let i = 0; i < visi.length; i += 8) {
     for (const x of p.irodymai ?? []) {
       const url = x.url ?? p.saltiniai[0]!.url;
       // Be tarpų: PDF ir lentelėse tarpai tarp žodžių ir skaičių būna kitokie.
-      try { const t = await gaukTeksta(url); if (t.includes(lygink(x.citata)) || t.replace(/\s/g, '').includes(lygink(x.citata).replace(/\s/g, ''))) sutapo++; else { nesutapo++; eil.push(`  ✗ ${x.laukas}: neberasta „${x.citata}“\n    ${url}`); } }
+      try { const t = await gaukTeksta(url); if (yraCitata(t, x.citata)) sutapo++; else { nesutapo++; eil.push(`  ✗ ${x.laukas}: neberasta „${x.citata}“\n    ${url}`); } }
       catch (e) { const t = (e as Error).message; if (/HTTP (404|410)/.test(t)) nesutapo++; else neatverta++; eil.push(`  ? ${x.laukas}: ${t}\n    ${url}`); }
     }
     for (const x of p.saltiniai) await neveikia(x.url, x.pavadinimas);
