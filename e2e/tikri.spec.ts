@@ -105,11 +105,11 @@ test('pirkimai: pretenzijos data ir patikros sąrašas išlieka', async ({ page 
   await expect(kitas.getByLabel(/CVP IS rodo, kad pasiūlymas pateiktas/)).toBeChecked();
 });
 test('savivaldybė be patikrintos programos: ką žinome, šaltinis ir laiškas', async ({ page }) => {
-  await atverk(page, ZMONES.jurbarkas);
+  await atverk(page, ZMONES.joniskis);
   await expect(page.locator('.sav-zinia')).toContainText('turi programą verslui, bet jos sąlygų dar nepatikrinome'); await page.locator('.sav-zinia a').click();
-  await expect(h1(page)).toHaveText('Jurbarko r. savivaldybės parama verslui');
-  await expect(page.locator('main')).toContainText('(neoficialus)'); await expect(page.locator('.laiskas')).toContainText('pirkti įrangą ar įrankius');
-  await expect(page.getByRole('link', { name: 'Atverti savivaldybės puslapį' })).toHaveAttribute('href', 'https://www.jurbarkas.lt/parama-verslui/');
+  await expect(h1(page)).toHaveText('Joniškio r. savivaldybės parama verslui');
+  await expect(page.locator('main')).toContainText('(neoficialus)'); await expect(page.locator('main')).toContainText(/paskyrė 29 paramas.*ne programos riba/); await expect(page.locator('.laiskas')).toContainText('pirkti įrangą ar įrankius');
+  await expect(page.getByRole('link', { name: 'Atverti savivaldybės puslapį' })).toHaveAttribute('href', 'https://joniskis.lt/verslininkui/informacija/173');
 });
 test('neoficiali data pažymėta prie paties termino', async ({ page }) => {
   await atverk(page, ZMONES.elektrikas, 'priemone/labai-smulkiu-ukiu');
@@ -311,4 +311,11 @@ test('elektrikas su 5 000 €: skaičiuoklėje ir grafike pirkimas sausį, gavus
   const gauna = () => page.locator('.grafikas tbody tr').filter({ hasText: 'Gaunate paramą' }); await expect(gauna()).toContainText(/1\s500\s€.*[−-]1\s500\s€$/); expect(await page.locator('.slenka').evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(1);
   await page.goto(`${T}#/priemone/svv-siauliu-r`); await expect(page.locator('.sk-rezultatas')).toContainText('po 6 mėnesių'); await page.getByText('Pinigai kiekvieną mėnesį').click(); await page.getByText('Visi mėnesiai lentelėje').click(); await expect(gauna()).toContainText(/1\s500\s€.*[−-]1\s500\s€$/);
   await page.goto(`${T}#/rezultatai`); const l = page.getByLabel('Kiek iš viso kainuotų'); await l.fill('0'); await l.blur(); await expect(l).toHaveValue('0'); await expect(page.getByText('Įrašykite daugiau nei 0')).toBeVisible();
+});
+test('į viską „Nežinau“: antraštė klausia, kam reikia pinigų, o atsakius iškart rodo, nuo ko pradėti', async ({ page }) => {
+  await page.goto('/tikri/#/'); await expect(page.locator('.tikriname')).toContainText(/Tikriname \d+ galimyb/); await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.querySelector('main')!.getBoundingClientRect().height)).toBeLessThanOrEqual(1400);
+  for (let i = 0; i < 14 && !page.url().includes('rezultatai'); i++) { const u = page.url(); await page.getByRole('button', { name: 'Nežinau' }).click(); await expect(page).not.toHaveURL(u); }
+  await expect(h1(page)).toHaveText('Kam reikia pinigų?'); await expect(page.locator('main')).not.toContainText('Dabar galite kreiptis'); await page.locator('.dar-klausimas').getByText('Įrang').first().click();
+  await expect(h1(page)).not.toHaveText('Kam reikia pinigų?');
 });

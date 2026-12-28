@@ -6,7 +6,7 @@ import { laikoTekstas } from '../src/ekranai/Grynieji';
 import { sumosTekstas } from '../src/ui/bendri';
 import { menesiKada, juosta, pridekMenesiu, priemonesPlanas } from '../src/variklis/grynieji';
 import { grafikas } from '../src/variklis/kalendorius';
-import { pirmaDiena, pirmasZingsnis } from '../src/variklis/eiga';
+import { pirmaDiena, pirmasZingsnis, pirkimoTvarka } from '../src/variklis/eiga';
 import { skaiciuokPriemone, tiksloDalis } from '../src/variklis/pinigai';
 import { eurai, skaitytiSkaiciu } from '../src/variklis/formatai';
 import { arVerta, naujasPasiulymas } from '../src/variklis/pirkimai';
@@ -32,11 +32,18 @@ describe('antraštė sako tikrą pirmą žingsnį', () => {
   const an = (x: Bukle) => { const e = svarbiausia(eilutes(x, S), S)!; return { e, t: T(antraste(e, S, false, false)) }; };
   it('kai pirma reikia pirkti ir trūksta pinigų – ne „galite kreiptis“', () => {
     const { e, t } = an(b(stogdengys, { projektoSuma: 4000 })); expect(e.p.id).toBe('svv-radviliskio-r'); expect(t).toMatch(/^Grąžina dalį už pirkinį: /);
-    expect(kodelRealiausia(e).map(T)).toContain('Grąžintų iki 800 € iš 4 000 €.');
+    expect(kodelRealiausia(e).map(T).slice(0, 2)).toEqual(['Prieš pirkdami paskambinkite ir paklauskite, ar pirkinys tinka ir ar dar yra pinigų.', 'Jums trūktų 3 000 €. Pirkti skolintais pinigais dėl paramos neverta: grąžintų tik iki 800 €.']);
+    expect(kodelRealiausia(an(b({ ...stogdengys, nuosavos_lesos: 9000 }, { projektoSuma: 4000 })).e).map(T)).toContain('Grąžintų iki 800 € iš 4 000 €.');
     expect(an(b({ ...stogdengys, nuosavos_lesos: 9000 }, { projektoSuma: 4000 })).t).toMatch(/^Grąžina dalį už pirkinį: /);
   });
   it('visiems vadovo profiliams su bet kokia kaina: „Dabar galite kreiptis“ – tik kai nereikia pirkti pirma ir užtenka pinigų', () => {
     for (const x of vadovo.profiliai) for (const projektoSuma of [null, 800, 5000, 40000]) { const e = svarbiausia(eilutes(b(x.profilis as Profilis, { projektoSuma }), S), S); if (!e) continue; if (/Dabar galite kreiptis/.test(antraste(e, S, false, false))) { expect(e.p.tvarka, x.id).not.toBe('pirma_pirkti'); expect(e.aplinkybes.trukstaPinigu, x.id).toBe(false); } }
+  });
+  it('nė viena antraštė neliepia pirkti; „būtent tokiems kaip jūs“ – tik kai tikslas pasirinktas', () => {
+    for (const x of vadovo.profiliai) for (const projektoSuma of [null, 800, 5000, 40000]) { const e = svarbiausia(eilutes(b(x.profilis as Profilis, { projektoSuma }), S), S); if (e) expect(antraste(e, S, false, false), x.id).not.toMatch(/nusipirkite/i); const n = svarbiausia(eilutes(b({ ...(x.profilis as Profilis), tikslai: undefined }, { projektoSuma }), S), S); if (n) expect(kodelRealiausia(n).join(' '), x.id).not.toContain('Skirta būtent'); }
+  });
+  it('laiške ir CSV – kada pirkti: visos trys tvarkos', () => {
+    const t = (tvarka?: 'pirma_pirkti' | 'pirma_teikti') => pirkimoTvarka({ ...pr('svv-radviliskio-r'), tvarka }); expect(t('pirma_pirkti')).toBe('Pirmiausia perkama, tada prašoma. Prieš pirkdami pasitarkite su manimi'); expect(t('pirma_teikti')).toBe('Nieko nepirkite, kol negautas patvirtinimas'); expect(t()).toMatch(/^Prieš pirkdami.*paklauskite/);
   });
   it('pažymos, galiojančios mėnesį, – ne pirmas žingsnis prieš pirkinį', () => {
     expect(pirmasZingsnis(pr('svv-radviliskio-r'))).toMatch(/^Paklauskite skelbėjo.*tada pirkite/); expect(pirmaDiena(pr('svv-radviliskio-r'))).toHaveLength(pr('svv-radviliskio-r').pirma_diena.length + 1);

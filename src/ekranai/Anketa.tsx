@@ -80,7 +80,7 @@ function Klausimynas({ pradzia, klausimoId, d }: { pradzia: boolean; klausimoId?
         </div>
         {pradzia && <SukciuIspejimas trumpas />}
       </section>
-      {pradzia && !pradeta ? <aside class="lapas"><p>{d ? <>Tikriname {kiek(visos.length, 'galimybę', 'galimybes', 'galimybių')}: dotacijos, paskolos, nemokama pagalba.</> : 'Tikriname dotacijas, paskolas ir nemokamą pagalbą.'}</p><p><a href="#/pavyzdys">Tvarkote kelių klientų apskaitą? Pažiūrėkite pavyzdį</a></p></aside> : d ? <Lapas klausimai={klausimai} dabar={k.id} eil={eil} a={a} /> : <aside class="lapas" />}
+      {pradzia && !pradeta ? <aside class="tikriname"><p>{d ? <>Tikriname {kiek(visos.length, 'galimybę', 'galimybes', 'galimybių')}: dotacijos, paskolos, nemokama pagalba.</> : 'Tikriname dotacijas, paskolas ir nemokamą pagalbą.'}</p><p><a href="#/pavyzdys">Tvarkote kelių klientų apskaitą? Pažiūrėkite pavyzdį</a></p></aside> : d ? <Lapas klausimai={klausimai} dabar={k.id} eil={eil} a={a} /> : <aside class="lapas" />}
     </div>
   );
 }

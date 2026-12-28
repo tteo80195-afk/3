@@ -37,7 +37,7 @@ function Pradzia() {
       <h2>Jūsų klientai</h2>
       <Ikelimas />
       <h2>Kaip atrodo lentelė</h2>
-      <p>Būtini stulpeliai – „Forma“ ir „Savivaldybė“. Kuo daugiau užpildyta, tuo tikslesnis atsakymas. Tuščią langelį laikome „nežinau“.</p>
+      <p>Būtini stulpeliai – „Forma“ ir „Savivaldybė“, bet be „Ko reikia“ gausite tik klausimus. „Ko reikia“ – ką klientas nori pirkti ar daryti. Kuo daugiau užpildyta, tuo daugiau pasiūlymų. Tuščią langelį laikome „nežinau“.</p>
       <ul class="stulpeliu-sarasas">{STULPELIAI.map((x) => <li key={x.id}>{x.pav}</li>)}</ul>
       <p class="mygtukai"><button type="button" class="mygtukas antras" onClick={() => atsisiusti(csv([STULPELIAI.filter((x) => x.id !== 'veiklos_men').map((x) => x.pav), ...pavyzdys.trim().split('\n').slice(1, 3).map((e) => { const v = e.split(';'); return STULPELIAI.filter((x) => x.id !== 'veiklos_men').map((x) => v[ANTRASTE.indexOf(x.pav)] ?? ''); })]), 'klientu-sablonas.csv', 'text/csv;charset=utf-8')}>Atsisiųsti šabloną</button></p>
     </div>

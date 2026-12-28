@@ -75,7 +75,7 @@ it('kalendorius ir CSV atskiria „Siūlyti“ nuo „Pasitikslinti“, priežas
   const iv = klientuIvykiai(PVZ, D); expect(iv.some((i) => i.aprasymas!.includes('Pasitikslinti ('))).toBe(true);
   for (const x of PVZ) for (const p of x.siulyti) for (const i of iv.filter((i) => i.uid === `klientai-${p.e.p.id}-iki`)) { const eil = i.aprasymas!.split('\n').find((e) => e.includes(x.k.vardas)); if (!galSvetima(p)) expect(eil, x.k.vardas).toMatch(pasitikslinti(p) ? /^Pasitikslinti/ : /^Siūlyti/); if (p.e.p.tik_jei) expect(i.aprasymas).toContain('Tinka tik jei'); }
   const l = klientuLentele(PVZ, D, {}); for (const e of l) expect(e).toHaveLength(l[0]!.length);
-  for (const x of PVZ) { const e = l.filter((y) => y[0] === x.k.vardas); expect(e.length, x.k.vardas).toBeGreaterThan(0); expect(e.every((y) => !!y[12] === !!kodelNieko(x, D)), x.k.vardas).toBe(true); expect(e.some((y) => y[2] === 'Siūlyti')).toBe(!!x.siulyti[0] && !pasitikslinti(x.siulyti[0])); }
+  for (const x of PVZ) { const e = l.filter((y) => y[0] === x.k.vardas); expect(e.length, x.k.vardas).toBeGreaterThan(0); expect(e.every((y) => !!y[13] === !!kodelNieko(x, D)), x.k.vardas).toBe(true); expect(e.some((y) => y[2] === 'Siūlyti')).toBe(!!x.siulyti[0] && !pasitikslinti(x.siulyti[0])); }
 });
 
 it('turinčiam skolų įspėjame laiške ir CSV, kitiems – ne', () => {

@@ -60,7 +60,7 @@ export const ZMONES = {
   itSkola: zmogus({ formos: ['uab'], savivaldybe: 'Kauno r.', veiklos_men: 30, darbuotojai: 5, apyvarta: 150000, amzius: 33, sektorius: 'it', tikslai: ['di'], skolos: true }),
   siauliai: zmogus({ formos: ['mb'], savivaldybe: 'Šiaulių m.', veiklos_men: 30, darbuotojai: 2, apyvarta: 60000, amzius: 38, sektorius: 'gamyba', tikslai: ['iranga'] }, { projektoSuma: 4000 }),
   sodyba: zmogus({ formos: ['gyventojas'], savivaldybe: 'Molėtų r.', veiklos_men: 0, darbuotojai: 0, apyvarta: 0, amzius: 45, sektorius: 'turizmas', tikslai: ['steigimas', 'iranga'], kaimo_vietove: true }, { projektoSuma: 40000 }),
-  jurbarkas: zmogus({ formos: ['individuali_veikla'], savivaldybe: 'Jurbarko r.', veiklos_men: 18, darbuotojai: 0, apyvarta: 22000, amzius: 34, sektorius: 'statyba', tikslai: ['iranga'] }, { projektoSuma: 3000 }),
+  joniskis: zmogus({ formos: ['individuali_veikla'], savivaldybe: 'Joniškio r.', veiklos_men: 18, darbuotojai: 0, apyvarta: 22000, amzius: 34, sektorius: 'statyba', tikslai: ['iranga'] }, { projektoSuma: 3000 }),
   niekas: zmogus({ formos: ['gyventojas'], savivaldybe: 'Vilniaus m.', amzius: 40, sektorius: 'paslaugos', tikslai: ['patalpos'] }),
 };
 /** Prieš mėnesį matytas sąrašas: vienos priemonės dar nebuvo, kitos data ir suma buvo kitokios. */
@@ -90,7 +90,7 @@ export const TIKRI = [
   { vardas: 't-sodyba', kelias: 'rezultatai', busena: ZMONES.sodyba },
   { vardas: 't-zemelapis', kelias: 'zemelapis', busena: ZMONES.elektrikas },
   { vardas: 't-zemelapis-utena', kelias: 'zemelapis/Visagino', busena: TUSCIA },
-  { vardas: 't-savivaldybe', kelias: 'savivaldybe', busena: ZMONES.jurbarkas },
+  { vardas: 't-savivaldybe', kelias: 'savivaldybe', busena: ZMONES.joniskis },
   { vardas: 't-deriniai', kelias: 'deriniai', busena: { ...ZMONES.siauliai, planas: ['siauliu-m-iranga', 'siauliu-m-reklama', 'uzt-subsidija', 'ilte-verslumas3'], gauta: [{ id: 'a', data: '2024-03-10', suma: 120000, kas: 'Įrangos dotacija' }, { id: 'b', data: '2025-09-01', suma: 170000, kas: 'Darbo vietos' }] } },
   { vardas: 't-deriniai-tuscia', kelias: 'deriniai', busena: TUSCIA },
   { vardas: 't-pinigai', kelias: 'pinigai', busena: { ...ZMONES.sodyba, planas: ['vvg-moletu-turizmas'], } },

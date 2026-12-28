@@ -425,3 +425,7 @@ main { overflow-wrap: break-word; } .priemone p, .priemone li, .kontaktai, .k-tu
 .formos-vaizdas { background: #fff; color: #1c1c1c; border: 1px solid var(--linija); padding: 14px; max-height: 560px; overflow: auto; font-size: .84rem; line-height: 1.35; } .formos-vaizdas p { margin: 0 0 6px; white-space: pre-line; max-width: none; overflow-wrap: anywhere; } .formos-vaizdas .centre { text-align: center; } .formos-vaizdas .stora { font-weight: 700; }
 .formos-vaizdas table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; } .formos-vaizdas td, .formos-vaizdas td:last-child { text-align: left; white-space: normal; padding: 4px 6px; } .formos-vaizdas td { border: 1px solid #9a9a9a; padding: 4px 6px; vertical-align: top; } .formos-vaizdas mark { background: var(--zymeklis); color: inherit; padding: 0 2px; box-shadow: none; }
 .formos-vaizdas .fv-zyma { position: sticky; top: -14px; left: 0; margin: -14px -14px 12px; padding: 8px 14px; background: var(--raudona); color: #fff; font-weight: 700; }
+
+.tikriname p { margin: 0 0 6px; } .tikriname a { display: inline-block; padding: 9px 0; }
+@media (max-width: 899px) { .tikriname { margin-top: -28px; } }
+.senumas { margin: 0 0 14px; }
