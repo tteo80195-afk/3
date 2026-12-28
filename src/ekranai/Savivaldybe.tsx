@@ -3,7 +3,7 @@ import duomenys from '../../data/savivaldybes.json';
 import { nelauzyk } from '../duomenys';
 import { useBukle } from '../saugykla';
 import { dataZodziais } from '../variklis/datos';
-import { laiskasSavivaldybei, type Savivaldybe as Sav } from '../variklis/savivaldybe';
+import { ismoketaTekstas, KOTIS, laiskasSavivaldybei, type Savivaldybe as Sav } from '../variklis/savivaldybe';
 
 export const SAVIVALDYBIU_ZINIOS = nelauzyk(duomenys) as Sav[];
 /** Tik verslui ir pradedantiems, ir tik kai jos programos nėra tarp priemonių. */
@@ -30,6 +30,7 @@ export function Savivaldybe() {
         {m!.pirma_pirkti && <p>Pinigus grąžina už jau patirtas išlaidas, todėl saugokite sąskaitas ir banko išrašus. Prieš pirkdami vis tiek paklauskite, ar jūsų pirkinys tinka.</p>}
         <p class="saltinis">Šaltinis: <N url={m!.saltinis!.url} t={m!.saltinis!.pavadinimas} />{!m!.saltinis!.oficialus && ' (neoficialus)'}: „{m!.citata}“. Tikrinta {dataZodziais(m!.patikrinta)}</p>
       </>}
+      {m?.ismoketa && <p>{ismoketaTekstas(m.ismoketa)} <small>Suskaičiavome <N url={KOTIS} t="valstybės pagalbos registre KOTIS" />, {dataZodziais(m.patikrinta)}</small></p>}
       {puslapis && <p><a class="mygtukas" href={puslapis} target="_blank" rel="noreferrer noopener">Atverti savivaldybės puslapį</a></p>}
       <h2>Laiškas savivaldybei</h2>
       <p>Penki klausimai, nuo kurių priklauso, ar verta teikti. Adresą rasite savivaldybės puslapyje.</p>

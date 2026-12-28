@@ -16,7 +16,10 @@ export function Grynieji() {
   // Sąrašą įsimename atidarius: rikiuotė priklauso nuo kainos, tad rašant ją eilutė neturi dingti iš po rankų.
   const [ids] = useState<string[]>(() => (plane.length ? plane : kitos.slice(0, 5)).map((e) => e.p.id)); const galimos = ids.map((id) => eil.find((e) => e.p.id === id)).filter((e): e is Eilute => !!e);
   const [rinktos, setRinktos] = useState<string[]>(() => galimos.filter((e, i) => !i || b.skaiciuokles[e.p.id]?.projektas).map((e) => e.p.id));
-  const mano = galimos.filter((e) => rinktos.includes(e.p.id)); const savi = atsargiai(b.atsakymai.nuosavos_lesos) ?? 0;
+  const mano = galimos.filter((e) => rinktos.includes(e.p.id)); const anketoje = atsargiai(b.atsakymai.nuosavos_lesos);
+  // Skaičiuoklėje įrašyta suma tikslesnė už anketos rėžį; jei įrašytos kelios, imame mažiausią.
+  const irasyta = mano.map((e) => b.skaiciuokles[e.p.id]?.savi).filter((n): n is number => n !== undefined); const turi = irasyta.length ? Math.min(...irasyta) : anketoje; const savi = turi ?? 0;
+  const keiskSavus = (n: number | undefined) => { atsakyk('nuosavos_lesos', n); keisk((s) => ({ skaiciuokles: Object.fromEntries(Object.entries(s.skaiciuokles).map(([id, x]) => { const y = { ...x }; delete y.savi; return [id, y]; })) })); };
   const pirma = (e: Eilute) => e.p.tvarka === 'pirma_pirkti';
   const pl = (e: Eilute) => priemonesPlanas(e.p, siandien, b.skaiciuokles[e.p.id]);
   const j = juosta(mano.filter((e) => e.srautas).map((e) => ({ pav: e.p.pavadinimas, pradzia: pl(e).srautoPradzia, s: e.srautas! })), savi);
@@ -27,7 +30,7 @@ export function Grynieji() {
       <h1 tabIndex={-1}>Kada išleisite, kada grįš</h1>
       <div class="par-dvi"><section>
         <h2>Ką skaičiuojame</h2>
-        <SkaiciausLaukas etikete="Kiek savų pinigų turite" vienetas="€" reiksme={atsargiai(b.atsakymai.nuosavos_lesos)} keisti={(n) => atsakyk('nuosavos_lesos', n)} max={1e9} />
+        <SkaiciausLaukas etikete="Kiek savų pinigų turite" vienetas="€" reiksme={turi} keisti={keiskSavus} max={1e9} />
         <ul class="gr-dalys">{galimos.map((e) => { const yra = rinktos.includes(e.p.id); return (
           <li key={e.p.id}><label class="zymimas be-remo"><input type="checkbox" checked={yra} onChange={() => setRinktos((r) => (yra ? r.filter((x) => x !== e.p.id) : [...r, e.p.id]))} /><span>{pavadinimas(e.p)}<Skelbia p={e.p} /></span></label>
             {yra && <div class="laukai-dvi"><SkaiciausLaukas etikete="Kiek kainuos pirkinys" vienetas="€" reiksme={e.projektas ?? undefined} keisti={(n) => irasyk(e.p.id, 'projektas', n)} max={1e9} />

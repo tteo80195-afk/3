@@ -5,7 +5,8 @@ import { eilute, PRIEMONES } from '../duomenys';
 import { laikoVerdiktas, vertink } from '../variklis/vertink';
 import { atsakyta } from '../variklis/klausimai';
 import { SAVIVALDYBES } from '../variklis/savivaldybes';
-import type { Programa } from '../variklis/savivaldybe';
+import { dataZodziais } from '../variklis/datos';
+import { ismoketaTekstas, KOTIS, type Programa } from '../variklis/savivaldybe';
 import type { Priemone } from '../tipai';
 import { Antspaudas, eiti, pavadinimas, Skelbia, sumosTekstas, terminoTekstas, TipoZyma } from '../ui/bendri';
 import { SAVIVALDYBIU_ZINIOS, savSakinys } from './Savivaldybe';
@@ -65,6 +66,7 @@ function Rajonas({ sav }: { sav: string }) {
     <>
       <h2>{sav} savivaldybė</h2>
       {s.verslo_programa !== 'yra' && <p class="sav-zinia">{savSakinys(s)}{s.zinia?.saltinis && <> <small>Šaltinis: <a href={s.zinia.saltinis.url} target="_blank" rel="noreferrer noopener">{s.zinia.saltinis.pavadinimas}</a>{!s.zinia.saltinis.oficialus && ' (neoficialus)'}</small></>}</p>}
+      {s.zinia?.ismoketa && <p>{ismoketaTekstas(s.zinia.ismoketa)} <small>Suskaičiavome <a href={KOTIS} target="_blank" rel="noreferrer noopener">valstybės pagalbos registre KOTIS</a>, {dataZodziais(s.zinia.patikrinta)}</small></p>}
       {s.zinia?.puslapis && <p><a href={s.zinia.puslapis} target="_blank" rel="noreferrer noopener">Savivaldybės puslapis</a></p>}
       {p.length > 0 && <ul class="trumpos">{p.map(({ x, e, laukti }) => (
         <li key={x.id}>{e && <Antspaudas v={e.v.verdiktas} e={e} />}<a href={`#/priemone/${x.id}`}>{pavadinimas(x)}</a> <TipoZyma p={x} /><Skelbia p={x} /><p>{sumosTekstas(x)}. {laukti ? 'Dabar uždaryta. ' : ''}{terminoTekstas(x, e?.v ?? vertink({}, x, siandien), siandien)}</p></li>))}</ul>}

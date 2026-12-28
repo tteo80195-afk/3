@@ -3,7 +3,8 @@ import { atsakyk, keisk, useBukle, useSiandien } from '../saugykla';
 import { eilutes, type Eilute } from '../duomenys';
 import { arDeMinimis, atsilaisvina, DERINIAI_TIKRINTA, kadaTelpa, paskolosEkvivalentas, poros, RIBOS, skaitiklis, type Isvada, type Pora } from '../variklis/deriniai';
 import { dataZodziais, kiek } from '../variklis/datos';
-import { beTasko, eurai } from '../variklis/formatai';
+import { beTasko, eurai, virsutine } from '../variklis/formatai';
+import { atsakymoTekstas } from '../variklis/klausimai';
 import { pavadinimas, SkaiciausLaukas, Skelbia, TekstoLaukas } from '../ui/bendri';
 
 const ISVADA: Record<Isvada, string> = { galima: 'Galima kartu', eile: 'Viena po kitos', skirtingoms: 'Tik skirtingoms išlaidoms', negalima: 'Kartu negalima', klauskite: 'Šaltinis nepasako' };
@@ -49,6 +50,7 @@ function DeMinimis({ mano, siandien }: { mano: Eilute[]; siandien: string }) {
       <h2>Kiek smulkios pagalbos dar galite gauti</h2>
       <p>Daug paramų verslui yra „smulki“, arba de minimis, pagalba. Jos per trejus metus galima gauti iki {eurai(R)}. Jei nauja pagalba ribą viršytų, neduotų visos, ne tik perviršio.</p>
       <p class="sk-liko">Liko <b>{eurai(s.liko)}</b> {s.viso > 0 ? `iš ${eurai(R)}` : 'jei per trejus metus nieko negavote'}</p>
+      {!b.gauta.length && (virsutine(atsakyta) ?? 0) > 0 && <p class="ispejimas"><strong>Anketoje nurodėte: {atsakymoTekstas('de_minimis_3m', b.atsakymai)}.</strong> Laisvos vietos yra mažiau, nei čia rodome. Įrašykite, kada ir kiek gavote, ir suskaičiuosime tiksliai.</p>}
       <div class="juosta" aria-hidden="true"><i class="j-gauta" style={{ width: dalis(s.viso) }} /><i class="j-planas" style={{ width: dalis(Math.min(planuojama, s.liko)) }} /></div>
       <p class="legenda-juostos"><span><i class="j-gauta" /> Gauta {eurai(s.viso)}</span>{planuojama > 0 && <span><i class="j-planas" /> Planuojate {eurai(planuojama)}</span>}</p>
       {ukis && <p>Žemės ūkio gamybai riba atskira – {eurai(RIBOS.zemes_ukis.suma)}. Jos liko {eurai(s.likoUkiui)}.</p>}

@@ -1405,6 +1405,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 5000000
+    },
     "id": "di-vystymas-2",
     "pavadinimas": "Dirbtinio intelekto sprendimų vystymas, II kvietimas",
     "skelbia": "Inovacijų agentūra",
@@ -1483,7 +1486,11 @@
       "Kuriamas produktas turi būti skirtas rinkai, o dirbtinis intelektas pats atlikti veiksmą",
       "Projekto negalima pradėti prieš pateikiant paraišką",
       "Bent 20 % išlaidų dengiate patys; pirktoms paslaugoms – iki 15 %",
-      "Projektas trunka iki 18 mėnesių"
+      "Projektas trunka iki 18 mėnesių",
+      "Įmonė turi turėti darbuotojų ir pajamų",
+      "Pinigai išmokami tik pasiekus galutinį rezultatą, todėl darbus iš pradžių finansuojate patys",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Kartu su paraiška būtinas užpildytas aprašo 3 priedas: be jo atmetama neprašant papildyti"
     ],
     "pirma_diena": [
       "Vienu sakiniu parašykite, kokį DI produktą parduosite ir kam",
@@ -1526,6 +1533,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 10000000
+    },
     "id": "zaliasis-eksperimentas",
     "pavadinimas": "Žaliasis eksperimentas 2026",
     "skelbia": "Inovacijų agentūra",
@@ -1601,11 +1611,14 @@
       }
     ],
     "rankines_salygos": [
+      "Projektas turi atitikti sumaniosios specializacijos temą: sveikatos technologijos, nauji gamybos procesai ir medžiagos arba IT, kitaip atmetamas",
+      "Būtini tyrimai ar eksperimentinė plėtra; patentams – iki 30 000 €, parengimui rinkai – iki 50 000 €",
       "Savo gamyba kiekvienais metais turi sudaryti bent 51 % pajamų",
       "Netinka durpių, naftos ir dujų gavyba, kokso ir naftos produktų gamyba",
       "Jei stacionarios laboratorijos ar įrangos projektui nereikia, ne Vilniaus apskrityje turi būti ir įmonės registracija",
       "Įmonė negali patirti finansinių sunkumų",
-      "Atranka konkursinė, visiems 10 mln. €"
+      "Tinka ir kasybos bei karjerų įmonės, išskyrus išvardytas išimtis",
+      "Atranka konkursinė, visiems 10 mln. €; reikia bent 40 balų"
     ],
     "pirma_diena": [
       "Jei paraiškos dar nepradėjote, ruoškitės kitam kvietimui: liko mėnuo",
@@ -1650,7 +1663,8 @@
         "citata": "2027-01-29 16:00:00",
         "url": "https://www.inovacijuagentura.lt/finansavimo-kvietimas/zaliasis-eksperimentas-2/"
       }
-    ]
+    ],
+    "tvarka": "pirma_teikti"
   },
   {
     "id": "trumpos-grandines-2026",
@@ -2001,7 +2015,8 @@
       "Neįvykdžius verslo plano pinigus reikia grąžinti",
       "Pirkti iš artimųjų negalima",
       "Pirkinius apmokėkite ne anksčiau kaip paraiškos dieną; bendrosioms išlaidoms leidžiami vieni metai iki paraiškos",
-      "Jei paraišką teikia įmonė, visi jos dalyviai ir vadovai turi būti ne vyresni nei 40 metų"
+      "Jei paraišką teikia įmonė, visi jos dalyviai ir vadovai turi būti ne vyresni nei 40 metų",
+      "Ūkininku turite tapti pirmą kartą: ankstesnis savo ūkis ar valda netinka"
     ],
     "pirma_diena": [
       "Jei ūkio dar neregistravote, prieš registruodami pasitikrinkite registracijos termino taisyklę NMA",
@@ -2048,11 +2063,6 @@
         "laukas": "suma",
         "citata": "dotacijos ir lengvatinės paskolos suma 2023–2027 metų strateginio plano laikotarpiu negali viršyti 100 000 Eur",
         "url": "https://www.agroakademija.lt/s/parama-ir-verslas/sausi-startuos-kvietimas-jauniesiems-ukininkams-gauti-lengvatines-paskolas/"
-      },
-      {
-        "laukas": "terminas",
-        "citata": "birželio 1–30 d. numatytas atskiras dotacijų ir paskolų kvietimas",
-        "url": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/"
       }
     ],
     "fiksuota": true,
@@ -2116,7 +2126,9 @@
       "Ūkio ekonominis dydis 8 000–16 000 € (su partneriu nuo 4 000 €)",
       "Reikia bent 30 atrankos balų: partneris duoda 10, ekologinis ūkis 20, mišrus ūkis 20, perdirbimas 10, skaitmeninimas 15",
       "Įmonė turi būti savo vardu įregistravusi žemės ūkio valdą",
-      "Su partneriu gali kreiptis tik fiziniai asmenys, įmonė teikia viena"
+      "Su partneriu gali kreiptis tik fiziniai asmenys, įmonė teikia viena",
+      "Bendrosioms išlaidoms – ne daugiau kaip 10 % ir 1 800 € (statyboms 3 000 €)",
+      "Projektą įvykdyti per 24 mėnesius"
     ],
     "pirma_diena": [
       "Pasitikrinkite savo ūkio ekonominį dydį (VED) ŽŪMIS",
@@ -2158,11 +2170,6 @@
         "laukas": "suma",
         "citata": "iki 25 000 Eur – 1 paramos gavėjui",
         "url": "https://www.agroakademija.lt/s/parama-ir-verslas/labai-smulkus-ukininkai-kvieciami-teikti-paraiskas_2025/"
-      },
-      {
-        "laukas": "terminas",
-        "citata": "Rugsėjo 1–30 d.",
-        "url": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/"
       }
     ],
     "terminas_is": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/"
@@ -4589,6 +4596,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 40773375
+    },
     "id": "invest-mtep",
     "pavadinimas": "INVEST MTEP",
     "skelbia": "Inovacijų agentūra",
@@ -4596,8 +4606,8 @@
     "statusas": "atviras",
     "suma": {
       "min": 100000,
-      "max": 1800000,
-      "tekstas": "iki 1 800 000 €, užsienio investuotojui iki 1 500 000 €"
+      "max": 1500000,
+      "tekstas": "iki 1 500 000 €; dar iki 300 000 €, jei projektas atitinka Baltijos jūros regiono strategiją ir vykdomas su užsienio partneriu"
     },
     "intensyvumas": {
       "max": 80,
@@ -4628,7 +4638,7 @@
         "op": "lygu",
         "reiksme": "vvl",
         "jei_ne": "netinka",
-        "tekstas": "Darbai turi vykti ne Vilniaus apskrityje (svarbu padalinio vieta, ne registracija)"
+        "tekstas": "Darbai turi vykti ne Vilniaus apskrityje. Vilniaus įmonei tiktų, jei juos atliktų padalinys kitame regione"
       },
       {
         "laukas": "veiklos_men",
@@ -4664,7 +4674,11 @@
       "Rezultatas – gaminio, paslaugos ar proceso prototipas",
       "Jei stacionarios laboratorijos ar įrangos projektui nereikia, ne Vilniaus apskrityje turi būti ir įmonės registracija",
       "Didelė įmonė tinka tik bendradarbiaudama su maža ar vidutine",
-      "Įmonė negali patirti finansinių sunkumų"
+      "Įmonė negali patirti finansinių sunkumų",
+      "Projekto negalima pradėti prieš pateikiant paraišką",
+      "Projektas trunka iki 24 mėnesių",
+      "Atrankoje reikia surinkti bent 40 balų",
+      "Įmonė turi turėti darbuotojų"
     ],
     "pirma_diena": [
       "Suskaičiuokite 3 metų pajamas ir tyrimų išlaidas: be jų nepradėkite",
@@ -4719,9 +4733,13 @@
         "citata": "2027-02-08 17:00:00",
         "url": "https://www.inovacijuagentura.lt/finansavimo-kvietimas/invest-mtep/"
       }
-    ]
+    ],
+    "tvarka": "pirma_teikti"
   },
   {
+    "biudzetas": {
+      "suma": 1200000
+    },
     "id": "kaimo-bendruomenes",
     "pavadinimas": "Nacionalinė parama kaimo bendruomenių veiklai",
     "skelbia": "Žemės ūkio ministerija, paraiškas priima NMA",
@@ -4876,7 +4894,8 @@
     ],
     "rankines_salygos": [
       "Gaminys turi turėti A arba B kategorijos tautinio paveldo sertifikatą",
-      "Pinigai skirti mugėms, pardavimui, amatų pristatymui, edukacijoms, ne įrankiams"
+      "Pinigai skirti mugėms, pardavimui, amatų pristatymui, edukacijoms, ne įrankiams",
+      "Tinka tik išlaidos nuo tų metų, kai paraiška užregistruota"
     ],
     "pirma_diena": [
       "Jei sertifikato neturite, sausį pateikite prašymą Žemės ūkio agentūrai: be jo paraiškos nepriims",
@@ -4908,6 +4927,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 67100000
+    },
     "id": "investicijos-i-valdas",
     "pavadinimas": "Investicijos į žemės ūkio valdas",
     "skelbia": "Nacionalinė mokėjimo agentūra",
@@ -5288,7 +5310,8 @@
     "patikimumas": "patvirtinta",
     "ko_nezinom": [
       "Sumos pagal 2024 m. birželio lentelę"
-    ]
+    ],
+    "tik_jei": "galite 1–6 mėnesius gyventi ir dirbti užsienyje pas patyrusį verslininką"
   },
   {
     "id": "eic-accelerator",
@@ -5326,10 +5349,11 @@
       }
     ],
     "rankines_salygos": [
-      "Reikia proveržio technologijos, jau išbandyto prototipo (TRL 6–8)",
+      "Reikia proveržio technologijos, jau patikrintos laboratorijoje ir realioje aplinkoje (baigtas TRL 5); dotacija skirta TRL 6–8 darbams",
       "Bent 30 % dotacijos dalies išlaidų dengiate patys",
       "Pilną paraišką galima teikti tik po sėkmingos trumpos",
-      "Šią dotaciją galima gauti tik kartą"
+      "Šią dotaciją galima gauti tik kartą",
+      "Po trijų nesėkmingų paraiškų ta pati įmonė teikti nebegali"
     ],
     "pirma_diena": [
       "Jei neturite unikalios technologijos, praleiskite: tai ne įprasto verslo plėtrai",
@@ -5359,13 +5383,13 @@
     "irodymai": [
       {
         "laukas": "suma",
-        "citata": "Grant below €2.5m at 70%",
-        "url": "https://evolutioneurope.eu/blog/eic-work-programme-2027-draft/"
+        "citata": "for a maximum of EUR 2.5 million",
+        "url": "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf"
       },
       {
         "laukas": "terminas",
-        "citata": "20 January, 17 March, 1 September and 4 November 2027",
-        "url": "https://evolutioneurope.eu/blog/eic-work-programme-2027-draft/"
+        "citata": "04/11/2027",
+        "url": "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf"
       }
     ],
     "tik_jei": "turite proveržio technologiją su jau išbandytu prototipu"
@@ -5382,17 +5406,16 @@
       "tekstas": "iki 300 000 €"
     },
     "intensyvumas": {
-      "max": 80,
-      "tekstas": "taikomiesiems tyrimams iki 80 %, produkto kūrimui iki 60 %"
+      "max": 60,
+      "tekstas": "produkto kūrimui iki 60 %, tyrimams iki 80 % (vidutinei įmonei 50 ir 75 %)"
     },
     "terminas": {
       "nuo": "2026-12-17",
       "iki": "2027-03-04",
-      "tekstas": "iki 2027 m. kovo 4 d."
+      "tekstas": "iki 2027 m. kovo 4 d. 15:00"
     },
     "tikslai": [
-      "mtep",
-      "eksportas"
+      "mtep"
     ],
     "salygos": [
       {
@@ -5407,7 +5430,10 @@
       }
     ],
     "rankines_salygos": [
-      "Projektui vadovauja inovatyvi maža įmonė, reikia bent vieno partnerio kitoje šalyje"
+      "Projektui vadovauja inovatyvi maža įmonė, reikia bent vieno partnerio kitoje šalyje",
+      "Taikomiesiems tyrimams – ne daugiau kaip 30 % visos paramos, todėl bendra dalis arčiau 60 % nei 80 %",
+      "Mažoms ir vidutinėms įmonėms turi tekti bent 50 % biudžeto, vienam dalyviui ar vienai šaliai – ne daugiau kaip 70 %",
+      "Projektas trunka iki 36 mėn. ir skirtas tik civilinėms reikmėms"
     ],
     "pirma_diena": [
       "Pirma suraskite užsienio partnerį: be jo paraiškos nėra"
@@ -5432,12 +5458,6 @@
       "Nacionalinės sąlygos iš 2024 m. kvietimo"
     ],
     "tik_jei": "kuriate naują technologiją kartu su partneriu kitoje šalyje",
-    "dalys": {
-      "mtep": {
-        "nuo": 60,
-        "iki": 80
-      }
-    },
     "terminas_is": "https://probaltic.lt/lt/eurostars-12-kvietimas-paraiskos-iki-2027-kovo-4/"
   },
   {
@@ -6993,6 +7013,13 @@
         "reiksme": 49,
         "jei_ne": "netinka",
         "tekstas": "Labai maža ar maža įmonė – mažiau nei 50 darbuotojų"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 11,
+        "jei_ne": "ispeja",
+        "tekstas": "Kvietimas skirtas verslo pradžiai"
       }
     ],
     "rankines_salygos": [
@@ -7938,7 +7965,14 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 11,
+        "jei_ne": "ispeja",
+        "tekstas": "Skirta naujai veiklai pradėti, ne esamai plėsti"
       }
     ],
     "rankines_salygos": [
@@ -8450,11 +8484,11 @@
     "suma": {
       "min": null,
       "max": 5000,
-      "tekstas": "melioracijos remontui iki 5 000 €, srutų tvarkymui iki 2 500 €, ekologiniam sertifikavimui iki 1 000 €, dirvožemio tyrimams iki 300 €"
+      "tekstas": "melioracijos remontui iki 5 000 €, srutų tvarkymui iki 2 500 €, ekologiniam sertifikavimui iki 1 000 €, kooperatyvo steigimui iki 500 €, dirvožemio tyrimams iki 300 €, išmanioms paslaugoms iki 200 €"
     },
     "intensyvumas": {
       "max": 80,
-      "tekstas": "tyrimams 80 %, srutoms 70 %, melioracijai 50–70 %"
+      "tekstas": "tyrimams 80 %, srutoms 70 %, melioracijos remontui 50 % (iki 2 000 € – 70 %), naujai melioracijai 15 %"
     },
     "terminas": {
       "nuo": null,
@@ -8540,7 +8574,7 @@
     "terminas": {
       "nuo": null,
       "iki": null,
-      "tekstas": "Kas ketvirtį: iki sausio 15, balandžio 15, liepos 15 ir spalio 15 d."
+      "tekstas": "Kas ketvirtį: iki sausio 15, balandžio 15, liepos 15 ir spalio 15 d.; Bendruomenių programai – tik iki sausio 15 d."
     },
     "tikslai": [
       "bendruomenes_veikla"
@@ -8771,7 +8805,8 @@
       "iranga",
       "patalpos",
       "idarbinimas",
-      "skaitmeninimas"
+      "skaitmeninimas",
+      "energetika"
     ],
     "salygos": [
       {
@@ -8799,8 +8834,8 @@
         "laukas": "kaimo_vietove",
         "op": "lygu",
         "reiksme": true,
-        "jei_ne": "netinka",
-        "tekstas": "Rajone, bet ne Šalčininkų mieste"
+        "jei_ne": "ispeja",
+        "tekstas": "LEADER skirta kaimo vietovėms: ar tinka Šalčininkų miestas, paklauskite vietos veiklos grupės"
       },
       {
         "laukas": "skolos",
@@ -8816,22 +8851,22 @@
           "gamyba",
           "paslaugos",
           "prekyba",
-          "it",
           "maistas",
           "turizmas",
           "kultura",
           "socialine",
           "sveikata",
-          "gynyba",
-          "transportas",
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Žemės ūkio veikla, statybos ir paslaugos statyboms neremiamos"
+        "tekstas": "IT, transportas, statyba, ginklų gamyba ir žemės ūkis neremiami (kvietimo veiklų sąrašas). Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
       "Reikia sukurti bent vieną darbo vietą (1 etatą)",
+      "Paslaugomis turi pasinaudoti bent 428 kaimo gyventojai",
+      "Projektas turi atitikti bent vieną kryptį: pažangios, ekologiškos ar skaitmeninės investicijos, žiedinė ekonomika arba antrinis daiktų ir žaliavų panaudojimas",
+      "Tikrinkite savo EVRK kodą kvietimo sąraše: neremiama didmeninė prekyba, dalis mažmeninės prekybos ir dalis gamybos, apskaita, teisė, reklama",
       "Verslo planas privalomas",
       "Paraiška turi surinkti bent 40 balų iš 100",
       "Žemės ūkio veikla, statybos ir paslaugos statyboms neremiamos",
@@ -8878,6 +8913,159 @@
         "citata": "galioja nuo 2026 m. gruodžio 16 d. iki 2027 m. vasario 15 d.",
         "url": "https://www.salcininkuvvg.lt/lt/soninis-meniu/product/64/kvietimas-nr-9/"
       }
+    ]
+  },
+  {
+    "id": "svv-jurbarko-r",
+    "pavadinimas": "Smulkiojo verslo rėmimo fondas",
+    "skelbia": "Jurbarko rajono savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 3735,
+      "tekstas": "įrankiams, reklamai, mokymams ir nuomai iki 2 490 € kiekvienam (2 minimalios algos), mugėms iki 3 735 € (3 algos)"
+    },
+    "intensyvumas": {
+      "max": 70,
+      "tekstas": "įrankiams, reklamai ir mokymams 70 %, nuomai ir mugėms 50 %"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Priėmimo terminas nenurodytas; prašymai svarstomi bent kas ketvirtį"
+    },
+    "tikslai": [
+      "iranga",
+      "rinkodara",
+      "mokymai",
+      "patalpos",
+      "idarbinimas",
+      "eksportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Jurbarko r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Jurbarko r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Labai mažai ar mažai įmonei arba savarankiškai dirbančiam žmogui"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 49,
+        "jei_ne": "netinka",
+        "tekstas": "Labai maža arba maža įmonė (iki 49 darbuotojų)"
+      }
+    ],
+    "rankines_salygos": [
+      "Pirmenybė verslui iki 3 metų ir kuriantiems darbo vietas",
+      "Naujai darbo vietai: per metus turi padaugėti bent viena darbo vieta",
+      "PVM neskaičiuojamas, jei galite jį susigrąžinti"
+    ],
+    "pirma_diena": [
+      "Paskambinkite +370 447 70 153 ir paklauskite, kada svarstys prašymus ir kiek pinigų liko",
+      "Susidėkite sąskaitas ir banko išrašus: be jų neatlygins",
+      "Atsisiųskite prašymo formą iš savivaldybės puslapio"
+    ],
+    "atmetimo_rizika": "Nėra pirkimo ir apmokėjimo dokumentų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Fondo nuostatai ir taisyklės (T2-165, 2026-05-28)",
+        "url": "https://www.jurbarkas.lt/uploads/Marija_vie%C5%A1inimas/Elektroninio%2Bdokumento%2Bnuora%C5%A1as%2BT2-165.pdf",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Jurbarko rajono savivaldybė",
+        "url": "https://www.jurbarkas.lt/parama-verslui/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [
+      "Kokio senumo sąskaitos tinka",
+      "Eurai apskaičiuoti pagal 2027 m. minimalią algą (1 245 €)"
+    ],
+    "kontaktai": "+370 447 70 153",
+    "tvarka": "pirma_pirkti",
+    "pakopos": [
+      {
+        "tikslai": [
+          "iranga"
+        ],
+        "procentai": 70,
+        "riba": 2490,
+        "tekstas": "Gamybos priemonės ar įrankiai"
+      },
+      {
+        "tikslai": [
+          "rinkodara"
+        ],
+        "procentai": 70,
+        "riba": 2490,
+        "tekstas": "Reklama"
+      },
+      {
+        "tikslai": [
+          "mokymai"
+        ],
+        "procentai": 70,
+        "riba": 2490,
+        "tekstas": "Mokymai ir pažymėjimai"
+      },
+      {
+        "tikslai": [
+          "patalpos"
+        ],
+        "procentai": 50,
+        "riba": 2490,
+        "tekstas": "Nuoma, kai verslas veikia iki 3 metų",
+        "salygos": [
+          {
+            "laukas": "veiklos_men",
+            "op": "ne_daugiau",
+            "reiksme": 36,
+            "jei_ne": "netinka",
+            "tekstas": "Verslas veikia ne ilgiau kaip 3 metus"
+          }
+        ]
+      },
+      {
+        "tikslai": [
+          "idarbinimas"
+        ],
+        "procentai": 70,
+        "riba": 2490,
+        "tekstas": "Įrankiai ar mokymai naujai darbo vietai"
+      },
+      {
+        "tikslai": [
+          "eksportas"
+        ],
+        "procentai": 50,
+        "riba": 3735,
+        "tekstas": "Mugės, mokymai, verslo renginiai"
+      }
+    ],
+    "dokumentai": [
+      "Prašymo forma",
+      "Veiklos registracijos įrodymas",
+      "Pirkimo ir apmokėjimo dokumentai"
     ]
   },
   {
@@ -10033,8 +10221,8 @@
       "Būtina jau būti gavus ir panaudojus „Verslumo skatinimas 3“ paskolą",
       "Darbuotojui mokama bent minimali alga",
       "Mokama ne ilgiau kaip 18 mėnesių",
-      "Didesnė suma – už žmones su negalia, pabėgėlius, vyresnius nei 55 m. ar ilgai nedirbusius",
       "Per trejus metus gauta smulki (de minimis) valstybės pagalba neviršija ribos",
+      "Didesnė suma – už žmones su negalia, pabėgėlius, 55 metų ir vyresnius, taip pat už socialinio verslo statusą turinčios įmonės darbuotojus; dėl ilgai nedirbusių pasitikslinkite",
       "Jei ėmėte dvi tokias paskolas, riba gali būti didesnė: pasitikslinkite"
     ],
     "pirma_diena": [
@@ -10073,6 +10261,9 @@
     }
   },
   {
+    "biudzetas": {
+      "suma": 80000
+    },
     "id": "jav-rinka",
     "pavadinimas": "Lietuvos įmonių augimas ir plėtra JAV rinkoje",
     "skelbia": "Inovacijų agentūra",
@@ -11040,6 +11231,9 @@
         "nuo": 70,
         "iki": 90
       }
+    },
+    "biudzetas": {
+      "suma": 22000
     },
     "id": "nvo-kaisiadoriu-r",
     "pavadinimas": "Kaišiadorys: bendruomenių projektai",
@@ -12510,7 +12704,9 @@
       "iranga",
       "patalpos",
       "skaitmeninimas",
-      "energetika"
+      "energetika",
+      "steigimas",
+      "idarbinimas"
     ],
     "salygos": [
       {
@@ -12544,7 +12740,8 @@
       "Verslo planas privalomas",
       "Paraiška turi surinkti bent 40 balų iš 100",
       "Projektas turi pagerinti paslaugas bent 100 kaimo gyventojų, o socialinės įtraukties veikla pasiekti bent 40 žmonių",
-      "Tinka infrastruktūros pritaikymas, įranga, paslaugos, atsinaujinanti energija ir skaitmeniniai sprendimai"
+      "Tinka infrastruktūros pritaikymas, įranga, paslaugos, atsinaujinanti energija ir skaitmeniniai sprendimai",
+      "Projektas privalo atitikti temą „Socialiai ir ekonomiškai tvarus ir įtraukus Šalčininkų rajonas“"
     ],
     "pirma_diena": [
       "Atsisiųskite paraiškos ir verslo plano formas, atnaujintas 2026 m. gruodžio 2 d.: senos netinka",
@@ -12641,11 +12838,17 @@
         "op": "lygu",
         "reiksme": true,
         "jei_ne": "ispeja",
-        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+        "tekstas": "Organizacija turi veikti grupės teritorijoje: Alytaus r. arba Birštono savivaldybės kaimo vietovėse"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "netinka",
+        "tekstas": "Organizacija turi veikti grupės teritorijoje ne mažiau kaip 1 metus"
       }
     ],
     "rankines_salygos": [
-      "Organizacija turi veikti grupės teritorijoje ne mažiau kaip 1 metus",
       "Projektas ne pelno: socialinės, sveikatos, švietimo, kultūros ar sporto paslaugos",
       "Viename projekte reikia bent 748 naudos gavėjų, iš jų bent 187 mažiau galimybių turinčių žmonių",
       "Projektas turi būti inovatyvus",
@@ -12718,6 +12921,7 @@
     },
     "tikslai": [
       "steigimas",
+      "iranga",
       "idarbinimas"
     ],
     "salygos": [
@@ -12760,6 +12964,22 @@
         "reiksme": 49,
         "jei_ne": "ispeja",
         "tekstas": "Įmonei – mažiau nei 50 darbuotojų; gyventojams ir ūkininkams ši riba netaikoma"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "paslaugos",
+          "maistas",
+          "gamyba",
+          "sveikata",
+          "socialine",
+          "turizmas",
+          "kultura",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Remiama tik 13 kvietime išvardytų veiklų: statybos, IT, prekybos ir transporto sąraše nėra"
       }
     ],
     "rankines_salygos": [
@@ -12863,6 +13083,13 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "netinka",
+        "tekstas": "Organizacija turi veikti bent 1 metus"
       }
     ],
     "rankines_salygos": [
@@ -12966,6 +13193,13 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "ispeja",
+        "tekstas": "Kvietime Nr. 23 organizacija turėjo veikti bent 1 metus"
       }
     ],
     "rankines_salygos": [
@@ -13064,10 +13298,16 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi veikti grupės teritorijoje bent 1 metus (2026 m. sąlyga)"
       }
     ],
     "rankines_salygos": [
-      "Organizacija turi veikti grupės teritorijoje bent 1 metus (2026 m. sąlyga)",
       "Viename projekte turi dalyvauti bent 25 socialinę atskirtį patiriantys jauni žmonės iki 29 m. (2026 m. sąlyga)",
       "Remtas neformalus ugdymas, sportas, ekologinis švietimas, verslumo ir kultūros veiklos",
       "Verslo plano 2026 m. nereikėjo",
@@ -13131,6 +13371,8 @@
     },
     "tikslai": [
       "steigimas",
+      "iranga",
+      "patalpos",
       "idarbinimas"
     ],
     "salygos": [
@@ -13175,7 +13417,6 @@
         "laukas": "sektorius",
         "op": "yra",
         "reiksme": [
-          "statyba",
           "gamyba",
           "paslaugos",
           "prekyba",
@@ -13185,18 +13426,16 @@
           "kultura",
           "socialine",
           "sveikata",
-          "gynyba",
-          "transportas",
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Statyba, transportas, ginklų gamyba ir žemės ūkis neremiami (kvietimo 5 priedas). Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
       "Kiekviename projekte reikia sukurti ir išlaikyti bent 1,5 etato",
       "Bent 80 % naujų darbuotojų turi būti grupės teritorijos kaimo gyventojai",
-      "Remiamos ir neremiamos veiklos surašytos kvietimo 5 priede",
+      "Tikrinkite savo EVRK kodą kvietimo 5 priede: neremiama didmeninė ir dauguma mažmeninės prekybos, apskaita, teisė, nekilnojamasis turtas",
       "Reikia verslo plano; partnerių būti negali",
       "Atrankoje reikia surinkti bent 40 balų iš 100",
       "Avansas iki 20 % – tik verslo pradžios projektams"
@@ -13801,7 +14040,7 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
@@ -14095,10 +14334,16 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota Biržų r. bent 1 metus (2024 m. sąlyga)"
       }
     ],
     "rankines_salygos": [
-      "Organizacija turi būti registruota Biržų r. bent 1 metus (2024 m. sąlyga)",
       "Netinka, jei vienintelis steigėjas ar dalyvis yra vienas žmogus (2024 m. sąlyga)",
       "Projektas turi atitikti temą: socialinę įtrauktį didinančios iniciatyvos",
       "Atrankoje reikia surinkti bent 40 balų iš 100",
@@ -14221,7 +14466,7 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
@@ -14551,7 +14796,7 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
@@ -14867,7 +15112,7 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
@@ -15969,10 +16214,19 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Viešoji įstaiga tinka tik jei jos savininkas ar dalininkas yra savivaldybė (2026 m. sąlyga)"
       }
     ],
     "rankines_salygos": [
-      "Viešosios įstaigos tinka tik jei jų savininkas ar dalininkas yra savivaldybė (2026 m. sąlyga)",
       "Naudotis turi bent 300 kaimo gyventojų (2026 m. sąlyga)",
       "Remtas viešųjų erdvių tvarkymas, statyba, remontas, turizmo ženklai, įranga",
       "Atrankoje reikia surinkti bent 40 balų iš 100",
@@ -16094,7 +16348,7 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
@@ -16191,10 +16445,16 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi veikti grupės teritorijoje bent 1 metus (2026 m. sąlyga)"
       }
     ],
     "rankines_salygos": [
-      "Organizacija turi veikti grupės teritorijoje bent 1 metus (2026 m. sąlyga)",
       "Paslaugomis turi naudotis bent 100 gyventojų ir 20 socialinę atskirtį patiriančių žmonių (2026 m. sąlyga)",
       "Remtos paslaugos gyventojams, laisvalaikis, turizmas, edukacijos, kulinarinis paveldas",
       "Reikia verslo plano",
@@ -16479,10 +16739,16 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "netinka",
+        "tekstas": "Organizacija turi būti registruota ir veikti grupės teritorijoje bent 1 metus"
       }
     ],
     "rankines_salygos": [
-      "Organizacija turi būti registruota ir veikti grupės teritorijoje bent 1 metus",
       "Remiami renginiai, sveika gyvensena, ekologija, turizmo traukos vietos, jaunimo ir pažeidžiamų žmonių įtrauktis",
       "Paraiška teikiama tiesiai Nacionalinei mokėjimo agentūrai per ŽŪMIS",
       "Projekte turi dalyvauti bent 20 žmonių, iš jų bent 6 patiriantys socialinę atskirtį arba jaunimas iki 29 m.",
@@ -16613,7 +16879,7 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
@@ -16702,10 +16968,16 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi veikti grupės teritorijoje bent 1 metus (2026 m. sąlyga)"
       }
     ],
     "rankines_salygos": [
-      "Organizacija turi veikti grupės teritorijoje bent 1 metus (2026 m. sąlyga)",
       "Reikia sukurti bent 1 darbo vietą (2026 m. sąlyga)",
       "Projektas turi atitikti temą: turizmą skatinanti infrastruktūra ir paslaugos",
       "Reikia verslo plano; partnerių būti negali",
@@ -16894,8 +17166,8 @@
         "laukas": "kaimo_vietove",
         "op": "lygu",
         "reiksme": true,
-        "jei_ne": "ispeja",
-        "tekstas": "Organizacija turi veikti kaime, ne Kazlų Rūdos mieste"
+        "jei_ne": "netinka",
+        "tekstas": "Organizacija turi būti registruota ir veikti grupės teritorijoje, ne Kazlų Rūdos mieste"
       }
     ],
     "rankines_salygos": [
@@ -16905,7 +17177,9 @@
       "Neremiama: žemės ūkis, kasyba, statyba, kraštovaizdžio tvarkymas",
       "Reikia verslo plano",
       "Atrankoje reikia surinkti bent 40 balų iš 100",
-      "Paslaugomis turi galėti naudotis bent 200 gyventojų, o projekte dalyvauti bent 20 pažeidžiamų žmonių"
+      "Paslaugomis turi galėti naudotis bent 200 gyventojų, o projekte dalyvauti bent 20 pažeidžiamų žmonių",
+      "Marijampolės savivaldybėje tinka tik Sasnavos seniūnija",
+      "Naujam verslui: jei organizacija įsteigta anksčiau nei pernai, pajamos iš šios veiklos iki paraiškos negali viršyti 12 minimalių algų"
     ],
     "pirma_diena": [
       "Patikrinkite NVO žymą ir socialinio verslo statusą",
@@ -17030,7 +17304,7 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla, statyba taip pat neremiama"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
@@ -17263,7 +17537,7 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
@@ -17365,10 +17639,16 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "netinka",
+        "tekstas": "Organizacija turi veikti grupės teritorijoje bent 1 metus"
       }
     ],
     "rankines_salygos": [
-      "Organizacija turi veikti grupės teritorijoje bent 1 metus",
       "Projekte turi dalyvauti bent 50 žmonių, iš jų 10 socialiai pažeidžiamų (2026 m. sąlyga)",
       "Remiami renginiai, talkos, kūrybinės dirbtuvės, edukacijos",
       "Atrankoje reikia surinkti bent 40 balų iš 100",
@@ -17468,10 +17748,16 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "netinka",
+        "tekstas": "Organizacija turi veikti grupės teritorijoje bent 1 metus"
       }
     ],
     "rankines_salygos": [
-      "Organizacija turi veikti grupės teritorijoje bent 1 metus",
       "Reikia NVO ir socialinio verslo subjekto statuso (2026 m. sąlyga)",
       "Reikia sukurti bent 1 etatą (2026 m. sąlyga)",
       "Remiamos tik kvietime išvardytos veiklos; partnerių būti negali (2026 m. sąlyga)",
@@ -17573,10 +17859,19 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Viešoji įstaiga tinka tik jei jos savininkas ar dalininkas yra savivaldybė"
       }
     ],
     "rankines_salygos": [
-      "Viešosios įstaigos tinka tik jei jų savininkas ar dalininkas yra savivaldybė",
       "Remiamas viešųjų erdvių (parkų, takų, aikštelių) tvarkymas, turizmo ženklai, įranga",
       "Grafikas gali keistis"
     ],
@@ -17679,11 +17974,17 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "ispeja",
+        "tekstas": "Įmonė ar organizacija turi būti registruota bent 12 mėnesių (2026 m. sąlyga)"
       }
     ],
     "rankines_salygos": [
       "Partneris privalomas (2026 m. sąlyga)",
-      "Įmonė ar organizacija turi būti registruota bent 12 mėnesių (2026 m. sąlyga)",
       "Iki 200 000 € – tik kai diegiami keli pažangaus kaimo principai ir kelios veiklos; kitaip iki 106 835 € (2026 m. sąlyga)",
       "Remiamas pritaikymas, įranga, paslaugos, atsinaujinanti energija, skaitmeniniai sprendimai",
       "Atrankoje reikia surinkti bent 40 balų iš 100",
@@ -17902,7 +18203,7 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
@@ -18029,7 +18330,7 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
       },
       {
         "laukas": "veiklos_men",
@@ -18037,6 +18338,13 @@
         "reiksme": 12,
         "jei_ne": "ispeja",
         "tekstas": "2026 m. kvietime įmonė turėjo būti įregistruota mažiau nei prieš 12 mėn."
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 249,
+        "jei_ne": "netinka",
+        "tekstas": "Labai maža, maža ar vidutinė įmonė: mažiau nei 250 darbuotojų"
       }
     ],
     "rankines_salygos": [
@@ -18145,10 +18453,23 @@
         "reiksme": true,
         "jei_ne": "netinka",
         "tekstas": "Veikla turi vykti kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 25,
+        "jei_ne": "ispeja",
+        "tekstas": "Įmonė ar žmogus grupės teritorijoje turėjo būti registruotas ilgiau kaip 2 metus (2026 m. sąlyga)"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 249,
+        "jei_ne": "netinka",
+        "tekstas": "Labai maža, maža ar vidutinė įmonė: mažiau nei 250 darbuotojų"
       }
     ],
     "rankines_salygos": [
-      "Įmonė ar žmogus grupės teritorijoje turėjo būti registruotas ilgiau kaip 2 metus (2026 m. sąlyga)",
       "50 000 € paramos reikėjo bent 1 etato, mažesnei – proporcingai mažiau (2026 m. sąlyga)",
       "Reikia verslo plano ir bent 40 balų iš 100 (2026 m. sąlyga)",
       "Grafikas gali keistis"
@@ -18248,10 +18569,16 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 25,
+        "jei_ne": "ispeja",
+        "tekstas": "Ūkis ir valda grupės teritorijoje turėjo būti registruoti ilgiau kaip 2 metus (2026 m. sąlyga)"
       }
     ],
     "rankines_salygos": [
-      "Ūkis ir valda grupės teritorijoje turėjo būti registruoti ilgiau kaip 2 metus (2026 m. sąlyga)",
       "50 000 € paramos reikėjo 1 etato, 100 000 € – 2 etatų (2026 m. sąlyga)",
       "Nefinansuotos investicijos pirminei žemės ūkio gamybai, žemės dirbimui ir miško kirtimui (2026 m. sąlyga)",
       "Reikia verslo plano ir bent 40 balų iš 100 (2026 m. sąlyga)",
@@ -18354,10 +18681,16 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 25,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija grupės teritorijoje turėjo veikti ilgiau kaip 2 metus (2026 m. sąlyga)"
       }
     ],
     "rankines_salygos": [
-      "Organizacija grupės teritorijoje turėjo veikti ilgiau kaip 2 metus (2026 m. sąlyga)",
       "Projektą reikėjo vykdyti su partneriu (2026 m. sąlyga)",
       "Remti renginiai, kultūros ir sporto kolektyvų veikla, edukacijos, patirties vizitai (2026 m. sąlyga)",
       "Reikia bent 40 balų iš 100 (2026 m. sąlyga)",
@@ -18457,10 +18790,16 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 25,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija grupės teritorijoje turėjo veikti ilgiau kaip 2 metus (2026 m. sąlyga)"
       }
     ],
     "rankines_salygos": [
-      "Organizacija grupės teritorijoje turėjo veikti ilgiau kaip 2 metus (2026 m. sąlyga)",
       "Projektą reikėjo vykdyti su partneriu (2026 m. sąlyga)",
       "Veikla – mokyti kaimo gyventojus naudotis elektroninėmis paslaugomis (2026 m. sąlyga)",
       "Reikia bent 40 balų iš 100 (2026 m. sąlyga)",
@@ -18590,7 +18929,7 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
@@ -19135,7 +19474,7 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
@@ -19687,7 +20026,14 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 249,
+        "jei_ne": "netinka",
+        "tekstas": "Labai maža, maža ar vidutinė įmonė: mažiau nei 250 darbuotojų"
       }
     ],
     "rankines_salygos": [
@@ -20052,11 +20398,17 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turėjo būti registruota bent metus (2026 m. sąlyga)"
       }
     ],
     "rankines_salygos": [
       "Paslauga turėjo būti nauja – tokios toje teritorijoje dar nėra (2026 m. sąlyga)",
-      "Organizacija turėjo būti registruota bent metus (2026 m. sąlyga)",
       "Projektą reikėjo įgyvendinti per 24 mėn. (2026 m. sąlyga)",
       "Reikia bent 40 balų iš 100 (2026 m. sąlyga)",
       "Netinka veiklos, išvardytos Vietos projektų administravimo taisyklių 22 punkte",
@@ -20797,7 +21149,8 @@
       "Remiamos paslaugos, užimtumo veiklos ir projekto metu sunaudojamos prekės",
       "Tinka kultūros renginiai, amatai, aktyvus laisvalaikis, mokymai, stovyklos",
       "Netinka veiklos, išvardytos Vietos projektų administravimo taisyklių 22 punkte",
-      "Reikia bent 40 balų iš 100"
+      "Reikia bent 40 balų iš 100",
+      "Projekte planuojami 8 dalyviai; atrankoje vertinama, ar bent 2 iš jų turi mažiau galimybių"
     ],
     "pirma_diena": [
       "Atsisiųskite kvietimo Nr. 24 dokumentą ir paraiškos formą",
@@ -20978,6 +21331,13 @@
         "reiksme": true,
         "jei_ne": "ispeja",
         "tekstas": "LEADER skirta kaimo vietovėms: ar jūsų vieta tinka, paklauskite vietos veiklos grupės"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 249,
+        "jei_ne": "netinka",
+        "tekstas": "Labai maža, maža ar vidutinė įmonė: mažiau nei 250 darbuotojų"
       }
     ],
     "rankines_salygos": [
@@ -21098,7 +21458,7 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
@@ -21776,11 +22136,11 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
-      "Reikia sukurti ir išlaikyti bent 0,75 etato",
+      "Visai 70 000 € sumai reikia sukurti ir išlaikyti 1 etatą; mažiausiai – 0,75 etato, tada parama iki 52 500 €",
       "Paslaugomis turi pasinaudoti bent 164 kaimo gyventojai",
       "Projektas turi atitikti strategijos temą: atviras naujovėms Ukmergės rajonas",
       "Už naujoves skiriama balų",
@@ -21901,13 +22261,13 @@
     "rankines_salygos": [
       "Projektas teikiamas su partneriu; abu turi būti registruoti grupės teritorijoje",
       "Viešoji įstaiga, kurios vienintelis dalyvis yra vienas žmogus, gauna tik iki 65 %",
-      "80 000 € paramos reikia bent 1 etato",
+      "Kiekviename projekte reikia sukurti ir išlaikyti bent 1 etatą, kad ir kokios sumos prašote",
       "Reikia verslo plano ir bent 40 balų iš 100",
       "Netinka veiklos, išvardytos Vietos projektų administravimo taisyklių 22 punkte"
     ],
     "pirma_diena": [
       "Šiandien paskambinkite vietos veiklos grupei: priėmimas baigiasi gruodžio 30 d.",
-      "Jei nespėjate, paklauskite, kada bus kitas kvietimas"
+      "Jei nespėjate, atkreipkite dėmesį: 2027 m. grafike šios priemonės nėra, artimiausias kvietimas – socialiniam verslui (sausio 11 – kovo 1 d.)"
     ],
     "atmetimo_rizika": "Paraiška be partnerio arba pateikta po gruodžio 30 d.",
     "saltiniai": [
@@ -21925,7 +22285,6 @@
     "patikrinta": "2026-12-28",
     "patikimumas": "patvirtinta",
     "ko_nezinom": [
-      "Ar 2027 m. bus kitas kvietimas",
       "Ar tinka Visagino mieste veikiantis pareiškėjas"
     ],
     "kontaktai": "+370 609 97118",
@@ -22056,7 +22415,7 @@
         "op": "lygu",
         "reiksme": true,
         "jei_ne": "netinka",
-        "tekstas": "Veikla turi vykti kaimo vietovėje, grupės teritorijoje"
+        "tekstas": "Grupės teritorijoje: ne Zarasų ir ne Visagino mieste"
       },
       {
         "laukas": "darbuotojai",
@@ -22084,7 +22443,7 @@
           "kita"
         ],
         "jei_ne": "netinka",
-        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
       }
     ],
     "rankines_salygos": [
@@ -22092,7 +22451,10 @@
       "Reikia sukurti bent 1 naują etatą",
       "Remiama įranga, statinių statyba ir remontas, verslo infrastruktūra, paslaugos",
       "Reikia verslo plano ir bent 40 balų iš 100",
-      "Netinka veiklos, išvardytos Vietos projektų administravimo taisyklių 22 punkte"
+      "Netinka veiklos, išvardytos Vietos projektų administravimo taisyklių 22 punkte",
+      "Projektas privalo atitikti temą „Ekonominė regiono plėtra ir gyvenimo kokybės gerinimas“",
+      "Projektas turi prisidėti prie klimato kaitos švelninimo: pažangūs, ekologiški, skaitmeniniai sprendimai arba tvarus turizmas",
+      "Paraiška ir verslo planas teikiami tik Excel formatu"
     ],
     "pirma_diena": [
       "Šiandien paskambinkite vietos veiklos grupei: priėmimas baigiasi gruodžio 30 d.",
@@ -22114,8 +22476,7 @@
     "patikrinta": "2026-12-28",
     "patikimumas": "patvirtinta",
     "ko_nezinom": [
-      "Ar 2027 m. bus kitas kvietimas",
-      "Ar tinka Visagino mieste veikiantis pareiškėjas"
+      "Ar 2027 m. bus kitas kvietimas"
     ],
     "kontaktai": "+370 609 97118",
     "konkurencija": "Kvietimui skirta 100 000 €: užteks 1 didžiausio projekto",

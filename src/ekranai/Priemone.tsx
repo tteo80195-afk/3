@@ -135,7 +135,7 @@ function PirmaDiena({ e }: { e: Eilute }) {
 }
 
 function TerminuPlanas({ e, siandien }: { e: Eilute; siandien: string }) {
-  const { p } = e; const g = grafikas(p, siandien); const iv = priemonesIvykiai(p, siandien, true);
+  const { p } = e; const g = grafikas(p, siandien); const iv = priemonesIvykiai(p, siandien, !nebespesTekstas(e));
   if (!g.length && !iv.length) return null;
   return (
     <details>

@@ -10,6 +10,10 @@
    {
     "citata": "vienam paskolos gavėjui galėtų būti suteiktos ne daugiau kaip dvi paskolos po 25 tūkst. Eur",
     "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-verslumo-skatinimas-3-199"
+   },
+   {
+    "citata": "55 metų amžiaus ir vyresni asmenys; įmonės/įstaigos, turinčių socialinio verslo subjekto statusą, darbuotojai",
+    "url": "https://esinvesticijos.lt/kvietimai/darbo-uzmokescio-kompensavimas"
    }
   ],
   "laukai": {
@@ -32,8 +36,8 @@
     "Būtina jau būti gavus ir panaudojus „Verslumo skatinimas 3“ paskolą",
     "Darbuotojui mokama bent minimali alga",
     "Mokama ne ilgiau kaip 18 mėnesių",
-    "Didesnė suma – už žmones su negalia, pabėgėlius, vyresnius nei 55 m. ar ilgai nedirbusius",
     "Per trejus metus gauta smulki (de minimis) valstybės pagalba neviršija ribos",
+    "Didesnė suma – už žmones su negalia, pabėgėlius, 55 metų ir vyresnius, taip pat už socialinio verslo statusą turinčios įmonės darbuotojus; dėl ilgai nedirbusių pasitikslinkite",
     "Jei ėmėte dvi tokias paskolas, riba gali būti didesnė: pasitikslinkite"
    ],
    "trukmes": {
@@ -57,7 +61,8 @@
   "rasta": [
    "Buvo „iki 25 000 €“, šaltinyje – ne daugiau kaip pusė panaudotos paskolos: iš vienos didžiausios 25 000 € paskolos išeina iki 12 500 €. Bendra 25 000 € riba pasiekiama tik panaudojus dvi tokias paskolas.",
    "Buvo „iki 100 % išlaidų“, šaltinyje – fiksuota 528,19 € arba 792,28 € suma per mėnesį už darbuotoją.",
-   "Buvo „už naujai įdarbintus“, šaltinyje tokios sąlygos nėra."
+   "Buvo „už naujai įdarbintus“, šaltinyje tokios sąlygos nėra.",
+   "55 metų žmogus jau priklauso prioritetinei grupei (mūsų „vyresnius nei 55 m.“ jį atmeta); praleisti socialinio verslo darbuotojai"
   ]
  },
  "ilte-akf3": {
@@ -1544,862 +1549,8 @@
    "Puslapyje tiesiogiai neparašyta, kad įrankis nemokamas; prieštaravimo nerasta"
   ]
  },
- "ilte-startuok": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Mažai ar vidutinei įmonei arba verslu besiverčiančiam žmogui"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 60,
-     "jei_ne": "netinka",
-     "tekstas": "Daugiausia 5 metai veiklos"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 36,
-     "jei_ne": "ispeja",
-     "tekstas": "Ilgiau nei 3 metus veikiantiems tinka tik išimtys: socialinis verslas, savininkas virš 55 m. arba iš Ukrainos"
-    },
-    {
-     "laukas": "skolos",
-     "op": "lygu",
-     "reiksme": false,
-     "jei_ne": "ispeja",
-     "tekstas": "Turite atitikti patikimo mokesčių mokėtojo reikalavimus: dėl skolų pasitikslinkite ILTE"
-    },
-    {
-     "laukas": "sektorius",
-     "op": "yra",
-     "reiksme": [
-      "statyba",
-      "gamyba",
-      "paslaugos",
-      "prekyba",
-      "it",
-      "maistas",
-      "turizmas",
-      "kultura",
-      "socialine",
-      "sveikata",
-      "gynyba",
-      "transportas",
-      "kita"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Žemės ūkio veikla neremiama"
-    },
-    {
-     "laukas": "darbuotojai",
-     "op": "ne_daugiau",
-     "reiksme": 249,
-     "jei_ne": "netinka",
-     "tekstas": "Mažiau nei 250 darbuotojų"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_maziau",
-     "reiksme": 12,
-     "jei_ne": "ispeja",
-     "tekstas": "Paskola iki 25 000 € – tik veikiantiems ilgiau nei metus (yra išimčių)"
-    }
-   ]
-  },
-  "rasta": [
-   "Dydžio riba ir „paskola iki 25 000 € – tik veikiantiems ilgiau nei metus“ yra tik rankinėse. Pagrindas – paties įrašo tekstas: „Mažiau nei 250 darbuotojų“."
-  ],
-  "pries": "8759a4a47dbc"
- },
- "ilte-verslumas3": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii",
-      "gyventojas"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Labai mažai ar mažai įmonei arba verslininkui; įmonę galima įsteigti iki sutarties"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 12,
-     "jei_ne": "netinka",
-     "tekstas": "Veikla ne ilgesnė kaip 1 metai"
-    },
-    {
-     "laukas": "darbuotojai",
-     "op": "ne_daugiau",
-     "reiksme": 49,
-     "jei_ne": "netinka",
-     "tekstas": "Labai maža arba maža įmonė (iki 49 darbuotojų)"
-    },
-    {
-     "laukas": "sektorius",
-     "op": "yra",
-     "reiksme": [
-      "statyba",
-      "gamyba",
-      "paslaugos",
-      "prekyba",
-      "it",
-      "maistas",
-      "turizmas",
-      "kultura",
-      "socialine",
-      "sveikata",
-      "gynyba",
-      "transportas",
-      "kita"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Pirminei žemės ūkio gamybai paskola neteikiama"
-    }
-   ]
-  },
-  "rasta": [
-   "Ūkininkui rodoma „tinka“. Pagrindas – paties įrašo tekstas: „Pirminei žemės ūkio gamybai paskola neteikiama“."
-  ],
-  "pries": "cf296d9bc171"
- },
- "di-vystymas-2": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Tik įmonėms"
-    },
-    {
-     "laukas": "regionas",
-     "op": "lygu",
-     "reiksme": "vvl",
-     "jei_ne": "netinka",
-     "tekstas": "Tik Vidurio ir vakarų Lietuvos regionui (ne Vilniaus apskričiai)"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_maziau",
-     "reiksme": 24,
-     "jei_ne": "netinka",
-     "tekstas": "Įmonė registruota ir veikia bent 2 metus"
-    },
-    {
-     "laukas": "apyvarta",
-     "op": "ne_maziau",
-     "reiksme": 145000,
-     "jei_ne": "netinka",
-     "tekstas": "Pardavimo pajamos bent 145 000 € kiekvienais iš paskutinių 2 metų"
-    },
-    {
-     "laukas": "sektorius",
-     "op": "yra",
-     "reiksme": [
-      "it"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Pagrindinė veikla – informacinės technologijos ir ryšiai"
-    },
-    {
-     "laukas": "darbuotojai",
-     "op": "ne_daugiau",
-     "reiksme": 249,
-     "jei_ne": "netinka",
-     "tekstas": "Labai maža, maža arba vidutinė įmonė"
-    }
-   ]
-  },
-  "rasta": [
-   "Riba yra tik tekste, todėl per didelei įmonei rodoma „tinka“. Pagrindas – paties įrašo tekstas: „Labai maža, maža arba vidutinė įmonė“."
-  ],
-  "pries": "a120bd97386d"
- },
- "svv-druskininku": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Druskininkų",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Druskininkų savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Mažai ar vidutinei įmonei arba verslu besiverčiančiam žmogui"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 60,
-     "jei_ne": "netinka",
-     "tekstas": "Veikla ne ilgesnė kaip 5 metai (išimtis – patalpų pritaikymas žmonėms su judėjimo negalia)"
-    },
-    {
-     "laukas": "skolos",
-     "op": "lygu",
-     "reiksme": false,
-     "jei_ne": "netinka",
-     "tekstas": "Negalima turėti skolų valstybei, „Sodrai“ ir savivaldybei"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 11,
-     "jei_ne": "ispeja",
-     "tekstas": "Nuoma – tik pirmaisiais veiklos metais, įranga – tik pirmą kartą pradedantiems veiklą (2026 m. tvarka)"
-    }
-   ]
-  },
-  "rasta": [
-   "Skolų sąlyga yra tik rankinėse, todėl skolų turinčiam rodoma „tinka“. Nuoma tik pirmais metais, įranga tik pradedantiems – taip pat tik rankinėse. Pagrindas – paties įrašo tekstas: „Negalima turėti skolų valstybei, „Sodrai“ ir savivaldybei“."
-  ],
-  "pries": "8b8c859b41cf"
- },
- "siauliu-m-iranga": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Šiaulių m.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Šiaulių m. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Mažai ar vidutinei įmonei arba verslu besiverčiančiam žmogui"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 36,
-     "jei_ne": "netinka",
-     "tekstas": "Veikla ne ilgesnė kaip 3 metai (socialinio poveikio projektui – iki 5 metų)"
-    },
-    {
-     "laukas": "sektorius",
-     "op": "yra",
-     "reiksme": [
-      "statyba",
-      "gamyba",
-      "paslaugos",
-      "it",
-      "maistas",
-      "turizmas",
-      "kultura",
-      "socialine",
-      "sveikata",
-      "gynyba",
-      "transportas",
-      "kita"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Gamybos ar paslaugų veiklai, prekyba netinka"
-    },
-    {
-     "laukas": "skolos",
-     "op": "lygu",
-     "reiksme": false,
-     "jei_ne": "netinka",
-     "tekstas": "Nėra skolų valstybei, savivaldybei ir „Sodrai“"
-    }
-   ]
-  },
-  "rasta": [
-   "Skolų sąlyga yra tik rankinėse, todėl skolų turinčiam rodoma „tinka“. Pagrindas – paties įrašo tekstas: „Nėra skolų valstybei, savivaldybei ir „Sodrai““."
-  ],
-  "pries": "fae3c57dc877"
- },
- "siauliu-m-reklama": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Šiaulių m.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Šiaulių m. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Mažai ar vidutinei įmonei arba verslu besiverčiančiam žmogui"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 36,
-     "jei_ne": "netinka",
-     "tekstas": "Veikla ne ilgesnė kaip 3 metai (socialinio poveikio projektui – iki 5 metų)"
-    },
-    {
-     "laukas": "sektorius",
-     "op": "yra",
-     "reiksme": [
-      "statyba",
-      "gamyba",
-      "paslaugos",
-      "it",
-      "maistas",
-      "turizmas",
-      "kultura",
-      "socialine",
-      "sveikata",
-      "gynyba",
-      "transportas",
-      "kita"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Gamybos ar paslaugų veiklai, prekyba netinka"
-    },
-    {
-     "laukas": "skolos",
-     "op": "lygu",
-     "reiksme": false,
-     "jei_ne": "netinka",
-     "tekstas": "Nėra skolų valstybei, savivaldybei ir „Sodrai“"
-    }
-   ]
-  },
-  "rasta": [
-   "Skolų sąlyga yra tik rankinėse, todėl skolų turinčiam rodoma „tinka“. Pagrindas – paties įrašo tekstas: „Nėra skolų valstybei, savivaldybei ir „Sodrai““."
-  ],
-  "pries": "fae3c57dc877"
- },
- "siauliu-m-konkursas-18-29": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Šiaulių m.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Šiaulių m. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "gyventojas",
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Mažai ar vidutinei įmonei, verslu besiverčiančiam arba jį pradedančiam žmogui"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 36,
-     "jei_ne": "netinka",
-     "tekstas": "Veikla ne ilgesnė kaip 3 metai (socialinio poveikio projektui – iki 5 metų)"
-    },
-    {
-     "laukas": "amzius",
-     "op": "ne_maziau",
-     "reiksme": 18,
-     "jei_ne": "netinka",
-     "tekstas": "Savininkui 18–29 metai"
-    },
-    {
-     "laukas": "amzius",
-     "op": "ne_daugiau",
-     "reiksme": 29,
-     "jei_ne": "netinka",
-     "tekstas": "Savininkui 18–29 metai"
-    },
-    {
-     "laukas": "sektorius",
-     "op": "yra",
-     "reiksme": [
-      "statyba",
-      "gamyba",
-      "paslaugos",
-      "it",
-      "maistas",
-      "turizmas",
-      "kultura",
-      "socialine",
-      "sveikata",
-      "gynyba",
-      "transportas",
-      "kita"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Gamybos ar paslaugų veiklai, prekyba netinka"
-    },
-    {
-     "laukas": "skolos",
-     "op": "lygu",
-     "reiksme": false,
-     "jei_ne": "netinka",
-     "tekstas": "Nėra skolų valstybei, savivaldybei ir „Sodrai“"
-    }
-   ]
-  },
-  "rasta": [
-   "Skolų sąlyga yra tik rankinėse, todėl skolų turinčiam rodoma „tinka“. Pagrindas – paties įrašo tekstas: „Nėra skolų valstybei, savivaldybei ir „Sodrai““."
-  ],
-  "pries": "e5e0ce74fb8f"
- },
- "siauliu-m-konkursas-45": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Šiaulių m.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Šiaulių m. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "gyventojas",
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Mažai ar vidutinei įmonei, verslu besiverčiančiam arba jį pradedančiam žmogui"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 36,
-     "jei_ne": "netinka",
-     "tekstas": "Veikla ne ilgesnė kaip 3 metai (socialinio poveikio projektui – iki 5 metų)"
-    },
-    {
-     "laukas": "amzius",
-     "op": "ne_maziau",
-     "reiksme": 46,
-     "jei_ne": "netinka",
-     "tekstas": "Savininkas turi būti vyresnis nei 45 metų"
-    },
-    {
-     "laukas": "sektorius",
-     "op": "yra",
-     "reiksme": [
-      "statyba",
-      "gamyba",
-      "paslaugos",
-      "it",
-      "maistas",
-      "turizmas",
-      "kultura",
-      "socialine",
-      "sveikata",
-      "gynyba",
-      "transportas",
-      "kita"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Gamybos ar paslaugų veiklai, prekyba netinka"
-    },
-    {
-     "laukas": "skolos",
-     "op": "lygu",
-     "reiksme": false,
-     "jei_ne": "netinka",
-     "tekstas": "Nėra skolų valstybei, savivaldybei ir „Sodrai“"
-    }
-   ]
-  },
-  "rasta": [
-   "Skolų sąlyga yra tik rankinėse, todėl skolų turinčiam rodoma „tinka“. Pagrindas – paties įrašo tekstas: „Nėra skolų valstybei, savivaldybei ir „Sodrai““."
-  ],
-  "pries": "d36ac0d66145"
- },
- "siauliu-m-inovatyvus": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Šiaulių m.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Šiaulių m. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "gyventojas",
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Mažai ar vidutinei įmonei, verslu besiverčiančiam arba jį pradedančiam žmogui"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 36,
-     "jei_ne": "netinka",
-     "tekstas": "Veikla ne ilgesnė kaip 3 metai (socialinio poveikio projektui – iki 5 metų)"
-    },
-    {
-     "laukas": "sektorius",
-     "op": "yra",
-     "reiksme": [
-      "statyba",
-      "gamyba",
-      "paslaugos",
-      "it",
-      "maistas",
-      "turizmas",
-      "kultura",
-      "socialine",
-      "sveikata",
-      "gynyba",
-      "transportas",
-      "kita"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Gamybos ar paslaugų veiklai, prekyba netinka"
-    },
-    {
-     "laukas": "skolos",
-     "op": "lygu",
-     "reiksme": false,
-     "jei_ne": "netinka",
-     "tekstas": "Nėra skolų valstybei, savivaldybei ir „Sodrai“"
-    }
-   ]
-  },
-  "rasta": [
-   "Skolų sąlyga yra tik rankinėse, todėl skolų turinčiam rodoma „tinka“. Pagrindas – paties įrašo tekstas: „Nėra skolų valstybei, savivaldybei ir „Sodrai““."
-  ],
-  "pries": "ace367458825"
- },
- "siauliu-m-nuoma": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Šiaulių m.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Šiaulių m. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Mažai ar vidutinei įmonei arba verslu besiverčiančiam žmogui"
-    },
-    {
-     "laukas": "skolos",
-     "op": "lygu",
-     "reiksme": false,
-     "jei_ne": "netinka",
-     "tekstas": "Neturite skolų valstybei, savivaldybei ir „Sodrai“"
-    },
-    {
-     "laukas": "sektorius",
-     "op": "yra",
-     "reiksme": [
-      "statyba",
-      "gamyba",
-      "paslaugos",
-      "prekyba",
-      "it",
-      "maistas",
-      "turizmas",
-      "kultura",
-      "socialine",
-      "sveikata",
-      "gynyba",
-      "transportas",
-      "kita"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti gamyba, paslaugos ar prekyba"
-    }
-   ]
-  },
-  "rasta": [
-   "Ūkininkui rodoma „tinka“. Pagrindas – paties įrašo tekstas: „Veikla turi būti gamyba, paslaugos ar prekyba“."
-  ],
-  "pries": "9398200dfcb7"
- },
- "svv-klaipedos-r": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Klaipėdos r.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Klaipėdos r. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Labai mažai ar mažai įmonei arba žmogui su individualia veikla"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_maziau",
-     "reiksme": 6,
-     "jei_ne": "netinka",
-     "tekstas": "Rajone registruotas bent 6 mėnesius"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 60,
-     "jei_ne": "netinka",
-     "tekstas": "Veikla ne ilgesnė kaip 5 metai"
-    },
-    {
-     "laukas": "darbuotojai",
-     "op": "ne_daugiau",
-     "reiksme": 49,
-     "jei_ne": "netinka",
-     "tekstas": "Labai maža arba maža įmonė: mažiau nei 50 darbuotojų"
-    }
-   ]
-  },
-  "rasta": [
-   "Riba yra tik tekste, todėl per didelei įmonei rodoma „tinka“. Pagrindas – paties įrašo tekstas: „Labai mažai ar mažai įmonei“."
-  ],
-  "pries": "2683ac677aae"
- },
- "svv-pasvalio-r": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Pasvalio r.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Pasvalio r. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii",
-      "ukininkas"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Mažai įmonei, žmogui su individualia veikla arba ūkininkui"
-    },
-    {
-     "laukas": "darbuotojai",
-     "op": "ne_daugiau",
-     "reiksme": 49,
-     "jei_ne": "netinka",
-     "tekstas": "Labai maža arba maža įmonė: mažiau nei 50 darbuotojų"
-    }
-   ]
-  },
-  "rasta": [
-   "Riba yra tik tekste, todėl per didelei įmonei rodoma „tinka“. Pagrindas – paties įrašo tekstas: „Įmonė labai maža arba maža“."
-  ],
-  "pries": "706f7d928408"
- },
- "svv-zarasu-r": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Zarasų r.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Zarasų r. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Labai mažai ar mažai įmonei arba verslininkui"
-    },
-    {
-     "laukas": "darbuotojai",
-     "op": "ne_daugiau",
-     "reiksme": 49,
-     "jei_ne": "netinka",
-     "tekstas": "Labai maža arba maža įmonė: mažiau nei 50 darbuotojų"
-    }
-   ]
-  },
-  "rasta": [
-   "Riba yra tik tekste, todėl per didelei įmonei rodoma „tinka“. Pagrindas – paties įrašo tekstas: „Labai mažai ar mažai įmonei“."
-  ],
-  "pries": "c6a18bd78bc2"
- },
- "svv-kedainiu-r": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Kėdainių r.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Kėdainių r. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Labai mažai ar mažai įmonei arba verslininkui"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 36,
-     "jei_ne": "netinka",
-     "tekstas": "Veikla įregistruota ne seniau kaip prieš 3 metus"
-    },
-    {
-     "laukas": "skolos",
-     "op": "lygu",
-     "reiksme": false,
-     "jei_ne": "netinka",
-     "tekstas": "Neturite skolų valstybei, savivaldybei ir „Sodrai“"
-    },
-    {
-     "laukas": "darbuotojai",
-     "op": "ne_daugiau",
-     "reiksme": 49,
-     "jei_ne": "netinka",
-     "tekstas": "Labai maža arba maža įmonė: mažiau nei 50 darbuotojų"
-    }
-   ]
-  },
-  "rasta": [
-   "Riba yra tik tekste, todėl per didelei įmonei rodoma „tinka“. Pagrindas – paties įrašo tekstas: „Labai mažai ar mažai įmonei“."
-  ],
-  "pries": "bf733f0da0ca"
- },
  "vvg-varenos-pradzia": {
-  "verdiktas": "NEPILNA",
+  "verdiktas": "KLAIDA",
   "kada": "2026-12-28",
   "laukai": {
    "salygos": [
@@ -2459,26 +1610,34 @@
       "kita"
      ],
      "jei_ne": "netinka",
-     "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+     "tekstas": "Finansuojama tik ne žemės ūkio veikla. Ūkininkui tiktų, jei kurtų kitą verslą"
+    },
+    {
+     "laukas": "veiklos_men",
+     "op": "ne_daugiau",
+     "reiksme": 11,
+     "jei_ne": "ispeja",
+     "tekstas": "Skirta naujai veiklai pradėti, ne esamai plėsti"
     }
    ]
   },
+  "pries": "9c33f943792a",
   "rasta": [
-   "Riba yra tik tekste, todėl per didelei įmonei rodoma „tinka“. Pagrindas – paties įrašo tekstas: „labai mažai ar mažai įmonei“."
+   "Sąlyga „tik naujai veiklai“ buvo tik tekste, todėl seniai veikiančiai įmonei rodyta „Tinka“"
   ],
-  "pries": "ef495350f4ed"
+  "pagrindas": []
  },
- "svv-birzu-r": {
-  "verdiktas": "NEPILNA",
+ "vvg-moletu-turizmas": {
+  "verdiktas": "KLAIDA",
   "kada": "2026-12-28",
   "laukai": {
    "salygos": [
     {
      "laukas": "savivaldybe",
      "op": "lygu",
-     "reiksme": "Biržų r.",
+     "reiksme": "Molėtų r.",
      "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Biržų r. savivaldybėje"
+     "tekstas": "Veikla turi būti Molėtų r. savivaldybėje"
     },
     {
      "laukas": "formos",
@@ -2489,381 +1648,96 @@
       "mb",
       "uab",
       "ii",
-      "vsi"
+      "ukininkas",
+      "gyventojas"
      ],
      "jei_ne": "netinka",
-     "tekstas": "Mažai įmonei, verslininkui ar ekonominę veiklą vykdančiai viešajai įstaigai"
+     "tekstas": "Labai mažai ar mažai įmonei, ūkininkui ar žmogui"
+    },
+    {
+     "laukas": "kaimo_vietove",
+     "op": "lygu",
+     "reiksme": true,
+     "jei_ne": "netinka",
+     "tekstas": "Rajone, bet ne Molėtų mieste"
     },
     {
      "laukas": "darbuotojai",
      "op": "ne_daugiau",
      "reiksme": 49,
      "jei_ne": "netinka",
-     "tekstas": "Labai maža arba maža įmonė: mažiau nei 50 darbuotojų"
-    },
-    {
-     "laukas": "skolos",
-     "op": "lygu",
-     "reiksme": false,
-     "jei_ne": "netinka",
-     "tekstas": "Negalima turėti skolų VMI ar „Sodrai“"
+     "tekstas": "Labai maža ar maža įmonė – mažiau nei 50 darbuotojų"
     },
     {
      "laukas": "veiklos_men",
      "op": "ne_daugiau",
      "reiksme": 11,
      "jei_ne": "ispeja",
-     "tekstas": "Įranga remiama tik per pirmus 12 verslo mėnesių"
-    },
-    {
-     "laukas": "darbuotojai",
-     "op": "ne_daugiau",
-     "reiksme": 0,
-     "jei_ne": "ispeja",
-     "tekstas": "Įranga remiama tik neturint samdomų darbuotojų"
-    },
-    {
-     "laukas": "sektorius",
-     "op": "yra",
-     "reiksme": [
-      "statyba",
-      "gamyba",
-      "paslaugos",
-      "prekyba",
-      "it",
-      "maistas",
-      "turizmas",
-      "kultura",
-      "socialine",
-      "sveikata",
-      "gynyba",
-      "transportas",
-      "kita"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Tinka mažmeninė prekyba, gamyba ir paslaugos"
+     "tekstas": "Kvietimas skirtas verslo pradžiai"
     }
    ]
   },
+  "pries": "f1a7b50ee9f1",
   "rasta": [
-   "Veikiančiam verslui įrangai rodoma „tinka“ be įspėjimo; žemės ūkis tarp tinkamų veiklų neminimas. Pagrindas – paties įrašo tekstas: „Įranga remiama tik per pirmus 12 verslo mėnesių, neturint samdomų darbuotojų“."
+   "Sąlyga „verslo pradžiai“ buvo tik tekste, todėl seniai veikiančiai įmonei rodyta „Tinka“"
   ],
-  "pries": "1b6cd378cbf0"
+  "pagrindas": []
  },
- "svv-raseiniu-r": {
-  "verdiktas": "NEPILNA",
+ "di-vystymas-2": {
+  "verdiktas": "KLAIDA",
   "kada": "2026-12-28",
   "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Raseinių r.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Raseinių r. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Mažai ar vidutinei įmonei arba verslu besiverčiančiam žmogui"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 11,
-     "jei_ne": "ispeja",
-     "tekstas": "Įrankiams, nuomai ir steigimui reikia kreiptis per vienerius metus nuo įsteigimo"
-    }
+   "rankines_salygos": [
+    "Labai maža, maža arba vidutinė įmonė",
+    "Bent 51 % pajamų – iš informacinių technologijų ir ryšių veiklos",
+    "Kuriamas produktas turi būti skirtas rinkai, o dirbtinis intelektas pats atlikti veiksmą",
+    "Projekto negalima pradėti prieš pateikiant paraišką",
+    "Bent 20 % išlaidų dengiate patys; pirktoms paslaugoms – iki 15 %",
+    "Projektas trunka iki 18 mėnesių",
+    "Įmonė turi turėti darbuotojų ir pajamų",
+    "Pinigai išmokami tik pasiekus galutinį rezultatą, todėl darbus iš pradžių finansuojate patys",
+    "Atrankoje reikia surinkti bent 40 balų iš 100",
+    "Kartu su paraiška būtinas užpildytas aprašo 3 priedas: be jo atmetama neprašant papildyti"
    ]
   },
+  "pries": "babf7306b6e7",
   "rasta": [
-   "Senesniam verslui rodoma „tinka“ be įspėjimo. Pagrindas – paties įrašo tekstas: „Įrankiams, nuomai ir steigimui reikia kreiptis per vienerius metus nuo įsteigimo“."
+   "Trūksta sąlygos, kad įmonė turi darbuotojų (MB be darbuotojų netiktų)",
+   "Apmokama tik už galutinį rezultatą (ta pati siūloma reikšmė)"
   ],
-  "pries": "ce9dfeeaaab4"
- },
- "svv-kazlu-rudos": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Kazlų Rūdos",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Kazlų Rūdos savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii",
-      "ukininkas"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Mažai įmonei, ūkininkui ar žmogui su individualia veikla arba verslo liudijimu"
-    },
-    {
-     "laukas": "skolos",
-     "op": "lygu",
-     "reiksme": false,
-     "jei_ne": "netinka",
-     "tekstas": "Negalima turėti skolų valstybei, „Sodrai“ ar savivaldybei"
-    },
-    {
-     "laukas": "darbuotojai",
-     "op": "ne_daugiau",
-     "reiksme": 249,
-     "jei_ne": "netinka",
-     "tekstas": "Labai maža, maža ar vidutinė įmonė (mažiau nei 250 darbuotojų)"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 11,
-     "jei_ne": "ispeja",
-     "tekstas": "Steigimo išlaidos ir nuoma – tik pirmaisiais metais po įregistravimo"
-    }
-   ]
-  },
-  "rasta": [
-   "Senesniam verslui rodoma „tinka“ be įspėjimo. Pagrindas – paties įrašo tekstas: „nuoma – tik pirmaisiais veiklos metais“."
-  ],
-  "pries": "6b11d7c6c566"
- },
- "svv-ukmerges-r": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Ukmergės r.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Ukmergės r. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii",
-      "ukininkas"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Įmonei, ūkininkui ar savarankiškai dirbančiam rajono gyventojui"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 60,
-     "jei_ne": "netinka",
-     "tekstas": "Veikla ne ilgesnė kaip 5 metai"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 11,
-     "jei_ne": "ispeja",
-     "tekstas": "Nuoma ir pradžios išlaidos remiamos tik pirmais metais"
-    }
-   ]
-  },
-  "rasta": [
-   "Senesniam verslui rodoma „tinka“ be įspėjimo. Pagrindas – paties įrašo tekstas: „Nuoma ir pradžios išlaidos remiamos tik pirmais metais“."
-  ],
-  "pries": "7a793fc76dd9"
- },
- "svv-kauno-r": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Kauno r.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Kauno r. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Mažai ar vidutinei įmonei arba žmogui su verslo liudijimu ar individualios veiklos pažyma"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_maziau",
-     "reiksme": 6,
-     "jei_ne": "netinka",
-     "tekstas": "Kauno rajone turite būti įregistruoti ir veikti bent 6 mėnesius"
-    },
-    {
-     "laukas": "darbuotojai",
-     "op": "ne_daugiau",
-     "reiksme": 249,
-     "jei_ne": "netinka",
-     "tekstas": "Mažiau nei 250 darbuotojų"
-    },
-    {
-     "laukas": "skolos",
-     "op": "lygu",
-     "reiksme": false,
-     "jei_ne": "ispeja",
-     "tekstas": "Neturite skolų valstybės ir savivaldybės biudžetams"
-    }
-   ]
-  },
-  "rasta": [
-   "Skolų sąlyga yra tik rankinėse, todėl skolų turinčiam rodoma „tinka“. Pagrindas – paties įrašo tekstas: „Neturite skolų valstybės ir savivaldybės biudžetams“."
-  ],
-  "pries": "b910edfb8dc5"
- },
- "svv-kaisiadoriu-ideja": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Kaišiadorių r.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Kaišiadorių r. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Labai mažai ar mažai įmonei, taip pat su verslo liudijimu ar individualios veiklos pažyma"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 60,
-     "jei_ne": "netinka",
-     "tekstas": "Veikla ne ilgesnė kaip 5 metai"
-    },
-    {
-     "laukas": "darbuotojai",
-     "op": "ne_daugiau",
-     "reiksme": 49,
-     "jei_ne": "netinka",
-     "tekstas": "Mažiau nei 50 darbuotojų"
-    },
-    {
-     "laukas": "skolos",
-     "op": "lygu",
-     "reiksme": false,
-     "jei_ne": "ispeja",
-     "tekstas": "Neturite 10 € ar didesnės skolos savivaldybei ar „Sodrai“"
-    }
-   ]
-  },
-  "rasta": [
-   "Skolų sąlyga yra tik rankinėse, todėl skolų turinčiam rodoma „tinka“. Pagrindas – paties įrašo tekstas: „Neturite 10 € ar didesnės skolos savivaldybei ar „Sodrai““."
-  ],
-  "pries": "3841fa39378f"
- },
- "svv-kaisiadoriu-islaidos": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Kaišiadorių r.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Kaišiadorių r. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Labai mažai ar mažai įmonei, taip pat su verslo liudijimu ar individualios veiklos pažyma"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 60,
-     "jei_ne": "netinka",
-     "tekstas": "Veikla ne ilgesnė kaip 5 metai"
-    },
-    {
-     "laukas": "darbuotojai",
-     "op": "ne_daugiau",
-     "reiksme": 49,
-     "jei_ne": "netinka",
-     "tekstas": "Mažiau nei 50 darbuotojų"
-    },
-    {
-     "laukas": "skolos",
-     "op": "lygu",
-     "reiksme": false,
-     "jei_ne": "ispeja",
-     "tekstas": "Neturite 10 € ar didesnės skolos savivaldybei ar „Sodrai“"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "ispeja",
-     "tekstas": "Steigimo išlaidos kompensuojamos tik juridinio asmens steigimui"
-    }
-   ]
-  },
-  "rasta": [
-   "Skolų sąlyga yra tik rankinėse, todėl skolų turinčiam rodoma „tinka“. Steigimo išlaidos rodomos ir žmogui be įmonės. Pagrindas – paties įrašo tekstas: „Steigimo išlaidos – juridinio asmens steigimas“."
-  ],
-  "pries": "3841fa39378f"
+  "pagrindas": [
+   {
+    "citata": "Juridinių asmenų registre įregistruota įmonė, turinti pajamų ir darbuotojų",
+    "url": "https://esinvesticijos.lt/kvietimai/dirbtinio-intelekto-sprendimu-vystymas-1"
+   },
+   {
+    "citata": "išlaidos apmokamos, kai atsiskaitoma už galutinį rezultatą",
+    "url": "https://esinvesticijos.lt/kvietimai/dirbtinio-intelekto-sprendimu-vystymas-1"
+   }
+  ]
  },
  "invest-mtep": {
-  "verdiktas": "NEPILNA",
+  "verdiktas": "KLAIDA",
   "kada": "2026-12-28",
   "laukai": {
+   "suma": {
+    "min": 100000,
+    "max": 1500000,
+    "tekstas": "iki 1 500 000 €; dar iki 300 000 €, jei projektas atitinka Baltijos jūros regiono strategiją ir vykdomas su užsienio partneriu"
+   },
+   "rankines_salygos": [
+    "Pardavimo pajamos per 3 finansinius metus kartu bent 300 000 €",
+    "Tyrimų ir plėtros išlaidos per 3 finansinius metus kartu bent 60 000 €",
+    "Rezultatas – gaminio, paslaugos ar proceso prototipas",
+    "Jei stacionarios laboratorijos ar įrangos projektui nereikia, ne Vilniaus apskrityje turi būti ir įmonės registracija",
+    "Didelė įmonė tinka tik bendradarbiaudama su maža ar vidutine",
+    "Įmonė negali patirti finansinių sunkumų",
+    "Projekto negalima pradėti prieš pateikiant paraišką",
+    "Projektas trunka iki 24 mėnesių",
+    "Atrankoje reikia surinkti bent 40 balų",
+    "Įmonė turi turėti darbuotojų"
+   ],
+   "tvarka": "pirma_teikti",
    "salygos": [
     {
      "laukas": "formos",
@@ -2881,7 +1755,7 @@
      "op": "lygu",
      "reiksme": "vvl",
      "jei_ne": "netinka",
-     "tekstas": "Darbai turi vykti ne Vilniaus apskrityje (svarbu padalinio vieta, ne registracija)"
+     "tekstas": "Darbai turi vykti ne Vilniaus apskrityje. Vilniaus įmonei tiktų, jei juos atliktų padalinys kitame regione"
     },
     {
      "laukas": "veiklos_men",
@@ -2912,684 +1786,125 @@
     }
    ]
   },
+  "pries": "34b5b314c24f",
   "rasta": [
-   "Mažų pajamų įmonei rodoma „tinka“ be įspėjimo. Pagrindas – paties įrašo tekstas: „Pardavimo pajamos per 3 finansinius metus kartu bent 300 000 €“."
-  ],
-  "pries": "9bc5f632338d"
- },
- "vvg-moletu-verte": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "lygu",
-     "reiksme": "Molėtų r.",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti Molėtų r. savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii",
-      "ukininkas"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Labai mažai ar mažai įmonei, ūkininkui ar dirbančiam su individualios veiklos pažyma"
-    },
-    {
-     "laukas": "kaimo_vietove",
-     "op": "lygu",
-     "reiksme": true,
-     "jei_ne": "netinka",
-     "tekstas": "Rajone, bet ne Molėtų mieste"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_maziau",
-     "reiksme": 1,
-     "jei_ne": "netinka",
-     "tekstas": "Jau veikiančiam verslui"
-    },
-    {
-     "laukas": "darbuotojai",
-     "op": "ne_daugiau",
-     "reiksme": 49,
-     "jei_ne": "netinka",
-     "tekstas": "Labai maža ar maža įmonė – mažiau nei 50 darbuotojų"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "mb",
-      "uab",
-      "ii",
-      "ukininkas"
-     ],
-     "jei_ne": "ispeja",
-     "tekstas": "26 kvietime verslo liudijimas tarp tinkamų pareiškėjų neminimas – pasitikslinkite"
-    }
-   ]
-  },
-  "rasta": [
-   "Su verslo liudijimu rodoma be įspėjimo. Pagrindas – paties įrašo tekstas: „26 kvietime verslo liudijimas tarp tinkamų pareiškėjų neminimas – pasitikslinkite“."
-  ],
-  "pries": "74dffd7540be"
- },
- "vvg-telsiu-verslas": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "savivaldybe",
-     "op": "yra",
-     "reiksme": [
-      "Telšių r.",
-      "Rietavo"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Telšių rajone arba Rietavo savivaldybėje"
-    },
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii",
-      "ukininkas",
-      "gyventojas"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Labai mažai ar mažai įmonei arba žmogui"
-    },
-    {
-     "laukas": "kaimo_vietove",
-     "op": "lygu",
-     "reiksme": true,
-     "jei_ne": "netinka",
-     "tekstas": "Kaimo vietovėje (Telšių ir Rietavo miestai netinka)"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 6,
-     "jei_ne": "ispeja",
-     "tekstas": "2025 m. kvietime verslas turėjo būti įregistruotas ne seniau kaip prieš 6 mėnesius"
-    },
-    {
-     "laukas": "darbuotojai",
-     "op": "ne_daugiau",
-     "reiksme": 49,
-     "jei_ne": "ispeja",
-     "tekstas": "2025 m. kvietime tiko labai mažos ir mažos įmonės"
-    },
-    {
-     "laukas": "sektorius",
-     "op": "yra",
-     "reiksme": [
-      "statyba",
-      "paslaugos",
-      "prekyba",
-      "it",
-      "maistas",
-      "turizmas",
-      "kultura",
-      "socialine",
-      "sveikata",
-      "gynyba",
-      "transportas",
-      "kita",
-      "zemes_ukis"
-     ],
-     "jei_ne": "ispeja",
-     "tekstas": "2025 m. kvietime remtos tik paslaugos, gamyba netiko"
-    }
-   ]
-  },
-  "rasta": [
-   "Gamybai rodoma be įspėjimo. Pagrindas – paties įrašo tekstas: „Remtos tik paslaugos, gamyba netiko (2025 m. sąlyga)“."
-  ],
-  "pries": "a4760c86bfc7"
- },
- "ilte-portfelines3": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "pakopos": [
-    {
-     "tikslai": [
-      "iranga",
-      "patalpos",
-      "apyvartines",
-      "transportas",
-      "ukio_modernizavimas"
-     ],
-     "procentai": 80,
-     "riba": 2812500,
-     "tekstas": "Ne žemės ūkio veiklai",
-     "salygos": [
-      {
-       "laukas": "sektorius",
-       "op": "yra",
-       "reiksme": [
-        "statyba",
-        "gamyba",
-        "paslaugos",
-        "prekyba",
-        "it",
-        "maistas",
-        "turizmas",
-        "kultura",
-        "socialine",
-        "sveikata",
-        "gynyba",
-        "transportas",
-        "kita"
-       ],
-       "jei_ne": "netinka",
-       "tekstas": "Ne pirminei žemės ūkio gamybai"
-      }
-     ]
-    },
-    {
-     "tikslai": [
-      "iranga",
-      "patalpos",
-      "apyvartines",
-      "transportas",
-      "ukio_modernizavimas"
-     ],
-     "procentai": 80,
-     "riba": 468750,
-     "tekstas": "Pirminei žemės ūkio gamybai",
-     "salygos": [
-      {
-       "laukas": "sektorius",
-       "op": "lygu",
-       "reiksme": "zemes_ukis",
-       "jei_ne": "netinka",
-       "tekstas": "Pirminei žemės ūkio gamybai"
-      }
-     ]
-    }
-   ],
-   "salygos": [
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii",
-      "ukininkas",
-      "kooperatyvas"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Mažam ar vidutiniam verslui, taip pat ūkiams"
-    },
-    {
-     "laukas": "darbuotojai",
-     "op": "ne_daugiau",
-     "reiksme": 249,
-     "jei_ne": "netinka",
-     "tekstas": "Mažiau nei 250 darbuotojų"
-    }
-   ]
-  },
-  "rasta": [
-   "Ūkininkui rodoma riba iki 2 812 500 €. Pagrindas – paties įrašo tekstas: „sandoriui iki 2 812 500 €, pirminei žemės ūkio gamybai iki 468 750 €“, „Mažam ar vidutiniam verslui“."
-  ],
-  "pries": "3f03b071efb7"
- },
- "erasmus-verslininkams": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "suma": {
-    "min": 600,
-    "max": 7200,
-    "tekstas": "600–1 200 € per mėnesį, 1–6 mėnesius – iš viso iki 7 200 €; dydis pagal šalį (pvz., Lenkijoje 650 €, Vokietijoje 900 €)"
-   },
-   "salygos": [
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "individuali_veikla",
-      "verslo_liudijimas",
-      "mb",
-      "uab",
-      "ii",
-      "gyventojas"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Pradedančiam verslininkui arba rimtai planuojančiam verslą"
-    },
-    {
-     "laukas": "amzius",
-     "op": "ne_maziau",
-     "reiksme": 18,
-     "jei_ne": "netinka",
-     "tekstas": "Bent 18 metų"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_daugiau",
-     "reiksme": 35,
-     "jei_ne": "netinka",
-     "tekstas": "Verslas veikia mažiau nei 3 metus"
-    }
-   ]
-  },
-  "rasta": [
-   "1 200 € yra vieno mėnesio, o ne visa suma; „mažiau nei 3 metus“ neapima 36 mėnesių. Pagrindas – paties įrašo tekstas: „600–1 200 € per mėnesį“, „Išvykstama 1–6 mėnesiams“, „Verslas veikia mažiau nei 3 metus“."
-  ],
-  "pries": "78fcd3e1fd1f"
- },
- "kulturos-stipendija": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "suma": {
-    "min": 800,
-    "max": 9600,
-    "tekstas": "800 € per mėnesį, iki 1 metų – iš viso iki 9 600 €"
-   }
-  },
-  "rasta": [
-   "800 € yra vieno mėnesio, o ne visa suma. Pagrindas – paties įrašo tekstas: „800 € per mėnesį, iki 1 metų“."
-  ],
-  "pries": "f9655f9914dd"
- },
- "ukio-peremimas": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "dalys": {
-    "ukio_modernizavimas": {
-     "iki": 80,
-     "riba": 200000
-    },
-    "steigimas": {
-     "iki": 100,
-     "riba": 70000
-    }
-   }
-  },
-  "rasta": [
-   "Kiekvienam tikslui rodoma bendra 270 000 € riba ir 100 %. Pagrindas – paties įrašo tekstas: „perėmimui iki 70 000 €, investicijoms iki 200 000 €“, „perėmimui iki 100 %, investicijoms iki 80 %“."
-  ],
-  "pries": "81ed3c2f82d9"
- },
- "ukiai-taurages-r": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "dalys": {
-    "ukio_modernizavimas": {
-     "nuo": 50,
-     "iki": 70,
-     "riba": 5000
-    }
-   },
-   "tik_jei": "reikia melioracijos remonto, srutų tvarkymo, ekologinio sertifikavimo ar dirvožemio tyrimų, o ne technikos"
-  },
-  "rasta": [
-   "Rodoma 80 % ir 5 000 €, nors 80 % – tik tyrimams iki 300 €; technikai programa siūloma be klausimo. Pagrindas – paties įrašo tekstas: „melioracijos remontui iki 5 000 €“, „melioracijai 50–70 %“, „Technikos pirkimas neremiamas“."
-  ],
-  "pries": "696196937145"
- },
- "svv-radviliskio-r": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "pakopos": [
-    {
-     "tikslai": [
-      "iranga"
-     ],
-     "procentai": 50,
-     "riba": 3000,
-     "tekstas": "Naujai įkurtai įmonei, kurios savininkui iki 29 metų",
-     "salygos": [
-      {
-       "laukas": "amzius",
-       "op": "ne_daugiau",
-       "reiksme": 29,
-       "jei_ne": "netinka",
-       "tekstas": "Savininkui iki 29 metų"
-      },
-      {
-       "laukas": "formos",
-       "op": "bent_viena",
-       "reiksme": [
-        "mb",
-        "uab",
-        "ii"
-       ],
-       "jei_ne": "netinka",
-       "tekstas": "Tik įmonei"
-      },
-      {
-       "laukas": "veiklos_men",
-       "op": "ne_daugiau",
-       "reiksme": 12,
-       "jei_ne": "netinka",
-       "tekstas": "Įmonė naujai įkurta"
-      }
-     ]
-    },
-    {
-     "tikslai": [
-      "iranga"
-     ],
-     "procentai": 20,
-     "riba": 2000,
-     "tekstas": "Įrenginiams, kai išlaidos iki 10 000 €; brangesniems – 10 %"
-    },
-    {
-     "tikslai": [
-      "skaitmeninimas"
-     ],
-     "procentai": 50,
-     "riba": 500,
-     "tekstas": "Svetainė ar el. parduotuvė"
-    },
-    {
-     "tikslai": [
-      "steigimas"
-     ],
-     "procentai": null,
-     "riba": 300,
-     "tekstas": "Registravimo mokesčiai, kai verslas įkurtas ne anksčiau kaip prieš metus",
-     "salygos": [
-      {
-       "laukas": "veiklos_men",
-       "op": "ne_daugiau",
-       "reiksme": 12,
-       "jei_ne": "netinka",
-       "tekstas": "Verslas įkurtas ne anksčiau kaip prieš metus"
-      }
-     ]
-    },
-    {
-     "tikslai": [
-      "idarbinimas"
-     ],
-     "procentai": null,
-     "riba": 400,
-     "tekstas": "Už darbo vietą, išlaikytą vienerius metus"
-    },
-    {
-     "tikslai": [
-      "eksportas"
-     ],
-     "procentai": null,
-     "riba": 1000,
-     "tekstas": "Parodos, jei jose neprekiavote savo gaminiais"
-    },
-    {
-     "tikslai": [
-      "patalpos"
-     ],
-     "procentai": 30,
-     "riba": 3000,
-     "tekstas": "Pastato projektavimas ar rekonstrukcija"
-    }
-   ]
-  },
-  "rasta": [
-   "Steigimo išlaidos rodomos ir seniau įkurtam verslui. Pagrindas – paties įrašo tekstas: „Steigimo išlaidos: verslas įkurtas ne anksčiau kaip prieš metus“."
-  ],
-  "pries": "c60b148594f8"
- },
- "svv-siauliu-r": {
-  "verdiktas": "NEPILNA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "pakopos": [
-    {
-     "tikslai": [
-      "iranga"
-     ],
-     "procentai": 80,
-     "riba": 3000,
-     "vienetas_nuo": 250,
-     "tekstas": "Žmogui iki 29 m. arba jo individualiai įmonei, jei veikla pradėta per pastaruosius 12 mėnesių",
-     "salygos": [
-      {
-       "laukas": "formos",
-       "op": "bent_viena",
-       "reiksme": [
-        "individuali_veikla",
-        "verslo_liudijimas",
-        "ii"
-       ],
-       "jei_ne": "netinka",
-       "tekstas": "Dirbate su individualia veikla, verslo liudijimu ar turite individualią įmonę"
-      },
-      {
-       "laukas": "amzius",
-       "op": "ne_daugiau",
-       "reiksme": 29,
-       "jei_ne": "netinka",
-       "tekstas": "Jums ne daugiau kaip 29 metai"
-      },
-      {
-       "laukas": "veiklos_men",
-       "op": "ne_daugiau",
-       "reiksme": 12,
-       "jei_ne": "netinka",
-       "tekstas": "Veikla pradėta ne seniau kaip prieš 12 mėnesių"
-      }
-     ]
-    },
-    {
-     "tikslai": [
-      "iranga"
-     ],
-     "procentai": 80,
-     "riba": 3000,
-     "tekstas": "Vienas daiktas kainuoja bent 3 000 € be PVM, o veikla ne senesnė kaip 2 metai",
-     "vienetas_nuo": 3000,
-     "salygos": [
-      {
-       "laukas": "veiklos_men",
-       "op": "ne_daugiau",
-       "reiksme": 24,
-       "jei_ne": "netinka",
-       "tekstas": "Veikla ne senesnė kaip 2 metai"
-      }
-     ]
-    },
-    {
-     "tikslai": [
-      "iranga"
-     ],
-     "procentai": 30,
-     "riba": 3000,
-     "tekstas": "Vienas gamybai būtinas daiktas kainuoja bent 10 000 € be PVM",
-     "vienetas_nuo": 10000
-    },
-    {
-     "tikslai": [
-      "iranga"
-     ],
-     "procentai": 50,
-     "riba": 1500,
-     "tekstas": "Vienas daiktas ar komplektas kainuoja bent 250 € be PVM",
-     "vienetas_nuo": 250
-    },
-    {
-     "tikslai": [
-      "rinkodara"
-     ],
-     "procentai": 80,
-     "riba": 1000,
-     "tekstas": "Reklama"
-    },
-    {
-     "tikslai": [
-      "skaitmeninimas"
-     ],
-     "procentai": 50,
-     "riba": 1000,
-     "tekstas": "Svetainė ar el. parduotuvė"
-    },
-    {
-     "tikslai": [
-      "mokymai"
-     ],
-     "procentai": 80,
-     "riba": 1000,
-     "tekstas": "Mokymai"
-    },
-    {
-     "tikslai": [
-      "patalpos"
-     ],
-     "procentai": null,
-     "riba": 500,
-     "tekstas": "Patalpų nuoma"
-    },
-    {
-     "tikslai": [
-      "steigimas"
-     ],
-     "procentai": 100,
-     "riba": 150,
-     "tekstas": "Įmonės steigimas"
-    },
-    {
-     "tikslai": [
-      "eksportas"
-     ],
-     "procentai": null,
-     "riba": 1000,
-     "tekstas": "Parodos, išskyrus muges"
-    }
-   ],
-   "saltiniai": [
-    {
-     "pavadinimas": "Šiaulių rajono savivaldybė",
-     "url": "https://www.siauliuraj.lt/verslui/smulkiojo-ir-vidutinio-verslo-remimas/2969",
-     "oficialus": true
-    },
-    {
-     "pavadinimas": "Šiaulių r. verslo informacijos centras",
-     "url": "https://www.siauliurajonas.lt/info/svv-r4mimas/",
-     "oficialus": true
-    }
-   ],
-   "rankines_salygos": [
-    "Dirbantys pagal individualią veiklą turi būti deklaravę gyvenamąją vietą rajone ir dirbti bent 180 dienų per metus",
-    "Neremiama alkoholio, tabako, degalų prekyba, finansai, draudimas, nekilnojamasis turtas, teisinės paslaugos, vaistinės",
-    "Naudota įranga ir transporto priemonės netinka; įrangą reikia išlaikyti 2 metus",
-    "Reikia profesinės kvalifikacijos pagrindinei veiklai įrodymo",
-    "Vieninteliam MB ar UAB savininkui iki 29 m. gali būti 80 %"
-   ]
-  },
-  "rasta": [
-   "Praleista jaunimo pakopa: iki 29 m. žmogui ar vienasmenei įmonei, kai veikla pradėta per 12 mėn., įrankiams grąžina iki 80 %, daugiausia 3 000 €. Įraše jiems rodoma 50 % ir 1 500 €.",
-   "Šiame puslapyje nėra kasmetinio vasario 1 – rugsėjo 30 d. termino, 500 € nuomos ribos, 30 % pakopos ir sąlygų „nuo 3 000 €, veikla iki 2 metų“: jos nepatikrintos.",
-   "Techninė pastaba: jaunimo pakopoje vienetas_nuo 250 įrašytas tik tam, kad kitiems liktų įprasta 50 % pakopa; šaltinis jaunimui mažiausios daikto kainos aiškiai nenurodo.",
-   "Pakopa taikoma pavieniam žmogui ir individualiai įmonei; MB ir UAB savininkų skaičiaus neklausiame, todėl jiems – tik priminimas."
+   "Įprasta riba 1 500 000 €. Dar iki 300 000 € – tik Baltijos jūros regiono projektui su užsienio partneriu; mūsų tekstas 1 800 000 € žada visiems",
+   "Vilniaus įmonė su laboratorija ar padaliniu regione tinka, o mūsų sąlyga ją atmeta („netinka“), nors pačios tekstas sako kitaip",
+   "Praleista, kad iki paraiškos pradėti negalima, 24 mėn. trukmė ir 40 balų riba",
+   "Pirma teikiama paraiška, tik tada pradedama; mūsų įraše lauko nėra"
   ],
   "pagrindas": [
    {
-    "citata": "Kompensuojama iki 80 proc. tinkamų patirtų pagrįstų išlaidų, bet ne daugiau kaip 3 000 Eur per einamuosius kalendorinius metus jaunam (iki 29 m.) asmeniui",
-    "url": "https://www.siauliurajonas.lt/info/svv-r4mimas/"
+    "citata": "Didžiausia galima projektui skirti finansavimo lėšų suma 1 500 000 Eur",
+    "url": "https://www.inovacijuagentura.lt/finansavimo-kvietimas/invest-mtep/"
    },
    {
-    "citata": "(fiziniam arba vienasmeniam juridiniam asmeniui), veiklą ne anksčiau kaip prieš 12 (dvylika) mėnesių iki Prašymo pateikimo",
-    "url": "https://www.siauliurajonas.lt/info/svv-r4mimas/"
+    "citata": "išlaidos priskiriamos VVL regionui pagal tai, kur yra infrastruktūra, t. y. įmonės / padalinio veiklos vykdymo vieta",
+    "url": "https://web-prod.inovacijuagentura.lt/wp-content/uploads/2026/10/2026-11-04-invest-mtep-mokymai-pareiskejams.pdf"
    },
    {
-    "citata": "taryba 2026 m. kovo 24 d. pakeitė Šiaulių rajono smulkiojo ir vidutinio verslo plėtros rėmimo programos nuostatus",
-    "url": "https://www.siauliurajonas.lt/info/svv-r4mimas/"
+    "citata": "Projektų veiklų pradžia – ne anksčiau nei PĮP pateikimas",
+    "url": "https://web-prod.inovacijuagentura.lt/wp-content/uploads/2026/10/2026-11-04-invest-mtep-mokymai-pareiskejams.pdf"
    }
-  ],
-  "pries": "8f64f25076d2"
+  ]
  },
- "svv-svencioniu-r": {
-  "verdiktas": "NEPILNA",
+ "eic-accelerator": {
+  "verdiktas": "KLAIDA",
   "kada": "2026-12-28",
   "laukai": {
-   "statusas": "patvirtintas",
-   "terminas": {
-    "nuo": "2027-03-01",
-    "iki": "2027-05-15",
-    "tekstas": "kasmet kovo 1 – gegužės 15 d."
-   },
-   "pirma_diena": [
-    "Prašykite didžiausiam pirkiniui: kita proga po 3 metų",
-    "Paskambinkite +370 387 66 377 ir paklauskite sumų bei ar 2027 m. terminas nesikeičia"
-   ],
-   "ko_nezinom": [
-    "Sumos, procentai ir remiamos išlaidos",
-    "Ar 2027 m. datos nesikeis: kasmetinis terminas paimtas iš nedatuoto verslo informacijos centro puslapio"
-   ],
-   "saltiniai": [
-    {
-     "pavadinimas": "Švenčionių rajono savivaldybė",
-     "url": "https://svencionys.lt/2026/03/10/pradetas-paraisku-verslo-pletros-projektams-finansuoti-is-svencioniu-rajono-verslo-pletros-fondo-priemimas-6/",
-     "oficialus": true
-    },
-    {
-     "pavadinimas": "Švenčionių verslo ir turizmo informacijos centras: Verslo plėtros fondas",
-     "url": "https://infosvencionys.lt/verslas/svencioniu-rajono-verslo-pletros-fondas/",
-     "oficialus": true
-    }
+   "rankines_salygos": [
+    "Reikia proveržio technologijos, jau patikrintos laboratorijoje ir realioje aplinkoje (baigtas TRL 5); dotacija skirta TRL 6–8 darbams",
+    "Bent 30 % dotacijos dalies išlaidų dengiate patys",
+    "Pilną paraišką galima teikti tik po sėkmingos trumpos",
+    "Šią dotaciją galima gauti tik kartą",
+    "Po trijų nesėkmingų paraiškų ta pati įmonė teikti nebegali"
    ]
   },
+  "pries": "155331596607",
   "irodymai": [
    {
+    "laukas": "suma",
+    "citata": "for a maximum of EUR 2.5 million",
+    "url": "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf"
+   },
+   {
     "laukas": "terminas",
-    "citata": "teikiamos kiekvienais metais nuo kovo 1 d. iki gegužės 15 d.",
-    "url": "https://infosvencionys.lt/verslas/svencioniu-rajono-verslo-pletros-fondas/"
+    "citata": "04/11/2027",
+    "url": "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf"
    }
   ],
   "rasta": [
-   "Buvo „2027 m. data nepaskelbta“, šaltinyje – paraiškos teikiamos kiekvienais metais kovo 1 – gegužės 15 d. Tai sutampa su 2026 m. datomis.",
-   "Puslapis nedatuotas, todėl 2027 m. datą verta pasitikslinti telefonu.",
-   "Kam skirta ir 3 metų taisyklė sutampa. Sumų ir procentų puslapyje nėra, fondo nuostatų failas neatsidarė."
+   "Teikiant paraišką turi būti baigtas TRL 5, o TRL 6–8 – tai darbai, kuriuos dotacija finansuoja. Mūsų tekstas be reikalo atbaido turinčius TRL 5. Dar trūksta ribos: po trijų nesėkmingų paraiškų teikti "
   ],
   "pagrindas": [
    {
-    "citata": "teikiamos kiekvienais metais nuo kovo 1 d. iki gegužės 15 d. Švenčionių rajono savivaldybės administracijos Mokesčių ir turto skyriui",
-    "url": "https://infosvencionys.lt/verslas/svencioniu-rajono-verslo-pletros-fondas/"
+    "citata": "after three unsuccessful submissions by the same legal entity",
+    "url": "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf"
+   }
+  ]
+ },
+ "eurostars-12": {
+  "verdiktas": "KLAIDA",
+  "kada": "2026-12-28",
+  "laukai": {
+   "tikslai": [
+    "mtep"
+   ],
+   "terminas": {
+    "nuo": "2026-12-17",
+    "iki": "2027-03-04",
+    "tekstas": "iki 2027 m. kovo 4 d. 15:00"
+   },
+   "rankines_salygos": [
+    "Projektui vadovauja inovatyvi maža įmonė, reikia bent vieno partnerio kitoje šalyje",
+    "Taikomiesiems tyrimams – ne daugiau kaip 30 % visos paramos, todėl bendra dalis arčiau 60 % nei 80 %",
+    "Mažoms ir vidutinėms įmonėms turi tekti bent 50 % biudžeto, vienam dalyviui ar vienai šaliai – ne daugiau kaip 70 %",
+    "Projektas trunka iki 36 mėn. ir skirtas tik civilinėms reikmėms"
+   ]
+  },
+  "pries": "a9af7ca21286",
+  "rasta": [
+   "Finansuojami tik tyrimai ir produkto kūrimas. Pardavimų užsienyje ir parodų kvietimas neapmoka, o ieškantis eksporto paramos jį dabar mato. (Lietuvos mokslo tarybos puslapis neatsivėrė, 403.)",
+   "Trūksta valandos: 15:00 Lietuvos laiku.",
+   "Neįrašyti kriterijai, dėl kurių paraiška atmetama: MVĮ tenka bent 50 % biudžeto, vienam dalyviui ar šaliai – ne daugiau kaip 70 %, trukmė iki 36 mėn., tik civilinėms reikmėms."
+  ],
+  "pagrindas": [
+   {
+    "citata": "Finansuojami taikomieji moksliniai tyrimai ir eksperimentinė plėtra.",
+    "url": "https://probaltic.lt/lt/eurostars-12-kvietimas-paraiskos-iki-2027-kovo-4/"
    },
    {
-    "citata": "Finansinė parama tam pačiam pareiškėjui gali būti teikiama vieną kartą per 3 (tris) metus",
-    "url": "https://infosvencionys.lt/verslas/svencioniu-rajono-verslo-pletros-fondas/"
+    "citata": "iki 2027 m. kovo 4 d. 15:00 Lietuvos laiku",
+    "url": "https://probaltic.lt/lt/eurostars-12-kvietimas-paraiskos-iki-2027-kovo-4/"
+   },
+   {
+    "citata": "Paraiška atmetama, jei netenkinamas bent vienas iš septynių tarptautinių tinkamumo kriterijų",
+    "url": "https://probaltic.lt/lt/eurostars-12-kvietimas-paraiskos-iki-2027-kovo-4/"
    }
-  ],
-  "pries": "6c5b87e66d9a"
+  ]
  },
  "vvg-salcininku-verslas": {
   "verdiktas": "KLAIDA",
   "kada": "2026-12-28",
   "laukai": {
-   "statusas": "atviras",
-   "terminas": {
-    "nuo": "2026-12-16",
-    "iki": "2027-02-15",
-    "tekstas": "2026 m. gruodžio 16 – 2027 m. vasario 15 d. Kitas kvietimas numatytas 2027 m. balandžio 1 – gegužės 18 d., datos gali keistis"
-   },
+   "rankines_salygos": [
+    "Reikia sukurti bent vieną darbo vietą (1 etatą)",
+    "Paslaugomis turi pasinaudoti bent 428 kaimo gyventojai",
+    "Projektas turi atitikti bent vieną kryptį: pažangios, ekologiškos ar skaitmeninės investicijos, žiedinė ekonomika arba antrinis daiktų ir žaliavų panaudojimas",
+    "Tikrinkite savo EVRK kodą kvietimo sąraše: neremiama didmeninė prekyba, dalis mažmeninės prekybos ir dalis gamybos, apskaita, teisė, reklama",
+    "Verslo planas privalomas",
+    "Paraiška turi surinkti bent 40 balų iš 100",
+    "Žemės ūkio veikla, statybos ir paslaugos statyboms neremiamos",
+    "Partnerių būti negali"
+   ],
+   "tikslai": [
+    "steigimas",
+    "iranga",
+    "patalpos",
+    "idarbinimas",
+    "skaitmeninimas",
+    "energetika"
+   ],
    "salygos": [
     {
      "laukas": "savivaldybe",
@@ -3616,8 +1931,8 @@
      "laukas": "kaimo_vietove",
      "op": "lygu",
      "reiksme": true,
-     "jei_ne": "netinka",
-     "tekstas": "Rajone, bet ne Šalčininkų mieste"
+     "jei_ne": "ispeja",
+     "tekstas": "LEADER skirta kaimo vietovėms: ar tinka Šalčininkų miestas, paklauskite vietos veiklos grupės"
     },
     {
      "laukas": "skolos",
@@ -3633,455 +1948,74 @@
       "gamyba",
       "paslaugos",
       "prekyba",
-      "it",
       "maistas",
       "turizmas",
       "kultura",
       "socialine",
       "sveikata",
-      "gynyba",
-      "transportas",
       "kita"
      ],
      "jei_ne": "netinka",
-     "tekstas": "Žemės ūkio veikla, statybos ir paslaugos statyboms neremiamos"
+     "tekstas": "IT, transportas, statyba, ginklų gamyba ir žemės ūkis neremiami (kvietimo veiklų sąrašas). Ūkininkui tiktų, jei kurtų kitą verslą"
     }
-   ],
-   "rankines_salygos": [
-    "Reikia sukurti bent vieną darbo vietą (1 etatą)",
-    "Verslo planas privalomas",
-    "Paraiška turi surinkti bent 40 balų iš 100",
-    "Žemės ūkio veikla, statybos ir paslaugos statyboms neremiamos",
-    "Partnerių būti negali"
-   ],
-   "pirma_diena": [
-    "Atsisiųskite kvietimo Nr. 9 paraiškos ir verslo plano formas iš grupės puslapio",
-    "Parašykite vvg@salcininkai.lt ir paklauskite, ar jūsų veikla remiama",
-    "Pasitikrinkite, ar galite prisijungti prie zumis.lt: paraiška teikiama tik ten"
-   ],
-   "saltiniai": [
-    {
-     "pavadinimas": "Šalčininkų rajono VVG, kvietimas Nr. 7",
-     "url": "http://www.salcininkuvvg.lt/lt/soninis-meniu/product/56/kvietimas-nr-7/",
-     "oficialus": true
-    },
-    {
-     "pavadinimas": "Šalčininkų rajono VVG, kvietimas Nr. 9",
-     "url": "https://www.salcininkuvvg.lt/lt/soninis-meniu/product/64/kvietimas-nr-9/",
-     "oficialus": true
-    },
-    {
-     "pavadinimas": "Šalčininkų rajono VVG, kvietimų grafikas",
-     "url": "https://www.salcininkuvvg.lt/lt/soninis-meniu/product/40/kvietimu-grafikas/",
-     "oficialus": true
-    }
-   ],
-   "ko_nezinom": [
-    "Ar 2027 m. balandžio kvietimo datos nesikeis"
    ]
   },
-  "irodymai": [
-   {
-    "laukas": "suma",
-    "citata": "iki 70 000,00 Eur",
-    "url": "https://www.salcininkuvvg.lt/lt/soninis-meniu/product/64/kvietimas-nr-9/"
-   },
-   {
-    "laukas": "terminas",
-    "citata": "galioja nuo 2026 m. gruodžio 16 d. iki 2027 m. vasario 15 d.",
-    "url": "https://www.salcininkuvvg.lt/lt/soninis-meniu/product/64/kvietimas-nr-9/"
-   }
-  ],
+  "pries": "835101aa75ab",
   "rasta": [
-   "Buvo „uždarytas, 2027 m. nepaskelbta“, šaltinyje kvietimas Nr. 9 atviras nuo 2026-12-16 iki 2027-02-15 (suma ir procentas tie patys).",
-   "Buvo nežinoma, ar bus kitas 2027 m. kvietimas; grafike numatytas Nr. 12 nuo 2027-04-01 iki 2027-05-18.",
-   "Kaimo vietovė buvo tik įspėjimas; strategijoje grupės teritorija neapima Šalčininkų miesto, o veikla privalo vykti teritorijoje.",
-   "Trūko sąlygos dėl skolų ir neremiamų veiklų (žemės ūkis sąraše pažymėtas raudonai kaip neremiamas, statybos)."
+   "Kvietimo EVRK sąraše raudonai (neremiama) pažymėta visa IT ir telekomunikacijos (61–63), visas transportas (49–53); ginklų ir karinių transporto priemonių gamybos tarp remiamų nėra. IT įmonė ir vežėja",
+   "Draudimo veikti Šalčininkų mieste kvietime Nr. 9 nėra: išvardytos tik pareiškėjų formos. „Netinka“ gali be pagrindo atmesti. Siūloma reikšmė ta pati kaip ankstesnėje eilutėje (abu pakeitimai kartu).",
+   "Tarp remiamų veiklų nurodytas atsinaujinančių energijos išteklių diegimas, o tikslo „energetika“ nėra.",
+   "Vienam projektui nurodyta minimali rodiklio R.41 reikšmė – 428 kaimo gyventojai. Paraiškoje dar reikalaujama bent vienos iš trijų krypčių (pažangios ar ekologiškos investicijos, žiedinė ekonomika, ant"
   ],
   "pagrindas": [
    {
-    "citata": "Kvietimas teikti vietos projektus galioja nuo 2026 m. gruodžio 16 d. iki 2027 m. vasario 15 d.",
-    "url": "https://www.salcininkuvvg.lt/lt/soninis-meniu/product/64/kvietimas-nr-9/"
-   },
-   {
-    "citata": "Kvietimas Nr. 12 nuo 2027-04-01 iki 2027-05-18",
-    "url": "https://www.salcininkuvvg.lt/lt/soninis-meniu/product/40/kvietimu-grafikas/"
-   },
-   {
-    "citata": "VVG teritorija apima visas Šalčininkų rajono seniūnijas, išskyrus Šalčininkų miestą",
-    "url": "https://www.salcininkuvvg.lt/uploads/userfiles/al%C4%8Dinink%C5%B3-VPS_Po-PAK-2023-10-30.pdf"
-   },
-   {
-    "citata": "Ar vietos projekte numatyta veikla bus vykdoma VVG teritorijoje",
-    "url": "https://www.salcininkuvvg.lt/uploads/userfiles/Kvietimas%209%202026/Kvietimas-Nr.-9-%E2%80%93-Parai%C5%A1kos-forma-%E2%80%93-Verslas.xlsx"
-   },
-   {
-    "citata": "Ar pareiškėjas neturi įsiskolinimų Lietuvos Respublikos valstybės biudžetui ir Valstybinio socialinio draudimo fondo biudžetui?",
-    "url": "https://www.salcininkuvvg.lt/uploads/userfiles/Kvietimas%209%202026/Kvietimas-Nr.-9-%E2%80%93-Parai%C5%A1kos-forma-%E2%80%93-Verslas.xlsx"
-   },
-   {
-    "citata": "Neremiamos veiklos susijusios su statybų verslų ir (arba) paslaugų statybų verslui teikimu",
-    "url": "https://www.salcininkuvvg.lt/lt/soninis-meniu/product/64/kvietimas-nr-9/"
-   },
-   {
-    "citata": "mažiausias privalomas surinkti balų skaičius pagal vietos projektų atrankos kriterijus – 40 balų",
-    "url": "https://www.salcininkuvvg.lt/lt/soninis-meniu/product/64/kvietimas-nr-9/"
-   },
-   {
-    "citata": "Augalininkystė ir gyvūnų auginimas, medžioklė ir susijusių paslaugų veikla",
+    "citata": "62 Kompiuterių programavimo, konsultacinė ir susijusi veikla",
     "url": "https://www.salcininkuvvg.lt/uploads/userfiles/Kvietimas%209%202026/Remiamu-neremiamu_veiklu_sarasas_pagal_EVRK_2.1-red._(Salcininku_r._VVG_4_priemone).pdf"
+   },
+   {
+    "citata": "1) UAB; 2) MB; 3) Ūkininkai; 4) Fizinis asmuo",
+    "url": "https://www.salcininkuvvg.lt/lt/soninis-meniu/product/64/kvietimas-nr-9/"
+   },
+   {
+    "citata": "4) AEI diegimas;",
+    "url": "https://www.salcininkuvvg.lt/lt/soninis-meniu/product/64/kvietimas-nr-9/"
+   },
+   {
+    "citata": "sudarytos palankesnės sąlygos naudotis paslaugomis ir infrastruktūra, skaičius – 428",
+    "url": "https://www.salcininkuvvg.lt/lt/soninis-meniu/product/64/kvietimas-nr-9/"
    }
-  ],
-  "pries": "ab280c4d3243"
+  ]
  },
- "jaunuju-ukininku-dotacija": {
+ "zaliasis-eksperimentas": {
   "verdiktas": "KLAIDA",
   "kada": "2026-12-28",
   "laukai": {
-   "salygos": [
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "ukininkas",
-      "gyventojas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Pirmą kartą ūkį steigiančiam žmogui ar įmonei"
-    },
-    {
-     "laukas": "amzius",
-     "op": "ne_maziau",
-     "reiksme": 18,
-     "jei_ne": "netinka",
-     "tekstas": "Bent 18 metų"
-    },
-    {
-     "laukas": "amzius",
-     "op": "ne_daugiau",
-     "reiksme": 40,
-     "jei_ne": "netinka",
-     "tekstas": "Paraiškos dieną dar nesukakę 41 metai"
-    },
-    {
-     "laukas": "sektorius",
-     "op": "lygu",
-     "reiksme": "zemes_ukis",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti žemės ūkis"
-    }
-   ],
    "rankines_salygos": [
-    "Turi būti įregistruota žemės ūkio valda ir ūkininko ūkis",
-    "Reikia žemės ūkio išsilavinimo, kursų arba bent 1 metų praktikos",
-    "Neįvykdžius verslo plano pinigus reikia grąžinti",
-    "Pirkti iš artimųjų negalima",
-    "Pirkinius apmokėkite ne anksčiau kaip paraiškos dieną; bendrosioms išlaidoms leidžiami vieni metai iki paraiškos",
-    "Jei paraišką teikia įmonė, visi jos dalyviai ir vadovai turi būti ne vyresni nei 40 metų"
+    "Projektas turi atitikti sumaniosios specializacijos temą: sveikatos technologijos, nauji gamybos procesai ir medžiagos arba IT, kitaip atmetamas",
+    "Būtini tyrimai ar eksperimentinė plėtra; patentams – iki 30 000 €, parengimui rinkai – iki 50 000 €",
+    "Savo gamyba kiekvienais metais turi sudaryti bent 51 % pajamų",
+    "Netinka durpių, naftos ir dujų gavyba, kokso ir naftos produktų gamyba",
+    "Jei stacionarios laboratorijos ar įrangos projektui nereikia, ne Vilniaus apskrityje turi būti ir įmonės registracija",
+    "Įmonė negali patirti finansinių sunkumų",
+    "Tinka ir kasybos bei karjerų įmonės, išskyrus išvardytas išimtis",
+    "Atranka konkursinė, visiems 10 mln. €; reikia bent 40 balų"
    ],
-   "saltiniai": [
-    {
-     "pavadinimas": "NMA, dotacijos sąlygos (2025 m. kvietimas)",
-     "url": "https://nma.lrv.lt/lt/naujienos/jaunieji-ukininkai-paraiskas-kvieciami-teikti-jau-nuo-birzelio-2-d/",
-     "oficialus": true
-    },
-    {
-     "pavadinimas": "Žemės ūkio ministerija: 2027 m. tvarkaraštis patvirtintas",
-     "url": "https://zum.lrv.lt/lt/naujienos/patvirtintas-paramos-paraisku-priemimo-2027-metais-tvarkarastis-j48E/",
-     "oficialus": true
-    },
-    {
-     "pavadinimas": "Tvarkaraščio datos (pienoukis.lt pagal NMA)",
-     "url": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/",
-     "oficialus": false
-    },
-    {
-     "pavadinimas": "ŽŪMIS: dotacijos sąlygos (2025 m. kvietimas)",
-     "url": "https://zumis.lt/ext/eservicenewsdesc/2667",
-     "oficialus": true
-    },
-    {
-     "pavadinimas": "Lietuvos žemės ūkio konsultavimo tarnyba: bendra dotacijos ir paskolos riba",
-     "url": "https://www.agroakademija.lt/s/parama-ir-verslas/sausi-startuos-kvietimas-jauniesiems-ukininkams-gauti-lengvatines-paskolas/",
-     "oficialus": true
-    }
-   ]
+   "tvarka": "pirma_teikti"
   },
-  "irodymai": [
-   {
-    "laukas": "suma",
-    "citata": "dotacijos ir lengvatinės paskolos suma 2023–2027 metų strateginio plano laikotarpiu negali viršyti 100 000 Eur",
-    "url": "https://www.agroakademija.lt/s/parama-ir-verslas/sausi-startuos-kvietimas-jauniesiems-ukininkams-gauti-lengvatines-paskolas/"
-   }
-  ],
+  "pries": "bfff509f3551",
   "rasta": [
-   "Buvo: individuali įmonė ir kooperatyvas netinka; šaltinyje (2025 m. kvietimas) tinka fiziniai ir juridiniai asmenys.",
-   "Nebuvo: išlaidos turi būti apmokėtos ne anksčiau kaip paraiškos dieną.",
-   "Nebuvo: įmonės dalyviai ir vadovai turi būti ne vyresni nei 40 metų."
+   "Neįrašytas specialusis kriterijus: projektas turi atitikti bent vieną sumaniosios specializacijos temą, kitaip atmetamas. Taip pat neįrašyta mažiausia balų suma (40) ir atskiros ribos patentams bei pa",
+   "Lauko nėra, nors šaltinis aiškiai sako: darbų pradėti prieš pateikiant paraišką negalima."
   ],
   "pagrindas": [
    {
-    "citata": "Dėl paramos kviečiami kreiptis jaunieji ūkininkai – fiziniai ir juridiniai asmenys.",
-    "url": "https://zumis.lt/ext/eservicenewsdesc/2667"
+    "citata": "Projektas atitinka Koncepcijos nuostatas ir bent vieno Koncepcijos MTEPI prioriteto tematiką",
+    "url": "https://esinvesticijos.lt/kvietimai/zaliasis-eksperimentas"
    },
    {
-    "citata": "patirtos (apmokėtos) ne anksčiau kaip nuo paraiškos pateikimo dienos",
-    "url": "https://zumis.lt/ext/eservicenewsdesc/2667"
-   },
-   {
-    "citata": "visi kolegialaus valdymo organo nariai yra ne vyresni nei 40 metų",
-    "url": "https://zumis.lt/ext/eservicenewsdesc/2667"
+    "citata": "Projektų veiklų pradžia – ne anksčiau nei PĮP pateikimas",
+    "url": "https://web-prod.inovacijuagentura.lt/wp-content/uploads/2026/11/mokymai-pareiskejamas-zaliasis-eksperimentas-2026.pdf"
    }
-  ],
-  "pries": "9aa5e0145d5a"
- },
- "labai-smulkiu-ukiu": {
-  "verdiktas": "KLAIDA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "ukininkas",
-      "kooperatyvas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Ūkininkui, kooperatyvui ar įmonei, įregistravusiai žemės ūkio valdą"
-    },
-    {
-     "laukas": "veiklos_men",
-     "op": "ne_maziau",
-     "reiksme": 12,
-     "jei_ne": "netinka",
-     "tekstas": "Žemės ūkio veikla bent 1 metus"
-    },
-    {
-     "laukas": "sektorius",
-     "op": "lygu",
-     "reiksme": "zemes_ukis",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti žemės ūkis"
-    }
-   ],
-   "rankines_salygos": [
-    "Ūkio ekonominis dydis 8 000–16 000 € (su partneriu nuo 4 000 €)",
-    "Reikia bent 30 atrankos balų: partneris duoda 10, ekologinis ūkis 20, mišrus ūkis 20, perdirbimas 10, skaitmeninimas 15",
-    "Įmonė turi būti savo vardu įregistravusi žemės ūkio valdą",
-    "Su partneriu gali kreiptis tik fiziniai asmenys, įmonė teikia viena"
-   ],
-   "saltiniai": [
-    {
-     "pavadinimas": "NMA, 2024 m. kvietimo sąlygos",
-     "url": "https://nma.lrv.lt/lt/naujienos/labai-smulkus-ukininkai-kvieciami-teikti-paraiskas/",
-     "oficialus": true
-    },
-    {
-     "pavadinimas": "Žemės ūkio ministerija: 2027 m. tvarkaraštis patvirtintas",
-     "url": "https://zum.lrv.lt/lt/naujienos/patvirtintas-paramos-paraisku-priemimo-2027-metais-tvarkarastis-j48E/",
-     "oficialus": true
-    },
-    {
-     "pavadinimas": "Tvarkaraščio datos (pienoukis.lt pagal NMA)",
-     "url": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/",
-     "oficialus": false
-    },
-    {
-     "pavadinimas": "Lietuvos žemės ūkio konsultavimo tarnyba: 2025 m. kvietimo sąlygos",
-     "url": "https://www.agroakademija.lt/s/parama-ir-verslas/labai-smulkus-ukininkai-kvieciami-teikti-paraiskas_2025/",
-     "oficialus": true
-    }
-   ]
-  },
-  "irodymai": [
-   {
-    "laukas": "suma",
-    "citata": "iki 25 000 Eur – 1 paramos gavėjui",
-    "url": "https://www.agroakademija.lt/s/parama-ir-verslas/labai-smulkus-ukininkai-kvieciami-teikti-paraiskas_2025/"
-   }
-  ],
-  "rasta": [
-   "Buvo: įmonės netinka; šaltinyje (2025 m. kvietimas) tinka ir juridiniai asmenys, savo vardu įregistravę žemės ūkio valdą.",
-   "Nebuvo: su partneriu paraišką gali teikti tik fiziniai asmenys."
-  ],
-  "pagrindas": [
-   {
-    "citata": "Paraiškas kviečiami teikti fiziniai ir juridiniai asmenys, savo vardu kaip valdos valdytojai įregistravę žemės ūkio valdą",
-    "url": "https://www.agroakademija.lt/s/parama-ir-verslas/labai-smulkus-ukininkai-kvieciami-teikti-paraiskas_2025/"
-   },
-   {
-    "citata": "juridinis asmuo negali būti partneriu, taip pat negali teikti paramos paraiškos su partneriu (-iais)",
-    "url": "https://www.agroakademija.lt/s/parama-ir-verslas/labai-smulkus-ukininkai-kvieciami-teikti-paraiskas_2025/"
-   },
-   {
-    "citata": "kai dalyvauja 2 partneriai, suteikiama 20 balų",
-    "url": "https://www.agroakademija.lt/s/parama-ir-verslas/labai-smulkus-ukininkai-kvieciami-teikti-paraiskas_2025/"
-   }
-  ],
-  "pries": "0e1f8c6b9118"
- },
- "investicijos-i-valdas": {
-  "verdiktas": "KLAIDA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "salygos": [
-    {
-     "laukas": "formos",
-     "op": "bent_viena",
-     "reiksme": [
-      "ukininkas",
-      "kooperatyvas",
-      "mb",
-      "uab",
-      "ii"
-     ],
-     "jei_ne": "netinka",
-     "tekstas": "Ūkiams"
-    },
-    {
-     "laukas": "sektorius",
-     "op": "lygu",
-     "reiksme": "zemes_ukis",
-     "jei_ne": "netinka",
-     "tekstas": "Veikla turi būti žemės ūkis"
-    }
-   ],
-   "suma": {
-    "min": null,
-    "max": 1000000,
-    "tekstas": "iki 1 mln. € (pripažintam kooperatyvui iki 2 mln. €), kitai augalininkystei iki 80 000 €"
-   },
-   "rankines_salygos": [
-    "Ūkio ekonominis dydis (VED) didesnis kaip 30 001 €",
-    "Įmonė turi būti savo vardu įregistravusi žemės ūkio valdą, ūkininkas – ir ūkininko ūkį",
-    "Didesnis procentas jauniesiems tik tada, kai pagal šią priemonę kreipiasi pirmą kartą ir per 5 metus nuo įsisteigimo"
-   ],
-   "saltiniai": [
-    {
-     "pavadinimas": "Žemės ūkio ministerija",
-     "url": "https://zum.lrv.lt/lt/naujienos/ukininkai-kvieciami-investuoti-i-zemes-ukio-valdu-modernizavima-patikslintos-paramos-taisykles-6rcM/",
-     "oficialus": true
-    },
-    {
-     "pavadinimas": "ŽŪMIS: kvietimo sąlygos",
-     "url": "https://zumis.lt/ext/eservicenewsdesc/3067",
-     "oficialus": true
-    },
-    {
-     "pavadinimas": "ŽŪMIS: kitos augalininkystės sąlygos",
-     "url": "https://zumis.lt/ext/eservicenewsdesc/3068",
-     "oficialus": true
-    },
-    {
-     "pavadinimas": "Lietuvos žemės ūkio konsultavimo tarnyba: ekonominio dydžio riba",
-     "url": "https://www.agroakademija.lt/s/parama-ir-verslas/671-mln-eur-investicijoms-i-ukius-paraiskos-bus-priimamos-nuo-spalio/",
-     "oficialus": true
-    }
-   ],
-   "pakopos": [
-    {
-     "tikslai": [
-      "ukio_modernizavimas",
-      "iranga"
-     ],
-     "procentai": 70,
-     "riba": 1000000,
-     "tekstas": "Jaunajam ūkininkui iki 40 metų; kitai augalininkystei 60 %, iki 80 000 €",
-     "salygos": [
-      {
-       "laukas": "amzius",
-       "op": "ne_daugiau",
-       "reiksme": 40,
-       "jei_ne": "netinka",
-       "tekstas": "Jaunajam ūkininkui iki 40 metų"
-      }
-     ]
-    },
-    {
-     "tikslai": [
-      "ukio_modernizavimas",
-      "iranga"
-     ],
-     "procentai": 50,
-     "riba": 1000000,
-     "tekstas": "Kitiems ūkiams; kitai augalininkystei 40 %, iki 80 000 €"
-    }
-   ]
-  },
-  "irodymai": [
-   {
-    "laukas": "suma",
-    "citata": "negali viršyti 1 000 000 Eur arba 2 000 000 Eur, kai paraišką",
-    "url": "https://zumis.lt/ext/eservicenewsdesc/3067"
-   },
-   {
-    "laukas": "terminas",
-    "citata": "Spalio 1 d. – lapkričio 30 d. Nacionalinei mokėjimo agentūrai (NMA) bus galima teikti paraiškas",
-    "url": "https://zumis.lt/ext/eservicenewsdesc/3067"
-   }
-  ],
-  "rasta": [
-   "Buvo: individuali įmonė netinka; šaltinyje tinka juridiniai asmenys, savo vardu įregistravę valdą.",
-   "Buvo: iki 1 mln. € visiems; šaltinyje pripažintam žemės ūkio kooperatyvui iki 2 mln. €.",
-   "Nebuvo: 20 procentinių punktų priedas jauniesiems tik kreipiantis pirmą kartą per 5 metus nuo įsisteigimo.",
-   "70 % rodoma visiems, nors tai tik jauniesiems. Pagrindas – paties įrašo tekstas: „iki 50 %, jauniesiems ūkininkams iki 70 %“."
-  ],
-  "pagrindas": [
-   {
-    "citata": "negali viršyti 1 000 000 Eur arba 2 000 000 Eur, kai paraišką teikia pripažintas žemės ūkio kooperatyvas",
-    "url": "https://zumis.lt/ext/eservicenewsdesc/3067"
-   },
-   {
-    "citata": "Juridiniai asmenys (savo vardu įregistravę valdą), užsiimantys žemės ūkio veikla",
-    "url": "https://zumis.lt/ext/eservicenewsdesc/3067"
-   },
-   {
-    "citata": "besikreipiantiems paramos penkerių metų laikotarpiu nuo jų įsisteigimo dienos pagal šią priemonę pirmą kartą",
-    "url": "https://zumis.lt/ext/eservicenewsdesc/3067"
-   }
-  ],
-  "pries": "913d0b245a38"
- },
- "kaimo-bendruomenes": {
-  "verdiktas": "KLAIDA",
-  "kada": "2026-12-28",
-  "laukai": {
-   "pakopos": [
-    {
-     "tikslai": [
-      "bendruomenes_veikla"
-     ],
-     "procentai": 95,
-     "riba": 3500,
-     "tekstas": "Bendruomenės turtui"
-    },
-    {
-     "tikslai": [
-      "bendruomenes_veikla"
-     ],
-     "procentai": 95,
-     "riba": 5500,
-     "tekstas": "Viešosioms erdvėms ir infrastruktūrai",
-     "klausti": true
-    }
-   ]
-  },
-  "rasta": [
-   "5 500 € riba galioja tik viešosioms erdvėms, turtui – 3 500 €, renginiams – 3 000 €; programėlė visiems žadėjo 5 500 €."
-  ],
-  "pagrindas": [
-   {
-    "citata": "didžiausia galima paramos suma vienam projektui įgyvendinti gali būti 3 500 Eur",
-    "url": "https://dzukijosvvg.lt/node/1405"
-   }
-  ],
-  "pries": "881f82eedbc5"
+  ]
  }
 }

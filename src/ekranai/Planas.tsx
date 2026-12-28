@@ -15,7 +15,7 @@ export function ManoPlanas() {
   const eil = useMemo(() => eilutes(b, siandien), [b, siandien]);
   const mano = b.planas.map((id) => eil.find((e) => e.p.id === id)).filter((e): e is Eilute => !!e);
   const siulomos = eil.filter((e) => (e.grupe === 'gali_dabar' || e.grupe === 'ruoskis') && !b.planas.includes(e.p.id)).slice(0, 5);
-  const iv = mano.flatMap((e) => priemonesIvykiai(e.p, siandien, true));
+  const iv = mano.flatMap((e) => priemonesIvykiai(e.p, siandien, !nebespesTekstas(e)));
   const dok = [...new Map(mano.flatMap((e) => reikalingi(e.p, papildyk(b.atsakymai)).map((d) => ({ ...d, skelbia: e.p.skelbia }))).map((d) => [d.id, d])).values()];
   // Tą patį dokumentą prašo keli skelbėjai, kiekvienas savo formos: parašome, kuriam.
   const kartojasi = (d: { pavadinimas: string }) => dok.filter((x) => x.pavadinimas === d.pavadinimas).length > 1;

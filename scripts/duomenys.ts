@@ -3,11 +3,12 @@
  *   1) DUOMENYS/priemones.json šakoje `uzduotys` – projekto vadovo patikrinti įrašai, jie visada laimi;
  *   2) data/surinkta.json – šioje šakoje surinkti įrašai, papildo tai, ko vadovo faile nėra.
  *   3) data/pataisos.json – mūsų faktų audito pataisos: taikomos paskutinės, bet tik kol vadovo įrašas nepasikeitė.
+ *   4) data/savininko-pataisos.csv – ką savininkas pamatė per savaitinę patikrą (ATNAUJINIMAS.md).
  *   npm run duomenys                 – parsisiųsti, sulieti, patikrinti ir įrašyti
  *   npm run duomenys -- kelias.json  – tik patikrinti nurodytą failą
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { nepatikrinta, sarasas, tikrinkPriemones } from '../src/variklis/schema';
 import { createHash } from 'node:crypto';
 import { pritaikyk, type Pataisos } from '../src/variklis/pataisos';
@@ -15,10 +16,12 @@ import { suderinkStatusa, suliek } from '../src/variklis/suliejimas';
 import { laikoVerdiktas } from '../src/variklis/vertink';
 import { vilniausData } from '../src/variklis/datos';
 import type { Priemone } from '../src/tipai';
+import { pritaikykSavininko, skaitykCsv, skaitykSavininko } from '../src/variklis/savininkas';
 import { suliekSavivaldybes, type VadovoSavivaldybes, type SavivaldybesZinia } from '../src/variklis/savivaldybe';
 
 const VIETA = 'data/priemones.json';
 const SURINKTA = 'data/surinkta.json';
+const SAVININKO = 'data/savininko-pataisos.csv';
 const failas = process.argv[2];
 const stabdyk = (t: string): never => { console.error(t); process.exit(1); };
 const git = (...a: string[]) => execFileSync('git', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64e6 });
@@ -52,7 +55,14 @@ else {
   for (const x of t.pritaikyta) console.log(`~ ${x.id}: pataisyta pagal ${x.kada} auditą (${x.laukai.join(', ')})`);
   for (const x of t.pasikeite) console.log(`! ${x}: vadovas įrašą pakeitė po audito, todėl mūsų pataisos netaikau. Peržiūrėkite ir ištrinkite ją iš data/pataisos.json`);
   for (const x of t.nera) console.log(`? data/pataisos.json: priemonės „${x}“ nebėra`);
-  s = skaityk(JSON.stringify(t.priemones), 'Sulietas sąrašas');
+  // Savininko savaitinės patikros pataisos (`npm run savaite`) – naujausios, todėl paskutinės.
+  let galutiniai = t.priemones;
+  if (existsSync(SAVININKO)) {
+    const x = skaitykSavininko(skaitykCsv(readFileSync(SAVININKO, 'utf8')), process.env.DIENA ?? vilniausData(new Date())); const y = pritaikykSavininko(galutiniai, x.eilutes); const kl = [...x.klaidos, ...y.klaidos];
+    if (kl.length) stabdyk(`${SAVININKO}:\n${kl.map((k) => `✗ ${k}`).join('\n')}\nNiekas neįrašyta.`);
+    for (const z of y.pritaikyta) console.log(`~ savininko patikra: ${z}`); galutiniai = y.priemones;
+  }
+  s = skaityk(JSON.stringify(galutiniai), 'Sulietas sąrašas');
   writeFileSync(VIETA, `${JSON.stringify(s, null, 2)}\n`);
 }
 // Vadovo profiliai su rankiniu atsakymu – testams (testai/tikri.test.ts).

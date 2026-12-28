@@ -1,4 +1,5 @@
 import type { Profilis } from '../tipai';
+import { kiek } from './datos';
 import { eurai } from './formatai';
 import { atsakymoTekstas } from './klausimai';
 
@@ -13,7 +14,12 @@ export interface SavivaldybesZinia {
   saltinis?: { pavadinimas: string; url: string; oficialus: boolean };
   /** Trumpa ištrauka, pagal kurią galima pasitikrinti. */
   citata?: string; patikrinta: string;
+  /** Kiek pagal šią programą jau paskirta – suskaičiuota valstybės pagalbos registre KOTIS. Tai ne programos ribos. */
+  ismoketa?: { metai: number; kiek: number; viso: number; didziausia?: number; pastaba?: string };
 }
+export const KOTIS = 'https://kotis.kt.gov.lt/';
+/** Sąlygų neperskaitėme, bet registras rodo, kad pinigai tikrai dalijami ir kokio dydžio. */
+export const ismoketaTekstas = (x: NonNullable<SavivaldybesZinia['ismoketa']>) => `${x.metai} m. savivaldybė verslui jau paskyrė ${kiek(x.kiek, 'paramą', 'paramas', 'paramų')}, iš viso ${eurai(x.viso)}${x.didziausia ? `, didžiausia – ${eurai(x.didziausia)}` : ''}.${x.pastaba ? ` ${x.pastaba}` : ''} Tai kitiems paskirtos sumos, ne programos riba.`;
 /** Vadovo sąrašas (DUOMENYS/savivaldybes.json). */
 export type Programa = 'yra' | 'yra_be_salygu' | 'nerasta' | 'netikrinta';
 export interface VadovoSavivaldybes { patikrinta: string; savivaldybes: Record<string, { verslo_programa: Programa; priemones: string[]; pastaba?: string }> }

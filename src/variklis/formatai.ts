@@ -38,3 +38,6 @@ export function skaiciusPradzioje(t: string): number | null {
 
 /** Pirma raidė maža, bet santrumpos („UAB“, „ES“) lieka. */
 export const mazoji = (t: string) => (/^[A-ZĄČĘĖĮŠŲŪŽ][a-ząčęėįšųūž]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t);
+
+/** Didžiausia galima atsakymo reikšmė: rėžio viršus arba pats skaičius. */
+export const virsutine = (s: number | { nuo: number; iki: number | null } | null | undefined): number | null => (s === null || s === undefined ? null : typeof s === 'number' ? s : s.iki);

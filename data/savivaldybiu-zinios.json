@@ -29,7 +29,14 @@
    "oficialus": false
   },
   "citata": "nuo 2026 m. gegužės 4 d. iki gegužės 17 d.",
-  "patikrinta": "2026-12-28"
+  "patikrinta": "2026-12-28",
+  "ismoketa": {
+   "metai": 2026,
+   "kiek": 79,
+   "viso": 82942,
+   "didziausia": 2000,
+   "pastaba": "Įskaičiuoti ir ūkininkai."
+  }
  },
  {
   "savivaldybe": "Ignalinos r.",
@@ -48,7 +55,13 @@
   "savivaldybe": "Jonavos r.",
   "lygis": "puslapis",
   "puslapis": "https://www.jonava.lt/verslui/smulkiojo-ir-vidutinio-verslo-skatinimas/740",
-  "patikrinta": "2026-12-28"
+  "patikrinta": "2026-12-28",
+  "ismoketa": {
+   "metai": 2026,
+   "kiek": 14,
+   "viso": 12353,
+   "didziausia": 1285
+  }
  },
  {
   "savivaldybe": "Joniškio r.",
@@ -61,7 +74,13 @@
    "oficialus": false
   },
   "citata": "įrangos, įrankių įsigijimo išlaidoms kompensuoti",
-  "patikrinta": "2026-12-28"
+  "patikrinta": "2026-12-28",
+  "ismoketa": {
+   "metai": 2026,
+   "kiek": 29,
+   "viso": 37163,
+   "didziausia": 4500
+  }
  },
  {
   "savivaldybe": "Jurbarko r.",
@@ -106,7 +125,13 @@
   "savivaldybe": "Kretingos r.",
   "lygis": "puslapis",
   "puslapis": "https://www.kretinga.lt/naujienos/kvieciame-pasinaudoti-galimybe-gauti-finansavima-verslui-1",
-  "patikrinta": "2026-12-28"
+  "patikrinta": "2026-12-28",
+  "ismoketa": {
+   "metai": 2026,
+   "kiek": 12,
+   "viso": 13259,
+   "didziausia": 2000
+  }
  },
  {
   "savivaldybe": "Kupiškio r.",
@@ -212,7 +237,13 @@
    "oficialus": false
   },
   "citata": "ne vėliau kaip iki 2026 m. gegužės 7 d. 18 val.",
-  "patikrinta": "2026-12-28"
+  "patikrinta": "2026-12-28",
+  "ismoketa": {
+   "metai": 2026,
+   "kiek": 48,
+   "viso": 81235,
+   "didziausia": 3999
+  }
  },
  {
   "savivaldybe": "Skuodo r.",
@@ -224,7 +255,12 @@
   "savivaldybe": "Tauragės r.",
   "lygis": "neradome",
   "puslapis": "https://taurage.lt/",
-  "patikrinta": "2026-12-28"
+  "patikrinta": "2026-12-28",
+  "ismoketa": {
+   "metai": 2026,
+   "kiek": 53,
+   "viso": 109007
+  }
  },
  {
   "savivaldybe": "Utenos r.",

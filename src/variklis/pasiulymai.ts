@@ -1,3 +1,4 @@
+import { pirkimoTvarka } from './eiga';
 import type { Laukas, Priemone } from '../tipai';
 import { eilutes, kliudo, nebespes, pakopa, PRIEMONES, salygine, type Eilute } from '../duomenys';
 import { TUSCIA } from '../saugykla';
@@ -89,7 +90,7 @@ export function laiskasKlientui(s: KlientoSarasas, klausimas1: string | null = n
   const p = s.siulyti.filter((x) => (!x.e.p.tik_jei || x.e.tiketina) && !galSvetima(x)).slice(0, 3); const nes = s.k.nesuprasta ?? {};
   // Ko nesupratome lentelėje, tą buhalterė žino: skaičių ir datų kliento neklausiame iš naujo.
   const klausti = [...new Set([...(s.siulyti.some(galSvetima) ? ['savivaldybe' as Laukas] : []), ...p.flatMap((x) => x.truksta), ...(s.k.atsakymai.tikslai?.length ? [] : ['tikslai' as Laukas])])].filter((l) => !nes[l] || ['formos', 'savivaldybe', 'tikslai'].includes(l));
-  const eil = p.map((x, i) => { const z = pirmasZingsnis(x.e.p); return `${i + 1}. ${x.e.p.pavadinimas} (${x.e.p.skelbia}). ${beTasko(didzioji(kiekDuotu(x.e)))}. ${galiButi(x.e) ? `${galiButi(x.e)}. ` : ''}${beTasko(kadaTekstas(x))}.${z ? ` Pirmas žingsnis: ${z}.` : ''}`; });
+  const eil = p.map((x, i) => { const z = pirmasZingsnis(x.e.p); return `${i + 1}. ${x.e.p.pavadinimas} (${x.e.p.skelbia}). ${beTasko(didzioji(kiekDuotu(x.e)))}. ${galiButi(x.e) ? `${galiButi(x.e)}. ` : ''}${beTasko(kadaTekstas(x))}. ${pirkimoTvarka(x.e.p)}.${z ? ` Pirmas žingsnis: ${z}.` : ''}`; });
   const klausia = !!klausimas1 || klausti.length > 0;
   return [
     'Laba diena,',
@@ -98,7 +99,7 @@ export function laiskasKlientui(s: KlientoSarasas, klausimas1: string | null = n
     ...(skolosPastaba(s.k) && (p.length || klausia) ? ['Turimais duomenimis, turite skolų. Su skola paraišką gali atmesti, todėl pirma ją sumokėkite arba paklauskite skelbėjo, ar priims.'] : []),
     ...(klausimas1 && !klausti.length ? [`Kad surasčiau daugiau, parašykite: ${klausimas1.charAt(0).toLowerCase()}${klausimas1.slice(1)}`] : []),
     ...(klausti.length ? [`Kad patikrinčiau tiksliau, parašykite:\n${klausti.map((l) => `– ${klausimasKlientui(s.k, l)}`).join('\n')}`] : []),
-    p.length ? 'Sprendimą priima skelbėjas, todėl paramos pažadėti negaliu. Jei domina, atsakykite – parengsime dokumentų sąrašą.'
+    p.length ? 'Sprendimą priima skelbėjas, todėl paramos pažadėti negaliu. Jei domina, atsakykite.'
       : klausia ? 'Kai atsakysite, patikrinsiu iš naujo. Sprendimą priima skelbėjas, todėl paramos pažadėti negaliu.' : 'Dabar nieko daryti nereikia. Jei planuojate pirkinių ar kitų pokyčių, parašykite – patikrinsiu iš naujo.',
   ].join('\n\n');
 }

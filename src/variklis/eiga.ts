@@ -40,3 +40,7 @@ export function pagalSaskaita(p: Priemone, saskaita: string, siandien: string): 
   if (galas < siandien) return { tinka: false, iki, tekstas: 'Priėmimas jau baigėsi' };
   return { tinka: true, iki: galas, tekstas: `Tinka. Prašymą pateikite iki ${d(galas)}` };
 }
+
+/** Brangiausia paraiškų klaida – nupirkti ne tada. Viena eilutė kliento laiškui ir CSV. */
+export const pirkimoTvarka = (p: Priemone): string => (p.tvarka === 'pirma_pirkti' ? 'Pirmiausia perkama, tada prašoma. Prieš pirkdami pasitarkite su manimi'
+  : p.tvarka === 'pirma_teikti' ? 'Nieko nepirkite, kol negautas patvirtinimas' : 'Prieš pirkdami ar samdydami paklauskite manęs');

@@ -87,7 +87,14 @@
     "oficialus": false
    },
    "citata": "nuo 2026 m. gegužės 4 d. iki gegužės 17 d.",
-   "patikrinta": "2026-12-28"
+   "patikrinta": "2026-12-28",
+   "ismoketa": {
+    "metai": 2026,
+    "kiek": 79,
+    "viso": 82942,
+    "didziausia": 2000,
+    "pastaba": "Įskaičiuoti ir ūkininkai."
+   }
   }
  },
  {
@@ -120,7 +127,13 @@
   "zinia": {
    "lygis": "puslapis",
    "puslapis": "https://www.jonava.lt/verslui/smulkiojo-ir-vidutinio-verslo-skatinimas/740",
-   "patikrinta": "2026-12-28"
+   "patikrinta": "2026-12-28",
+   "ismoketa": {
+    "metai": 2026,
+    "kiek": 14,
+    "viso": 12353,
+    "didziausia": 1285
+   }
   }
  },
  {
@@ -139,28 +152,22 @@
     "oficialus": false
    },
    "citata": "įrangos, įrankių įsigijimo išlaidoms kompensuoti",
-   "patikrinta": "2026-12-28"
+   "patikrinta": "2026-12-28",
+   "ismoketa": {
+    "metai": 2026,
+    "kiek": 29,
+    "viso": 37163,
+    "didziausia": 4500
+   }
   }
  },
  {
   "savivaldybe": "Jurbarko r.",
-  "verslo_programa": "yra_be_salygu",
-  "priemones": [],
-  "pastaba": "Naujos taisyklės patvirtintos 2026 m. gegužės 28 d., vertinama kas ketvirtį. Sąlygų oficialiame puslapyje neperskaitėme.",
-  "patikrinta": "2026-12-28",
-  "zinia": {
-   "lygis": "skaityta",
-   "puslapis": "https://www.jurbarkas.lt/parama-verslui/",
-   "kas": "Kompensuoja jau apmokėtas išlaidas. Įrankiams ar gamybos priemonėms – iki 70 %, bet ne daugiau kaip 2 minimalios algos. Paraiškas vertina bent kartą per ketvirtį.",
-   "pirma_pirkti": true,
-   "saltinis": {
-    "pavadinimas": "Jurbarko „Šviesa“, savivaldybės pranešimas",
-    "url": "https://jurbarkosviesa.lt/atnaujintos-smulkiojo-verslo-remimo-fondo-taisykles-daugiau-galimybiu-jaunam-ir-auganciam-verslui/",
-    "oficialus": false
-   },
-   "citata": "iki 70 % faktiškai patirtų išlaidų, tačiau ne daugiau kaip 2 MMA",
-   "patikrinta": "2026-12-28"
-  }
+  "verslo_programa": "yra",
+  "priemones": [
+   "svv-jurbarko-r"
+  ],
+  "patikrinta": "2026-12-28"
  },
  {
   "savivaldybe": "Kaišiadorių r.",
@@ -269,7 +276,13 @@
   "zinia": {
    "lygis": "puslapis",
    "puslapis": "https://www.kretinga.lt/naujienos/kvieciame-pasinaudoti-galimybe-gauti-finansavima-verslui-1",
-   "patikrinta": "2026-12-28"
+   "patikrinta": "2026-12-28",
+   "ismoketa": {
+    "metai": 2026,
+    "kiek": 12,
+    "viso": 13259,
+    "didziausia": 2000
+   }
   }
  },
  {
@@ -476,7 +489,13 @@
     "oficialus": false
    },
    "citata": "ne vėliau kaip iki 2026 m. gegužės 7 d. 18 val.",
-   "patikrinta": "2026-12-28"
+   "patikrinta": "2026-12-28",
+   "ismoketa": {
+    "metai": 2026,
+    "kiek": 48,
+    "viso": 81235,
+    "didziausia": 3999
+   }
   }
  },
  {
@@ -587,7 +606,12 @@
   "zinia": {
    "lygis": "neradome",
    "puslapis": "https://taurage.lt/",
-   "patikrinta": "2026-12-28"
+   "patikrinta": "2026-12-28",
+   "ismoketa": {
+    "metai": 2026,
+    "kiek": 53,
+    "viso": 109007
+   }
   }
  },
  {

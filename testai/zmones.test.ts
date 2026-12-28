@@ -31,9 +31,9 @@ const ukis: Profilis = { ...bendra, formos: ['ukininkas'], savivaldybe: 'Taurag�
 describe('antraštė sako tikrą pirmą žingsnį', () => {
   const an = (x: Bukle) => { const e = svarbiausia(eilutes(x, S), S)!; return { e, t: T(antraste(e, S, false, false)) }; };
   it('kai pirma reikia pirkti ir trūksta pinigų – ne „galite kreiptis“', () => {
-    const { e, t } = an(b(stogdengys, { projektoSuma: 4000 })); expect(e.p.id).toBe('svv-radviliskio-r'); expect(t).toMatch(/^Pirma nusipirkite \(jums trūks 3 000 €\), tada prašykite: /);
+    const { e, t } = an(b(stogdengys, { projektoSuma: 4000 })); expect(e.p.id).toBe('svv-radviliskio-r'); expect(t).toMatch(/^Grąžina dalį už pirkinį: /);
     expect(kodelRealiausia(e).map(T)).toContain('Grąžintų iki 800 € iš 4 000 €.');
-    expect(an(b({ ...stogdengys, nuosavos_lesos: 9000 }, { projektoSuma: 4000 })).t).toMatch(/^Pirma nusipirkite, tada prašykite: /);
+    expect(an(b({ ...stogdengys, nuosavos_lesos: 9000 }, { projektoSuma: 4000 })).t).toMatch(/^Grąžina dalį už pirkinį: /);
   });
   it('visiems vadovo profiliams su bet kokia kaina: „Dabar galite kreiptis“ – tik kai nereikia pirkti pirma ir užtenka pinigų', () => {
     for (const x of vadovo.profiliai) for (const projektoSuma of [null, 800, 5000, 40000]) { const e = svarbiausia(eilutes(b(x.profilis as Profilis, { projektoSuma }), S), S); if (!e) continue; if (/Dabar galite kreiptis/.test(antraste(e, S, false, false))) { expect(e.p.tvarka, x.id).not.toBe('pirma_pirkti'); expect(e.aplinkybes.trukstaPinigu, x.id).toBe(false); } }

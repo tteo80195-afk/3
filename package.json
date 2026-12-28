@@ -11,6 +11,7 @@
     "tipai": "tsc --noEmit",
     "duomenys": "tsx scripts/duomenys.ts",
     "nuorodos": "tsx scripts/nuorodos.ts",
+    "savaite": "tsx scripts/savaite.ts",
     "e2e": "playwright test",
     "foto": "node scripts/foto.mjs",
     "viskas": "npm run duomenys && npm test && npm run build"

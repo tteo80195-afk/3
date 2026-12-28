@@ -4,7 +4,7 @@ import type { Priemone, Profilis, Salyga } from './tipai';
 import { ikelk, nepatikrinta } from './variklis/schema';
 import { busimasProfilis, vertink, type Vertinimas } from './variklis/vertink';
 import { papildyk } from './variklis/klausimai';
-import { atsargiai } from './variklis/formatai';
+import { atsargiai, virsutine } from './variklis/formatai';
 import { darboValandos, pasiruosimas, pasiruosimoTekstas, sansai, vietine, type Aplinkybes, type Pasiruosimas, type Sansai, type Valandos } from './variklis/ivertis';
 import { duodaPinigu, reikiaProjekto, type SRAUTO_PRIELAIDOS, skaiciuokPriemone, tiksloDalis, type Dalis, type GalButi, type Parama, type Srautas } from './variklis/pinigai';
 import { priemonesPlanas } from './variklis/grynieji';
@@ -52,7 +52,6 @@ export interface Eilute {
   nepatikrinta: boolean;
 }
 
-const virsutine = (s: Profilis['apyvarta']): number | null => (s === null || s === undefined ? null : typeof s === 'number' ? s : s.iki);
 
 /** Kiek mėnesių laukti, kol be paties pakeitimų: priklauso tik nuo priemonės ir dienos, o klientų sąrašui skaičiuotume tūkstančius kartų. */
 const laukimas = new WeakMap<Priemone, { diena: string; men: number }>();
@@ -107,8 +106,9 @@ export const nebespesTekstas = (e: Eilute): string | null => {
 };
 /** Laiko dar yra, bet tik tiek, kiek reikia: laukti negalima. */
 export const pradekiteSiandien = (e: Eilute): string | null => (!nebespes(e) && e.v.verdiktas === 'gali_dabar' && pakopa(e.p) === 0 && e.v.likoDienu !== null && e.v.likoDienu < e.pasiruos.iki ? `Liko ${dienu(e.v.likoDienu)}, o pasiruošti reikia ${pasiruosimoTekstas(e.pasiruos)}: pradėkite šiandien.` : null);
-/** Įmonės dydis ar sritis neatitinka to, kas parašyta kvietime, nors griežtai neatmetame (yra išimčių arba tai praėjusio kvietimo sąlyga). */
-export const kliudo = (e: Eilute): string | null => (e.p.tik_jei ? null : e.v.isvados.find((i) => i.rezultatas === 'NE' && i.salyga.jei_ne === 'ispeja' && ['sektorius', 'darbuotojai'].includes(i.salyga.laukas))?.salyga.tekstas ?? null);
+/** Kvietime parašyta sąlyga, kurios žmogus neatitinka, nors griežtai neatmetame (yra išimčių arba tai praėjusio kvietimo sąlyga). */
+export const kliudo = (e: Eilute): string | null => (pakopa(e.p) ? null : e.v.isvados.find(({ rezultatas, salyga: s }) => rezultatas === 'NE' && s.jei_ne === 'ispeja' && (s.laukas === 'kaimo_vietove' || (s.laukas === 'veiklos_men' && s.op === 'ne_maziau')
+  || (!e.p.tik_jei && (['sektorius', 'darbuotojai'].includes(s.laukas) || (s.laukas === 'formos' && Array.isArray(s.reiksme) && s.reiksme.includes('bendruomene'))))))?.salyga.tekstas ?? null);
 
 /** Skirta naujai pradedantiems, o žmogus dirba ilgiau ar trukmės nepasakė: antraštėje nežadame. */
 export const abejotina = (e: Eilute) => e.v.isvados.some((i) => i.salyga.laukas === 'veiklos_men' && i.salyga.op === 'ne_daugiau' && i.salyga.jei_ne === 'ispeja' && i.rezultatas !== 'TAIP');

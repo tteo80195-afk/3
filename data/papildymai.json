@@ -15,11 +15,14 @@
     "nuo": 70,
     "iki": 90
    }
+  },
+  "biudzetas": {
+   "suma": 22000
   }
  },
  "step-defence": {
   "biudzetas": {
-   "suma": 33200000.0
+   "suma": 33200000
   }
  },
  "vvg-varenos-pradzia": {
@@ -372,6 +375,36 @@
  "vvg-zarasu-verslas-11": {
   "biudzetas": {
    "suma": 100000
+  }
+ },
+ "di-vystymas-2": {
+  "biudzetas": {
+   "suma": 5000000
+  }
+ },
+ "invest-mtep": {
+  "biudzetas": {
+   "suma": 40773375
+  }
+ },
+ "zaliasis-eksperimentas": {
+  "biudzetas": {
+   "suma": 10000000
+  }
+ },
+ "investicijos-i-valdas": {
+  "biudzetas": {
+   "suma": 67100000
+  }
+ },
+ "jav-rinka": {
+  "biudzetas": {
+   "suma": 80000
+  }
+ },
+ "kaimo-bendruomenes": {
+  "biudzetas": {
+   "suma": 1200000
   }
  }
 }
