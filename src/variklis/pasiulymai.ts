@@ -5,7 +5,6 @@ import { dataZodziais, pridetiDienu } from './datos';
 import { beTasko, didzioji, eurai } from './formatai';
 import { klausimas } from './klausimai';
 import type { Klientas } from './klientai';
-import { tiksloDalis } from './pinigai';
 import { dienuSkirtumas } from './vertink';
 import { priemonesIvykiai, type Ivykis } from './kalendorius';
 
@@ -25,7 +24,7 @@ export function kada(e: Eilute, siandien: string, kitam = false): { kada: Kada; 
   return { kada: !kitam && iki && iki <= pridetiDienu(siandien, BAIGIASI_PER) ? 'baigiasi' : 'atvira', data: iki };
 }
 /** Didžiausia suma šiam klientui pagal skelbimą: jo projektas, jo tikslas, programos riba. `null` – skelbime sumos nėra. */
-export const suma = (e: Eilute, tikslai?: readonly string[] | null): number | null => e.parama?.parama ?? tiksloDalis(e.p, tikslai ?? []).riba;
+export const suma = (e: Eilute): number | null => e.parama?.parama ?? e.dalis.riba;
 /** Rikiavimui: suma, padidinta, kai laikas spaudžia. Suma be skaičiaus prilyginama mažai, kad neužgožtų žinomų. */
 export function svoris(p: Pasiulymas, siandien: string): number {
   const d = p.data ? dienuSkirtumas(siandien, p.data) : null;
@@ -40,7 +39,7 @@ export function klientoSarasas(k: Klientas, siandien: string, visos = PRIEMONES)
     if (pakopa(e.p) !== 0) continue; const kd = kada(e, siandien);
     if (kd === 'veliau') { veliau.push(e); continue; } if (!kd) continue;
     // Nežinodami, kam reikia pinigų, nesakome „siūlykite“ – pirma tegul paklausia.
-    siulyti.push({ e, ...kd, suma: suma(e, k.atsakymai.tikslai), truksta: [...(k.atsakymai.tikslai?.length ? [] : ['tikslai' as Laukas]), ...e.v.trukstaLauku.filter((l) => l !== 'tikslai')] });
+    siulyti.push({ e, ...kd, suma: suma(e), truksta: [...(k.atsakymai.tikslai?.length ? [] : ['tikslai' as Laukas]), ...e.v.trukstaLauku.filter((l) => l !== 'tikslai')] });
   }
   // Pirma tai, kas tikrai tinka; „tik jei“ ir neaiškios – po jų. Toliau – pinigai ir laikas.
   siulyti.sort((x, y) => laiptas(x) - laiptas(y) || svoris(y, siandien) - svoris(x, siandien));

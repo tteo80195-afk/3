@@ -21,7 +21,7 @@ const BUTINI = ['id', 'pavadinimas', 'skelbia', 'tipas', 'statusas', 'suma', 'in
 /** Bandomieji įrašai leidžiami tik testams (`DEMO=1`, vitest). Duomenų scenarijus paleidžiamas be „Vite“, todėl kintamojo gali ir nebūti. */
 const BANDOMIEJI = typeof __BANDOMIEJI__ !== 'undefined' && __BANDOMIEJI__;
 /** Laukai, kurių gali nebūti. `demo` – tik bandomiesiems įrašams. */
-const NEBUTINI = [...(BANDOMIEJI ? ['demo'] : []), 'irodymai', 'dokumentai', 'kontaktai', 'avansas', 'trukmes', 'reikia_pirma', 'konkurencija', 'tik_jei', 'tvarka', 'saskaita', 'dalys', 'fiksuota', 'terminas_is', 'tiketina', 'dalis_is'];
+const NEBUTINI = [...(BANDOMIEJI ? ['demo'] : []), 'irodymai', 'dokumentai', 'kontaktai', 'avansas', 'trukmes', 'reikia_pirma', 'konkurencija', 'tik_jei', 'tvarka', 'saskaita', 'dalys', 'pakopos', 'fiksuota', 'terminas_is', 'tiketina', 'dalis_is'];
 
 /** Failas gali būti sąrašas arba objektas su lauku `priemones`. */
 export function sarasas(duomenys: unknown): unknown {
@@ -101,6 +101,15 @@ function viena(p: unknown, k: K, persp: K) {
     for (const [t, d] of Object.entries((p.dalys ?? {}) as Record<string, Record<string, unknown>>)) {
       if (!(p.tikslai as string[]).includes(t) || !(d.iki === null || proc(d.iki)) || (d.nuo !== undefined && !(proc(d.nuo) && proc(d.iki) && (d.nuo as number) < (d.iki as number))) || (d.riba !== undefined && !(typeof d.riba === 'number' && d.riba > 0))) k(`dalys.${t}: bloga dalis arba tokio tikslo nėra`);
     }
+  }
+  if (p.pakopos !== undefined) {
+    if (!Array.isArray(p.pakopos) || !p.pakopos.length) k('pakopos turi būti netuščias sąrašas');
+    else p.pakopos.forEach((x: Obj, i: number) => {
+      const sk = (y: unknown, iki: number) => y === null || (typeof y === 'number' && y > 0 && y <= iki);
+      if (!arObj(x) || !Array.isArray(x.tikslai) || !x.tikslai.length || !x.tikslai.every((t) => (p.tikslai as unknown[]).includes(t)) || !sk(x.procentai, 100) || !sk(x.riba, Infinity) || !tekstas(x.tekstas) || (x.vienetas_nuo !== undefined && !(typeof x.vienetas_nuo === 'number' && x.vienetas_nuo > 0))) return k(`pakopos[${i}]: bloga dalis, riba arba tokio tikslo nėra`);
+      if (x.salygos !== undefined) { if (Array.isArray(x.salygos)) x.salygos.forEach((s, j) => salyga(s, `pakopos[${i}].salygos[${j}]`, k)); else k(`pakopos[${i}].salygos turi būti sąrašas`); }
+    });
+    if (p.dalys !== undefined) k('turi būti arba pakopos, arba dalys');
   }
   if (p.konkurencija !== undefined && !tekstas(p.konkurencija)) k('konkurencija turi būti tekstas');
   if (p.reikia_pirma !== undefined && !tekstas(p.reikia_pirma)) k('reikia_pirma turi būti priemonės id');

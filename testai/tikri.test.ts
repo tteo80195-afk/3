@@ -4,7 +4,7 @@ import surinkta from '../data/surinkta.json';
 import vadovo from './vadovo-profiliai.json';
 import { PAVYZDZIAI } from './profiliai-mano';
 import { priemone } from './profiliai';
-import { antraste } from '../src/ekranai/Rezultatai';
+import { antraste, kodelRealiausia, svarbiausiKlausimai } from '../src/ekranai/Rezultatai';
 import { eilutes, pakopa, svarbiausia } from '../src/duomenys';
 import { TUSCIA } from '../src/saugykla';
 import { ikelk, nepatikrinta, tikrinkPriemones } from '../src/variklis/schema';
@@ -156,5 +156,17 @@ describe('antraštė visiems vadovo profiliams', () => {
     if (x.pirmoji) { expect(s?.p.id).toBe(x.pirmoji); return; }
     const t = s ? antraste(s, DIENA, false, eil.some((e) => e.grupe === 'patikslink' && pakopa(e.p) === 0)) : 'Dabar tinkamų galimybių neradome';
     expect(t).toMatch(/neradome|kelių atsakymų/);
+  });
+});
+
+describe('rezultatų viršus', () => {
+  const VP = (Array.isArray(vadovo) ? vadovo : (vadovo as { profiliai: unknown }).profiliai) as { id: string; profilis: unknown }[];
+  const eil = (id: string, diena = DIENA) => eilutes({ ...TUSCIA, atsakymai: VP.find((x) => x.id === id)!.profilis as Profilis }, diena, P);
+  it('sakiniai trumpi: ne ilgesni kaip 14 žodžių', () => {
+    for (const x of VP) { const s = svarbiausia(eil(x.id), DIENA); if (s) for (const t of kodelRealiausia(s)) expect(t.split(/\s+/).length, `${x.id}: ${t}`).toBeLessThanOrEqual(14); }
+    const s = svarbiausia(eil('sodyba-moletai', '2027-01-12'), '2027-01-12')!; expect(kodelRealiausia(s).join(' ')).not.toMatch(/dar nepriima|sulaukti/);
+  });
+  it('kai neaišku daug – klausiame to, kas išspręstų daugiausia', () => {
+    const l = svarbiausiKlausimai(eil('nezino').filter((e) => e.grupe === 'patikslink')); expect(l.length).toBeLessThanOrEqual(3); expect(l[0]).toBe('savivaldybe');
   });
 });

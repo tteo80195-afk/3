@@ -42,7 +42,7 @@ test('elektrikas pasiekia rezultatą per ≤ 14 paspaudimų, atsakymai lieka per
 test('mygtukai ≥ 44 px ir nėra horizontalaus slinkimo ties 360 px', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await elektrikas(page);
-  for (const k of ['', 'anketa/savivaldybe', 'anketa/tikslai', 'anketa/skolos', 'rezultatai', 'priemone/demo-iranga-kaimo-meistrams', 'terminai', 'planas', 'paraiskos', 'pirkimai', 'pirkimai/dalyvauti', 'pirkimai/pasiulymai', 'kainos', 'apsauga', 'duomenys']) {
+  for (const k of ['', 'anketa/savivaldybe', 'anketa/tikslai', 'anketa/skolos', 'rezultatai', 'priemone/demo-iranga-kaimo-meistrams', 'terminai', 'planas', 'paraiskos', 'pirkimai', 'pirkimai/dalyvauti', 'pirkimai/pasiulymai', 'apsauga', 'duomenys']) {
     await page.goto(`./#/${k}`);
     await page.locator('main h1').waitFor();
     expect(await page.evaluate(() => document.documentElement.scrollWidth), k).toBeLessThanOrEqual(360);

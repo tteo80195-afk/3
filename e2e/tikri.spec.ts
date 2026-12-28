@@ -21,7 +21,7 @@ test('elektrikui pirmas sakinys – savo rajono dotacija ir data, ne paskola', a
 test('kirpėjai – Radviliškio programa', async ({ page }) => { await atverk(page, ZMONES.kirpeja); await expect(h1(page)).toContainText(/Radviliškio\sr\./); });
 test('kai yra tik paskolos, taip ir sakome', async ({ page }) => { await atverk(page, ZMONES.mb); await expect(h1(page)).toHaveText('Negrąžinamos paramos dabar neradome. Yra paskolos.'); });
 test('skolos įspėjimas matomas nepaslinkus', async ({ page }) => {
-  await atverk(page, ZMONES.itSkola); await expect(page.getByText('Pirma sutvarkykite skolą.')).toBeInViewport({ ratio: 1 });
+  await atverk(page, ZMONES.itSkola); await expect(page.getByRole('heading', { name: 'Pirma sutvarkykite skolą' })).toBeInViewport({ ratio: 1 });
 });
 test('kai niekas netinka – artimiausia, ko trūksta ir ką daryti', async ({ page }) => {
   await atverk(page, ZMONES.niekas);
@@ -58,7 +58,7 @@ test('kvietimas, kurio pradžia atėjo, – pirmas, su nuoroda ir likusiomis die
 test('planas: teikti pirmą dieną, svetimiems tikslams sumų nėra, spausdinta vienodai', async ({ page }) => {
   await atverk(page, { ...ZMONES.elektrikas, planas: ['svv-siauliu-r', 'sme-fund-2027', 'uzt-subsidija'] }, 'planas');
   const d = page.locator('.pl-dalis');
-  await expect(d.nth(0)).toContainText(/vasario 1\sd\. Pateikti paraišką/); await expect(d.nth(0)).toContainText(/Duotų iki 3\s000\s€, jūsų dalis 2\s000\s€/); await expect(d.nth(0)).toContainText('Prieš pirkdami paklauskite');
+  await expect(d.nth(0)).toContainText(/vasario 1\sd\. Pateikti prašymą/); await expect(d.nth(0)).toContainText(/Duotų iki 1\s500\s€, jūsų dalis 3\s500\s€/); await expect(d.nth(0)).toContainText('Prieš pirkdami paklauskite');
   for (const i of [1, 2]) { await expect(d.nth(i)).not.toContainText('jūsų dalis'); await expect(d.nth(i)).toContainText('reikia atskiro projekto'); }
   await expect(d.nth(1)).toContainText('Nepirkite, kol negavote patvirtinimo');
   await page.emulateMedia({ media: 'print' });
@@ -216,4 +216,22 @@ test('tikra forma: atsakymai atsiduria savivaldybės .docx faile, asmens kodas n
   expect(f.suggestedFilename()).toBe('paraiska-vilniaus-r.docx'); const kelias = await f.path(); const b = readFileSync(kelias).toString('utf8');
   expect(b).toContain('Vardenis Pavardenis'); expect(b).toContain('00000000000'); expect(b).toContain('2 600,00');
   expect(await page.evaluate(() => localStorage.getItem('paramu-radaras'))).not.toContain('00000000000');
+});
+
+const VP: { id: string; profilis: Record<string, unknown> }[] = (() => { const x = JSON.parse(readFileSync('testai/vadovo-profiliai.json', 'utf8')); return Array.isArray(x) ? x : x.profiliai; })();
+const profilis = (id: string, kita = {}) => { const a = VP.find((x) => x.id === id)!.profilis; return { ...ZMONES.elektrikas, projektoSuma: null, planas: [], atsakymai: a, eile: Object.keys(a), ...kita }; };
+for (const x of VP) test(`rezultatai telefone neilgi: ${x.id}`, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 }); await atverk(page, profilis(x.id));
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(x.id === 'nezino' ? 2500 : 4000);
+  if (x.id === 'nezino') { const y = await page.locator('.dar-klausimas').boundingBox(); expect(y!.y + 200).toBeLessThan(700); await page.getByRole('button', { name: 'Rodyti visas' }).click(); expect(await page.locator('.viena').count()).toBeGreaterThan(20); }
+  if (x.id === 'it-su-skola') { await expect(page.locator('main h1')).toHaveText('Pirma sutvarkykite skolą'); await expect(page.locator('main')).not.toContainText('Dabar galite kreiptis'); await expect(page.locator('.kortele .antspaudas').first()).toHaveText('Tiktų be skolos'); }
+});
+test('turėjęs prasidėti kvietimas: be „dar nepriima“ ir „Kol laukiate“', async ({ page }) => {
+  await atverk(page, profilis('sodyba-moletai'), 'rezultatai', '2027-01-12'); const g = page.locator('.grupe', { has: page.getByRole('heading', { name: /^Pasitikrinkite šiandien/ }) });
+  await expect(g.locator('.kortele').first()).toHaveAttribute('data-id', 'vvg-moletu-turizmas'); await expect(g).not.toContainText('dar nepriima'); await expect(page.locator('main')).not.toContainText('Kol laukiate');
+});
+test('daikto kaina: neatsakius 1 500 €, „Taip“ – 3 000 €, „Ne“ – 1 500 €; plane yra pirkimas', async ({ page }) => {
+  await atverk(page, profilis('elektrikas', { projektoSuma: 5000, planas: ['svv-siauliu-r'] })); const k = page.locator('.kortele[data-id="svv-siauliu-r"]'); await expect(k.locator('mark')).toHaveText(/^1\s500\s€$/);
+  await k.getByRole('button', { name: 'Taip', exact: true }).click(); await expect(k.locator('mark')).toHaveText(/^3\s000\s€$/); await k.getByRole('button', { name: 'Keisti' }).click(); await k.getByRole('button', { name: 'Ne', exact: true }).click(); await expect(k.locator('mark')).toHaveText(/^1\s500\s€$/);
+  await page.goto(`${T}#/planas`); await expect(page.locator('main')).toContainText('Nusipirkti ir apmokėti banko pavedimu'); await expect(page.locator('main')).toContainText('grąžinimas negarantuotas');
 });

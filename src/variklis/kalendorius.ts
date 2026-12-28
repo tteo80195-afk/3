@@ -6,7 +6,8 @@ import { dienuSkirtumas } from './vertink';
 /** Kai paraiškų nebepriima, terminas nebegalioja: nei darbų, nei priminimų nesiūlome. */
 const nebepriima = (p: Priemone) => p.statusas === 'uzdarytas' || p.statusas === 'sustabdytas';
 
-export interface Darbas { id: string; data: string; tekstas: string }
+export interface Darbas { id: string; data: string; tekstas: string; /** Ką žinoti prieš darant. */ pastaba?: string }
+export const NEGARANTUOTA = 'Pirkite tik tai, ką pirktumėte ir be paramos: grąžinimas negarantuotas.';
 
 /** Šventės, kai įstaigos nedirba (Velykų antrosios dienos – trejiems metams į priekį). */
 const SVENTES = ['01-01', '02-16', '03-11', '05-01', '06-24', '07-06', '08-15', '11-01', '11-02', '12-24', '12-25', '12-26'];
@@ -37,8 +38,29 @@ export function grafikas(p: Priemone, siandien: string): Darbas[] {
   else if (dar) pateikti = darboDiena(nuo);
   else { const greitai = darboDiena(pridetiDienu(siandien, PER_DIENU)); pateikti = nuoGalo && nuoGalo < greitai ? nuoGalo : greitai; }
   if (iki && pateikti > iki) pateikti = iki;
-  const liko = dienuSkirtumas(siandien, pateikti); const d = (dalis: number) => pridetiDienu(siandien, Math.floor(liko * dalis));
-  const darbai: Darbas[] = [
+  // Darbai – darbo dienomis: iš savaitgalio į pirmadienį, o jei nebetelpa – atgal į penktadienį.
+  const darbo = (x: string, ne: string) => { let r = darboDiena(x); if (r > ne) { r = ne; while (poilsis(r) && r > siandien) r = pridetiDienu(r, -1); if (poilsis(r)) r = ne; } return r; };
+  if (iki) pateikti = darbo(pateikti, iki);
+  if (dar && pateikti < nuo) pateikti = nuo;
+  const pirk = p.tvarka === 'pirma_pirkti' && p.tikslai.some((t) => PERKAMA.includes(t));
+  // Jei šaltinis neleidžia senesnių sąskaitų, perkama tik tais metais, kuriais prašoma.
+  const pirktiNuo = pirk && dar && !p.saskaita?.men && nuo.slice(0, 4) > siandien.slice(0, 4) ? `${nuo.slice(0, 4)}-01-01` : siandien;
+  if (pirk) { // Nespėjus iki pirmos priėmimo dienos teikiama iškart sumokėjus.
+    const spes = darboDienos(pirktiNuo, 8); if (pateikti < spes) pateikti = iki && iki < spes ? darbo(iki, iki) : spes;
+  }
+  const liko = dienuSkirtumas(siandien, pateikti); const d = (dalis: number) => darbo(pridetiDienu(siandien, Math.floor(liko * dalis)), pateikti);
+  let darbai: Darbas[];
+  if (pirk) {
+    const ne = (x: string, y: string) => (x > y ? x : y); const pirkti = darbo(ne(d(0.45), darboDiena(pirktiNuo)), pateikti); const po = dienuSkirtumas(pirkti, pateikti); const t = (dalis: number) => darbo(pridetiDienu(pirkti, Math.ceil(po * dalis)), pateikti);
+    const kainos = d(0.2);
+    darbai = [
+      { id: 'kainos', data: kainos > pirkti ? pirkti : kainos, tekstas: 'Gauti kainas ir paklausti skelbėjo, ar pirkinys tinka' },
+      { id: 'pirkti', data: pirkti, tekstas: 'Nusipirkti ir apmokėti banko pavedimu', pastaba: NEGARANTUOTA },
+      { id: 'israsas', data: t(0.4), tekstas: 'Turėti sąskaitą ir banko išrašą' },
+      { id: 'juodrastis', data: t(0.7), tekstas: 'Baigti prašymą' },
+      { id: 'pateikti', data: pateikti, tekstas: dar && !konkursas && pateikti === darboDiena(nuo) ? 'Pateikti prašymą – pirmą priėmimo dieną' : 'Pateikti prašymą' },
+    ];
+  } else darbai = [
     { id: 'pasiulymai', data: d(0.35), tekstas: p.tvarka === 'pirma_pirkti' ? 'Turėti apmokėtą sąskaitą ir banko išrašą' : p.tikslai.some((t) => PERKAMA.includes(t)) ? 'Turėti tiekėjų kainas ir dokumentus' : 'Turėti visus dokumentus' },
     { id: 'juodrastis', data: d(0.6), tekstas: 'Baigti paraiškos juodraštį' },
     { id: 'perziura', data: d(0.85), tekstas: 'Duoti perskaityti kitam žmogui ir pataisyti' },
@@ -88,7 +110,7 @@ export function priemonesIvykiai(p: Priemone, siandien: string, suDarbais: boole
   const apie = [p.skelbia, p.terminas.tekstas, p.terminas_is ? `Datos iš neoficialaus puslapio: ${p.terminas_is}` : null, url ? `Šaltinis: ${url}` : null, p.patikrinta ? `Tikrinta ${p.patikrinta}. Prieš teikdami pasitikrinkite terminą šaltinyje.` : null].filter(Boolean).join('\n');
   const r: Ivykis[] = [];
   if (p.terminas.nuo && p.terminas.nuo > siandien) r.push({ uid: `${p.id}-nuo`, data: p.terminas.nuo, pavadinimas: `Pradedamos priimti paraiškos: ${p.pavadinimas} – ${p.skelbia}`, aprasymas: apie, url, priminimai: [7, 0] });
-  if (suDarbais) for (const d of grafikas(p, siandien)) if (d.id !== 'terminas') r.push({ uid: `${p.id}-${d.id}`, data: d.data, pavadinimas: `${d.tekstas}: ${p.pavadinimas} – ${p.skelbia}`, url, priminimai: [0] });
+  if (suDarbais) for (const d of grafikas(p, siandien)) if (d.id !== 'terminas') r.push({ uid: `${p.id}-${d.id}`, data: d.data, pavadinimas: `${d.tekstas}: ${p.pavadinimas} – ${p.skelbia}`, aprasymas: d.pastaba, url, priminimai: [0] });
   if (p.terminas.iki && p.terminas.iki >= siandien) {
     r.push({ uid: `${p.id}-iki`, data: p.terminas.iki, pavadinimas: `Terminas: ${p.pavadinimas} – ${p.skelbia}`, aprasymas: apie, url, priminimai: [14, 3, 1] });
   }

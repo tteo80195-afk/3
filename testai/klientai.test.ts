@@ -61,7 +61,7 @@ describe('ką kam siūlyti', () => {
     const yra = s.map((x) => !!x.siulyti.length); expect(yra.lastIndexOf(true)).toBeLessThan(yra.indexOf(false) < 0 ? 99 : yra.indexOf(false));
   });
   it('laiškas klientui: suma, data, pirmas žingsnis, jokio pažado', () => {
-    const t = laiskasKlientui(r('elektrikas')); expect(t).toMatch(/3\s000\s€/); expect(t).toContain('Prasideda vasario'); expect(t).toContain('pažadėti negaliu'); expect(t).not.toMatch(/undefined|null|NaN/);
+    const t = laiskasKlientui(r('elektrikas')); expect(t).toMatch(/1\s500\s€/); expect(t).toContain('Prasideda vasario'); expect(t).toContain('pažadėti negaliu'); expect(t).not.toMatch(/undefined|null|NaN/);
     for (const x of s) expect(laiskasKlientui(x)).not.toMatch(/undefined|null|NaN/);
   });
   it('kalendorius: viena data – vienas įvykis su klientų sąrašu', () => {

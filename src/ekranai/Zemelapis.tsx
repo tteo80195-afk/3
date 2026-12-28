@@ -58,7 +58,7 @@ function Rajonas({ sav }: { sav: string }) {
       {s.verslo_programa !== 'yra' && <p class="sav-zinia">{savSakinys(s)}{s.zinia?.saltinis && <> <small>Šaltinis: <a href={s.zinia.saltinis.url} target="_blank" rel="noreferrer noopener">{s.zinia.saltinis.pavadinimas}</a>{!s.zinia.saltinis.oficialus && ' (neoficialus)'}</small></>}</p>}
       {s.zinia?.puslapis && <p><a href={s.zinia.puslapis} target="_blank" rel="noreferrer noopener">Savivaldybės puslapis</a></p>}
       {p.length > 0 && <ul class="trumpos">{p.map(({ x, e, laukti }) => (
-        <li key={x.id}>{e && <Antspaudas v={e.v.verdiktas} />}<a href={`#/priemone/${x.id}`}>{pavadinimas(x)}</a> <TipoZyma p={x} /><Skelbia p={x} /><p>{sumosTekstas(x)}. {laukti ? 'Dabar uždaryta. ' : ''}{terminoTekstas(x, e?.v ?? vertink({}, x, siandien), siandien)}</p></li>))}</ul>}
+        <li key={x.id}>{e && <Antspaudas v={e.v.verdiktas} e={e} />}<a href={`#/priemone/${x.id}`}>{pavadinimas(x)}</a> <TipoZyma p={x} /><Skelbia p={x} /><p>{sumosTekstas(x)}. {laukti ? 'Dabar uždaryta. ' : ''}{terminoTekstas(x, e?.v ?? vertink({}, x, siandien), siandien)}</p></li>))}</ul>}
       {!p.length && s.verslo_programa !== 'yra' && <p>Kitų tik šiai savivaldybei skirtų priemonių sąraše taip pat nėra.</p>}
       <p>Čia tik vietinės priemonės. Dar yra skirtų visai Lietuvai.</p>
       <p class="mygtukai">{mano ? <a class="mygtukas" href="#/rezultatai">Visi mano rezultatai</a> : <button type="button" class="mygtukas" onClick={() => { atsakyk('savivaldybe', sav); eiti(b.eile.length ? 'rezultatai' : ''); }}>Dirbu čia – patikrinti, kas tinka</button>}{mano && s.verslo_programa !== 'yra' && <a href="#/savivaldybe">Laiškas savivaldybei</a>}</p>

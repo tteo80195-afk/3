@@ -67,7 +67,7 @@ function PlanoDalis({ e, siandien }: { e: Eilute; siandien: string }) {
       <p class="pl-faktai">{TIPU_PAV[p.tipas]}. {beTasko(terminoTekstas(p, v, siandien))}. {parama ? <>{p.tipas === 'paskola' ? 'Paskola iki' : 'Duotų iki'} {euruTarpas((m ?? parama).parama, parama.parama)}, jūsų dalis {euruTarpas(parama.savi, (m ?? parama).savi)}, sumokėti iš anksto {eurai(srautas!.isAnksto)}.</> : <>Suma: {beTasko(sumosTekstas(p))}.{v.tikslasSutampa === false && ' Šiai priemonei reikia atskiro projekto.'}</>}{e.turejoPrasideti && <> <b>{v.laikas}</b></>}{pirma && <> <b>{pirma.antraste}.</b> {pirma.tekstas}</>}{p.tik_jei && <> Tinka tik jei {p.tik_jei}.</>}</p>
       <div class="pl-stulpeliai">
         <div><h3>Pirma diena</h3><ol>{p.pirma_diena.map((d) => <li key={d}>{d}</li>)}</ol>
-          {g.length > 0 && <><h3>Datos</h3><ul>{g.map((d) => <li key={d.id}><b>{dataZodziais(d.data, false)}</b> {d.tekstas}</li>)}</ul></>}
+          {g.length > 0 && <><h3>Datos</h3><ul>{g.map((d) => <li key={d.id}><b>{dataZodziais(d.data, false)}</b> {d.tekstas}.{d.pastaba && ` ${d.pastaba}`}</li>)}</ul></>}
         </div>
         <div>
           {p.rankines_salygos.length > 0 && <><h3>Pasitikrinti</h3><ul>{p.rankines_salygos.map((r) => <li key={r}>{r}</li>)}</ul></>}

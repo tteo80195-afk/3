@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { kasPirma, pagalSaskaita } from '../src/variklis/eiga';
 import { pridetiMenesiu } from '../src/variklis/datos';
 import { piniguSrautas, skaiciuokPriemone, tiksloDalis } from '../src/variklis/pinigai';
-import { darboDiena, grafikas, priemonesIvykiai } from '../src/variklis/kalendorius';
+import { darboDiena, grafikas, ics, priemonesIvykiai } from '../src/variklis/kalendorius';
 import { tikrinkPriemones } from '../src/variklis/schema';
 import tikri from '../data/priemones.json';
 import vad from './vadovo-profiliai.json';
@@ -52,7 +52,7 @@ describe('pinigai, kai pirma perkama', () => {
     expect(r.parama).toMatchObject({ parama: 2000, savi: 2000 }); expect(r.srautas!.menesiai[0]!.ivykiai).toEqual([]);
   });
   it('plane siūlome nusipirkti, o ne rinkti kainas', () => {
-    expect(grafikas({ ...p('siauliu-m-iranga'), statusas: 'atviras', terminas: { nuo: null, iki: '2027-03-01', tekstas: null } }, D)[0]!.tekstas).toMatch(/^Turėti apmokėtą sąskaitą/);
+    expect(grafikas({ ...p('siauliu-m-iranga'), statusas: 'atviras', terminas: { nuo: null, iki: '2027-03-01', tekstas: null } }, D).map((x) => x.id)).toEqual(['kainos', 'pirkti', 'israsas', 'juodrastis', 'pateikti', 'terminas']);
   });
 });
 
@@ -70,10 +70,19 @@ describe('plano datos', () => {
   });
   it('trumpas konkursas – nuo galo; savaitgalis ir šventė – kita darbo diena', () => {
     expect(teikti('vvg-moletu-turizmas')).toBe('2027-02-17');
-    expect(teikti('siauliu-m-iranga')).toBe('2027-01-04'); // sausio 2 d. – šeštadienis
+    expect(teikti('siauliu-m-iranga')).toBe('2027-01-08'); // priima nuo šeštadienio, sausio 2 d., bet pirma reikia nusipirkti
     expect([darboDiena('2027-01-01'), darboDiena('2027-02-16'), darboDiena('2027-03-29')]).toEqual(['2027-01-04', '2027-02-17', '2027-03-30']);
   });
   it('nuolatinė – per tris savaites', () => { expect(teikti('svv-kedainiu-r')).toBe('2027-01-18'); });
+  it('kai pirma perkama, planas veda per pirkimą tais pačiais metais ir jo negarantuoja', () => {
+    const x = g('svv-siauliu-r'); expect(x.map((y) => y.id)).toEqual(['kainos', 'pirkti', 'israsas', 'juodrastis', 'pateikti', 'terminas']);
+    const pirkti = x[1]!; expect(pirkti.data).toMatch(/^2027-01/); expect(pirkti.tekstas).toBe('Nusipirkti ir apmokėti banko pavedimu'); expect(pirkti.pastaba).toMatch(/grąžinimas negarantuotas/);
+    const f = ics(priemonesIvykiai(p('svv-siauliu-r'), D, true), new Date(0)).replace(/\r\n /g, ''); expect(f).toContain('SUMMARY:Nusipirkti ir apmokėti banko pavedimu'); expect(f).toContain('grąžinimas negarantuotas');
+    expect(g('sme-fund-2027').map((y) => y.id)).not.toContain('pirkti'); expect(g('svv-siauliu-r', '2027-06-10').at(-2)!.data).toBe('2027-07-01');
+  });
+  it('darbai – ne savaitgalį', () => {
+    for (const siandien of [D, '2027-01-12', '2027-03-03', '2027-06-30']) for (const x of P) for (const d of grafikas(x, siandien)) if (d.id !== 'terminas') expect([0, 6].includes(new Date(d.data).getUTCDay()), `${siandien} ${x.id} ${d.id} ${d.data}`).toBe(false);
+  });
   it('nė viena data ne praeityje ir ne po termino, eilės tvarka', () => {
     for (const siandien of [D, '2027-01-12', '2027-02-27', '2027-06-30']) for (const x of P) {
       const d = grafikas(x, siandien).map((y) => y.data); expect([...d].sort(), x.id).toEqual(d);
@@ -87,8 +96,16 @@ describe('suma – tik tam, kam priemonė skirta', () => {
   const e = (id: string, x: Bukle) => eilute(p(id), x, D);
   it('elektriko įrankiams ženklų fondas ir subsidija sumos nerodo', () => {
     for (const id of ['sme-fund-2027', 'uzt-subsidija']) expect(e(id, b(['iranga'])).parama, id).toBeNull();
-    expect(e('svv-siauliu-r', b(['iranga'])).parama).toMatchObject({ parama: 3000, savi: 2000 });
+    expect(e('svv-siauliu-r', b(['iranga'])).parama).toMatchObject({ parama: 1500, savi: 3500 });
     expect(e('sme-fund-2027', b(['iranga'], 5000, { skaiciuokles: { 'sme-fund-2027': { projektas: 800 } } })).parama!.parama).toBe(600);
+  });
+  it('pakopos: 80 % tik brangiam daiktui ir jaunai veiklai, kol neatsakyta – mažesnė suma', () => {
+    const x = (projektas: number, daiktas?: number, men = 18) => e('svv-siauliu-r', { ...b(['iranga'], projektas, daiktas === undefined ? {} : { skaiciuokles: { 'svv-siauliu-r': { daiktas_3000: daiktas } } }), atsakymai: { ...PROF.elektrikas!, veiklos_men: men } } as Bukle);
+    expect(x(5000)).toMatchObject({ parama: { parama: 1500 }, gali: { suma: 3000, vienetas: 3000 } }); expect(x(5000, 0)).toMatchObject({ parama: { parama: 1500 }, gali: null }); expect(x(5000, 1)).toMatchObject({ parama: { parama: 3000 }, gali: null });
+    expect(x(2000)).toMatchObject({ parama: { parama: 1000 }, gali: null }); expect(x(5000, undefined, 30)).toMatchObject({ parama: { parama: 1500 }, gali: null });
+    expect(x(20000, undefined, 30)).toMatchObject({ parama: { parama: 1500 }, gali: { suma: 3000, vienetas: 10000 } }); expect(x(200)).toMatchObject({ parama: null });
+    const k = eilute(p('svv-radviliskio-r'), { ...TUSCIA, atsakymai: PROF['kirpeja-liudijimas']! } as Bukle, D); expect(k.dalis).toMatchObject({ iki: 50, riba: 3000 });
+    const vyr = eilute(p('svv-radviliskio-r'), { ...TUSCIA, projektoSuma: 5000, atsakymai: { ...PROF['kirpeja-liudijimas']!, amzius: undefined } } as Bukle, D); expect(vyr).toMatchObject({ parama: { parama: 1000 }, gali: { suma: 2500, vienetas: null } });
   });
   it('dalis pagal tikslą, o ne didžiausia programoje', () => {
     expect(tiksloDalis(p('svv-raseiniu-r'), ['iranga'])).toEqual({ nuo: null, iki: 50, riba: 500 });

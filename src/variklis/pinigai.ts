@@ -1,4 +1,5 @@
-import type { Priemone } from '../tipai';
+import type { Pakopa, Priemone, Profilis } from '../tipai';
+import { tikrinkSalyga } from './vertink';
 
 const apv = (n: number) => Math.round(n * 100) / 100;
 
@@ -70,12 +71,46 @@ export function piniguSrautas(i: SrautoIvestis): Srautas {
   return { menesiai, isAnksto: apv(isAnksto), truksta: apv(Math.max(0, isAnksto - i.savi)), trukstaNuoMen, grizimoMen: likusi > 0 ? galas : pradzia + 1 };
 }
 
+/** Ko reikia pakopai parinkti. `mano['daiktas_3000']`: 1 – bent vienas daiktas tiek kainuoja, 0 – ne. */
+export interface DaliesAplinkybes { profilis?: Profilis; projektas?: number | null; mano?: Record<string, number> }
+/** Didesnė suma, kurios dar negalime žadėti. `vienetas` – klausti, ar bent vienas daiktas tiek kainuoja. */
+export interface GalButi { suma: number; tekstas: string; vienetas: number | null }
+export interface Dalis { nuo: number | null; iki: number | null; riba: number | null; gali?: GalButi }
+const pakopos1 = (projektas: number, x: Pakopa) => (projektas ? skaiciuokParama(projektas, x.procentai, x.riba)?.parama ?? 0 : x.riba ?? 0);
+
+/** Vienam tikslui: geriausia tikra pakopa ir ta, kuri dar priklauso nuo daikto kainos ar nežinomo atsakymo. */
+function pagalPakopas(visos: Pakopa[], a: DaliesAplinkybes): { tikra: Pakopa | null; gali: GalButi | null } {
+  const projektas = a.projektas ?? 0; const zemiausia = Math.min(...visos.map((x) => x.vienetas_nuo ?? 0));
+  const s = visos.filter((x) => !(projektas && x.vienetas_nuo && projektas < x.vienetas_nuo)).map((x) => {
+    const r = (x.salygos ?? []).map((y) => tikrinkSalyga(y, a.profilis ?? {})); const v = x.vienetas_nuo;
+    // Atsakymas apie vieną ribą tinka ir kitoms: brangesnis už 10 000 € brangesnis ir už 3 000 €.
+    const ats = Object.entries(a.mano ?? {}).flatMap(([k, y]) => (k.startsWith('daiktas_') ? [[Number(k.slice(8)), y] as const] : []));
+    const daiktas = !v || v === zemiausia || ats.some(([n, y]) => y === 1 && n >= v) ? true : ats.some(([n, y]) => y === 0 && n <= v) ? false : null;
+    return { x, ne: r.includes('NE') || daiktas === false, neaisku: r.includes('NEZINOMA'), daiktas };
+  }).filter((y) => !y.ne);
+  const geriau = (p: Pakopa, q: Pakopa) => pakopos1(projektas, q) - pakopos1(projektas, p);
+  const tikra = s.filter((y) => y.daiktas && !y.neaisku).map((y) => y.x).sort(geriau)[0] ?? null;
+  const dar = s.filter((y) => !y.daiktas || y.neaisku).filter((y) => pakopos1(projektas, y.x) > (tikra ? pakopos1(projektas, tikra) : 0));
+  // Klausiame pigiausio daikto, dėl kurio suma jau keistųsi.
+  const g = dar.sort((p, q) => (p.x.vienetas_nuo ?? 0) - (q.x.vienetas_nuo ?? 0) || geriau(p.x, q.x))[0];
+  return { tikra, gali: g ? { suma: pakopos1(projektas, g.x), tekstas: g.x.tekstas, vienetas: g.neaisku ? null : g.x.vienetas_nuo ?? null } : null };
+}
+
 /** Dalis ir riba būtent šiems tikslams: ta pati programa įrankiams dažnai duoda perpus mažiau nei steigimui. */
-export function tiksloDalis(p: Priemone, tikslai: readonly string[] = []): { nuo: number | null; iki: number | null; riba: number | null } {
+export function tiksloDalis(p: Priemone, tikslai: readonly string[] = [], a: DaliesAplinkybes = {}): Dalis {
   // „100 %“, prie kurių parašytas ir mažesnis procentas, galioja ne visoms išlaidoms.
-  const maziausia = p.intensyvumas.max === 100 && !p.dalys ? Math.min(...[...(p.intensyvumas.tekstas ?? '').matchAll(/(\d{1,3})\s*%/g)].map((x) => Number(x[1])), 100) : 100;
-  const bendra = { nuo: maziausia < 100 ? maziausia : null, iki: p.fiksuota ? null : p.intensyvumas.max, riba: p.suma.max };
+  const maziausia = p.intensyvumas.max === 100 && !p.dalys && !p.pakopos ? Math.min(...[...(p.intensyvumas.tekstas ?? '').matchAll(/(\d{1,3})\s*%/g)].map((x) => Number(x[1])), 100) : 100;
+  const bendra: Dalis = { nuo: maziausia < 100 ? maziausia : null, iki: p.fiksuota ? null : p.intensyvumas.max, riba: p.suma.max };
   const tinka = tikslai.filter((t) => p.tikslai.includes(t));
+  if (p.pakopos) {
+    const r = tinka.map((t) => p.pakopos!.filter((x) => x.tikslai.includes(t))).filter((x) => x.length).map((x) => pagalPakopas(x, a));
+    if (!r.length) return { nuo: null, iki: null, riba: p.suma.max }; // tikslas nežinomas – procento nespėjame
+    const tikros = r.flatMap((x) => (x.tikra ? [x.tikra] : [])); const suma = (x: GalButi | null) => x?.suma ?? 0;
+    const gali = r.map((x) => x.gali).sort((x, y) => suma(y) - suma(x))[0] ?? undefined;
+    const su = tikros.filter((x) => x.procentai !== null); const proc = su.map((x) => x.procentai!); const ribos = tikros.map((x) => x.riba);
+    const iki = proc.length ? Math.max(...proc) : null; const nuo = proc.length ? Math.min(...proc) : null;
+    return { nuo: nuo !== iki ? nuo : null, iki, riba: !ribos.length || ribos.includes(null) ? (ribos.length ? p.suma.max : null) : Math.max(...ribos.map((x) => x!)), ...(gali ? { gali } : {}) };
+  }
   if (!p.dalys || !tinka.length) return bendra;
   const d = tinka.map((t) => { const x = p.dalys![t]; return x ? { nuo: x.nuo ?? x.iki, iki: x.iki, riba: x.riba ?? p.suma.max } : { ...bendra, nuo: bendra.nuo ?? bendra.iki }; });
   const riba = d.some((x) => x.riba === null) ? null : Math.max(...d.map((x) => x.riba!));
@@ -84,14 +119,15 @@ export function tiksloDalis(p: Priemone, tikslai: readonly string[] = []): { nuo
   return { nuo: nuo < iki ? nuo : null, iki, riba };
 }
 
-export interface Skaiciavimas { procentai: number | null; riba: number | null; /** Mažiausiai, kai dalis priklauso nuo aplinkybių. */ maziausiai: Parama | null; savi: number | undefined; avansas: number; laikas: typeof SRAUTO_PRIELAIDOS; parama: Parama | null; srautas: Srautas | null }
+export interface Skaiciavimas { procentai: number | null; riba: number | null; /** Mažiausiai, kai dalis priklauso nuo aplinkybių. */ maziausiai: Parama | null; /** Kiek dar gali būti, jei paaiškėtų viena sąlyga. */ gali: GalButi | null; savi: number | undefined; avansas: number; laikas: typeof SRAUTO_PRIELAIDOS; parama: Parama | null; srautas: Srautas | null }
 /** Vienas skaičiavimas visiems ekranams: šaltinio ir anketos reikšmės su žmogaus pataisymais iš skaičiuoklės. */
-export function skaiciuokPriemone(p: Priemone, projektas: number, anketosSavi: number | undefined, mano: Record<string, number> = {}, tikslai: readonly string[] = []): Skaiciavimas {
-  const dalis = tiksloDalis(p, tikslai); const pirmaPirk = p.tvarka === 'pirma_pirkti';
+export function skaiciuokPriemone(p: Priemone, projektas: number, anketosSavi: number | undefined, mano: Record<string, number> = {}, tikslai: readonly string[] = [], profilis?: Profilis): Skaiciavimas {
+  const dalis = tiksloDalis(p, tikslai, { profilis, projektas, mano }); const pirmaPirk = p.tvarka === 'pirma_pirkti';
   const procentai = mano.procentai ?? dalis.iki; const riba = mano.riba ?? dalis.riba;
   const savi = mano.savi ?? anketosSavi; const avansas = mano.avansas ?? p.avansas ?? (ismokamaIskart(p) ? 100 : 0);
   const laikas = { sprendimasMen: mano.sprendimasMen ?? p.trukmes?.sprendimas_men ?? SRAUTO_PRIELAIDOS.sprendimasMen, darbaiMen: mano.darbaiMen ?? (pirmaPirk ? 1 : SRAUTO_PRIELAIDOS.darbaiMen), ismokaMen: mano.ismokaMen ?? p.trukmes?.ismokejimas_men ?? SRAUTO_PRIELAIDOS.ismokaMen };
   const parama = skaiciuokParama(projektas, procentai, riba);
   const maziausiai = mano.procentai === undefined && parama && dalis.nuo ? skaiciuokParama(projektas, dalis.nuo, riba) : null;
-  return { procentai, riba, maziausiai: maziausiai && maziausiai.parama < parama!.parama ? maziausiai : null, savi, avansas, laikas, parama, srautas: parama && piniguSrautas({ projektas, parama: parama.parama, savi: savi ?? 0, avansas, ...laikas, pirmaPirk }) };
+  const gali = mano.procentai === undefined && mano.riba === undefined && dalis.gali && dalis.gali.suma > (parama?.parama ?? 0) ? dalis.gali : null;
+  return { procentai, riba, gali, maziausiai: maziausiai && maziausiai.parama < parama!.parama ? maziausiai : null, savi, avansas, laikas, parama, srautas: parama && piniguSrautas({ projektas, parama: parama.parama, savi: savi ?? 0, avansas, ...laikas, pirmaPirk }) };
 }

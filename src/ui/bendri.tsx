@@ -4,10 +4,10 @@ import type { Verdiktas, Vertinimas } from '../variklis/vertink';
 import type { Priemone, Tipas } from '../tipai';
 import { dataZodziais, dienu } from '../variklis/datos';
 import { didzioji, eurai, skaicius, skaitytiSkaiciu } from '../variklis/formatai';
-import { grazinama } from '../variklis/pinigai';
-import { PATIKRA } from '../duomenys';
+import { duodaPinigu, grazinama } from '../variklis/pinigai';
+import { PATIKRA, type Eilute } from '../duomenys';
 import { patvirtinta, senatis } from '../variklis/patikra';
-import { useSiandien } from '../saugykla';
+import { useBukle, useSiandien } from '../saugykla';
 
 /** Nukirpta ar sugadinta nuoroda („abc%“) neturi sustabdyti programos. */
 const iskoduokDali = (t: string) => { try { return decodeURIComponent(t); } catch { return t; } };
@@ -30,8 +30,10 @@ export const TIPU_PAV: Record<Tipas, string> = {
   investicija: 'Investicija – mainais už įmonės dalį', ismoka: 'Išmoka', paslauga: 'Paslauga – pinigų neduoda',
 };
 
-export function Antspaudas({ v, didelis }: { v: Verdiktas; didelis?: boolean }) {
-  return <span class={`antspaudas a-${v}${didelis ? ' didelis' : ''}`}>{VERDIKTAI[v]}</span>;
+/** Su skola „Tinka“ rašome tik ten, kur šaltinis ją leidžia; turėjusiam prasidėti kvietimui „Ruoškitės“ meluotų. */
+export function Antspaudas({ v, e, didelis }: { v: Verdiktas; e?: Eilute; didelis?: boolean }) {
+  const b = useBukle(); const beSkolos = b.atsakymai.skolos === true && v === 'gali_dabar' && !!e && duodaPinigu(e.p) && !e.v.isvados.some((i) => i.salyga.laukas === 'skolos' && i.rezultatas === 'TAIP');
+  return <span class={`antspaudas a-${beSkolos ? 'ruoskis' : v}${didelis ? ' didelis' : ''}`}>{beSkolos ? 'Tiktų be skolos' : v === 'ruoskis' && e?.turejoPrasideti ? 'Pasitikrinkite' : VERDIKTAI[v]}</span>;
 }
 export const DemoZyma = () => <span class="bandomasis">DEMO – tokios paramos nėra</span>;
 export const TipoZyma = ({ p }: { p: Priemone }) => <span class={`tipas${grazinama(p) ? ' grazinama' : ''}`}>{TIPU_PAV[p.tipas]}</span>;

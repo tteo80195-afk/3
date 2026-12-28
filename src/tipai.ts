@@ -48,6 +48,9 @@ export interface Salyga {
 /** Kokią dalį ir iki kiek dengia konkrečiam tikslui. `iki: null` – šaltinyje nenurodyta. */
 export interface TiksloDalis { nuo?: number; iki: number | null; riba?: number }
 
+/** Skirtingi procentai skirtingiems pirkiniams. `vienetas_nuo` – mažiausia vieno daikto kaina be PVM. */
+export interface Pakopa { tikslai: string[]; procentai: number | null; riba: number | null; tekstas: string; vienetas_nuo?: number; salygos?: Salyga[] }
+
 export interface Priemone {
   id: string;
   pavadinimas: string;
@@ -87,6 +90,8 @@ export interface Priemone {
   saskaita?: { men?: number; pastaba?: string };
   /** Kai dalis ir riba skirtingos kiekvienam tikslui. */
   dalys?: Partial<Record<string, TiksloDalis>>;
+  /** Pirmenybė prieš `dalys`, `suma.max` ir `intensyvumas.max`. */
+  pakopos?: Pakopa[];
   /** Terminas paimtas iš šio neoficialaus puslapio – rodome prie pačios datos. */
   terminas_is?: string;
   /** Fiksuota išmoka, o ne dalis nuo išlaidų. */

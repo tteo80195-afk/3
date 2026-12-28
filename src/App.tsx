@@ -10,7 +10,6 @@ import { Atidaryti, ManoPlanas } from './ekranai/Planas';
 import { Paraiska, Paraiskos } from './ekranai/Paraiskos';
 import { Pirkimai } from './ekranai/Pirkimai';
 import { PasiulymoVedlys } from './ekranai/Pasiulymas';
-import { Kainos } from './ekranai/Kainos';
 import { Pokyciai } from './ekranai/Pokyciai';
 import { Deriniai } from './ekranai/Deriniai';
 import { Grynieji } from './ekranai/Grynieji';
@@ -54,7 +53,7 @@ export function App() {
       </main>
       <footer class="apacia">
         <p>Atsakymai lieka jūsų įrenginyje. Sprendimą dėl paramos priima tik skelbėjas.</p>
-        <p><a href="#/zemelapis">Savivaldybių žemėlapis</a> <a href="#/apsauga">Kaip atpažinti sukčius</a> <a href="#/klientai">Buhalteriams</a> <a href="#/kainos">Kainos</a> <a href="#/duomenys">Mano duomenys</a></p>
+        <p><a href="#/zemelapis">Savivaldybių žemėlapis</a> <a href="#/apsauga">Kaip atpažinti sukčius</a> <a href="#/klientai">Buhalteriams</a> <a href="#/duomenys">Mano duomenys</a></p>
       </footer>
     </>
   );
@@ -62,7 +61,7 @@ export function App() {
 
 function Ekranas({ pirmas, antras, trecias }: { pirmas: string; antras?: string; trecias?: string }) {
   switch (pirmas) {
-    case '': case 'anketa': return <Anketa pradzia={pirmas === ''} klausimoId={antras} />;
+    case '': case 'kainos': case 'anketa': return <Anketa pradzia={pirmas !== 'anketa'} klausimoId={antras} />;
     case 'formos': return <KeliosFormos />;
     case 'paraiskos': return <Paraiskos />;
     case 'forma': return <FormosVedlys id={antras ?? ''} zingsnis={trecias} />;
@@ -75,7 +74,6 @@ function Ekranas({ pirmas, antras, trecias }: { pirmas: string; antras?: string;
     case 'rezultatai': return <Rezultatai />;
     case 'priemone': return <PriemonesPuslapis key={antras} id={antras ?? ''} />;
     case 'santrauka': return <Santrauka id={antras ?? ''} />;
-    case 'kainos': return <Kainos />;
     case 'pokyciai': return <Pokyciai />;
     case 'klientai': return <Klientai id={antras} />;
     case 'deriniai': return <Deriniai />;

@@ -38,7 +38,6 @@ export const EKRANAI = [
   { vardas: 'paraiska-problema', kelias: 'paraiska/pvz/problema', busena: SU_JUODRASCIU },
   { vardas: 'paraiska-islaidos', kelias: 'paraiska/pvz/islaidos', busena: SU_JUODRASCIU },
   { vardas: 'paraiska-perziura', kelias: 'paraiska/pvz/perziura', busena: SU_JUODRASCIU },
-  { vardas: 'kainos', kelias: 'kainos' },
   { vardas: 'pradzia', kelias: '', busena: TUSCIA },
   { vardas: 'anketa-savivaldybe', kelias: 'anketa/savivaldybe' },
   { vardas: 'anketa-tikslai', kelias: 'anketa/tikslai' },

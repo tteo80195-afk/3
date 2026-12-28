@@ -24,12 +24,14 @@ export function PriemonesPuslapis({ id }: { id: string }) {
   const e = useMemo(() => p && eilute(p, b, siandien), [b, p, siandien]);
   if (!p || !e) return <section class="siauras"><h1 tabIndex={-1}>Tokios galimybės nėra</h1><p>Gal ji pašalinta iš sąrašo.</p><p><a class="mygtukas" href="#/rezultatai">Į rezultatus</a></p></section>;
   const v = e.v; const itraukta = b.planas.includes(p.id);
+  // Kai viskas tinka, sąlygų sąrašas – suskleistas: žmogui svarbiau, ką daryti.
+  const visos = ['gali_dabar', 'ruoskis'].includes(v.verdiktas) && e.grupe !== 'nepatikrinta' && v.isvados.length > 0 && v.isvados.every((i) => i.rezultatas === 'TAIP');
   const rizikos = p.atmetimo_rizika ? [p.atmetimo_rizika].flat() : [];
   return (
     <article class="priemone">
       <header class="p-virsus">
         <p><a href="#/rezultatai">Visi rezultatai</a></p>
-        <div class="p-pav"><h1 tabIndex={-1}>{pavadinimas(p)}</h1>{e.grupe === 'nepatikrinta' ? <span class="antspaudas didelis a-laukti">Nepatikrinta</span> : <Antspaudas v={v.verdiktas} didelis />}</div>
+        <div class="p-pav"><h1 tabIndex={-1}>{pavadinimas(p)}</h1>{e.grupe === 'nepatikrinta' ? <span class="antspaudas didelis a-laukti">Nepatikrinta</span> : <Antspaudas v={v.verdiktas} e={e} didelis />}</div>
         <p class="zymos">{__BANDOMIEJI__ && p.demo && <DemoZyma />}<TipoZyma p={p} /><span>{terminoTekstas(p, v, siandien)}</span></p>
         <p>Skelbia: {p.skelbia}{p.suma.tekstas && `. ${didzioji(p.suma.tekstas)}`}</p>
         {e.grupe === 'nepatikrinta' && <p class="ispejimas">Neturime patikrinto oficialaus šaltinio, todėl nežinome, ar šis kvietimas tikrai vyksta. Prieš ką nors darydami paklauskite skelbėjo.</p>}
@@ -41,12 +43,13 @@ export function PriemonesPuslapis({ id }: { id: string }) {
       {v.verdiktas !== 'netinka' && <KasPirma e={e} siandien={siandien} />}
       <PirmaDiena e={e} />
       {duodaPinigu(p) && <section><h2>Pinigai: kiek duotų ir kada grįš</h2><Skaiciuokle p={p} atskiras={v.tikslasSutampa === false} /></section>}
-      <section>
+      {visos ? <Nezinom p={p} /> : <section>
         <h2>{v.verdiktas === 'netinka' ? 'Kodėl netinka' : v.verdiktas === 'patikslink' ? 'Ką jau žinome ir ko trūksta' : e.grupe === 'nepatikrinta' ? 'Kurias sąlygas atitiktumėte' : 'Kodėl tinka'}</h2>
         <Salygos e={e} />
         <Nezinom p={p} />
-      </section>
+      </section>}
       <div class="skleidiniai">
+        {visos && <details><summary>Kodėl tinka ({v.isvados.length})</summary><p>Atitinkate visas sąlygas, kurias galime patikrinti.</p><Salygos e={e} /></details>}
         {p.rankines_salygos.length > 0 && <details><summary>Pasitikrinkite patys ({p.rankines_salygos.length})</summary><p>Šių sąlygų pagal jūsų atsakymus patikrinti negalime.</p><ul>{p.rankines_salygos.map((r) => <li key={r}>{r}</li>)}</ul></details>}
         {rizikos.length > 0 && <details><summary>Dėl ko dažniausiai atmeta</summary>{rizikos.map((r) => <p key={r}>{r}</p>)}</details>}
         <Dokumentai e={e} />
@@ -132,7 +135,7 @@ function TerminuPlanas({ e, siandien }: { e: Eilute; siandien: string }) {
   return (
     <details>
       <summary>Planas iki termino</summary>
-      {g.length > 0 && <><ol class="zymimi">{g.map((d) => <DarboEilute key={d.id} r={`${p.id}:${d.id}`}><b>{dataZodziais(d.data)}</b> {d.tekstas}</DarboEilute>)}</ol><p>Datas paskaičiavome nuo termino atgal, su kelių dienų atsarga.</p></>}
+      {g.length > 0 && <><ol class="zymimi">{g.map((d) => <DarboEilute key={d.id} r={`${p.id}:${d.id}`}><b>{dataZodziais(d.data)}</b> {d.tekstas}{d.pastaba && <small>{d.pastaba}</small>}</DarboEilute>)}</ol><p>Datas parinkome mes, su kelių dienų atsarga.</p></>}
       {iv.length > 0 && <p><button type="button" class="mygtukas antras" onClick={() => atsisiusti(ics(iv, new Date()), `${failoVardas(p.pavadinimas)}.ics`, 'text/calendar;charset=utf-8')}>Įsidėti datas į kalendorių (.ics)</button></p>}
     </details>
   );
