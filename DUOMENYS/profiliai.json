@@ -1,0 +1,413 @@
+{
+ "data": "2026-12-28",
+ "paaiskinimas": "Rankinis vadovo atsakymas. Ko nėra sąrašuose, turi būti „netinka“.",
+ "profiliai": [
+  {
+   "id": "elektrikas",
+   "aprasymas": "Elektrikas, individuali veikla 1,5 metų, Šiaulių r., nori įrankių",
+   "profilis": {
+    "formos": [
+     "individuali_veikla"
+    ],
+    "veiklos_men": 18,
+    "darbuotojai": 0,
+    "apyvarta": 22000,
+    "savivaldybe": "Šiaulių r.",
+    "kaimo_vietove": true,
+    "amzius": 36,
+    "uzt_registruotas": false,
+    "sektorius": "statyba",
+    "tikslai": [
+     "iranga"
+    ],
+    "skolos": false,
+    "de_minimis_3m": 0,
+    "nuosavos_lesos": 2000
+   },
+   "laukiama": {
+    "gali_dabar": [
+     "uzt-subsidija",
+     "ilte-garantija-ind",
+     "ilte-portfelines3",
+     "ilte-startuok"
+    ],
+    "ruoskis": [
+     "svv-siauliu-r",
+     "sme-fund-2027"
+    ],
+    "patikslink": [],
+    "laukti": []
+   }
+  },
+  {
+   "id": "mb-3-zmones",
+   "aprasymas": "3 žmonių MB, paslaugos, Kaunas, 2 metai",
+   "profilis": {
+    "formos": [
+     "mb"
+    ],
+    "veiklos_men": 24,
+    "darbuotojai": 3,
+    "apyvarta": 70000,
+    "savivaldybe": "Kauno m.",
+    "kaimo_vietove": false,
+    "amzius": 31,
+    "uzt_registruotas": false,
+    "sektorius": "paslaugos",
+    "tikslai": [
+     "iranga",
+     "rinkodara"
+    ],
+    "skolos": false,
+    "de_minimis_3m": 0,
+    "nuosavos_lesos": 5000
+   },
+   "laukiama": {
+    "gali_dabar": [
+     "uzt-subsidija",
+     "ilte-garantija-ind",
+     "ilte-portfelines3",
+     "ilte-startuok",
+     "di-vystymas-2"
+    ],
+    "ruoskis": [
+     "sme-fund-2027"
+    ],
+    "patikslink": [],
+    "laukti": []
+   }
+  },
+  {
+   "id": "jaunas-ukininkas",
+   "aprasymas": "Ūkininkas, 34 m., ūkis įregistruotas prieš 10 mėnesių, Radviliškio r.",
+   "profilis": {
+    "formos": [
+     "ukininkas"
+    ],
+    "veiklos_men": 10,
+    "darbuotojai": 0,
+    "apyvarta": 9000,
+    "savivaldybe": "Radviliškio r.",
+    "kaimo_vietove": true,
+    "amzius": 34,
+    "uzt_registruotas": false,
+    "sektorius": "zemes_ukis",
+    "tikslai": [
+     "ukio_modernizavimas"
+    ],
+    "skolos": false,
+    "de_minimis_3m": 0,
+    "nuosavos_lesos": 8000
+   },
+   "laukiama": {
+    "gali_dabar": [
+     "uzt-subsidija",
+     "ilte-portfelines3",
+     "trumpos-grandines-2026"
+    ],
+    "ruoskis": [
+     "trumpos-grandines-2027",
+     "jaunuju-ukininku-paskola",
+     "jaunuju-ukininku-dotacija",
+     "labai-smulkiu-ukiu"
+    ],
+    "patikslink": [],
+    "laukti": []
+   },
+   "pastaba": "„Labai smulkių ūkių plėtra“ prasideda 2027-09-01: tada ūkiui bus 18 mėnesių, todėl 12 mėnesių sąlyga bus įvykdyta. Atmesti pagal šiandienos 10 mėnesių būtų klaida."
+  },
+  {
+   "id": "kaimo-bendruomene",
+   "aprasymas": "Kaimo bendruomenė, Šalčininkų r., renginiai ir erdvė",
+   "profilis": {
+    "formos": [
+     "bendruomene"
+    ],
+    "veiklos_men": 120,
+    "darbuotojai": 0,
+    "apyvarta": 6000,
+    "savivaldybe": "Šalčininkų r.",
+    "kaimo_vietove": true,
+    "amzius": null,
+    "uzt_registruotas": false,
+    "sektorius": "kultura",
+    "tikslai": [
+     "bendruomenes_veikla"
+    ],
+    "skolos": false,
+    "de_minimis_3m": 0,
+    "nuosavos_lesos": 500
+   },
+   "laukiama": {
+    "gali_dabar": [
+     "uzt-subsidija",
+     "kam-nvo-2027"
+    ],
+    "ruoskis": [],
+    "patikslink": [],
+    "laukti": []
+   }
+  },
+  {
+   "id": "bedarbis-pradeda",
+   "aprasymas": "Bedarbis, 28 m., Utenos r., nori atidaryti kepyklėlę",
+   "profilis": {
+    "formos": [
+     "gyventojas"
+    ],
+    "veiklos_men": 0,
+    "darbuotojai": 0,
+    "apyvarta": 0,
+    "savivaldybe": "Utenos r.",
+    "kaimo_vietove": false,
+    "amzius": 28,
+    "uzt_registruotas": true,
+    "sektorius": "maistas",
+    "tikslai": [
+     "steigimas",
+     "iranga"
+    ],
+    "skolos": false,
+    "de_minimis_3m": 0,
+    "nuosavos_lesos": 1500
+   },
+   "laukiama": {
+    "gali_dabar": [
+     "ilte-verslumas3"
+    ],
+    "ruoskis": [],
+    "patikslink": [],
+    "laukti": []
+   }
+  },
+  {
+   "id": "gamyklele-vilniaus-r",
+   "aprasymas": "UAB, 12 darbuotojų, baldų gamyba, Vilniaus r., 8 metai",
+   "profilis": {
+    "formos": [
+     "uab"
+    ],
+    "veiklos_men": 96,
+    "darbuotojai": 12,
+    "apyvarta": 850000,
+    "savivaldybe": "Vilniaus r.",
+    "kaimo_vietove": true,
+    "amzius": 52,
+    "uzt_registruotas": false,
+    "sektorius": "gamyba",
+    "tikslai": [
+     "iranga"
+    ],
+    "skolos": false,
+    "de_minimis_3m": 0,
+    "nuosavos_lesos": 40000
+   },
+   "laukiama": {
+    "gali_dabar": [
+     "uzt-subsidija",
+     "ilte-garantija-ind",
+     "ilte-portfelines3",
+     "svv-vilniaus-r"
+    ],
+    "ruoskis": [
+     "sme-fund-2027"
+    ],
+    "patikslink": [],
+    "laukti": []
+   }
+  },
+  {
+   "id": "kirpeja-liudijimas",
+   "aprasymas": "Kirpėja su verslo liudijimu, 4 mėnesiai, Radviliškio r.",
+   "profilis": {
+    "formos": [
+     "verslo_liudijimas"
+    ],
+    "veiklos_men": 4,
+    "darbuotojai": 0,
+    "apyvarta": 3000,
+    "savivaldybe": "Radviliškio r.",
+    "kaimo_vietove": false,
+    "amzius": 26,
+    "uzt_registruotas": false,
+    "sektorius": "paslaugos",
+    "tikslai": [
+     "steigimas",
+     "iranga"
+    ],
+    "skolos": false,
+    "de_minimis_3m": 0,
+    "nuosavos_lesos": 800
+   },
+   "laukiama": {
+    "gali_dabar": [
+     "uzt-subsidija",
+     "ilte-garantija-ind",
+     "ilte-portfelines3",
+     "svv-radviliskio-r",
+     "ilte-startuok",
+     "ilte-verslumas3"
+    ],
+    "ruoskis": [],
+    "patikslink": [],
+    "laukti": []
+   }
+  },
+  {
+   "id": "it-su-skola",
+   "aprasymas": "IT UAB, 2,5 metų, Kauno r., turi skolą „Sodrai“",
+   "profilis": {
+    "formos": [
+     "uab"
+    ],
+    "veiklos_men": 30,
+    "darbuotojai": 4,
+    "apyvarta": 160000,
+    "savivaldybe": "Kauno r.",
+    "kaimo_vietove": false,
+    "amzius": 38,
+    "uzt_registruotas": false,
+    "sektorius": "it",
+    "tikslai": [
+     "di",
+     "skaitmeninimas"
+    ],
+    "skolos": true,
+    "de_minimis_3m": 0,
+    "nuosavos_lesos": 20000
+   },
+   "laukiama": {
+    "gali_dabar": [
+     "uzt-subsidija",
+     "ilte-garantija-ind",
+     "ilte-portfelines3",
+     "di-vystymas-2"
+    ],
+    "ruoskis": [
+     "svv-kauno-r",
+     "sme-fund-2027"
+    ],
+    "patikslink": [],
+    "laukti": []
+   },
+   "pastaba": "Verdiktai pagal duomenis, bet su skola beveik visur kris. Programa privalo tai pasakyti viršuje vienu sakiniu."
+  },
+  {
+   "id": "tautodailininke",
+   "aprasymas": "Tautodailininkė, individuali veikla 80 mėnesių, Šilutės r.",
+   "profilis": {
+    "formos": [
+     "individuali_veikla"
+    ],
+    "veiklos_men": 80,
+    "darbuotojai": 0,
+    "apyvarta": 8000,
+    "savivaldybe": "Šilutės r.",
+    "kaimo_vietove": true,
+    "amzius": 58,
+    "uzt_registruotas": false,
+    "sektorius": "kultura",
+    "tikslai": [
+     "iranga",
+     "rinkodara"
+    ],
+    "skolos": false,
+    "de_minimis_3m": 0,
+    "nuosavos_lesos": 700
+   },
+   "laukiama": {
+    "gali_dabar": [
+     "uzt-subsidija",
+     "ilte-garantija-ind",
+     "ilte-portfelines3"
+    ],
+    "ruoskis": [
+     "sme-fund-2027"
+    ],
+    "patikslink": [],
+    "laukti": []
+   }
+  },
+  {
+   "id": "nezino",
+   "aprasymas": "MB gamyba; nežino savivaldybės, trukmės ir skolų",
+   "profilis": {
+    "formos": [
+     "mb"
+    ],
+    "veiklos_men": null,
+    "darbuotojai": 1,
+    "apyvarta": null,
+    "savivaldybe": null,
+    "kaimo_vietove": null,
+    "amzius": null,
+    "uzt_registruotas": false,
+    "sektorius": "gamyba",
+    "tikslai": [
+     "iranga"
+    ],
+    "skolos": null,
+    "de_minimis_3m": 0,
+    "nuosavos_lesos": null
+   },
+   "laukiama": {
+    "gali_dabar": [
+     "uzt-subsidija",
+     "ilte-garantija-ind",
+     "ilte-portfelines3"
+    ],
+    "ruoskis": [
+     "sme-fund-2027"
+    ],
+    "patikslink": [
+     "svv-siauliu-r",
+     "svv-vilniaus-r",
+     "svv-kauno-r",
+     "svv-radviliskio-r",
+     "svv-silutes-r",
+     "ilte-startuok",
+     "ilte-verslumas3",
+     "di-vystymas-2",
+     "zaliasis-eksperimentas"
+    ],
+    "laukti": []
+   }
+  },
+  {
+   "id": "kooperatyvas",
+   "aprasymas": "Pieno kooperatyvas, Telšių r., 40 mėnesių",
+   "profilis": {
+    "formos": [
+     "kooperatyvas"
+    ],
+    "veiklos_men": 40,
+    "darbuotojai": 5,
+    "apyvarta": 300000,
+    "savivaldybe": "Telšių r.",
+    "kaimo_vietove": true,
+    "amzius": null,
+    "uzt_registruotas": false,
+    "sektorius": "zemes_ukis",
+    "tikslai": [
+     "ukio_modernizavimas"
+    ],
+    "skolos": false,
+    "de_minimis_3m": 0,
+    "nuosavos_lesos": 20000
+   },
+   "laukiama": {
+    "gali_dabar": [
+     "uzt-subsidija",
+     "ilte-portfelines3",
+     "trumpos-grandines-2026"
+    ],
+    "ruoskis": [
+     "trumpos-grandines-2027",
+     "labai-smulkiu-ukiu"
+    ],
+    "patikslink": [],
+    "laukti": []
+   }
+  }
+ ]
+}
