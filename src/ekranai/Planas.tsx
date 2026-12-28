@@ -16,7 +16,9 @@ export function ManoPlanas() {
   const mano = b.planas.map((id) => eil.find((e) => e.p.id === id)).filter((e): e is Eilute => !!e);
   const siulomos = eil.filter((e) => (e.grupe === 'gali_dabar' || e.grupe === 'ruoskis') && !b.planas.includes(e.p.id)).slice(0, 5);
   const iv = mano.flatMap((e) => priemonesIvykiai(e.p, siandien, true));
-  const dok = [...new Map(mano.flatMap((e) => reikalingi(e.p, papildyk(b.atsakymai))).map((d) => [d.id, d])).values()];
+  const dok = [...new Map(mano.flatMap((e) => reikalingi(e.p, papildyk(b.atsakymai)).map((d) => ({ ...d, skelbia: e.p.skelbia }))).map((d) => [d.id, d])).values()];
+  // Tą patį dokumentą prašo keli skelbėjai, kiekvienas savo formos: parašome, kuriam.
+  const kartojasi = (d: { pavadinimas: string }) => dok.filter((x) => x.pavadinimas === d.pavadinimas).length > 1;
   const nuoroda = `${location.href.split('#')[0]}#/atidaryti/${koduok(b)}`;
 
   return (
@@ -37,7 +39,7 @@ export function ManoPlanas() {
       {dok.length > 0 && (
         <section class="pl-dok">
           <h2>Dokumentai</h2>
-          <ul class="zymimi">{dok.map((d) => <li key={d.id}><label class="zymimas"><input type="checkbox" checked={b.turimiDokumentai.includes(d.id) || b.atlikta.includes(d.id)} onChange={() => perjunk(d.id.includes(':dok:') ? 'atlikta' : 'turimiDokumentai', d.id)} /><span>{d.pavadinimas}</span></label></li>)}</ul>
+          <ul class="zymimi">{dok.map((d) => <li key={d.id}><label class="zymimas"><input type="checkbox" checked={b.turimiDokumentai.includes(d.id) || b.atlikta.includes(d.id)} onChange={() => perjunk(d.id.includes(':dok:') ? 'atlikta' : 'turimiDokumentai', d.id)} /><span>{d.pavadinimas}{kartojasi(d) && ` (${d.skelbia})`}</span></label></li>)}</ul>
         </section>
       )}
       {siulomos.length > 0 && (

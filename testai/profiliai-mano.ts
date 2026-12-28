@@ -19,7 +19,7 @@ export const PAVYZDZIAI: Pavyzdys[] = [
   { id: 'jaunas-ukininkas', kas: 'Jaunas ūkininkas Pasvalio rajone, ūkiui 14 mėnesių',
     profilis: { ...bendra, formos: ['ukininkas'], savivaldybe: 'Pasvalio r.', veiklos_men: 14, darbuotojai: 0, apyvarta: 12000, amzius: 27, sektorius: 'zemes_ukis', kaimo_vietove: true, tikslai: ['ukio_modernizavimas', 'iranga'] },
     dabar: ['trumpos-grandines-2026', 'svv-pasvalio-r', 'ilte-portfelines3', 'ilte-tvarus-ukininkavimas', 'ilte-palukanu-kompensavimas-ukiui', 'ilte-garantijos-ukiui'],
-    ruostis: ['trumpos-grandines-2027', 'jaunuju-ukininku-paskola', 'jaunuju-ukininku-dotacija', 'labai-smulkiu-ukiu', 'ukio-peremimas', 'vvg-pasvalio-ukis', 'vvg-pasvalio-verslas'],
+    ruostis: ['trumpos-grandines-2027', 'jaunuju-ukininku-paskola', 'jaunuju-ukininku-dotacija', 'labai-smulkiu-ukiu', 'ukio-peremimas', 'vvg-pasvalio-ukis'],
     svarbiausia: 'jaunuju-ukininku-dotacija', kodel: 'Didžiausia negrąžinama suma, skirta būtent iki 40 metų ūkininkams.' },
   { id: 'kaimo-bendruomene', kas: 'Kaimo bendruomenė Pasvalio rajone, šventė ir erdvė',
     profilis: { ...bendra, formos: ['bendruomene'], savivaldybe: 'Pasvalio r.', veiklos_men: 96, darbuotojai: 0, apyvarta: 4000, sektorius: 'kultura', kaimo_vietove: true, tikslai: ['bendruomenes_veikla'] },
