@@ -47,7 +47,7 @@ export function kliutis(i: SalygosIsvada, pr: Profilis, siandien: string): { kai
       return { kaina: 3 + r - (nuo(pr.darbuotojai) ?? 0), zingsnis: `Darbuotojų trūksta: ${r - (nuo(pr.darbuotojai) ?? 0)}.` };
     }
     case 'nuosavos_lesos': return { kaina: 3, zingsnis: 'Pasirūpinkite savo dalimi: santaupos, paskola arba mažesnis projektas.' };
-    case 'sektorius': return { kaina: 6, zingsnis: `Skirta kitai sričiai: ${sujungti(reiksmes(s).map((x) => (klausimas('sektorius').variantai.find((v) => v.reiksme === x)?.tekstas ?? x).split(',')[0]!.toLowerCase()), 'arba')}.` };
+    case 'sektorius': return { kaina: 8, zingsnis: `Skirta kitai sričiai: ${sujungti(reiksmes(s).map((x) => (klausimas('sektorius').variantai.find((v) => v.reiksme === x)?.tekstas ?? x).split(',')[0]!.toLowerCase()), 'arba')}.` };
     case 'kaimo_vietove': return { kaina: 8, zingsnis: r ? 'Veikla turėtų vykti kaimo vietovėje.' : 'Veikla turėtų vykti mieste.' };
     case 'savivaldybe': return { kaina: 9, zingsnis: `Galioja tik ${beSav(String(reiksmes(s)[0]))} savivaldybėje. Vien dėl paramos keltis neverta.` };
     case 'regionas': return { kaina: 9, zingsnis: r === 'vvl' ? 'Veikla turėtų vykti ne Vilniaus apskrityje.' : 'Veikla turėtų vykti Vilniaus apskrityje.' };

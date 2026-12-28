@@ -103,6 +103,7 @@ export const TIKRI = [
   { vardas: 't-klientai-tuscia', kelias: 'klientai', busena: TUSCIA },
   { vardas: 't-klientai', kelias: 'klientai', busena: TUSCIA, veiksmas: PAVYZDINIAI },
   { vardas: 't-klientai-priemones', kelias: 'klientai', busena: TUSCIA, veiksmas: async (p) => { await PAVYZDINIAI(p); await p.getByRole('button', { name: 'Pagal priemonę' }).click(); } },
-  { vardas: 't-klientas', kelias: 'klientai', busena: TUSCIA, veiksmas: async (p) => { await PAVYZDINIAI(p); await p.getByRole('link', { name: 'Pvz. 01 elektrikas' }).first().click(); await p.waitForSelector('.klientas'); } },
+  { vardas: 't-klientas', kelias: 'klientai', busena: TUSCIA, veiksmas: async (p) => { await PAVYZDINIAI(p); await p.getByRole('link', { name: 'Pvz. 08 metalo gaminiai' }).first().click(); await p.waitForSelector('.klientas'); } },
+  { vardas: 't-klientas-forma', kelias: 'klientai', busena: TUSCIA, veiksmas: async (p) => { await PAVYZDINIAI(p); await p.getByRole('link', { name: 'Pvz. 08 metalo gaminiai' }).first().click(); await p.waitForSelector('.klientas'); await p.getByRole('link', { name: 'Pildyti savivaldybės formą' }).click(); await p.waitForSelector('.par-dvi aside dl'); } },
   { vardas: 't-pirkimai', kelias: 'pirkimai', busena: { ...ZMONES.elektrikas, pirkimai: { nustatymai: { amatas: 'elektra' } } } },
 ];
