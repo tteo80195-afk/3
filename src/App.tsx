@@ -12,6 +12,8 @@ import { Pirkimai } from './ekranai/Pirkimai';
 import { PasiulymoVedlys } from './ekranai/Pasiulymas';
 import { Kainos } from './ekranai/Kainos';
 import { Pokyciai } from './ekranai/Pokyciai';
+import { Deriniai } from './ekranai/Deriniai';
+import { Grynieji } from './ekranai/Grynieji';
 import { Klientai } from './ekranai/Klientai';
 import { Zemelapis } from './ekranai/Zemelapis';
 import { Savivaldybe } from './ekranai/Savivaldybe';
@@ -23,7 +25,7 @@ const MENIU = [
   { kelias: 'paraiskos', tekstas: 'Paraiškos', aktyvus: ['paraiskos', 'paraiska'] },
   { kelias: 'pirkimai', tekstas: 'Pirkimai', aktyvus: ['pirkimai', 'pasiulymas'] },
   { kelias: 'terminai', tekstas: 'Terminai', aktyvus: ['terminai'] },
-  { kelias: 'planas', tekstas: 'Planas', aktyvus: ['planas'] },
+  { kelias: 'planas', tekstas: 'Planas', aktyvus: ['planas', 'deriniai', 'pinigai'] },
 ];
 
 export function App() {
@@ -74,6 +76,8 @@ function Ekranas({ pirmas, antras, trecias }: { pirmas: string; antras?: string;
     case 'kainos': return <Kainos />;
     case 'pokyciai': return <Pokyciai />;
     case 'klientai': return <Klientai id={antras} />;
+    case 'deriniai': return <Deriniai />;
+    case 'pinigai': return <Grynieji />;
     case 'zemelapis': return <Zemelapis sav={antras} />;
     case 'savivaldybe': return <Savivaldybe />;
     case 'apsauga': return <Apsauga />;

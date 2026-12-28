@@ -59,6 +59,8 @@ export function pridetiMenesiu(data: string, n: number): string {
 export const MENESIAI_KILM = ['sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'birželio', 'liepos', 'rugpjūčio', 'rugsėjo', 'spalio', 'lapkričio', 'gruodžio'];
 export const MENESIAI = ['sausis', 'vasaris', 'kovas', 'balandis', 'gegužė', 'birželis', 'liepa', 'rugpjūtis', 'rugsėjis', 'spalis', 'lapkritis', 'gruodis'];
 
+/** „2027 m. gegužę“ – kada. */
+export const MENESIAI_KADA = ['sausį', 'vasarį', 'kovą', 'balandį', 'gegužę', 'birželį', 'liepą', 'rugpjūtį', 'rugsėjį', 'spalį', 'lapkritį', 'gruodį'];
 export function dataZodziais(t: string, suMetais = true): string {
   const [m, men, d] = t.slice(0, 10).split('-').map(Number) as [number, number, number];
   const laikas = t.length > 10 ? `, ${t.slice(11)} val.` : '';

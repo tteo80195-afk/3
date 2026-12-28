@@ -40,7 +40,7 @@ export function Zemelapis({ sav: is }: { sav?: string }) {
         </div>
         <section class="z-rajonas" aria-live="polite">{sav ? <Rajonas key={sav} sav={sav} /> : <p>Pasirinkite savivaldybę.</p>}</section>
         <div class="z-apacia">
-          <ul class="legenda">{LEGENDA.map(([k, t]) => <li key={k}><svg viewBox="0 0 22 16" aria-hidden="true"><rect x="1" y="1" width="20" height="14" class={`z-${k}`} /></svg>{t} <b>{SAVIVALDYBIU_ZINIOS.filter((s) => s.verslo_programa === k).length}</b></li>)}</ul>
+          <ul class="z-legenda">{LEGENDA.map(([k, t]) => <li key={k}><svg viewBox="0 0 22 16" aria-hidden="true"><rect x="1" y="1" width="20" height="14" class={`z-${k}`} /></svg>{t} <b>{SAVIVALDYBIU_ZINIOS.filter((s) => s.verslo_programa === k).length}</b></li>)}</ul>
           <p class="saltinis">Savivaldybių ribos: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer noopener">© OpenStreetMap</a> (ODbL), per geoBoundaries, supaprastintos.</p>
         </div>
       </div>

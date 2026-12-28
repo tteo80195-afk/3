@@ -173,3 +173,18 @@ test('klientų CSV su klaidomis: eilutė įvardijama, nežinomi stulpeliai neįr
   expect(await page.evaluate(() => localStorage.getItem('paramu-radaras-klientai'))).not.toContain('x@y.lt');
   await page.getByRole('button', { name: 'Keisti klientus' }).click(); await page.getByRole('button', { name: /Ištrinti klientų sąrašą/ }).click(); await page.getByRole('button', { name: 'Ištrinti klientus' }).click(); await expect(h1(page)).toContainText('Kam iš klientų');
 });
+test('deriniai: poros su šaltiniu, skaitiklis skaičiuoja ir išlieka, suma pereina į atsakymus', async ({ page }) => {
+  await atverk(page, { ...ZMONES.siauliai, planas: ['esfa-darbo-uzmokestis', 'ilte-verslumas3'] }, 'planas'); await page.getByRole('link', { name: /galima imti kartu/ }).click(); await expect(h1(page)).toHaveText('Ką galima imti kartu');
+  await expect(page.locator('.poros > li')).toHaveCount(1); await expect(page.locator('.poros')).toContainText('Viena po kitos'); await expect(page.locator('.poros .saltinis a')).toHaveAttribute('href', /ilte\.lt/);
+  await page.getByRole('button', { name: 'Pridėti', exact: true }).click(); await expect(page.getByRole('alert')).toContainText('Nurodykite dieną');
+  await page.getByLabel('Kada skyrė').fill('2024-03-10'); await page.getByLabel('Kiek', { exact: true }).fill('290 000'); await page.getByRole('button', { name: 'Pridėti', exact: true }).click();
+  await expect(page.locator('.sk-liko')).toContainText(/Liko 10\s000\s€/); await expect(page.locator('.laisveja')).toContainText(/2027\sm\. kovo 11\sd\./);
+  await page.getByRole('button', { name: /į mano atsakymus/ }).click(); await page.goto(`${T}#/duomenys`); await expect(page.locator('main')).toContainText(/290\s000\s€/);
+});
+test('grynieji: didžiausia trūkstama suma, mėnuo, paskolos ir palūkanos', async ({ page }) => {
+  await atverk(page, { ...ZMONES.elektrikas, planas: ['svv-siauliu-r'], atsakymai: { ...(ZMONES.elektrikas as unknown as { atsakymai: object }).atsakymai, nuosavos_lesos: 1000 } }, 'pinigai');
+  await expect(page.locator('mark')).toHaveText(/^\d\s\d{3}\s€$/); await expect(page.locator('.laiko-juosta li').first()).toContainText('2027 m. vasaris'); await expect(page.locator('.tiltas .trumpos li').first()).toBeVisible();
+  await page.getByLabel(/metines palūkanas/).fill('9'); await expect(page.locator('.tiltas')).toContainText(/Palūkanos kainuotų apie/);
+  await page.getByLabel('Kada teiksite').selectOption('2027-05'); await expect(page.locator('.laiko-juosta li').first()).toContainText('2027 m. gegužė');
+  await page.getByLabel('Kiek savų pinigų turite').fill('9000'); await expect(page.getByRole('heading', { name: 'Savų pinigų užteks' })).toBeVisible(); await expect(page.locator('.tiltas')).toHaveCount(0);
+});

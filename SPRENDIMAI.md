@@ -33,3 +33,14 @@
 - Ribos, nuo kurių pirkimą privaloma skelbti, nepatvirtintos (žr. `EIGA.md`), todėl programoje jų nėra.
 - Ar `gyventojas` sąlygose apima ir žmogų su individualia veikla? Dabar neapima: tikrinama tiksliai tai, kas pažymėta. Turintis kelias formas gali pažymėti visas.
 - `regionas`: sostinės regionui priskirtos 8 Vilniaus apskrities savivaldybės.
+
+## Patikra 14:40: nauji sprendimai
+- **Statusas `patvirtintas`** – datos paskelbtos, priėmimas neprasidėjo. Atėjus datai elgiamės kaip su `atviras`.
+- **`tiketina`, `dalis_is`** – siauros paskirties priemonė antraštėje tik ten, kur ji įprasta; kvietimo dalis rikiuojama po viso kvietimo.
+- **Savivaldybių sąrašas:** vadovo įrašas laimi; mūsų radinys pakeičia tik „netikrinta“, jei pranešimą perskaitėme.
+- **Žemėlapis:** ribos iš OpenStreetMap per geoBoundaries (ODbL), todėl po žemėlapiu yra priskyrimas. Failas mūsų repozicijoje, naršyklė į išorę nesikreipia.
+- **De minimis skaičiuojame atsargiai:** suma nustojama skaičiuoti dieną po trejų metų. Paskolos nauda – pagal reglamento 4 str. 3 d. b punktą, su prierašu, kad skolintojas gali skaičiuoti kitaip.
+- **Deriniai:** kai šaltinis tyli, rašome „šaltinis nepasako“ ir ko klausti. „Galima“ rodome tik su citata.
+- **Grynieji:** paskolų į juostą nededame, nes nežinome grąžinimo grafiko; rodome jas kaip tiltą. Palūkanų normą įrašo žmogus.
+- **Klientai:** saugomi atskirai nuo žmogaus atsakymų; nežinomų stulpelių (el. pašto, telefono) neįrašome. „Kauno“ be „m.“ ar „r.“ nespėjame – paprašome patikslinti, „Kaunas“ laikome miestu.
+- **Klientų sąraše** siauros paskirties priemonės rodomos atskirai ir į skaičių „siūlykite“ neįeina.

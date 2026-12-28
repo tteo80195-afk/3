@@ -32,7 +32,7 @@ export interface SrautoIvestis {
 }
 export const SRAUTO_PRIELAIDOS = { sprendimasMen: 3, darbaiMen: 3, ismokaMen: 2 };
 
-export interface Menuo { men: number; islaidos: number; iplaukos: number; likutis: number; ivykiai: string[] }
+export interface Menuo { men: number; islaidos: number; iplaukos: number; likutis: number; /** Mažiausiai per mėnesį – dar prieš išmoką mėnesio gale. */ dugnas: number; ivykiai: string[] }
 export interface Srautas {
   menesiai: Menuo[];
   /** Didžiausia suma, kurią vienu metu dengiate patys. */
@@ -65,7 +65,7 @@ export function piniguSrautas(i: SrautoIvestis): Srautas {
     if (m === pradzia + 1) ivykiai.push(i.pirmaPirk ? 'Perkate ir sumokate patys' : 'Pradedate pirkti');
     if (m === pabaiga) ivykiai.push(i.pirmaPirk ? 'Teikiate prašymą su sąskaitomis' : 'Darbai baigti, teikiate ataskaitą');
     if (gale > 0) ivykiai.push(av > 0 ? 'Gaunate likusią dalį' : 'Gaunate paramą');
-    menesiai.push({ men: m, islaidos: apv(islaidos), iplaukos: apv(pradzioje + gale), likutis: apv(i.savi + kaupta), ivykiai });
+    menesiai.push({ men: m, islaidos: apv(islaidos), iplaukos: apv(pradzioje + gale), likutis: apv(i.savi + kaupta), dugnas: apv(i.savi + dugnas), ivykiai });
   }
   return { menesiai, isAnksto: apv(isAnksto), truksta: apv(Math.max(0, isAnksto - i.savi)), trukstaNuoMen, grizimoMen: likusi > 0 ? galas : pradzia + 1 };
 }

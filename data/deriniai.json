@@ -1,0 +1,187 @@
+{
+  "patikrinta": "2026-12-28",
+  "ribos": {
+    "bendra": {
+      "suma": 300000,
+      "citata": "Bendra vienai įmonei suteiktos de minimis pagalbos suma kiekvienoje valstybėje narėje neviršija 300 000 EUR per bet kurį trejų metų laikotarpį.",
+      "saltinis": "Reglamentas (ES) 2023/2831, 3 straipsnio 2 dalis",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/2831/oj/lit"
+    },
+    "zemes_ukis": {
+      "suma": 50000,
+      "citata": "Bendra vienai įmonei suteiktos de minimis pagalbos suma kiekvienoje valstybėje narėje neviršija 50 000 EUR per bet kurį trejų metų laikotarpį.",
+      "saltinis": "Reglamentas (ES) 2024/3118",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/3118/oj/lit"
+    },
+    "registras": {
+      "saltinis": "Konkurencijos tarybos registras KOTIS",
+      "url": "https://kotis.kt.gov.lt/gauti-pazyma"
+    }
+  },
+  "taisykles": [
+    {
+      "a": [
+        "jaunuju-ukininku-dotacija"
+      ],
+      "b": [
+        "jaunuju-ukininku-paskola"
+      ],
+      "isvada": "galima",
+      "riba": 100000,
+      "tekstas": "Abiejų suma kartu – ne daugiau kaip 100 000 €. Dotacija negalima grąžinti šios paskolos, o paskola – iš anksto finansuoti dotacijos.",
+      "citata": "Kai paskola derinama su įsikūrimo išmoka (dotacija), bendra jų suma negali viršyti 100 tūkst. EUR.",
+      "saltinis": "ILTE",
+      "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-jaunuju-ukininku-isikurimui-177"
+    },
+    {
+      "a": [
+        "jaunuju-ukininku-paskola"
+      ],
+      "b": [
+        "@garantija",
+        "ilte-palukanu-kompensavimas-ukiui"
+      ],
+      "isvada": "negalima",
+      "tekstas": "Šiai paskolai garantijos ir palūkanų kompensavimas netaikomi.",
+      "citata": "Paskola su kitais sprendimais (pavyzdžiui, individualiomis garantijomis, palūkanų kompensavimu) nederinama.",
+      "saltinis": "ILTE",
+      "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-jaunuju-ukininku-isikurimui-177"
+    },
+    {
+      "a": [
+        "ilte-nma-investicijoms"
+      ],
+      "b": [
+        "investicijos-i-valdas"
+      ],
+      "isvada": "galima",
+      "tekstas": "Mokėjimo agentūra įvertina paskolos naudą ir patikslina, kiek duos dotacijos.",
+      "citata": "NMA, gavusi informaciją dėl lengvatinės paskolos suteikimo ir apskaičiuoto BSE, atsižvelgdama į BSE dydį apskaičiuoja bendrą paramos intensyvumą ir patikslina pareiškėjui skiriamos investicinės paramos sumą.",
+      "saltinis": "ILTE",
+      "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-investicijoms-iskaitant-tvarias-i-zemes-ukio-valdas-191"
+    },
+    {
+      "a": [
+        "ilte-nma-investicijoms"
+      ],
+      "b": [
+        "@garantija",
+        "ilte-palukanu-kompensavimas-ukiui"
+      ],
+      "isvada": "negalima",
+      "tekstas": "Šiai paskolai garantijos ir palūkanų kompensavimas netaikomi.",
+      "citata": "Paskola su kitomis pagalbos priemonėmis (pavyzdžiui, individualiomis garantijomis, palūkanų kompensavimu) nederinama.",
+      "saltinis": "ILTE",
+      "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-investicijoms-iskaitant-tvarias-i-zemes-ukio-valdas-191"
+    },
+    {
+      "a": [
+        "ilte-palukanu-kompensavimas-ukiui"
+      ],
+      "b": [
+        "ilte-tvarus-ukininkavimas"
+      ],
+      "isvada": "negalima",
+      "tekstas": "Paskolai tvariam ūkininkavimui palūkanų nekompensuoja.",
+      "saltinis": "ILTE",
+      "url": "https://ilte.lt/visi-finansavimo-sprendimai/palukanu-kompensavimas-uz-paskolas-ir-lizingo-paslaugas-investicijoms-finansuoti-135"
+    },
+    {
+      "a": [
+        "ilte-verslumas3"
+      ],
+      "b": [
+        "esfa-darbo-uzmokestis"
+      ],
+      "isvada": "eile",
+      "tekstas": "Pirma paskola, po jos – darbo užmokesčio kompensacija. Be paskolos kompensacijos neduoda.",
+      "citata": "„Verslumo skatinimas 3“ paskolų gavėjus kviečiame kreiptis į Europos socialinio fondo agentūrą ir pasinaudoti galimybe gauti dotaciją.",
+      "saltinis": "ILTE",
+      "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-verslumo-skatinimas-3-199"
+    },
+    {
+      "a": [
+        "esfa-darbo-uzmokestis"
+      ],
+      "b": [
+        "uzt-subsidija",
+        "uzt-pameistryste",
+        "uzt-vui"
+      ],
+      "isvada": "skirtingoms",
+      "tekstas": "To paties žmogaus atlyginimo dviem įstaigoms neteikite. Ar galima skirtingiems darbuotojams, paklauskite.",
+      "citata": "apmokėtos daugiau nei vieną kartą",
+      "saltinis": "ES investicijos, kvietimo 14 punktas",
+      "url": "https://esinvesticijos.lt/kvietimai/darbo-uzmokescio-kompensavimas"
+    },
+    {
+      "a": [
+        "svv-moletu-r"
+      ],
+      "b": [
+        "vvg-moletu-turizmas",
+        "vvg-moletu-verte"
+      ],
+      "isvada": "galima",
+      "tekstas": "Savivaldybė gali padengti jūsų privalomą dalį ES finansuojamame projekte.",
+      "citata": "Europos Sąjungos ir kitų fondų bei programų finansuojamų priemonių įgyvendinimo privalomajam nuosavam įnašui padengti",
+      "saltinis": "Molėtų turizmo ir verslo informacijos centras",
+      "url": "https://www.infomoletai.lt/savivaldybes-parama/"
+    },
+    {
+      "a": [
+        "svv-kazlu-rudos"
+      ],
+      "b": [
+        "@dotacija"
+      ],
+      "isvada": "skirtingoms",
+      "tekstas": "Savivaldybė nekompensuoja išlaidų, kurias apmoka kita valstybės, savivaldybės ar ES parama.",
+      "citata": "jeigu prašomos kompensuoti išlaidos yra apmokėtos, apmokamos ar numatytos apmokėti iš kitų Europos Sąjungos finansinės paramos priemonių",
+      "saltinis": "Kazlų Rūdos programos aprašo 10.4 punktas",
+      "url": "https://www.kazluruda.lt/lt/doclib/adi6g0xwd0xt5ddnxeexmgp1zke6kjt5"
+    },
+    {
+      "a": [
+        "svv-plunges-r"
+      ],
+      "b": [
+        "@dotacija"
+      ],
+      "isvada": "skirtingoms",
+      "tekstas": "Čia griežčiau nei kitur: netinka ne tik ta pati sąskaita, bet ir ta pati išlaidų sritis (pagal 2024 m. aprašą).",
+      "citata": "gavusiems rėmimo lėšų iš kitų finansavimo šaltinių tai pačiai verslo skatinimo išlaidų sričiai",
+      "saltinis": "Plungės tvarkos aprašo 9.6 punktas",
+      "url": "https://www.plunge.lt/wp-content/uploads/2024/04/SVV-tvarkos-aprasas.pdf"
+    }
+  ],
+  "bendros": {
+    "dvi_dotacijos": {
+      "isvada": "skirtingoms",
+      "tekstas": "Tos pačios sąskaitos dviem paramoms neteikite. Ar galima skirtingiems pirkiniams, paklauskite abiejų skelbėjų.",
+      "citata": "Jokiomis aplinkybėmis tos pačios išlaidos nefinansuojamos iš biudžeto du kartus.",
+      "saltinis": "ES lėšų taisyklė: reglamentas 2024/2509, 194 straipsnio 3 dalis",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/2509/oj/lit"
+    },
+    "tas_pats_kvietimas": {
+      "isvada": "klauskite",
+      "tekstas": "Tai to paties kvietimo dalys. Paklauskite, ar galima teikti abi paraiškas."
+    },
+    "dotacija_paskola": {
+      "isvada": "klauskite",
+      "tekstas": "Nei leidimo, nei draudimo neradome. Klauskite: „Ar paskola galiu sumokėti savo dalį ir palaukti, kol dotaciją išmokės?“"
+    },
+    "dvi_paskolos": {
+      "isvada": "klauskite",
+      "tekstas": "Nei leidimo, nei draudimo neradome. Grąžinti reikėtų abi."
+    },
+    "garantija_paskola": {
+      "isvada": "klauskite",
+      "tekstas": "Garantija skirta banko paskolai. Ar ji taikoma šiai paskolai, puslapyje neparašyta – paklauskite."
+    },
+    "kita": {
+      "isvada": "klauskite",
+      "tekstas": "Nei leidimo, nei draudimo neradome. Paklauskite abiejų skelbėjų."
+    }
+  }
+}

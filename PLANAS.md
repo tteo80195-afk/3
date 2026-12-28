@@ -64,8 +64,8 @@ Tikslas: per 3 minutes žmogus sužino, kokius pinigus realiai gali gauti, kiek 
 - [x] Statusas „patvirtintas“ ir testas, kad statusas ir datos nesikirstų
 - [x] Neoficiali data pažymėta prie paties termino
 - [x] A. Kas pasikeitė nuo praėjusio karto
-- [ ] B. Deriniai ir de minimis skaitiklis
-- [ ] C. Grynieji: kada išleidžiu, kada grįžta, tiltas
+- [x] B. Deriniai ir de minimis skaitiklis
+- [x] C. Grynieji: kada išleidžiu, kada grįžta, tiltas
 - [x] D. Savivaldybių žemėlapis
 - [x] E. Konsultanto režimas: 30 klientų iš CSV per 2 min.
 

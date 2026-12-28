@@ -32,6 +32,7 @@ export function ManoPlanas() {
           {iv.length > 0 && <button type="button" class="mygtukas antras" onClick={() => atsisiusti(ics(iv, new Date()), 'mano-planas.ics', 'text/calendar;charset=utf-8')}>Datos kalendoriui (.ics)</button>}
         </p>
       )}
+      {mano.length > 0 && <p class="nespausdinti nuorodos"><a href="#/pinigai">Kada išleisite ir kada grįš pinigai</a> <a href="#/deriniai">Ar šias galimybes galima imti kartu</a></p>}
       {mano.map((e) => <PlanoDalis key={e.p.id} e={e} siandien={siandien} />)}
       {dok.length > 0 && (
         <section class="pl-dok">

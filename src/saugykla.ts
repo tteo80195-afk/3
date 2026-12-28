@@ -4,6 +4,7 @@ import { KLAUSIMAI, type Nezinau } from './variklis/klausimai';
 import { SAVIVALDYBES } from './variklis/savivaldybes';
 import type { Patirtis } from './variklis/ivertis';
 import { arMatyta, type Matyta } from './variklis/pokyciai';
+import { arGauta, type Gauta } from './variklis/deriniai';
 import { vilniausData } from './variklis/datos';
 
 /** Visa vartotojo informacija. Lieka tik šioje naršyklėje. */
@@ -26,11 +27,13 @@ export interface Bukle {
   pirkimai: Record<string, unknown>;
   /** Ką matė paskutinį kartą – kad grįžus parodytume tik pokyčius. */
   matyta: Matyta | null;
+  /** Jau gauta smulkioji (de minimis) pagalba – trejų metų skaitikliui. */
+  gauta: Gauta[];
 }
 
 const RAKTAS = 'paramu-radaras';
 export const TUSCIA: Bukle = {
-  v: 2, atsakymai: {}, nezinau: {}, eile: [], projektoSuma: null, patirtis: null, turimiDokumentai: [], skaiciuokles: {}, planas: [], atlikta: [], juodrasciai: {}, pirkimai: {}, matyta: null,
+  v: 2, atsakymai: {}, nezinau: {}, eile: [], projektoSuma: null, patirtis: null, turimiDokumentai: [], skaiciuokles: {}, planas: [], atlikta: [], juodrasciai: {}, pirkimai: {}, matyta: null, gauta: [],
 };
 
 export let saugojimasVeikia = true;
@@ -60,6 +63,7 @@ export function suderink(x: unknown): Bukle {
   for (const [k, v] of Object.entries(TUSCIA)) {
     const n = o[k];
     const ok = k === 'projektoSuma' ? n === null || (typeof n === 'number' && n > 0)
+      : k === 'gauta' ? Array.isArray(n) && n.every(arGauta)
       : k === 'matyta' ? n === null || arMatyta(n)
       : k === 'patirtis' ? n === null || ['pirma', 'teike', 'gavo'].includes(n as string)
         : Array.isArray(v) ? Array.isArray(n) && n.every((y) => typeof y === 'string')
