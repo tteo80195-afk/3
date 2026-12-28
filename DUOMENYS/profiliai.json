@@ -1,6 +1,6 @@
 {
  "data": "2026-12-28",
- "paaiskinimas": "Rankinis vadovo atsakymas. Ko nėra sąrašuose, turi būti „netinka“.",
+ "paaiskinimas": "Rankinis vadovo atsakymas. Ko nėra sąrašuose, turi būti „netinka“. „pirmoji“ – kuri priemonė turi būti antraštėje; null – negrąžinamų pinigų šiam tikslui nėra arba trūksta atsakymų, ir tai reikia pasakyti.",
  "profiliai": [
   {
    "id": "elektrikas",
@@ -24,6 +24,7 @@
     "de_minimis_3m": 0,
     "nuosavos_lesos": 2000
    },
+   "pirmoji": "svv-siauliu-r",
    "laukiama": {
     "gali_dabar": [
      "uzt-subsidija",
@@ -64,6 +65,7 @@
     "de_minimis_3m": 0,
     "nuosavos_lesos": 5000
    },
+   "pirmoji": null,
    "laukiama": {
     "gali_dabar": [
      "uzt-subsidija",
@@ -106,6 +108,7 @@
     "de_minimis_3m": 0,
     "nuosavos_lesos": 8000
    },
+   "pirmoji": "jaunuju-ukininku-dotacija",
    "laukiama": {
     "gali_dabar": [
      "uzt-subsidija",
@@ -149,6 +152,7 @@
     "de_minimis_3m": 0,
     "nuosavos_lesos": 500
    },
+   "pirmoji": "kaimo-bendruomenes",
    "laukiama": {
     "gali_dabar": [
      "uzt-subsidija",
@@ -186,6 +190,7 @@
     "de_minimis_3m": 0,
     "nuosavos_lesos": 1500
    },
+   "pirmoji": null,
    "laukiama": {
     "gali_dabar": [
      "ilte-verslumas3",
@@ -218,6 +223,7 @@
     "de_minimis_3m": 0,
     "nuosavos_lesos": 40000
    },
+   "pirmoji": "svv-vilniaus-r",
    "laukiama": {
     "gali_dabar": [
      "uzt-subsidija",
@@ -261,6 +267,7 @@
     "de_minimis_3m": 0,
     "nuosavos_lesos": 800
    },
+   "pirmoji": "svv-radviliskio-r",
    "laukiama": {
     "gali_dabar": [
      "uzt-subsidija",
@@ -299,6 +306,7 @@
     "de_minimis_3m": 0,
     "nuosavos_lesos": 20000
    },
+   "pirmoji": "di-vystymas-2",
    "laukiama": {
     "gali_dabar": [
      "uzt-subsidija",
@@ -344,6 +352,7 @@
     "de_minimis_3m": 0,
     "nuosavos_lesos": 700
    },
+   "pirmoji": "tautinis-paveldas",
    "laukiama": {
     "gali_dabar": [
      "uzt-subsidija",
@@ -383,6 +392,7 @@
     "de_minimis_3m": 0,
     "nuosavos_lesos": null
    },
+   "pirmoji": null,
    "laukiama": {
     "gali_dabar": [
      "uzt-subsidija",
@@ -471,6 +481,7 @@
     "de_minimis_3m": 0,
     "nuosavos_lesos": 20000
    },
+   "pirmoji": "trumpos-grandines-2027",
    "laukiama": {
     "gali_dabar": [
      "uzt-subsidija",
@@ -513,6 +524,7 @@
     "de_minimis_3m": 0,
     "nuosavos_lesos": 20000
    },
+   "pirmoji": "vvg-moletu-turizmas",
    "laukiama": {
     "gali_dabar": [
      "ilte-verslumas3",
@@ -549,6 +561,7 @@
     "de_minimis_3m": 0,
     "nuosavos_lesos": 1500
    },
+   "pirmoji": "svv-marijampoles",
    "laukiama": {
     "gali_dabar": [
      "uzt-subsidija",

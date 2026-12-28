@@ -154,3 +154,30 @@ Būsenos: `NEATLIKTA`, `TIKRINAMA` (Code sako, kad baigė), `PRIIMTA` (vadovas p
 - **Kaip tikrinsiu:** 390 px ir PDF: nė viena suma neperskelta; `elektrikas` su 3 priemonėmis telpa į vieną lapą arba antrame lape yra daugiau nei dokumentai.
 - **Svarba:** B
 - **Būsena:** NEATLIKTA
+
+---
+
+# Po 2 rato (12-28 14:50)
+
+**Naujo kodo nuo 13:49 nėra, todėl tikrinau tą patį 960b4be su tikrais duomenimis.** Praėjo: build, 103 testai, 38 naršyklės testai, 69 priemonių puslapiai be klaidų konsolėje. Perpildytas vienas (20 užduotis). Eilė: 7, 8, 14, 15, 16, 9, 10, 19, 20, tada kita.
+
+## 19. Antraštė visiems 13 profilių
+- **Kodėl svarbu:** patikrinau antraštę visiems profiliams. Kirpėjai, bedarbei kepėjai ir sodybos kūrėjui „realiausia“ yra „Erasmus jauniesiems verslininkams“ (stažuotė užsienyje), nors jie nori įrangos. Ūkininkui siūlomas kvietimas, kuriam liko 2 dienos ir reikia partnerių. Teisinga antraštė buvo tik 2 profiliams iš 13.
+- **Ką padaryti:** papildyti 8 užduoties rikiavimą: 1) tikslas turi sutapti, kitaip priemonė niekada nebūna antraštėje; 2) jei iki termino liko mažiau dienų nei mūsų pačių vertinamas darbas (arba mažiau nei 7), į antraštę netinka, kortelėje „Liko 2 dienos, greičiausiai nebespėsite“; 3) `ruoskis` dotacija, prasidedanti per 6 mėnesius ir tinkanti tikslui, yra prieš `gali_dabar` paskolą; 4) jei nėra nieko – sąžiningas sakinys, o ne artimiausias atsitiktinis variantas.
+- **Kaip tikrinsiu:** `profiliai.json` naujas laukas `pirmoji`: 13 iš 13 sutampa; `null` reiškia, kad antraštėje pasakyta, jog negrąžinamų pinigų šiam tikslui neradome arba trūksta atsakymo. Įdėk tai į `npm test`.
+- **Svarba:** A
+- **Būsena:** NEATLIKTA
+
+## 20. Tikri duomenys šakoje ir testai su jais
+- **Kodėl svarbu:** šakoje vis dar 12 DEMO įrašų. Atsidaręs programą žmogus mato išgalvotas priemones, o testai tikrina ne tai, ką jis matys.
+- **Ką padaryti:** `npm run duomenys`, įkelti `data/priemones.json`. DEMO palikti tik testų aplanke. Naršyklės testas pereina visų priemonių puslapius 360 px pločiu: nėra horizontalaus slinkimo ir žodžių `undefined`, `NaN`, `null`. Dabar lūžta `zaliasis-eksperimentas` (401 px): ilgas el. pašto adresas neperkeliamas, reikia `overflow-wrap: anywhere`.
+- **Kaip tikrinsiu:** `grep -ri demo data/ dist/` tuščias; testas eina per visus įrašus, 0 perpildymų.
+- **Svarba:** A
+- **Būsena:** NEATLIKTA
+
+## 21. Skelbėjas šalia pavadinimo
+- **Kodėl svarbu:** keliolika savivaldybių programų vadinasi beveik vienodai: „Smulkiojo ir vidutinio verslo rėmimas“. Terminų sąraše, plane ir kortelėje nesimato, kieno ji.
+- **Ką padaryti:** po pavadinimu visur rodyti `skelbia`. Pradžios ekrane „53 iš 53 galimybių“ paaiškinti: kiek dar priemonių yra uždarytos ir laukia kito kvietimo.
+- **Kaip tikrinsiu:** terminų puslapyje `elektrikas`: matoma „Šiaulių rajono savivaldybė“; `.ics` įvykio pavadinime taip pat.
+- **Svarba:** B
+- **Būsena:** NEATLIKTA
