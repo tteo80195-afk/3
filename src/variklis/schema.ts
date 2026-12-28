@@ -21,7 +21,7 @@ const BUTINI = ['id', 'pavadinimas', 'skelbia', 'tipas', 'statusas', 'suma', 'in
 /** Bandomieji įrašai leidžiami tik testams (`DEMO=1`, vitest). Duomenų scenarijus paleidžiamas be „Vite“, todėl kintamojo gali ir nebūti. */
 const BANDOMIEJI = typeof __BANDOMIEJI__ !== 'undefined' && __BANDOMIEJI__;
 /** Laukai, kurių gali nebūti. `demo` – tik bandomiesiems įrašams. */
-const NEBUTINI = [...(BANDOMIEJI ? ['demo'] : []), 'irodymai', 'dokumentai', 'kontaktai', 'avansas', 'trukmes', 'reikia_pirma', 'konkurencija', 'tik_jei', 'tvarka', 'saskaita', 'dalys', 'pakopos', 'fiksuota', 'terminas_is', 'tiketina', 'dalis_is', 'pagrindas'];
+const NEBUTINI = [...(BANDOMIEJI ? ['demo'] : []), 'irodymai', 'dokumentai', 'kontaktai', 'avansas', 'trukmes', 'reikia_pirma', 'konkurencija', 'biudzetas', 'tik_jei', 'tvarka', 'saskaita', 'dalys', 'pakopos', 'fiksuota', 'terminas_is', 'tiketina', 'dalis_is', 'pagrindas'];
 
 /** Failas gali būti sąrašas arba objektas su lauku `priemones`. */
 export function sarasas(duomenys: unknown): unknown {
@@ -113,6 +113,11 @@ function viena(p: unknown, k: K, persp: K) {
     if (p.dalys !== undefined) k('turi būti arba pakopos, arba dalys');
   }
   if (p.pagrindas !== undefined && p.pagrindas !== 'atlyginimas') k('pagrindas gali būti tik „atlyginimas“');
+  if (p.biudzetas !== undefined) {
+    const x = p.biudzetas as { suma?: unknown; projektu?: unknown; metai?: unknown };
+    if (!x || typeof x !== 'object' || typeof x.suma !== 'number' || !(x.suma > 0)) k('biudzetas.suma turi būti teigiamas skaičius');
+    else { if (x.projektu !== undefined && !(Number.isInteger(x.projektu) && (x.projektu as number) > 0)) k('biudzetas.projektu turi būti sveikas skaičius'); if (x.metai !== undefined && !Number.isInteger(x.metai)) k('biudzetas.metai turi būti metai'); }
+  }
   if (p.konkurencija !== undefined && !tekstas(p.konkurencija)) k('konkurencija turi būti tekstas');
   if (p.reikia_pirma !== undefined && !tekstas(p.reikia_pirma)) k('reikia_pirma turi būti priemonės id');
   if (p.tiketina !== undefined && !(tekstas(p.tik_jei) && Array.isArray(p.tiketina) && p.tiketina.every((x) => (SEKTORIAI as readonly unknown[]).includes(x)))) k('tiketina – sričių sąrašas, prasmingas tik su tik_jei');

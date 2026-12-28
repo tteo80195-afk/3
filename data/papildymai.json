@@ -16,5 +16,362 @@
     "iki": 90
    }
   }
+ },
+ "step-defence": {
+  "biudzetas": {
+   "suma": 33200000.0
+  }
+ },
+ "vvg-varenos-pradzia": {
+  "biudzetas": {
+   "suma": 130000
+  }
+ },
+ "vvg-salcininku-verslas": {
+  "biudzetas": {
+   "suma": 140000
+  }
+ },
+ "vvg-salcininku-socialinis": {
+  "biudzetas": {
+   "suma": 120000
+  }
+ },
+ "vvg-alytaus-paslaugos-21": {
+  "biudzetas": {
+   "suma": 201608
+  }
+ },
+ "vvg-alytaus-sveikatinimas-22": {
+  "biudzetas": {
+   "suma": 104439.15
+  }
+ },
+ "vvg-alytaus-teminiai-kaimai-23": {
+  "biudzetas": {
+   "suma": 325000
+  }
+ },
+ "vvg-alytaus-teminiai-kaimai-2027": {
+  "biudzetas": {
+   "suma": 325000
+  }
+ },
+ "vvg-alytaus-jaunimas-2027": {
+  "biudzetas": {
+   "suma": 86000
+  }
+ },
+ "vvg-akmenes-verslas-12": {
+  "biudzetas": {
+   "suma": 195000
+  }
+ },
+ "vvg-anyksciu-socialinis-verslas-10": {
+  "biudzetas": {
+   "suma": 80000
+  }
+ },
+ "vvg-anyksciu-aktyvinimas-2027-sausis": {
+  "biudzetas": {
+   "suma": 52000,
+   "projektu": 4
+  }
+ },
+ "vvg-anyksciu-aktyvinimas-2027-birzelis": {
+  "biudzetas": {
+   "suma": 52000,
+   "projektu": 4
+  }
+ },
+ "vvg-anyksciu-verslas-2027": {
+  "biudzetas": {
+   "suma": 168000,
+   "projektu": 3
+  }
+ },
+ "vvg-anyksciu-nvo-stiprinimas-2027": {
+  "biudzetas": {
+   "suma": 20000,
+   "projektu": 1
+  }
+ },
+ "vvg-anyksciu-viesosios-paslaugos-2027": {
+  "biudzetas": {
+   "suma": 40000,
+   "projektu": 2
+  }
+ },
+ "vvg-birzu-veiklos-2027": {
+  "biudzetas": {
+   "suma": 16500
+  }
+ },
+ "vvg-birzu-verslas-2027": {
+  "biudzetas": {
+   "suma": 50016,
+   "projektu": 1
+  }
+ },
+ "vvg-ignalinos-paslaugos-2027": {
+  "biudzetas": {
+   "suma": 80000
+  }
+ },
+ "vvg-ignalinos-socialinis-verslas-2027": {
+  "biudzetas": {
+   "suma": 145189
+  }
+ },
+ "vvg-ignalinos-verslas-2027": {
+  "biudzetas": {
+   "suma": 61082
+  }
+ },
+ "vvg-ignalinos-identitetas-2027": {
+  "biudzetas": {
+   "suma": 30000
+  }
+ },
+ "vvg-ignalinos-zuvininkyste-9": {
+  "biudzetas": {
+   "suma": 59271.8
+  }
+ },
+ "vvg-jonavos-verslas-25": {
+  "biudzetas": {
+   "suma": 38766
+  }
+ },
+ "vvg-jonavos-aktyvumas-26": {
+  "biudzetas": {
+   "suma": 31941
+  }
+ },
+ "vvg-jonavos-socialinis-verslas-2027": {
+  "biudzetas": {
+   "suma": 45000
+  }
+ },
+ "vvg-jonavos-nvo-stiprinimas-2027": {
+  "biudzetas": {
+   "suma": 30000
+  }
+ },
+ "vvg-joniskio-iniciatyvos-19": {
+  "biudzetas": {
+   "suma": 67255
+  }
+ },
+ "vvg-kauno-paslaugos-9": {
+  "biudzetas": {
+   "suma": 160000
+  }
+ },
+ "vvg-kauno-nvo-veikla-10": {
+  "biudzetas": {
+   "suma": 61800
+  }
+ },
+ "vvg-kedainiu-ukis-2027": {
+  "biudzetas": {
+   "suma": 178446,
+   "projektu": 3
+  }
+ },
+ "vvg-kedainiu-kultura-2027-sausis": {
+  "biudzetas": {
+   "suma": 40000
+  }
+ },
+ "vvg-kedainiu-kultura-2027-balandis": {
+  "biudzetas": {
+   "suma": 63254
+  }
+ },
+ "vvg-kedainiu-turizmas-2027": {
+  "biudzetas": {
+   "suma": 60161
+  }
+ },
+ "vvg-kedainiu-verslas-2027": {
+  "biudzetas": {
+   "suma": 328494
+  }
+ },
+ "vvg-kedainiu-bendruomeninis-verslas-2027": {
+  "biudzetas": {
+   "suma": 120003
+  }
+ },
+ "vvg-kelmes-nvo-2027": {
+  "biudzetas": {
+   "suma": 3246
+  }
+ },
+ "vvg-kelmes-kultura-2027": {
+  "biudzetas": {
+   "suma": 47538
+  }
+ },
+ "vvg-lazdiju-aktyvumas-24": {
+  "biudzetas": {
+   "suma": 125589
+  }
+ },
+ "vvg-suduvos-socialinis-verslas-17": {
+  "biudzetas": {
+   "suma": 132000
+  }
+ },
+ "vvg-suduvos-verslas-2027": {
+  "biudzetas": {
+   "suma": 435555.54
+  }
+ },
+ "vvg-suduvos-bendruomenes-2027": {
+  "biudzetas": {
+   "suma": 40000
+  }
+ },
+ "vvg-kalvarijos-verslas-2027": {
+  "biudzetas": {
+   "suma": 525000
+  }
+ },
+ "vvg-kalvarijos-bendruomeniskumas-2027": {
+  "biudzetas": {
+   "suma": 18539.95
+  }
+ },
+ "vvg-kalvarijos-bendruomeninis-verslas-2027": {
+  "biudzetas": {
+   "suma": 100000
+  }
+ },
+ "vvg-kalvarijos-turizmas-2027": {
+  "biudzetas": {
+   "suma": 100000
+  }
+ },
+ "vvg-klaipedos-sumanus-kaimas-2027": {
+  "biudzetas": {
+   "suma": 213670
+  }
+ },
+ "vvg-pagegiu-bendruomeninis-verslas-11": {
+  "biudzetas": {
+   "suma": 200000
+  }
+ },
+ "vvg-pagegiu-verslas-12": {
+  "biudzetas": {
+   "suma": 263252
+  }
+ },
+ "vvg-pakruojo-verslo-pradzia-26": {
+  "biudzetas": {
+   "suma": 131839.68
+  }
+ },
+ "vvg-pakruojo-verslo-pletra-27": {
+  "biudzetas": {
+   "suma": 10314.78
+  }
+ },
+ "vvg-pakruojo-ukiu-skaitmeninimas-28": {
+  "biudzetas": {
+   "suma": 150074
+  }
+ },
+ "vvg-pakruojo-bendruomenes-29": {
+  "biudzetas": {
+   "suma": 10000.61
+  }
+ },
+ "vvg-pakruojo-skaitmenines-paslaugos-30": {
+  "biudzetas": {
+   "suma": 10626.66
+  }
+ },
+ "vvg-pasvalio-socialinis-verslas": {
+  "biudzetas": {
+   "suma": 200000
+  }
+ },
+ "vvg-pasvalio-bendruomenes": {
+  "biudzetas": {
+   "suma": 54549
+  }
+ },
+ "vvg-pasvalio-verslas": {
+  "biudzetas": {
+   "suma": 100000
+  }
+ },
+ "vvg-pasvalio-ukis": {
+  "biudzetas": {
+   "suma": 200000
+  }
+ },
+ "vvg-radviliskio-kooperacija-18": {
+  "biudzetas": {
+   "suma": 60000
+  }
+ },
+ "vvg-radviliskio-bendruomenes-19": {
+  "biudzetas": {
+   "suma": 119200
+  }
+ },
+ "vvg-sakiu-verslo-pradzia-22": {
+  "biudzetas": {
+   "suma": 246114
+  }
+ },
+ "vvg-sakiu-verslo-pletra-23": {
+  "biudzetas": {
+   "suma": 284001
+  }
+ },
+ "vvg-silales-socialinis-verslas-23": {
+  "biudzetas": {
+   "suma": 75000
+  }
+ },
+ "vvg-silales-gerove-24": {
+  "biudzetas": {
+   "suma": 45630.8
+  }
+ },
+ "vvg-taurages-ukis-19": {
+  "biudzetas": {
+   "suma": 150000
+  }
+ },
+ "vvg-ukmerges-socialinis-verslas-12": {
+  "biudzetas": {
+   "suma": 257136
+  }
+ },
+ "vvg-ukmerges-tradicijos-13": {
+  "biudzetas": {
+   "suma": 42559
+  }
+ },
+ "vvg-ukmerges-verslas-14": {
+  "biudzetas": {
+   "suma": 220962
+  }
+ },
+ "vvg-zarasu-bendradarbiavimas-10": {
+  "biudzetas": {
+   "suma": 160000
+  }
+ },
+ "vvg-zarasu-verslas-11": {
+  "biudzetas": {
+   "suma": 100000
+  }
  }
 }

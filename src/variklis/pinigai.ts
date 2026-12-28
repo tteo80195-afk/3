@@ -1,4 +1,6 @@
 import type { Pakopa, Priemone, Profilis, Salyga } from '../tipai';
+import { kiek } from './datos';
+import { eurai } from './formatai';
 import { tikrinkSalyga } from './vertink';
 
 const apv = (n: number) => Math.round(n * 100) / 100;
@@ -116,6 +118,19 @@ function pagalPakopas(visos: Pakopa[], a: DaliesAplinkybes): { tikra: Pakopa | n
 }
 
 /** Parama nuo darbuotojo atlyginimo: iš projekto kainos jos neskaičiuojame niekur, net jei žmogus įrašė procentą. */
+/** „užteks maždaug 3 projektams“: konkurencija, suprantama be procentų. Skaičiuojame pagal didžiausią sumą vienam, jei skelbėjas projektų skaičiaus nepasakė. */
+export function uzteks(p: Priemone): string | null {
+  const b = p.biudzetas; if (!b) return null; if (!b.projektu && !p.suma.max) return '';
+  const n = b.projektu ?? b.suma / p.suma.max!; const m = Math.max(1, Math.round(n)); const tiksliai = !!b.projektu || Math.abs(n - m) < 0.02;
+  if (m > 200) return '';
+  return b.projektu ? `planuojama projektų: ${b.projektu}` : `užteks ${tiksliai ? '' : 'maždaug '}${m === 1 ? 'vienam projektui' : kiek(m, 'projektui', 'projektams', 'projektų')}`;
+}
+export function biudzetoTekstas(p: Priemone): string | null {
+  const b = p.biudzetas; if (!b) return null; const u = uzteks(p);
+  return `${b.metai && p.terminas.nuo && b.metai < Number(p.terminas.nuo.slice(0, 4)) ? `${b.metai} m. visam kvietimui buvo` : 'Visam kvietimui –'} ${eurai(b.suma)}${u ? `: ${u}` : ''}`;
+}
+/** Senas laisvas tekstas apie biudžetą, kai tą patį sako `biudzetas`. */
+export const konkurencija = (p: Priemone) => (p.konkurencija && !(p.biudzetas && /^(visam )?kvietimui |kvietimo biudžetas|kvietimui skirta/i.test(p.konkurencija)) ? p.konkurencija : null);
 export const nuoAtlyginimo = (p: Priemone) => p.pagrindas === 'atlyginimas';
 /** Dalis ir riba būtent šiems tikslams: ta pati programa įrankiams dažnai duoda perpus mažiau nei steigimui. */
 export function tiksloDalis(p: Priemone, tikslai: readonly string[] = [], a: DaliesAplinkybes = {}): Dalis {

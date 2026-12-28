@@ -7520,6 +7520,9 @@
     }
   },
   {
+    "biudzetas": {
+      "suma": 33200000
+    },
     "id": "step-defence",
     "pavadinimas": "STEP defence: gynybos technologijų kūrimas ir gamyba",
     "skelbia": "Inovacijų agentūra",
@@ -7850,6 +7853,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 130000
+    },
     "id": "vvg-varenos-pradzia",
     "pavadinimas": "Ne žemės ūkio verslo pradžia kaime (LEADER, Nr. 9)",
     "skelbia": "Varėnos krašto vietos veiklos grupė",
@@ -8738,6 +8744,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 140000
+    },
     "id": "vvg-salcininku-verslas",
     "pavadinimas": "Aplinkai palankaus smulkaus verslo kūrimas ir plėtra (LEADER)",
     "skelbia": "Šalčininkų rajono vietos veiklos grupė",
@@ -12474,6 +12483,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 120000
+    },
     "id": "vvg-salcininku-socialinis",
     "pavadinimas": "Socialinis verslas kaimo vietovėse (LEADER)",
     "skelbia": "Šalčininkų rajono vietos veiklos grupė",
@@ -12576,6 +12588,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 201608
+    },
     "id": "vvg-alytaus-paslaugos-21",
     "pavadinimas": "Viešųjų paslaugų infrastruktūra su sumaniais sprendimais (LEADER, Nr. 21)",
     "skelbia": "Alytaus rajono vietos veiklos grupė",
@@ -12679,6 +12694,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 104439.15
+    },
     "id": "vvg-alytaus-sveikatinimas-22",
     "pavadinimas": "Sveikatinimo paslaugų verslas kaime (LEADER, Nr. 22)",
     "skelbia": "Alytaus rajono vietos veiklos grupė",
@@ -12791,6 +12809,9 @@
     "tik_jei": "kuriate sveikatinimo paslaugas kaime"
   },
   {
+    "biudzetas": {
+      "suma": 325000
+    },
     "id": "vvg-alytaus-teminiai-kaimai-23",
     "pavadinimas": "Teminiai kaimai ir vietos produktai: bendruomeninis verslas (LEADER, Nr. 23)",
     "skelbia": "Alytaus rajono vietos veiklos grupė",
@@ -12891,6 +12912,9 @@
     "tik_jei": "kuriate bendruomeninį verslą: uždirbate bendruomenės reikmėms"
   },
   {
+    "biudzetas": {
+      "suma": 325000
+    },
     "id": "vvg-alytaus-teminiai-kaimai-2027",
     "pavadinimas": "Teminiai kaimai ir vietos produktai: kitas kvietimas (LEADER)",
     "skelbia": "Alytaus rajono vietos veiklos grupė",
@@ -12986,6 +13010,9 @@
     "tik_jei": "kuriate bendruomeninį verslą: uždirbate bendruomenės reikmėms"
   },
   {
+    "biudzetas": {
+      "suma": 86000
+    },
     "id": "vvg-alytaus-jaunimas-2027",
     "pavadinimas": "Jaunimo verslumas ir įtrauktis (LEADER)",
     "skelbia": "Alytaus rajono vietos veiklos grupė",
@@ -13080,6 +13107,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 195000
+    },
     "id": "vvg-akmenes-verslas-12",
     "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra kaime (LEADER, Nr. 12)",
     "skelbia": "Akmenės rajono vietos veiklos grupė",
@@ -13387,6 +13417,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 80000
+    },
     "id": "vvg-anyksciu-socialinis-verslas-10",
     "pavadinimas": "Socialinio verslo kūrimas ir plėtra (LEADER, Nr. 10)",
     "skelbia": "Anykščių rajono vietos veiklos grupė",
@@ -13485,6 +13518,10 @@
     "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
+    "biudzetas": {
+      "suma": 52000,
+      "projektu": 4
+    },
     "id": "vvg-anyksciu-aktyvinimas-2027-sausis",
     "pavadinimas": "Kaimo gyventojų aktyvinimas ir iniciatyvos: sausio kvietimas (LEADER)",
     "skelbia": "Anykščių rajono vietos veiklos grupė",
@@ -13580,6 +13617,10 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 52000,
+      "projektu": 4
+    },
     "id": "vvg-anyksciu-aktyvinimas-2027-birzelis",
     "pavadinimas": "Kaimo gyventojų aktyvinimas ir iniciatyvos: birželio kvietimas (LEADER)",
     "skelbia": "Anykščių rajono vietos veiklos grupė",
@@ -13675,6 +13716,10 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 168000,
+      "projektu": 3
+    },
     "id": "vvg-anyksciu-verslas-2027",
     "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra kaime (LEADER)",
     "skelbia": "Anykščių rajono vietos veiklos grupė",
@@ -13804,6 +13849,10 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 20000,
+      "projektu": 1
+    },
     "id": "vvg-anyksciu-nvo-stiprinimas-2027",
     "pavadinimas": "Bendruomenių ir NVO stiprinimas (LEADER)",
     "skelbia": "Anykščių rajono vietos veiklos grupė",
@@ -13898,6 +13947,10 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 40000,
+      "projektu": 2
+    },
     "id": "vvg-anyksciu-viesosios-paslaugos-2027",
     "pavadinimas": "Viešųjų paslaugų prieinamumas kaime (LEADER)",
     "skelbia": "Anykščių rajono vietos veiklos grupė",
@@ -13991,6 +14044,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 16500
+    },
     "id": "vvg-birzu-veiklos-2027",
     "pavadinimas": "Turiningos veiklos kaimo gyventojams (LEADER)",
     "skelbia": "Biržų rajono vietos veiklos grupė",
@@ -14081,6 +14137,10 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 50016,
+      "projektu": 1
+    },
     "id": "vvg-birzu-verslas-2027",
     "pavadinimas": "Ne žemės ūkio veiklų kūrimas ir plėtra kaime (LEADER)",
     "skelbia": "Biržų rajono vietos veiklos grupė",
@@ -14205,6 +14265,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 80000
+    },
     "id": "vvg-ignalinos-paslaugos-2027",
     "pavadinimas": "Viešosios paslaugos kaime: modernizavimas ir prieinamumas (LEADER)",
     "skelbia": "Ignalinos rajono vietos veiklos grupė",
@@ -14302,6 +14365,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 145189
+    },
     "id": "vvg-ignalinos-socialinis-verslas-2027",
     "pavadinimas": "NVO socialinio verslo kūrimas ir plėtra (LEADER)",
     "skelbia": "Ignalinos rajono vietos veiklos grupė",
@@ -14400,6 +14466,9 @@
     "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
+    "biudzetas": {
+      "suma": 61082
+    },
     "id": "vvg-ignalinos-verslas-2027",
     "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra kaime (LEADER)",
     "skelbia": "Ignalinos rajono vietos veiklos grupė",
@@ -14530,6 +14599,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 30000
+    },
     "id": "vvg-ignalinos-identitetas-2027",
     "pavadinimas": "Krašto tradicijos ir etninė kultūra: renginiai (LEADER)",
     "skelbia": "Ignalinos rajono vietos veiklos grupė",
@@ -14624,6 +14696,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 59271.8
+    },
     "id": "vvg-ignalinos-zuvininkyste-9",
     "pavadinimas": "Žuvininkystės paveldas ir pakrančių bendruomenės (žuvininkystės grupė, Nr. 9)",
     "skelbia": "Ignalinos rajono vietos veiklos grupė",
@@ -14709,6 +14784,9 @@
     "tik_jei": "veikla susijusi su žuvininkystės paveldu"
   },
   {
+    "biudzetas": {
+      "suma": 38766
+    },
     "id": "vvg-jonavos-verslas-25",
     "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra (LEADER, Nr. 25)",
     "skelbia": "Jonavos rajono vietos veiklos grupė",
@@ -14840,6 +14918,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 31941
+    },
     "id": "vvg-jonavos-aktyvumas-26",
     "pavadinimas": "Gyventojų aktyvumas ir bendruomenių tapatumas (LEADER, Nr. 26)",
     "skelbia": "Jonavos rajono vietos veiklos grupė",
@@ -14940,6 +15021,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 45000
+    },
     "id": "vvg-jonavos-socialinis-verslas-2027",
     "pavadinimas": "Socialinis verslas kaime (LEADER)",
     "skelbia": "Jonavos rajono vietos veiklos grupė",
@@ -15037,6 +15121,9 @@
     "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
+    "biudzetas": {
+      "suma": 30000
+    },
     "id": "vvg-jonavos-nvo-stiprinimas-2027",
     "pavadinimas": "Bendruomenių ir NVO stiprinimas (LEADER)",
     "skelbia": "Jonavos rajono vietos veiklos grupė",
@@ -15122,6 +15209,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 67255
+    },
     "id": "vvg-joniskio-iniciatyvos-19",
     "pavadinimas": "Vietos iniciatyvos: renginiai, stovyklos, švietimas (LEADER, Nr. 19)",
     "skelbia": "Joniškio rajono partnerystės vietos veiklos grupė",
@@ -15328,6 +15418,9 @@
     "tik_jei": "projektą darote kartu su partneriu: trumpa tiekimo grandinė, bendra rinkodara ar platforma"
   },
   {
+    "biudzetas": {
+      "suma": 160000
+    },
     "id": "vvg-kauno-paslaugos-9",
     "pavadinimas": "Viešųjų paslaugų kūrimas ir plėtra (LEADER, Nr. 9)",
     "skelbia": "Kauno rajono vietos veiklos grupė",
@@ -15422,6 +15515,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 61800
+    },
     "id": "vvg-kauno-nvo-veikla-10",
     "pavadinimas": "NVO veiklos klimatui neutraliame kaime (LEADER, Nr. 10)",
     "skelbia": "Kauno rajono vietos veiklos grupė",
@@ -15517,6 +15613,10 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 178446,
+      "projektu": 3
+    },
     "id": "vvg-kedainiu-ukis-2027",
     "pavadinimas": "Žemės ūkio verslo kūrimas ir plėtra (LEADER)",
     "skelbia": "Kėdainių rajono vietos veiklos grupė",
@@ -15621,6 +15721,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 40000
+    },
     "id": "vvg-kedainiu-kultura-2027-sausis",
     "pavadinimas": "Krašto kultūros savitumo išsaugojimas: sausio kvietimas (LEADER)",
     "skelbia": "Kėdainių rajono vietos veiklos grupė",
@@ -15716,6 +15819,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 63254
+    },
     "id": "vvg-kedainiu-kultura-2027-balandis",
     "pavadinimas": "Krašto kultūros savitumo išsaugojimas: balandžio kvietimas (LEADER)",
     "skelbia": "Kėdainių rajono vietos veiklos grupė",
@@ -15811,6 +15917,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 60161
+    },
     "id": "vvg-kedainiu-turizmas-2027",
     "pavadinimas": "Viešoji turizmo ir poilsio infrastruktūra (LEADER)",
     "skelbia": "Kėdainių rajono vietos veiklos grupė",
@@ -15907,6 +16016,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 328494
+    },
     "id": "vvg-kedainiu-verslas-2027",
     "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra kaime (LEADER)",
     "skelbia": "Kėdainių rajono vietos veiklos grupė",
@@ -16030,6 +16142,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 120003
+    },
     "id": "vvg-kedainiu-bendruomeninis-verslas-2027",
     "pavadinimas": "Bendruomeninio verslumo iniciatyvos (LEADER)",
     "skelbia": "Kėdainių rajono vietos veiklos grupė",
@@ -16125,6 +16240,9 @@
     "tik_jei": "kuriate bendruomeninį verslą: uždirbate bendruomenės reikmėms"
   },
   {
+    "biudzetas": {
+      "suma": 3246
+    },
     "id": "vvg-kelmes-nvo-2027",
     "pavadinimas": "Kaimo NVO renginiai ir seminarai (LEADER)",
     "skelbia": "Kelmės krašto partnerystės vietos veiklos grupė",
@@ -16216,6 +16334,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 47538
+    },
     "id": "vvg-kelmes-kultura-2027",
     "pavadinimas": "Kultūros ir bendruomenių veiklos: šventės, stovyklos, edukacijos (LEADER)",
     "skelbia": "Kelmės krašto partnerystės vietos veiklos grupė",
@@ -16307,6 +16428,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 125589
+    },
     "id": "vvg-lazdiju-aktyvumas-24",
     "pavadinimas": "Kaimo gyventojų aktyvumas ir gebėjimai (LEADER, Nr. 24)",
     "skelbia": "Dzūkijos kaimo plėtros partnerių asociacija (Dzūkijos VVG)",
@@ -16717,6 +16841,9 @@
     "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
+    "biudzetas": {
+      "suma": 132000
+    },
     "id": "vvg-suduvos-socialinis-verslas-17",
     "pavadinimas": "NVO socialinis verslas (LEADER, Nr. 17)",
     "skelbia": "Sūduvos vietos veiklos grupė",
@@ -16818,6 +16945,9 @@
     "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
+    "biudzetas": {
+      "suma": 435555.54
+    },
     "id": "vvg-suduvos-verslas-2027",
     "pavadinimas": "Verslo kūrimas ir plėtra kaime (LEADER)",
     "skelbia": "Sūduvos vietos veiklos grupė",
@@ -16949,6 +17079,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 40000
+    },
     "id": "vvg-suduvos-bendruomenes-2027",
     "pavadinimas": "Bendruomeniškumą skatinančios veiklos (LEADER)",
     "skelbia": "Sūduvos vietos veiklos grupė",
@@ -17045,6 +17178,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 525000
+    },
     "id": "vvg-kalvarijos-verslas-2027",
     "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra kaime (LEADER)",
     "skelbia": "Kalvarijos vietos veiklos grupė",
@@ -17180,6 +17316,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 18539.95
+    },
     "id": "vvg-kalvarijos-bendruomeniskumas-2027",
     "pavadinimas": "Bendruomeniškumo stiprinimas (LEADER)",
     "skelbia": "Kalvarijos vietos veiklos grupė",
@@ -17279,6 +17418,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 100000
+    },
     "id": "vvg-kalvarijos-bendruomeninis-verslas-2027",
     "pavadinimas": "Bendruomeninio verslo kūrimas ir plėtra (LEADER)",
     "skelbia": "Kalvarijos vietos veiklos grupė",
@@ -17380,6 +17522,9 @@
     "tik_jei": "kuriate bendruomeninį verslą: uždirbate bendruomenės reikmėms"
   },
   {
+    "biudzetas": {
+      "suma": 100000
+    },
     "id": "vvg-kalvarijos-turizmas-2027",
     "pavadinimas": "Turizmo organizavimo gerinimas (LEADER)",
     "skelbia": "Kalvarijos vietos veiklos grupė",
@@ -17473,6 +17618,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 213670
+    },
     "id": "vvg-klaipedos-sumanus-kaimas-2027",
     "pavadinimas": "Sumanaus kaimo kūrimas ir plėtra (LEADER)",
     "skelbia": "Vietos veiklos grupė „Pajūrio kraštas“",
@@ -17576,6 +17724,9 @@
     "tik_jei": "su partneriu diegiate pažangaus kaimo sprendimus"
   },
   {
+    "biudzetas": {
+      "suma": 200000
+    },
     "id": "vvg-pagegiu-bendruomeninis-verslas-11",
     "pavadinimas": "Bendruomeninio verslo plėtra (LEADER)",
     "skelbia": "VVG „Pagėgių kraštas“",
@@ -17675,6 +17826,9 @@
     "tik_jei": "kuriate bendruomeninį verslą: uždirbate bendruomenės reikmėms"
   },
   {
+    "biudzetas": {
+      "suma": 263252
+    },
     "id": "vvg-pagegiu-verslas-12",
     "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra (LEADER)",
     "skelbia": "VVG „Pagėgių kraštas“",
@@ -17798,6 +17952,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 131839.68
+    },
     "id": "vvg-pakruojo-verslo-pradzia-26",
     "pavadinimas": "Verslo pradžia kaime (LEADER)",
     "skelbia": "VVG „Pakruojo rajono partnerystė“",
@@ -17932,6 +18089,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 10314.78
+    },
     "id": "vvg-pakruojo-verslo-pletra-27",
     "pavadinimas": "Verslo plėtra kaime (LEADER)",
     "skelbia": "VVG „Pakruojo rajono partnerystė“",
@@ -18037,6 +18197,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 150074
+    },
     "id": "vvg-pakruojo-ukiu-skaitmeninimas-28",
     "pavadinimas": "Skaitmeninės ūkininkavimo technologijos (LEADER)",
     "skelbia": "VVG „Pakruojo rajono partnerystė“",
@@ -18141,6 +18304,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 10000.61
+    },
     "id": "vvg-pakruojo-bendruomenes-29",
     "pavadinimas": "Bendruomenių kultūros, sveikatinimo ir socialinės veiklos (LEADER)",
     "skelbia": "VVG „Pakruojo rajono partnerystė“",
@@ -18240,6 +18406,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 10626.66
+    },
     "id": "vvg-pakruojo-skaitmenines-paslaugos-30",
     "pavadinimas": "Skaitmeninių paslaugų populiarinimas kaime (LEADER)",
     "skelbia": "VVG „Pakruojo rajono partnerystė“",
@@ -18664,6 +18833,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 200000
+    },
     "id": "vvg-pasvalio-socialinis-verslas",
     "pavadinimas": "Socialinis verslas (LEADER)",
     "skelbia": "Pasvalio rajono vietos veiklos grupė",
@@ -18775,6 +18947,9 @@
     "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
+    "biudzetas": {
+      "suma": 54549
+    },
     "id": "vvg-pasvalio-bendruomenes",
     "pavadinimas": "Įtrauki ir atsakinga bendruomenė (LEADER)",
     "skelbia": "Pasvalio rajono vietos veiklos grupė",
@@ -18874,6 +19049,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 100000
+    },
     "id": "vvg-pasvalio-verslas",
     "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra (LEADER)",
     "skelbia": "Pasvalio rajono vietos veiklos grupė",
@@ -19011,6 +19189,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 200000
+    },
     "id": "vvg-pasvalio-ukis",
     "pavadinimas": "Žemės ūkio verslo kūrimas ir plėtra (LEADER)",
     "skelbia": "Pasvalio rajono vietos veiklos grupė",
@@ -19127,6 +19308,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 60000
+    },
     "id": "vvg-radviliskio-kooperacija-18",
     "pavadinimas": "Ūkio subjektų bendradarbiavimas (LEADER)",
     "skelbia": "VVG „Radviliškio lyderis“",
@@ -19241,6 +19425,9 @@
     "tik_jei": "projektą darote kartu su partneriu: trumpa tiekimo grandinė, bendra rinkodara ar platforma"
   },
   {
+    "biudzetas": {
+      "suma": 119200
+    },
     "id": "vvg-radviliskio-bendruomenes-19",
     "pavadinimas": "Gyventojų ir organizacijų iniciatyvos (LEADER)",
     "skelbia": "VVG „Radviliškio lyderis“",
@@ -20216,6 +20403,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 246114
+    },
     "id": "vvg-sakiu-verslo-pradzia-22",
     "pavadinimas": "Verslo pradžia kaimo gyventojams (LEADER)",
     "skelbia": "Šakių krašto vietos veiklos grupė",
@@ -20324,6 +20514,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 284001
+    },
     "id": "vvg-sakiu-verslo-pletra-23",
     "pavadinimas": "Smulkaus verslo plėtra kaime (LEADER)",
     "skelbia": "Šakių krašto vietos veiklos grupė",
@@ -20441,6 +20634,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 75000
+    },
     "id": "vvg-silales-socialinis-verslas-23",
     "pavadinimas": "Socialinis verslas ir socialinės inovacijos (LEADER)",
     "skelbia": "Šilalės rajono partnerystės vietos veiklos grupė",
@@ -20545,6 +20741,9 @@
     "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
+    "biudzetas": {
+      "suma": 45630.8
+    },
     "id": "vvg-silales-gerove-24",
     "pavadinimas": "Fizinės, emocinės ir kultūrinės gerovės veiklos (LEADER)",
     "skelbia": "Šilalės rajono partnerystės vietos veiklos grupė",
@@ -21189,6 +21388,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 150000
+    },
     "id": "vvg-taurages-ukis-19",
     "pavadinimas": "Žemės ūkio verslo kūrimas ir plėtra (LEADER)",
     "skelbia": "Tauragės rajono vietos veiklos grupė",
@@ -21289,6 +21491,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 257136
+    },
     "id": "vvg-ukmerges-socialinis-verslas-12",
     "pavadinimas": "Socialiai atsakingo verslo kūrimas ir plėtra (LEADER)",
     "skelbia": "Ukmergės vietos veiklos grupė",
@@ -21393,6 +21598,9 @@
     "tik_jei": "kuriate socialinį verslą, o jo pelną skirsite socialiniam tikslui"
   },
   {
+    "biudzetas": {
+      "suma": 42559
+    },
     "id": "vvg-ukmerges-tradicijos-13",
     "pavadinimas": "Tradicijų, kultūros ir sveikos gyvensenos veiklos (LEADER)",
     "skelbia": "Ukmergės vietos veiklos grupė",
@@ -21488,6 +21696,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 220962
+    },
     "id": "vvg-ukmerges-verslas-14",
     "pavadinimas": "Tvaraus verslo kūrimas ir plėtra kaime (LEADER)",
     "skelbia": "Ukmergės vietos veiklos grupė",
@@ -21616,6 +21827,9 @@
     ]
   },
   {
+    "biudzetas": {
+      "suma": 160000
+    },
     "id": "vvg-zarasu-bendradarbiavimas-10",
     "pavadinimas": "Ūkio subjektų bendradarbiavimas (LEADER)",
     "skelbia": "Zarasų–Visagino regiono vietos veiklos grupė",
@@ -21783,6 +21997,9 @@
     "tik_jei": "projektą darote kartu su partneriu: trumpa tiekimo grandinė, bendra rinkodara ar platforma"
   },
   {
+    "biudzetas": {
+      "suma": 100000
+    },
     "id": "vvg-zarasu-verslas-11",
     "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra (LEADER)",
     "skelbia": "Zarasų–Visagino regiono vietos veiklos grupė",

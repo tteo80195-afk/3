@@ -1,16 +1,16 @@
 import type { ComponentChildren } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import { keisk, perjunk, useBukle, useSiandien } from '../saugykla';
-import { eilute, nebespesTekstas, PIRMA_KARTA, pirmaKarta, PRIEMONES, type Eilute } from '../duomenys';
+import { eilute, nebespesTekstas, pradekiteSiandien, PIRMA_KARTA, pirmaKarta, PRIEMONES, type Eilute } from '../duomenys';
 import { Antspaudas, atsisiusti, DemoZyma, failoVardas, Irodymai, Kontaktai, pavadinimas, Saltinis, SukciuIspejimas, terminoTekstas, TipoZyma } from '../ui/bendri';
 import { atsakymoTekstas, klausimas, papildyk } from '../variklis/klausimai';
 import { dataZodziais } from '../variklis/datos';
 import { grafikas, ics, priemonesIvykiai } from '../variklis/kalendorius';
 import { kasPirma, pagalSaskaita, pirmaDiena } from '../variklis/eiga';
-import { darboTrukme } from '../variklis/ivertis';
+import { darboTrukme, pasiruosimoTekstas } from '../variklis/ivertis';
 import { dokumentai } from '../variklis/dokumentai';
-import { beTasko, didzioji } from '../variklis/formatai';
-import { duodaPinigu } from '../variklis/pinigai';
+import { beTasko, didzioji, mazoji } from '../variklis/formatai';
+import { biudzetoTekstas, duodaPinigu, konkurencija } from '../variklis/pinigai';
 import { Nezinom, Turejo } from './Rezultatai';
 import { formaPagal } from '../variklis/formos';
 import { sukurkJuodrasti } from './Paraiskos';
@@ -35,7 +35,8 @@ export function PriemonesPuslapis({ id }: { id: string }) {
         <p class="zymos">{__BANDOMIEJI__ && p.demo && <DemoZyma />}<TipoZyma p={p} /><span>{terminoTekstas(p, v, siandien)}</span></p>
         <p>Skelbia: {p.skelbia}{p.suma.tekstas && `. ${didzioji(p.suma.tekstas)}`}</p>
         {e.grupe === 'nepatikrinta' && <p class="ispejimas">Neturime patikrinto oficialaus šaltinio, todėl nežinome, ar šis kvietimas tikrai vyksta. Prieš ką nors darydami paklauskite skelbėjo.</p>}
-        {nebespesTekstas(e) && <p class="ispejimas">{nebespesTekstas(e)}</p>}
+        {(nebespesTekstas(e) ?? pradekiteSiandien(e)) && <p class="ispejimas">{nebespesTekstas(e) ?? pradekiteSiandien(e)}</p>}
+        {biudzetoTekstas(p) && <p class="biudzetas"><b>{biudzetoTekstas(p)}.</b></p>}
         {p.reikia_pirma && v.verdiktas !== 'netinka' && <p class="ispejimas">Tinka tik tiems, kas jau gavo kitą paramą: <a href={`#/priemone/${p.reikia_pirma}`}>{PRIEMONES.find((x) => x.id === p.reikia_pirma)?.pavadinimas ?? p.reikia_pirma}</a>. Jei jos neturite, pradėkite nuo jos.</p>}
         {p.tik_jei && v.verdiktas !== 'netinka' && <p class="ispejimas">Tinka tik jei {p.tik_jei}.</p>}
         {e.dalis.neduoda && v.verdiktas !== 'netinka' && <p class="ispejimas">{e.dalis.neduoda}</p>}
@@ -165,7 +166,7 @@ function Ivertis({ e }: { e: Eilute }) {
   return (
     <details>
       <summary>Kiek darbo ir kas lemia šansus</summary>
-      {p.konkurencija && <p>Konkurencija pagal šaltinį: {p.konkurencija}.</p>}
+      {konkurencija(p) && <p>Konkurencija pagal šaltinį: {konkurencija(p)}.</p>}
       <div class="laukas patirtis">
         <span class="etikete" id="pat">Ar esate teikę paraišką paramai?</span>
         <div class="segmentai" role="group" aria-labelledby="pat">
@@ -175,7 +176,7 @@ function Ivertis({ e }: { e: Eilute }) {
         </div>
       </div>
       <div class="iverciai">
-        <div><h3>Darbas: {darboTrukme(w)}</h3><p>Tai mūsų spėjimas. Laiko reikės:</p><ul>{w.sudetis.map((x) => <li key={x.tekstas}>{x.tekstas}</li>)}</ul></div>
+        <div><h3>Realiai pasiruošite per {pasiruosimoTekstas(e.pasiruos)}</h3><p>Tai mūsų spėjimas, jei dirbsite po 3–4 valandas per darbo dieną. Iš viso darbo – {darboTrukme(w)}:</p><ul>{w.sudetis.map((x) => <li key={x.tekstas}>{x.tekstas}</li>)}</ul>{e.pasiruos.laukia && <p>Ilgiausiai lauksite: {mazoji(beTasko(e.pasiruos.laukia))}. Paprašykite pirmiausia.</p>}</div>
         {!!t?.didina.length && <div><h3>Kas padidina šansus</h3><ul class="varneles">{t.didina.map((x) => <li key={x}>{x}</li>)}</ul></div>}
         {!!t?.mazina.length && <div><h3>Kas mažina šansus</h3><ul class="saukteliai">{t.mazina.map((x) => <li key={x}>{x}</li>)}</ul></div>}
       </div>

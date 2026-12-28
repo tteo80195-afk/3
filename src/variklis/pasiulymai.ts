@@ -1,14 +1,14 @@
 import type { Laukas, Priemone } from '../tipai';
 import { eilutes, kliudo, nebespes, pakopa, PRIEMONES, salygine, type Eilute } from '../duomenys';
 import { TUSCIA } from '../saugykla';
-import { dataZodziais, pridetiDienu } from './datos';
+import { dataZodziais, dienu, kiek, pridetiDienu } from './datos';
 import { grazinama, NEDUODA, nuoAtlyginimo, perMenesi } from './pinigai';
 import { beTasko, didzioji, eurai, mazoji } from './formatai';
-import { vietine } from './ivertis';
+import { pasiruosimoTekstas, vietine } from './ivertis';
 import { klausimas } from './klausimai';
 import type { Klientas } from './klientai';
 import { dienuSkirtumas } from './vertink';
-import { priemonesIvykiai, type Ivykis } from './kalendorius';
+import { darboDienaPries, priemonesIvykiai, type Ivykis } from './kalendorius';
 
 /** Kada apie priemonę kalbėti: baigiasi per mėnesį, prasideda per pusantro (dokumentams reikia laiko), atvira be artimo termino. */
 export type Kada = 'baigiasi' | 'prasideda' | 'atvira';
@@ -106,12 +106,21 @@ export function laiskasKlientui(s: KlientoSarasas, klausimas1: string | null = n
 export const klausimasKlientui = (k: Klientas, l: Laukas) => (l === 'tikslai' && k.nesuprasta?.tikslai ? `Ar teisingai suprantu, kad jums reikia: ${k.nesuprasta.tikslai}?` : klausimas(l).klausimas);
 
 /** Vienas įvykis kiekvienai datai, aprašyme – kuriems klientams siūlyti, o kurių pirma pasiklausti. */
+/** Prieš kiek dienų iki termino priminti buhalterei. */
+export const PRIMINTI = [30, 14, 5];
 export function klientuIvykiai(s: KlientoSarasas[], siandien: string): Ivykis[] {
-  const m = new Map<string, { p: Eilute['p']; siulyti: string[]; klausti: string[] }>();
+  const m = new Map<string, { p: Eilute['p']; siulyti: string[]; klausti: string[]; ruosis: Eilute['pasiruos'] }>();
   for (const x of s) for (const q of x.siulyti) {
-    if (galSvetima(q)) continue; const y = m.get(q.e.p.id) ?? { p: q.e.p, siulyti: [], klausti: [] }; const ko = q.truksta.map((l) => klausimas(l).trumpai.toLowerCase()).join(', ');
+    if (galSvetima(q)) continue; const y = m.get(q.e.p.id) ?? { p: q.e.p, siulyti: [], klausti: [], ruosis: q.e.pasiruos }; const ko = q.truksta.map((l) => klausimas(l).trumpai.toLowerCase()).join(', ');
     if (pasitikslinti(q)) y.klausti.push(`${x.k.vardas}${ko && ` (${ko})`}`); else y.siulyti.push(x.k.vardas); m.set(q.e.p.id, y);
   }
   const eil = (kas: string, kam: string[]) => (kam.length ? `${kas} (${kam.length}): ${kam.join(', ')}\n` : '');
-  return [...m.values()].flatMap(({ p, siulyti, klausti }) => priemonesIvykiai(p, siandien, false).map((i) => ({ ...i, uid: `klientai-${i.uid}`, aprasymas: `${eil('Siūlyti', siulyti)}${eil('Pasitikslinti', klausti)}${p.tik_jei ? `Tinka tik jei ${beTasko(p.tik_jei)}.\n` : ''}${i.aprasymas ?? ''}` }))).sort((a, b) => a.data.localeCompare(b.data));
+  return [...m.values()].flatMap(({ p, siulyti, klausti, ruosis }) => {
+    const kam = `${eil('Siūlyti', siulyti)}${eil('Pasitikslinti', klausti)}${p.tik_jei ? `Tinka tik jei ${beTasko(p.tik_jei)}.\n` : ''}Pasiruošti reikia: ${pasiruosimoTekstas(ruosis)}.\n`;
+    const visi = priemonesIvykiai(p, siandien, false).map((i): Ivykis => ({ ...i, uid: `klientai-${i.uid}`, aprasymas: `${kam}${i.aprasymas ?? ''}`, ...(i.uid.endsWith('-iki') ? { priminimai: [0] } : {}) }));
+    // Priminimai – atskiri įvykiai: „Google“ kalendorius įkeltų failų įspėjimų nepaiso. Savaitgalio priminimas – darbo dieną prieš.
+    const iki = visi.find((i) => i.uid.endsWith('-iki')); const n = siulyti.length + klausti.length;
+    const liko = iki ? PRIMINTI.flatMap((d): Ivykis[] => { const data = darboDienaPries(pridetiDienu(iki.data, -d)); return data < siandien ? [] : [{ uid: `klientai-${p.id}-liko${d}`, data, pavadinimas: `Liko ${dienu(dienuSkirtumas(data, iki.data))} (${kiek(n, 'klientas', 'klientai', 'klientų')}): ${p.pavadinimas} – ${p.skelbia}`, aprasymas: `${d === 5 ? 'Kas dokumentų dar neturi, greičiausiai nebespės.\n' : ''}${iki.aprasymas}`, url: iki.url, priminimai: [0] }]; }) : [];
+    return [...visi, ...liko];
+  }).sort((a, b) => a.data.localeCompare(b.data));
 }

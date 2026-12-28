@@ -72,6 +72,8 @@ export interface Priemone {
   /** Nebūtini laukai, kuriuos prideda projekto vadovas. */
   dokumentai?: string[];
   kontaktai?: string;
+  /** Kiek pinigų skirta visam kvietimui ir keliems projektams jų užteks – konkurencijos ženklas. Tik iš šaltinio. */
+  biudzetas?: { suma: number; projektu?: number; metai?: number };
   /** Tikri skaičiai iš šaltinio, pvz. „2026 m. gautos 568 paraiškos“. */
   konkurencija?: string;
   /** Kiek procentų paramos išmokama iš anksto. */

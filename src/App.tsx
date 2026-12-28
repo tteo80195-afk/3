@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'preact/hooks';
 import { useKelias } from './ui/bendri';
+import { Senumas } from './ui/Senumas';
 import { saugojimasVeikia, useBukle } from './saugykla';
 import { Anketa, KeliosFormos } from './ekranai/Anketa';
 import { DUOMENYS, isAnksto, tingusEkranas } from './ui/tingus';
@@ -55,6 +56,7 @@ export function App() {
         </nav>
       </header>
       <main id="turinys" tabIndex={-1}>
+        <Senumas />
         {!saugojimasVeikia && <p class="ispejimas">Naršyklė neleidžia išsaugoti atsakymų. Uždarius puslapį jie dings.</p>}
         <Ekranas pirmas={pirmas} antras={antras} trecias={trecias} ketvirtas={ketvirtas} />
       </main>

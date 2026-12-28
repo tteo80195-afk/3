@@ -2,7 +2,7 @@ import { PokyciuJuosta, useMatyta } from './Pokyciai';
 import { savSakinys, savZinia } from './Savivaldybe';
 import { useMemo, useState } from 'preact/hooks';
 import { atsakyk, keisk, perjunk, useBukle, useSiandien } from '../saugykla';
-import { abejotina, DEMO, PRIEMONES, eilutes, kliudo, nebespes, nebespesTekstas, PIRMA_KARTA, neTamTikslui, pakopa, pirmaKarta, salygine, skirtaBendra, svarbiausia, type Eilute, type Grupe } from '../duomenys';
+import { abejotina, DEMO, PRIEMONES, eilutes, kliudo, nebespes, nebespesTekstas, pradekiteSiandien, PIRMA_KARTA, neTamTikslui, pakopa, pirmaKarta, salygine, skirtaBendra, svarbiausia, type Eilute, type Grupe } from '../duomenys';
 import { artimiausios, DAR_ARTIMA, type Artima } from '../variklis/artimiausia';
 import { dienuSkirtumas } from '../variklis/vertink';
 import { atsakyta, atsakymoTekstas, klausimas, papildyk } from '../variklis/klausimai';
@@ -10,8 +10,8 @@ import { beTasko, didzioji, eurai, euruTarpas, sujungti } from '../variklis/form
 import { dataZodziais, kiek } from '../variklis/datos';
 import { kasPirma, pirmaDiena, pirmasZingsnis } from '../variklis/eiga';
 import { derinys } from '../variklis/deriniai';
-import { darboTrukme } from '../variklis/ivertis';
-import { duodaPinigu, grazinama, NEDUODA, perMenesi } from '../variklis/pinigai';
+import { pasiruosimoTekstas } from '../variklis/ivertis';
+import { biudzetoTekstas, duodaPinigu, grazinama, konkurencija, NEDUODA, perMenesi, uzteks } from '../variklis/pinigai';
 import { Antspaudas, DemoZyma, pavadinimas, Saltinis, SkaiciausLaukas, Skelbia, SukciuIspejimas, sumosTekstas, terminoTekstas, TipoZyma } from '../ui/bendri';
 import { GalButiDaugiau } from '../ui/GalButiDaugiau';
 import type { Laukas } from '../tipai';
@@ -115,7 +115,7 @@ export function kodelRealiausia(e: Eilute): string[] {
   else r.push(nauja ? 'Skirta pradedantiems pirmą kartą: paklauskite, ar dar tinkate.' : 'Visas sąlygas, kurias galime patikrinti, atitinkate.');
   if (skirtaBendra(e) >= 2 && !nauja && !ne) r.push('Skirta būtent tokiems kaip jūs.');
   if (duodaPinigu(e.p) && !grazinama(e.p)) r.push('Pinigų grąžinti nereikia.');
-  r.push(`Paraiškai reikės ${darboTrukme(e.valandos) === 'kelios valandos' ? 'kelių valandų' : darboTrukme(e.valandos).replace('apie', 'maždaug')}.`);
+  r.push(`Realiai pasiruošite per ${pasiruosimoTekstas(e.pasiruos)}.`); const u = uzteks(e.p); if (u) r.push(u.startsWith('užteks') ? `Pinigų ${u}.` : `${didzioji(u)}.`);
   return r;
 }
 
@@ -246,7 +246,8 @@ function Kortele({ e, trumpai }: { e: Eilute; trumpai: boolean }) {
         <p class="zymos">{__BANDOMIEJI__ && p.demo && <DemoZyma />}<TipoZyma p={p} /><span>{terminoTekstas(p, v, siandien)}</span></p>
         {p.tik_jei && <p class="pastaba">Tinka tik jei {p.tik_jei}.</p>}
         {e.turejoPrasideti ? <Turejo e={e} /> : v.laikas && <p class="pastaba">{v.laikas}</p>}
-        {nebespesTekstas(e) && <p class="pastaba">{nebespesTekstas(e)}</p>}
+        {nebespesTekstas(e) && <p class="pastaba"><b>{nebespesTekstas(e)}</b></p>}
+        {pradekiteSiandien(e) && <p class="pastaba">{pradekiteSiandien(e)}</p>}
         {kliudo(e) && <p class="pastaba">Neatitinkate: „{beTasko(kliudo(e)!)}“. Paklauskite skelbėjo, ar vis tiek galite.</p>}
         {v.neaisku.length > 0 && <Patikslinimas e={e} />}
         <Skaiciai e={e} />
@@ -294,7 +295,7 @@ function daliesTekstas({ p, dalis: d }: Eilute): string {
 }
 
 export function Skaiciai({ e }: { e: Eilute }) {
-  const { p, parama, srautas, valandos, maziausiai: m } = e; const b = useBukle(); const pirma = p.reikia_pirma ? null : kasPirma(p); const kitam = e.v.tikslasSutampa === false;
+  const { p, parama, srautas, maziausiai: m } = e; const b = useBukle(); const pirma = p.reikia_pirma ? null : kasPirma(p); const kitam = e.v.tikslasSutampa === false;
   const paskola = p.tipas === 'paskola';
   return (
     <>
@@ -307,11 +308,12 @@ export function Skaiciai({ e }: { e: Eilute }) {
           <div><dt>Suma</dt><dd class={grazinama(p) || (p.suma.tekstas?.length ?? 0) > 24 ? 'paprasta' : ''}>{duodaPinigu(p) || p.suma.max !== null ? sumosTekstas(p, e.dalis) : 'pinigų neduoda'}</dd></div>
           {duodaPinigu(p) && !e.dalis.neduoda && <div><dt>{paskola ? 'Dengia' : 'Paramos dalis'}</dt><dd class={daliesTekstas(e).length > 24 ? 'paprasta' : ''}>{daliesTekstas(e)}</dd></div>}
         </>}
-        <div><dt>Darbas paraiškai</dt><dd>{darboTrukme(valandos)}</dd></div>
+        {p.tipas !== 'paslauga' && <div><dt>Pasiruošite per</dt><dd>{pasiruosimoTekstas(e.pasiruos)}</dd></div>}
       </dl>
       {e.dalis.neduoda && <p class="pastaba">{e.dalis.neduoda}</p>}
       <GalButiDaugiau p={p} gali={e.gali} />
-      {p.konkurencija && <p>Konkurencija: {p.konkurencija}.</p>}
+      {biudzetoTekstas(p) && <p class="biudzetas"><b>{biudzetoTekstas(p)}.</b></p>}
+      {konkurencija(p) && <p>Konkurencija: {konkurencija(p)}.</p>}
       {pirma && <p class={`eiga-eilute kp-${pirma.kas}`}><b>{pirma.antraste}.</b> {p.saskaita?.men ? `Sąskaita – ne senesnė kaip ${kiek(p.saskaita.men, 'mėnesio', 'mėnesių', 'mėnesių')}.` : p.saskaita?.pastaba ?? pirma.tekstas}</p>}
       {m && <p>Tiksli suma priklauso nuo to, kam leisite: {beTasko(p.intensyvumas.tekstas ?? '')}.</p>}
       {!parama && !p.pagrindas && p.avansas === 0 && p.tvarka !== 'pirma_pirkti' && !kitam && !e.dalis.neduoda && duodaPinigu(p) && <p class="pastaba">Pinigai grąžinami tik po išlaidų: iš anksto sumokėti teks {b.projektoSuma ? <>visą projekto sumą – {eurai(b.projektoSuma)}</> : 'patiems viską'}.</p>}

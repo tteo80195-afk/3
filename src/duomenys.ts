@@ -5,7 +5,7 @@ import { ikelk, nepatikrinta } from './variklis/schema';
 import { busimasProfilis, vertink, type Vertinimas } from './variklis/vertink';
 import { papildyk } from './variklis/klausimai';
 import { atsargiai } from './variklis/formatai';
-import { darboValandos, sansai, vietine, type Aplinkybes, type Sansai, type Valandos } from './variklis/ivertis';
+import { darboValandos, pasiruosimas, pasiruosimoTekstas, sansai, vietine, type Aplinkybes, type Pasiruosimas, type Sansai, type Valandos } from './variklis/ivertis';
 import { duodaPinigu, reikiaProjekto, type SRAUTO_PRIELAIDOS, skaiciuokPriemone, tiksloDalis, type Dalis, type GalButi, type Parama, type Srautas } from './variklis/pinigai';
 import { priemonesPlanas } from './variklis/grynieji';
 import { dienuSkirtumas } from './variklis/vertink';
@@ -41,6 +41,8 @@ export interface Eilute {
   aplinkybes: Aplinkybes;
   sansai: Sansai | null;
   valandos: Valandos;
+  /** Per kiek dienų realiai pasiruoš: pagal prašomus dokumentus ir formą. */
+  pasiruos: Pasiruosimas;
   perDidele: boolean;
   /** Siaura paskirtis (`tik_jei`) žmogaus srityje įprasta. */
   tiketina: boolean;
@@ -76,7 +78,8 @@ export function eilute(p: Priemone, b: Bukle, siandien: string, profilis: Profil
   const grupe: Grupe = v.verdiktas === 'netinka' ? 'netinka' : nepatikrinta(p) ? 'nepatikrinta' : v.verdiktas === 'laukti' ? 'laukti' : p.reikia_pirma ? 'pirma_kita' : v.tikslasSutampa === false || dalis.neduoda ? 'kitam_tikslui' : reikia ? 'permaza' : v.verdiktas;
   const { laikas, parama, srautas, savi, maziausiai, gali } = duodaPinigu(p) && !reikia ? skaiciuokPriemone(p, projektas ?? 0, atsargiai(profilis.nuosavos_lesos), b.skaiciuokles[p.id], b.atsakymai.tikslai ?? [], tada, laukiaMen(p, siandien, b.skaiciuokles[p.id])) : { laikas: null, parama: null, srautas: null, savi: undefined, maziausiai: null, gali: null };
   const aplinkybes: Aplinkybes = { patirtis: b.patirtis, turimi: new Set([...b.turimiDokumentai, ...b.atlikta]), trukstaPinigu: savi !== undefined && !!srautas && srautas.truksta > 0 };
-  return { p, v, dirba: (atsargiai(profilis.veiklos_men) ?? 0) > 0, laikas, grupe, nepatikrinta: nepatikrinta(p), parama, srautas, maziausiai, dalis, gali, projektas, reikiaProjekto: reikia, turejoPrasideti: turejoPrasideti(p, siandien), aplinkybes, sansai: grupe === 'nepatikrinta' ? null : sansai(p, v, profilis, aplinkybes), valandos: darboValandos(p, profilis, aplinkybes), perDidele: perDidele(p, virsutine(profilis.apyvarta)), tiketina: !!p.tiketina?.includes(profilis.sektorius ?? '') };
+  const valandos = darboValandos(p, profilis, aplinkybes);
+  return { p, v, dirba: (atsargiai(profilis.veiklos_men) ?? 0) > 0, laikas, grupe, nepatikrinta: nepatikrinta(p), parama, srautas, maziausiai, dalis, gali, projektas, reikiaProjekto: reikia, turejoPrasideti: turejoPrasideti(p, siandien), aplinkybes, sansai: grupe === 'nepatikrinta' ? null : sansai(p, v, profilis, aplinkybes), valandos, pasiruos: pasiruosimas(p, profilis, aplinkybes, valandos), perDidele: perDidele(p, virsutine(profilis.apyvarta)), tiketina: !!p.tiketina?.includes(profilis.sektorius ?? '') };
 }
 
 /** Kiek siaurai skirta: tenkinamos kietos sąlygos be formos ir be „visos sritys, išskyrus vieną“. Kuo siauriau, tuo mažiau konkurentų. */
@@ -91,14 +94,19 @@ export function perDidele(p: Priemone, pajamos: number | null): boolean {
 }
 /** Tiek dienų iki termino dotacijos paraiškai nuo nulio praktiškai nebeužtenka. */
 export const NEBESPESITE = 7;
-export const nebespes = (e: Eilute) => e.v.likoDienu !== null && e.v.likoDienu < Math.max(NEBESPESITE, Math.ceil(e.valandos.nuo / 8 * 7 / 5)) && e.v.verdiktas === 'gali_dabar' && (e.p.tipas === 'dotacija' || e.p.tipas === 'subsidija');
+export const nebespes = (e: Eilute) => e.v.likoDienu !== null && e.v.likoDienu < Math.max(NEBESPESITE, e.pasiruos.nuo) && e.v.verdiktas === 'gali_dabar' && (e.p.tipas === 'dotacija' || e.p.tipas === 'subsidija');
 
 export const turejoPrasideti = (p: Priemone, siandien: string) => p.statusas === 'planuojamas' && !!p.terminas.nuo && p.terminas.nuo <= siandien && (!p.terminas.iki || p.terminas.iki >= siandien);
 /** Rodome pačiame viršuje: rytoj gali būti per vėlu. */
 const skubu = (e: Eilute) => e.turejoPrasideti && e.grupe === 'ruoskis' && pakopa(e.p) === 0 && !e.perDidele && !e.p.tik_jei;
 
 /** Įspėjimas tiems, kurie paraiškos greičiausiai nebespės parengti; `null` – laiko užtenka. Tas pats sakinys visuose ekranuose. */
-export const nebespesTekstas = (e: Eilute): string | null => (nebespes(e) ? `${e.v.likoDienu === 0 ? 'Šiandien paskutinė diena' : `Liko ${dienu(e.v.likoDienu!)}`}, greičiausiai nebespėsite. Teikite tik jei dokumentai jau paruošti.` : null);
+export const nebespesTekstas = (e: Eilute): string | null => {
+  if (!nebespes(e)) return null; const liko = e.v.likoDienu!; const l = liko === 0 ? 'Šiandien paskutinė diena' : `Liko ${dienu(liko)}`;
+  return liko < 5 ? `${l}. Jei neturite paruoštų dokumentų, nebespėsite: ruoškitės kitam kvietimui.` : `${l}, o pasiruošti reikia ${pasiruosimoTekstas(e.pasiruos)}: greičiausiai nebespėsite. Teikite tik jei dokumentai jau paruošti.`;
+};
+/** Laiko dar yra, bet tik tiek, kiek reikia: laukti negalima. */
+export const pradekiteSiandien = (e: Eilute): string | null => (!nebespes(e) && e.v.verdiktas === 'gali_dabar' && pakopa(e.p) === 0 && e.v.likoDienu !== null && e.v.likoDienu < e.pasiruos.iki ? `Liko ${dienu(e.v.likoDienu)}, o pasiruošti reikia ${pasiruosimoTekstas(e.pasiruos)}: pradėkite šiandien.` : null);
 /** Įmonės dydis ar sritis neatitinka to, kas parašyta kvietime, nors griežtai neatmetame (yra išimčių arba tai praėjusio kvietimo sąlyga). */
 export const kliudo = (e: Eilute): string | null => (e.p.tik_jei ? null : e.v.isvados.find((i) => i.rezultatas === 'NE' && i.salyga.jei_ne === 'ispeja' && ['sektorius', 'darbuotojai'].includes(i.salyga.laukas))?.salyga.tekstas ?? null);
 
