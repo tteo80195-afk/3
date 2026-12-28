@@ -195,7 +195,55 @@ export const KAISIADORIU: Forma = {
   ],
 };
 
-export const FORMOS: Forma[] = [VILNIAUS_R, PASVALIO_R, KAISIADORIU];
+/** Anksčiau gauta parama: viena eilutė – už ką, kada, kiek. Atsakius „Ne“ rašome „Negauta“, kad tuščia lentelė neatrodytų pamiršta. */
+const gauta = (b: number, yra: boolean | undefined, uz?: string, kada?: string, suma?: number): Irasas[] => (yra === undefined ? [] : yra ? [...tx(c(b, 1, 1), uz), ...tx(c(b, 1, 2), kada), ...tx(c(b, 1, 3), sk(suma))] : tx(c(b, 1, 1), 'Negauta'));
+export const KAUNO_R: Forma = {
+  priemone: 'svv-kauno-r', pav: 'Paraiška skirti paramą iš Kauno rajono savivaldybės smulkiojo ir vidutinio verslo skatinimo fondo', failas: 'kauno-r', puslapis: 'https://kaunorajonas.lt/investuok/parama-verslui/kauno-rajono-svv-skatinimo-fondas/', tikrinta: '2026-12-28',
+  failoUrl: 'https://kaunorajonas.lt/wp-content/uploads/2026/09/SVV-paraiskos-forma-2026.docx', failoSha256: '7311bea9c6128f66caab9a712c4d1f16fd1abd321366233ce855deed9f0fc0cb',
+  kurSiusti: 'Siųskite el. paštu info@krs.lt arba atneškite į Kauno rajono savivaldybę, Savanorių pr. 371, Kaunas (Gyventojų aptarnavimo ir dokumentų valdymo skyrius).', didziausia: 2000, ribaPer: 'per 3 kalendorinius metus',
+  daugiausiaRusiu: { n: 1, tekstas: 'Parama duodama tik už vieną išlaidų rūšį.' }, ribosTekstas: 'Gauti galima kartą per 3 kalendorinius metus. Darbo įrangai prašymų nepriima. Sumas rašykite be PVM.', prasoma: 'eurais',
+  rusys: [
+    { id: 'mokymai', pav: 'Mokymai ir seminarai', procentai: 50, riba: 1000, pastaba: 'Darbo saugos ir duomenų apsaugos dokumentų tvarkymas netinka.', tikslai: ['mokymai'], v: c(24, 0, 0) }, { id: 'reklama', pav: 'Reklama ir leidiniai', procentai: 50, riba: 2000, tikslai: ['rinkodara'], v: c(24, 0, 0) },
+    { id: 'parodos', pav: 'Dalyvavimas parodose', procentai: 50, riba: 2000, pastaba: 'Registracija, ploto ir stendo nuoma.', tikslai: ['eksportas'], v: c(24, 0, 0) }, { id: 'steigimas', pav: 'Įmonės steigimas', procentai: 50, riba: 1000, pastaba: 'Registrų centras, notaras, dokumentų parengimas, antspaudas.', tikslai: ['steigimas'], v: c(24, 0, 0) },
+    { id: 'kasa', pav: 'Išmanusis kasos aparatas', procentai: 50, riba: 300, tikslai: [], v: c(24, 0, 0) },
+  ],
+  klausimai: [
+    { ...BENDRI.vardas, formoje: 'Pavadinimas / vardas, pavardė' }, { ...BENDRI.kodasI, formoje: 'Kodas / verslo liudijimo numeris' }, { id: 'pazyma', z: 'jus', rusis: 'tekstas', klausimas: 'Verslo liudijimo arba individualios veiklos pažymos numeris', formoje: 'Kodas / verslo liudijimo numeris', kam: 'zmogus', privaloma: true },
+    { ...BENDRI.adresas, formoje: 'Įmonės registracijos adresas / gyvenamosios vietos adresas' }, { ...BENDRI.veiklosAdresas, formoje: 'Veiklos vykdymo adresas' }, { id: 'svetaine', z: 'jus', rusis: 'tekstas', klausimas: 'Interneto svetainė arba socialinio tinklo paskyra, jei turite', formoje: 'Internetinės svetainės adresas arba socialinių tinklų profilis' },
+    { ...BENDRI.telefonas, formoje: 'Telefonas, el. paštas' }, { ...BENDRI.pastas, formoje: 'Telefonas, el. paštas' }, { ...BENDRI.bankas, formoje: 'Banko pavadinimas' }, { id: 'bankoKodas', z: 'jus', rusis: 'tekstas', klausimas: 'Banko kodas', formoje: 'Banko kodas', pagalba: '5 skaitmenys. Lietuviškoje sąskaitoje jie eina po LT ir dviejų pirmų skaitmenų.' }, { ...BENDRI.saskaita, formoje: 'Atsiskaitomosios sąskaitos Nr.' },
+    { id: 'veikla', z: 'jus', rusis: 'ilgas', klausimas: 'Ką darote ir nuo kada?', formoje: '2. Informacija apie įmonę arba fizinį asmenį', pagalba: '2–3 sakiniai.', pvz: 'Gaminame virtuvės baldus pagal užsakymą. Dirbame nuo 2023 m., klientai – Kauno rajono šeimos.', privaloma: true }, { ...BENDRI.darbuotojai, formoje: '2. Darbuotojų skaičius' }, { ...BENDRI.pajamos, formoje: '2. Metinė apyvarta' },
+    { id: 'problema', z: 'kodel', rusis: 'ilgas', klausimas: 'Kaip sekasi dabar ir ko trūksta?', formoje: '4. Informacija apie paramos įgyvendinimą', pagalba: 'Paprastai, su bent vienu skaičiumi.', pvz: 'Apie mus žino tik kaimynai. Pernai turėjome 14 užsakymų, galėtume padaryti 30.', privaloma: true },
+    { id: 'sprendimas', z: 'kodel', rusis: 'ilgas', klausimas: 'Už ką sumokėjote ir ko tuo siekiate?', formoje: '4. Informacija apie paramos įgyvendinimą', pvz: 'Išspausdinome katalogą ir užsakėme reklamą internete. Per metus norime 16 naujų užsakymų.', privaloma: true },
+    { id: 'nauda', z: 'kodel', rusis: 'ilgas', klausimas: 'Per kiek laiko išlaidos atsipirks ir kokia nauda jums bei rajonui?', formoje: '5. Laukiami rezultatai', pvz: 'Atsipirks per 5 mėnesius. Įdarbinsime dar vieną rajono gyventoją.', privaloma: true },
+    { id: 'gavo', z: 'kodel', rusis: 'taipne', klausimas: 'Ar jau esate gavę šio fondo pinigų?', formoje: '6. Anksčiau gautas finansavimas iš Kauno rajono savivaldybės SVV skatinimo fondo', privaloma: true, ispeja: { kai: true, tekstas: 'Parama duodama kartą per 3 kalendorinius metus. Pasitikrinkite, ar jau praėjo.' } },
+    { id: 'gavoUz', z: 'kodel', rusis: 'tekstas', klausimas: 'Už ką fondas davė?', formoje: '6. Pavadinimas', jei: (r) => r.b.gavo === true }, { id: 'gavoKada', z: 'kodel', rusis: 'tekstas', klausimas: 'Kada fondas davė?', formoje: '6. Paramos gavimo data', jei: (r) => r.b.gavo === true }, { id: 'gavoSuma', z: 'kodel', rusis: 'skaicius', vienetas: '€', klausimas: 'Kiek fondas davė?', formoje: '6. Paramos suma', jei: (r) => r.b.gavo === true },
+    { id: 'valstybes', z: 'kodel', rusis: 'taipne', klausimas: 'Ar esate gavę valstybės biudžeto paramą verslui?', formoje: '7. Gautas finansavimas iš valstybės biudžeto', privaloma: true, ispeja: { kai: true, tekstas: 'Jei valstybės paramą gavote už šiuos ar praėjusius metus, šis fondas pinigų neduos.' } },
+    { id: 'valstybesUz', z: 'kodel', rusis: 'tekstas', klausimas: 'Kokią valstybės paramą gavote?', formoje: '7. Pavadinimas', jei: (r) => r.b.valstybes === true }, { id: 'valstybesKada', z: 'kodel', rusis: 'tekstas', klausimas: 'Kada valstybės paramą gavote?', formoje: '7. Paramos gavimo data', jei: (r) => r.b.valstybes === true }, { id: 'valstybesSuma', z: 'kodel', rusis: 'skaicius', vienetas: '€', klausimas: 'Kiek valstybės paramos gavote?', formoje: '7. Paramos suma', jei: (r) => r.b.valstybes === true },
+    { ...BENDRI.pasirasys, formoje: 'Vardas, pavardė' }, { ...BENDRI.pareigos, formoje: 'Pareigos' },
+  ],
+  priedai: [{ id: 'registracija', pav: 'Veiklos registravimo dokumento kopija', v: c(40, 1, 3) }, { id: 'vmi', pav: 'VMI pažyma, kad nėra mokesčių skolų', v: c(40, 2, 3) }, { id: 'sodra', pav: '„Sodros“ pažyma, kad nėra skolų', v: c(40, 3, 3) }, { id: 'saskaitos', pav: 'PVM sąskaita faktūra ir apmokėjimo įrodymai', v: c(40, 4, 3) }],
+  priedoLapai: true, samatosEiluciu: 0,
+  zinotina: ['Prašymus priima iki gegužės 15 d. 12:00. Antras etapas, iki spalio 15 d. 12:00, būna tik tada, jei lieka pinigų.', 'Tinka tik šių ir praėjusių metų išlaidos. Apmokėtos grynaisiais netinka.', 'Kauno rajone turite būti įregistruoti ir veikti bent 6 mėnesius.', 'Skolų valstybės ar savivaldybės biudžetui turėti negalima.'],
+  zenklai: [
+    { v: { b: 7 }, yra: 'mėn.' }, ...['Pavadinimas / vardas', 'verslo liudijimo', 'registracijos adresas', 'vykdymo adresas', 'svetainės', 'Telefonas', 'Banko pavadinimas', 'Banko kodas', 'sąskaitos Nr.'].map((yra, e) => ({ v: c(12, e), yra })),
+    { v: c(16, 0, 0), yra: 'Informacija apie įmonės veiklą' }, { v: c(20, 0, 0), yra: 'Suma Eur (be PVM)' }, { v: c(24, 0, 0), yra: 'kokiai veiklos rūšiai' }, { v: c(28, 0, 0), yra: 'atsipirks' }, { v: { b: 30 }, yra: 'Kauno rajono savivaldybės SVV' }, { v: { b: 34 }, yra: 'valstybės biudžeto' },
+    ...[32, 36].flatMap((b) => [{ v: c(b, 0, 1), yra: 'Pavadinimas' }, { v: c(b, 0, 2), yra: 'data' }, { v: c(b, 0, 3), yra: 'suma' }]), { v: c(40, 0, 2), yra: 'Pridėta' }, { v: c(40, 0, 3), yra: 'Lapų' }, ...['registravimo', 'mokesčių inspekcijos', 'draudimo fondo', 'sąskaita faktūra'].map((yra, i) => ({ v: c(40, i + 1), yra })),
+    { v: c(50, 0), yra: 'Vardas, pavardė' }, { v: c(50, 1), yra: 'Pareigos' }, { v: c(50, 2), yra: 'Parašas' },
+  ],
+  irasai: (r, siandien) => {
+    const rusys = KAUNO_R.rusys.filter((x) => x.id in r.rusys); const viso = rusiuSuma(r); const suma = daugiausia(KAUNO_R, r); const eil = (...x: (string | undefined | false)[]) => x.map((y) => y && y.trim()).filter(Boolean).join('\n');
+    return [
+      ...tx({ b: 7 }, menData(siandien), true), ...[r.t.vardas, r.t.kodas || r.t.pazyma, r.t.adresas, r.t.veiklosAdresas, r.t.svetaine, [r.t.telefonas, r.t.pastas].filter(Boolean).join(', '), r.t.bankas, r.t.bankoKodas, r.t.saskaita].flatMap((t, e) => tx(c(12, e, 2), t)),
+      ...tx(c(16, 0, 0), eil(r.t.veikla, `${r.n.darbuotojai === undefined ? '' : `Darbuotojų skaičius: ${sk(r.n.darbuotojai)}. `}${r.n.pajamos === undefined ? '' : `Metinė apyvarta: ${sk(r.n.pajamos)} Eur.`}`), true), ...(suma > 0 ? tx(c(20, 0), sk(suma)) : []),
+      // Išlaidų rūšiai atskiro langelio formoje nėra: ją prašoma parašyti šio teksto pradžioje.
+      ...tx(c(24, 0, 0), eil(rusys.length > 0 && `Paramos prašoma: ${rusys.map((x) => x.pav.charAt(0).toLowerCase() + x.pav.slice(1)).join(', ')}.${viso > 0 ? ` Išlaidos be PVM – ${cen(viso)} Eur.` : ''}`, r.t.problema, r.t.sprendimas), true), ...tx(c(28, 0, 0), r.t.nauda, true),
+      ...gauta(32, r.b.gavo, r.t.gavoUz, r.t.gavoKada, r.n.gavoSuma), ...gauta(36, r.b.valstybes, r.t.valstybesUz, r.t.valstybesKada, r.n.valstybesSuma),
+      ...KAUNO_R.priedai.flatMap((p) => (p.v && r.priedai[p.id] ? [...tx({ ...p.v, l: 2 }, 'Taip'), ...tx(p.v, String(r.priedai[p.id]))] : [])), ...tx(c(50, 0, 2), r.t.pasirasys), ...tx(c(50, 1, 2), r.t.pareigos),
+    ];
+  },
+};
+
+export const FORMOS: Forma[] = [VILNIAUS_R, PASVALIO_R, KAISIADORIU, KAUNO_R];
 export const formaPagal = (priemone: string) => FORMOS.find((f) => f.priemone === priemone) ?? null;
 
 export const arImone = (pr: Profilis) => !!pr.formos?.some((f) => ['mb', 'uab', 'ii', 'kooperatyvas', 'vsi', 'asociacija', 'bendruomene'].includes(f));
@@ -215,7 +263,7 @@ export function pradinesReiksmes(f: Forma, pr: Profilis, projektas: number | nul
   b('nauja', nuo === undefined || (typeof pr.veiklos_men === 'object' && pr.veiklos_men && nuo < 24 && (pr.veiklos_men.iki ?? 99) >= 24) ? undefined : nuo < 24); b('jaunas', r.n.amzius === undefined ? undefined : r.n.amzius >= 18 && r.n.amzius <= 29); b('paslaugos', pr.sektorius ? ['paslaugos', 'gamyba', 'statyba', 'it'].includes(pr.sektorius) || undefined : undefined);
   const tinka = f.rusys.filter((x) => x.tikslai.some((y) => (pr.tikslai as string[] | undefined)?.includes(y))).slice(0, f.daugiausiaRusiu?.n ?? 9); for (const x of tinka) r.rusys[x.id] = !f.samatosEiluciu && tinka.length === 1 && projektas ? projektas : 0;
   if (j) {
-    t('vardas', j.vardas); t('problema', [j.problema, j.zala].filter((x) => x.trim()).join(' ')); t('sprendimas', [j.sprendimas, j.nauda].filter((x) => x.trim()).join(' ')); t('aprasymas', [j.veikla, j.problema, j.sprendimas].filter((x) => x.trim()).join(' '));
+    t('vardas', j.vardas); t('problema', [j.problema, j.zala].filter((x) => x.trim()).join(' ')); const atskiraNauda = f.klausimai.some((x) => x.id === 'nauda'); t('veikla', j.veikla); t('nauda', j.nauda); t('sprendimas', [j.sprendimas, atskiraNauda ? '' : j.nauda].filter((x) => x.trim()).join(' ')); t('aprasymas', [j.veikla, j.problema, j.sprendimas].filter((x) => x.trim()).join(' '));
     if (f.samatosEiluciu) r.samata = j.pirkiniai.filter((x) => x.pav.trim()).slice(0, f.samatosEiluciu).map((x) => ({ pav: x.pav, suma: Math.round(x.kiekis * x.kaina * 100) / 100 }));
   }
   return r;

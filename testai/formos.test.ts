@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { FORMOS, formosIrasai, KAISIADORIU, PASVALIO_R, patikraForma, pradinesReiksmes, prasomaDalis, suderinkReiksmes, TUSCIOS, VILNIAUS_R, daugiausia, type Forma, type Reiksmes } from '../src/variklis/formos';
+import { FORMOS, formosIrasai, KAISIADORIU, KAUNO_R, PASVALIO_R, patikraForma, pradinesReiksmes, prasomaDalis, suderinkReiksmes, TUSCIOS, VILNIAUS_R, daugiausia, type Forma, type Reiksmes } from '../src/variklis/formos';
 import { medis, pildykDocx, pildykXml, tekstasIs } from '../src/variklis/docxforma';
 import { rasykZip, zipFailai } from '../src/variklis/zip';
 import priemones from '../data/priemones.json';
@@ -45,6 +45,18 @@ describe('tikros savivaldybių formos', () => {
   });
   it('prašoma dalis: procentai, riba ir apvalinimas žemyn', () => {
     const [st, , pa] = KAISIADORIU.rusys; expect(prasomaDalis(KAISIADORIU, st!, 149.99)).toBe(149.99); expect(prasomaDalis(KAISIADORIU, st!, 0.29)).toBe(0.29); expect(prasomaDalis(KAISIADORIU, st!, 151)).toBe(150); expect(prasomaDalis(KAISIADORIU, pa!, 100.01)).toBe(50);
+  });
+  const KR: Reiksmes = { ...TUSCIOS, t: { vardas: 'MB Pavyzdys', kodas: '000000000', pazyma: 'IV-1', adresas: 'Pavyzdžio g. 1', veiklosAdresas: 'Pavyzdžio g. 2', svetaine: 'pavyzdys.example.lt', telefonas: '+370 600 00000', pastas: 'ona@example.lt', bankas: 'Pavyzdžio bankas', bankoKodas: '00000', saskaita: 'LT00', veikla: 'Gaminame baldus.', problema: 'Mus žino tik kaimynai.', sprendimas: 'Užsakėme reklamą.', nauda: 'Atsipirks per 5 mėnesius.', gavoUz: 'Mokymai', gavoKada: '2021', pasirasys: 'Ona Pavyzdė', pareigos: 'direktorė' }, n: { darbuotojai: 2, pajamos: 48000, gavoSuma: 300 }, b: { gavo: true, valstybes: false }, rusys: { reklama: 3001 }, priedai: { registracija: 1, saskaitos: 4 } };
+  it.each([[true, '000000000'], [false, 'IV-1']])('Kauno r. (įmonė: %s): atsakymai savo langeliuose, nurodymai pakeisti, suma be centų', async (imone, kodas) => {
+    const x = await xmlIs(await pildykDocx(failas(KAUNO_R), formosIrasai(KAUNO_R, KR, imone, '2026-12-28'), KAUNO_R.zenklai)); medis(x); const p = (b: number) => tekstasIs(x, kunas(x)[b]!); const eile = (b: number, e: number) => [1, 2, 3].map((l) => langelis(x, b, e, l).t);
+    expect(p(7)).toBe('2026 m. gruodžio mėn. 28 d.'); expect(p(8)).toBe('Kaunas'); expect([0, 1, 2, 3, 4, 5, 6, 7, 8].map((e) => langelis(x, 12, e, 2).t)).toEqual(['MB Pavyzdys', kodas, 'Pavyzdžio g. 1', 'Pavyzdžio g. 2', 'pavyzdys.example.lt', '+370 600 00000, ona@example.lt', 'Pavyzdžio bankas', '00000', 'LT00']);
+    expect(langelis(x, 16, 0, 0).t).toBe('Gaminame baldus.Darbuotojų skaičius: 2. Metinė apyvarta: 48 000 Eur.'); expect(langelis(x, 20, 0, 1).t).toBe('1 500'); expect(langelis(x, 24, 0, 0).t).toBe('Paramos prašoma: reklama ir leidiniai. Išlaidos be PVM – 3 001,00 Eur.Mus žino tik kaimynai.Užsakėme reklamą.'); expect(langelis(x, 28, 0, 0).t).toBe('Atsipirks per 5 mėnesius.');
+    expect(eile(32, 1)).toEqual(['Mokymai', '2021', '300']); expect(eile(36, 1)).toEqual(['Negauta', '', '']); expect(eile(36, 2)).toEqual(['', '', '']); expect(eile(40, 1).slice(1)).toEqual(['Taip', '1']); expect(eile(40, 2).slice(1)).toEqual(['', '']); expect(eile(40, 4).slice(1)).toEqual(['Taip', '4']);
+    expect([0, 1, 2].map((e) => langelis(x, 50, e, 2).t)).toEqual(['Ona Pavyzdė', 'direktorė', 'A. V.']); expect(p(48)).toContain('smulkaus ir vidutinio verslo subjektas');
+  });
+  it('Kauno r.: viena išlaidų rūšis, o apie ankstesnę paramą įspėjama šio fondo taisykle', () => {
+    expect(daugiausia(KAUNO_R, KR)).toBe(1500); expect(daugiausia(KAUNO_R, { ...KR, rusys: { reklama: 9000 } })).toBe(2000); const t = patikraForma(KAUNO_R, KR, true); expect(t.filter((x) => x.svarbu)).toEqual([]); expect(t.map((x) => x.tekstas).join()).toContain('kartą per 3 kalendorinius metus'); expect(t.map((x) => x.tekstas).join()).not.toContain('per 2 metus');
+    expect(patikraForma(KAUNO_R, { ...KR, rusys: { reklama: 100, kasa: 100 } }, true).some((x) => x.svarbu && x.tekstas.includes('Pažymėjote 2'))).toBe(true); expect(patikraForma(KAUNO_R, { ...KR, b: { gavo: false, valstybes: true } }, true).some((x) => x.tekstas.includes('neduos'))).toBe(true);
   });
   it('pasikeitusios formos nepildo', async () => {
     const x = await xmlIs(failas(VILNIAUS_R)); expect(() => pildykXml(x, [], [{ v: { b: 14, e: 1, l: 0 }, yra: 'Kitas klausimas' }])).toThrow('forma pasikeitė');

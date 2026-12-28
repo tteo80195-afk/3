@@ -11,7 +11,7 @@ import { arImone, daugiausia, formaPagal, formosIrasai, klausimaiKam, patikraFor
 import { atsisiusti, failoVardas, SkaiciausLaukas, SukciuIspejimas, TekstoLaukas } from '../ui/bendri';
 
 /** Formos failai įdėti į programą: naršyklė jų iš niekur nesisiunčia, veikia ir be interneto. */
-const FAILAI: Record<string, () => Promise<{ default: string }>> = { 'vilniaus-r': () => import('../../data/formos/vilniaus-r.docx?inline'), 'pasvalio-r': () => import('../../data/formos/pasvalio-r.docx?inline'), 'kaisiadoriu-r': () => import('../../data/formos/kaisiadoriu-r.docx?inline') };
+const FAILAI: Record<string, () => Promise<{ default: string }>> = { 'vilniaus-r': () => import('../../data/formos/vilniaus-r.docx?inline'), 'pasvalio-r': () => import('../../data/formos/pasvalio-r.docx?inline'), 'kaisiadoriu-r': () => import('../../data/formos/kaisiadoriu-r.docx?inline'), 'kauno-r': () => import('../../data/formos/kauno-r.docx?inline') };
 export async function uzpildyta(f: Forma, r: Reiksmes, imone: boolean, siandien: string): Promise<Uint8Array> {
   const url = (await FAILAI[f.failas]!()).default; const { pildykDocx } = await import('../variklis/docxforma');
   return pildykDocx(Uint8Array.from(atob(url.slice(url.indexOf(',') + 1)), (c) => c.charCodeAt(0)), formosIrasai(f, r, imone, siandien), f.zenklai);
