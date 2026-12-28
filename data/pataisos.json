@@ -2096,5 +2096,21 @@
    "Pačiame įraše parašyta, kad 2025 m. kvietime remtos tik paslaugos, bet ūkininkavimas buvo tarp tinkamų sričių"
   ],
   "pagrindas": []
+ },
+ "kaimo-bendruomenes": {
+  "verdiktas": "KLAIDA",
+  "kada": "2026-12-28",
+  "laukai": {
+   "pirma_diena": [
+    "Suskaičiuokite narius: jei mažiau nei 30, priimkite naujų dar prieš teikdami paraišką",
+    "Susitarkite dėl vienos krypties: turtas, erdvės ar renginiai",
+    "Pasirūpinkite kvalifikuotu elektroniniu parašu pirmininkui"
+   ]
+  },
+  "pries": "eea7d9969629",
+  "rasta": [
+   "„Dar sausį“ paseno: po sausio patarimas klaidintų, o sąlyga ta pati"
+  ],
+  "pagrindas": []
  }
 }

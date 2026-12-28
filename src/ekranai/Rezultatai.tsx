@@ -36,7 +36,7 @@ export function Rezultatai() {
   const dabar = g('gali_dabar'); const ruoskis = g('ruoskis'); const patikslink = g('patikslink');
   const niekas = !dabar.length && !ruoskis.length && !patikslink.length; const skola = b.atsakymai.skolos === true;
   const siandienos = ruoskis.filter((e) => e.turejoPrasideti); const [visas, setVisas] = useState(false); const beTikslo = !skola && !b.atsakymai.tikslai?.length; const klausti = beTikslo ? ['tikslai' as Laukas] : patikslink.length > DAUG_NEAISKIU && !visas ? svarbiausiKlausimai(patikslink) : [];
-  const pradeti = svarbiausia(eil, siandien); const kolLaukiate = pradeti?.grupe === 'ruoskis' && !pradeti.turejoPrasideti ? dabar.find((e) => !nebespes(e) && !abejotina(e) && !kliudo(e) && pakopa(e.p) < 2 && (!e.p.tik_jei || e.tiketina)) : undefined;
+  const pradeti = svarbiausia(eil, siandien); const kolLaukiate = !skola && pradeti?.grupe === 'ruoskis' && !pradeti.turejoPrasideti ? dabar.find((e) => !nebespes(e) && !abejotina(e) && !kliudo(e) && pakopa(e.p) < 2 && (!e.p.tik_jei || e.tiketina)) : undefined;
   const tinka = [...dabar, ...ruoskis]; const negrazinamu = tinka.filter((e) => duodaPinigu(e.p) && !grazinama(e.p) && !e.perDidele && !e.p.tik_jei).length; const ypatingos = tinka.filter((e) => pakopa(e.p) === 0 && !e.perDidele && e.p.tik_jei && e !== pradeti);
   const artimos = niekas || !negrazinamu ? artimiausios(niekas ? eil : eil.filter((e) => !grazinama(e.p) && e.v.tikslasSutampa !== false), papildyk(b.atsakymai), siandien) : [];
   const suSalyga = tinka.filter((e) => salygine(e) && !nebespes(e)).length;
@@ -57,7 +57,7 @@ export function Rezultatai() {
         {uzt && <p>Paklauskite savo Užimtumo tarnybos konsultanto: <a href={`#/priemone/${uzt.p.id}`}>{pavadinimas(uzt.p)}</a>. Sąlygų dar nepatikrinome.</p>}
         {beTikslo && <p class="ivadas">Pažymėkite, ir pasakysime, nuo ko pradėti. Kol nežinome, žemiau – viskas, kas galėtų tikti.</p>}
         {klausti.length > 0 && <DarKlausimas laukai={klausti} beAntrastes={beTikslo} />}
-        {pradeti && !beTikslo && <p class="ivadas">{skola ? 'Sutvarkius realiausia: ' : pakopa(pradeti.p) > 0 && 'Realiausia: '}<a href={`#/priemone/${pradeti.p.id}`}>{skola || pakopa(pradeti.p) > 0 ? pavadinimas(pradeti.p) : 'Ką daryti pirmą dieną'}</a>. {kodelRealiausia(pradeti).join(' ')}{pradeti.p.tik_jei && <> <b>Tinka tik jei {pradeti.p.tik_jei}.</b></>}</p>}
+        {pradeti && !beTikslo && <p class="ivadas">{skola ? 'Sutvarkius realiausia: ' : pakopa(pradeti.p) > 0 && 'Realiausia: '}<a href={`#/priemone/${pradeti.p.id}`}>{skola || pakopa(pradeti.p) > 0 ? pavadinimas(pradeti.p) : 'Ką daryti pirmą dieną'}</a>. {kodelRealiausia(pradeti, skola).join(' ')}{pradeti.p.tik_jei && <> <b>Tinka tik jei {pradeti.p.tik_jei}.</b></>}</p>}
         {kolLaukiate && !beTikslo && <p>{kolLaukiate.p.tvarka === 'pirma_pirkti' ? 'Kol laukiate, paklauskite, ar grąžintų dalį už pirkinį' : kolLaukiate.aplinkybes.trukstaPinigu ? 'Kol laukiate, pasidomėkite (savų pinigų pritrūktų)' : 'Kol laukiate, jau dabar galite kreiptis'}: <a href={`#/priemone/${kolLaukiate.p.id}`}>{pavadinimas(kolLaukiate.p)}</a>{pakopa(kolLaukiate.p) === 1 && ' (paskola)'}.</p>}
         {ypatingos.map((e) => <p key={e.p.id}>Pinigų grąžinti nereikėtų, bet tinka tik jei {e.p.tik_jei}: <a href={`#/priemone/${e.p.id}`}>{pavadinimas(e.p)}</a>{/\.$/.test(pavadinimas(e.p)) ? '' : '.'}{nederaSu(e, [kolLaukiate, pradeti])}</p>)}
         {tinka.length > 1 && sudetis(tinka, skola, b.atsakymai.tikslai ?? []) && <p>{sudetis(tinka, skola, b.atsakymai.tikslai ?? [])}{suSalyga > 0 && !skola && ` Dar ${suSalyga} – tik su papildoma sąlyga.`}</p>}
@@ -74,7 +74,7 @@ export function Rezultatai() {
 
       {suSkola.length > 0 && <Skyrius pav="Gali dabar, ir su skola" pilnu={0} eil={suSkola} />}
       {sk.siandien}{pradeti?.grupe === 'ruoskis' ? <>{sk.ruoskis}{sk.dabar}</> : <>{sk.dabar}{sk.ruoskis}</>}
-      {!niekas && !negrazinamu && !klausti.length && (
+      {!niekas && !negrazinamu && !klausti.length && !patikslink.some((e) => pakopa(e.p) === 0) && (
         <section class="grupe"><h2>Negrąžinamos paramos šiam tikslui neradome</h2>
           {artimos[0] && artimos[0].kaina < DAR_ARTIMA ? <><p>Artimiausia, kurios grąžinti nereikėtų:</p><ArtimosKortele a={artimos[0]} /></> : <p>Mūsų sąraše jos nėra nei dabar, nei artimiausiu metu. <a href="#/anketa/tikslai">Pabandyti kitą tikslą</a></p>}
         </section>
@@ -106,17 +106,17 @@ export function antraste(e: Eilute, siandien: string, ypatingos: boolean, trukst
 }
 
 /** Trumpi sakiniai: žmogus skaito telefone ir skuba. */
-export function kodelRealiausia(e: Eilute): string[] {
+export function kodelRealiausia(e: Eilute, skola = false): string[] {
   const r: string[] = [];
   if (e.turejoPrasideti) r.push('Priėmimas turėjo prasidėti.');
-  else if (e.v.verdiktas === 'ruoskis') r.push('Liko sulaukti pradžios.');
+  else if (e.v.verdiktas === 'ruoskis') r.push(e.p.terminas.nuo ? 'Liko sulaukti pradžios.' : 'Priėmimo data dar nepaskelbta.');
   if (e.v.verdiktas === 'gali_dabar' && e.p.tvarka === 'pirma_pirkti' && !grazinama(e.p)) {
     r.push('Prieš pirkdami paskambinkite ir paklauskite, ar pirkinys tinka ir ar dar yra pinigų.'); const iki = e.parama && eurai(e.parama.parama);
     if (iki) r.push(e.aplinkybes.trukstaPinigu && e.srautas ? `Jums trūktų ${eurai(e.srautas.truksta)}. Pirkti skolintais pinigais dėl paramos neverta: grąžintų tik iki ${iki}.` : `Grąžintų iki ${iki} iš ${eurai(e.projektas!)}.`);
   }
   const nauja = abejotina(e) || pirmaKarta(e);
   const ne = kliudo(e); if (ne) r.push(`Neatitinkate: „${beTasko(ne)}“. Paklauskite skelbėjo, ar vis tiek galite.`);
-  else r.push(nauja ? 'Skirta pradedantiems pirmą kartą: paklauskite, ar dar tinkate.' : 'Visas sąlygas, kurias galime patikrinti, atitinkate.');
+  else r.push(nauja ? 'Skirta pradedantiems pirmą kartą: paklauskite, ar dar tinkate.' : skola ? 'Be skolos kitas sąlygas, kurias galime patikrinti, atitiktumėte.' : 'Visas sąlygas, kurias galime patikrinti, atitinkate.');
   if (skirtaBendra(e) >= 2 && !nauja && !ne && e.v.tikslasSutampa === true) r.push('Skirta būtent tokiems kaip jūs.');
   if (duodaPinigu(e.p) && !grazinama(e.p)) r.push('Pinigų grąžinti nereikia.');
   r.push(`Realiai pasiruošite per ${pasiruosimoTekstas(e.pasiruos)}.`); const u = uzteks(e.p); if (u) r.push(u.startsWith('užteks') ? `Pinigų ${u}.` : `${didzioji(u)}.`);

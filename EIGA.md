@@ -222,7 +222,7 @@ Per vieną iš keturių pilnų paleidimų vienas naršyklės testas krito ir nep
 | 40. Duomenų suliejimas | Jūsų priimtos pataisos išimtos iš `pataisos.json`; liko naujos, rastos per dvigubą patikrą. Jurbarko r. žemėlapyje – „sąlygas patikrinome“ | `npm run duomenys` be klaidų | |
 | 41. Laiškas ir CSV | Prie kiekvienos priemonės – kada pirkti; tas pats CSV stulpelyje „Pirkimo tvarka“ | testas visoms trims reikšmėms | |
 | 42. Pradžia | Viena eilutė „Tikriname N galimybių“, sąrašas tik po pirmo atsakymo | e2e: ne daugiau 1 400 px (390 px pločio telefone, be poraštės) | |
-| 43. Švari pabaiga | README, šis failas, darbo medis švarus | švari kopija: `npm ci`, `npm run build`, 373 variklio ir 159 naršyklės testai praeina | |
+| 43. Švari pabaiga | README, šis failas, darbo medis švarus | švari kopija: `npm ci`, `npm run build`, 376 variklio ir 159 naršyklės testai praeina | |
 
 **Iš antro bandymo su išgalvotais žmonėmis ištaisyta:** miesto verslui nebesiūlomi kaimo kvietimai, per jauna veikla įvardijama, pinigų ekranas ima tuos pačius savus pinigus kaip skaičiuoklė, formoje neleidžiama prašyti daugiau, nei kainuoja.
 
@@ -250,6 +250,12 @@ Kai žmogus pažymėdavo du tikslus, programa imdavo didžiausią procentą iš 
 
 `testai/ribos.test.ts` tikrina kiekvieną priemonę su visais vadovo profiliais, visomis tikslų poromis ir 13 kainų nuo 1 € iki 90 mln. €: parama neviršija ribos, procento ir kainos, su sava dalimi sudaro visą kainą, o brangesniam projektui neduodama mažiau.
 
+### Du paskutiniai bandymai (17:31)
+
+- **Formos ir failai.** Ištaisyta: klaidingas skaičius („5000-60000“) į formą patekdavo nukirptas; riba 470,50 € ekrane buvo 471 €; Kaišiadorių idėjos formoje du pranešimai prieštaravo vienas kitam; neperskaitytas „Excel“ „Unicode tekstas“. Keturių formų atsakymai atsiduria savo vietose, CSV suma sutampa su ekranu.
+- **12 naujų žmonių.** Ištaisyta: skolininkui siūlyta kreiptis „jau dabar“ ir sakyta „visas sąlygas atitinkate“; „mūsų sąraše jos nėra“ rašyta, nors dotacija tik laukė atsakymo; derinių ekrane pažymėta nepasirinkta parama; „priimkite naujų dar sausį“ rodyta ir birželį.
+- **Palikta – reikia vadovo sprendimo.** Šiaulių r. įraše parašyta `pirma_pirkti`, bet prie „ko nežinome“ – kad tvarka puslapyje nepaaiškinta. Kortelė todėl sako ir „pirma nusipirkite“, ir „nežinome“. Antraštėje ir pirmame sakinyje liepiame pirma paskambinti.
+
 **Dėl `svv-anyksciu-r`:** vienas pagalbininkas užblokuotą Anykščių puslapį buvo atvėręs per kopiją kitu adresu. To turinio nenaudojome: programoje rodomas jūsų pačių įrašas be mūsų pataisų.
 
 ## Pasiūlymas savininkui dėl kainų (programoje nerodoma)
@@ -257,7 +263,7 @@ Kai žmogus pažymėdavo du tikslus, programa imdavo didžiausią procentą iš 
 Paraiškos peržiūra – 149 € (tik kai parama nuo 1 500 €), klientų sąrašas buhalteriams – 29 € per mėnesį, priminimai – 4 € per mėnesį. Tai mūsų prielaidos, skaičiavimai – `VERSLAS.md`. Tokių paslaugų dar nėra; reikia jūsų sprendimo.
 
 ## Pranešimai vadovui
-- **38 ankstesnes pataisas priėmėte, ačiū.** Po dvigubos patikros `data/pataisos.json` yra 35 naujos, kiekviena su pagrindu; svarbiausia – `invest-mtep` 1 500 000 €. Ankstesnės buvo: `ilte-portfelines3` ūkininkams 468 750 €, ne 2 812 500 €; `ukio-peremimas` 70 000 € perėmimui ir 200 000 € investicijoms, ne 270 000 €; `erasmus-verslininkams` 1 200 € ir `kulturos-stipendija` 800 € – per mėnesį; `kaimo-bendruomenes` turtui 3 500 €. Neteisinga būsena: `vvg-salcininku-verslas` priima iki 2027-02-15, `svv-svencioniu-r` – kasmet kovo 1 – gegužės 15 d.
+- **38 ankstesnes pataisas priėmėte, ačiū.** Po dvigubos patikros `data/pataisos.json` yra 36 naujos, kiekviena su pagrindu; svarbiausia – `invest-mtep` 1 500 000 €. Ankstesnės buvo: `ilte-portfelines3` ūkininkams 468 750 €, ne 2 812 500 €; `ukio-peremimas` 70 000 € perėmimui ir 200 000 € investicijoms, ne 270 000 €; `erasmus-verslininkams` 1 200 € ir `kulturos-stipendija` 800 € – per mėnesį; `kaimo-bendruomenes` turtui 3 500 €. Neteisinga būsena: `vvg-salcininku-verslas` priima iki 2027-02-15, `svv-svencioniu-r` – kasmet kovo 1 – gegužės 15 d.
 - **`esfa-darbo-uzmokestis`:** „gauti neįmanoma“ nevisiškai tikslu – ILTE atsakymuose leidžiamos dvi paskolos po 25 000 €.
 - **Jūsų įrašų pataisos** – `data/pataisos.json`. Jei įrašą pakeisite, mūsų pataisa jam nustoja galioti ir `npm run duomenys` tai pasako.
 - **`di-vystymas-2`:** nuostatai reikalauja bent 145 000 € pajamų kasmet, todėl mažesnei IT įmonei dabar rodome „netinka“.

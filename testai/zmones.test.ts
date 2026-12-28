@@ -45,6 +45,9 @@ describe('antraštė sako tikrą pirmą žingsnį', () => {
   it('laiške ir CSV – kada pirkti: visos trys tvarkos', () => {
     const t = (tvarka?: 'pirma_pirkti' | 'pirma_teikti') => pirkimoTvarka({ ...pr('svv-radviliskio-r'), tvarka }); expect(t('pirma_pirkti')).toBe('Pirmiausia perkama, tada prašoma. Prieš pirkdami pasitarkite su manimi'); expect(t('pirma_teikti')).toBe('Nieko nepirkite, kol negautas patvirtinimas'); expect(t()).toMatch(/^Prieš pirkdami.*paklauskite/);
   });
+  it('su skola nesakome, kad visas sąlygas atitinka', () => {
+    const e = svarbiausia(eilutes(b({ ...stogdengys, skolos: true }), S), S)!; expect(kodelRealiausia(e, true).join(' ')).not.toContain('Visas sąlygas'); expect(kodelRealiausia(e, true).join(' ')).toContain('Be skolos kitas sąlygas');
+  });
   it('pažymos, galiojančios mėnesį, – ne pirmas žingsnis prieš pirkinį', () => {
     expect(pirmasZingsnis(pr('svv-radviliskio-r'))).toMatch(/^Paklauskite skelbėjo.*tada pirkite/); expect(pirmaDiena(pr('svv-radviliskio-r'))).toHaveLength(pr('svv-radviliskio-r').pirma_diena.length + 1);
     expect(pirmasZingsnis(pr('ilte-pokytis'))).toBe(pr('ilte-pokytis').pirma_diena[0]);

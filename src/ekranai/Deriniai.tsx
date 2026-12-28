@@ -14,7 +14,7 @@ export function Deriniai() {
   const plane = b.planas.map((id) => eil.find((e) => e.p.id === id)).filter((e): e is Eilute => !!e && e.p.tipas !== 'paslauga');
   const kitos = eil.filter((e) => ['gali_dabar', 'ruoskis', 'patikslink', 'pirma_kita'].includes(e.grupe) && e.p.tipas !== 'paslauga' && !b.planas.includes(e.p.id)).slice(0, 12);
   const galimos = [...plane, ...kitos];
-  const [rinktos, setRinktos] = useState<string[]>(() => (plane.length > 1 ? plane : galimos.slice(0, 2)).map((e) => e.p.id));
+  const [rinktos, setRinktos] = useState<string[]>(() => (plane.length ? plane : galimos.slice(0, 2)).map((e) => e.p.id));
   const mano = galimos.filter((e) => rinktos.includes(e.p.id)); const pr = poros(mano.map((e) => e.p));
   return (
     <div class="deriniai">
