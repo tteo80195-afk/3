@@ -2,7 +2,7 @@ import type { Priemone, Profilis } from '../tipai';
 import type { Blokas, Dokumentas0 } from './dokumentas';
 import { atsargiai, euraiCentais, eurai, skaicius, skaiciausTekstas, skaiciusPradzioje } from './formatai';
 import { atsakymoTekstas } from './klausimai';
-import { skaiciuokParama } from './pinigai';
+import { fiksuotaParama, skaiciuokParama } from './pinigai';
 import { kasPirma } from './eiga';
 import { tustiZodziai, turiSkaiciu, tvarkyk } from './tekstas';
 
@@ -25,6 +25,8 @@ export interface Juodrastis {
   pirkiniai: Pirkinys[];
   procentai: number | null;
   riba: number | null;
+  /** Fiksuotai išmokai: kokios sumos prašoma (procento ji neturi). */
+  prasoma: number | null;
   rodikliai: Rodiklis[];
   nauda: string;
   darbai: DarboEilute[];
@@ -37,7 +39,7 @@ export interface Juodrastis {
 /** `dalis` – procentas ir riba būtent šio žmogaus tikslui; be jos imame visos programos. */
 export const naujasJuodrastis = (id: string, p: Priemone | null, data: string, dalis?: { iki: number | null; riba: number | null }): Juodrastis => ({
   id, priemone: p?.id ?? null, pavadinimas: '', vardas: '', veikla: '', patirtis: '', problema: '', zala: '', sprendimas: '', kodel: '', pirkiniai: [],
-  procentai: dalis ? dalis.iki : p?.intensyvumas.max ?? null, riba: dalis ? dalis.riba : p?.suma.max ?? null, rodikliai: [], nauda: '', darbai: [], savoLesos: '', testinumas: '', rizikos: [], keista: data,
+  procentai: dalis ? dalis.iki : p?.intensyvumas.max ?? null, riba: dalis ? dalis.riba : p?.suma.max ?? null, prasoma: null, rodikliai: [], nauda: '', darbai: [], savoLesos: '', testinumas: '', rizikos: [], keista: data,
 });
 
 const tx = (x: unknown) => (typeof x === 'string' ? x : '');
@@ -51,7 +53,7 @@ export function suderinkJuodrasti(x: unknown): Juodrastis | null {
   const j = naujasJuodrastis(o.id, null, tx(o.keista));
   for (const k of ['pavadinimas', 'vardas', 'veikla', 'patirtis', 'problema', 'zala', 'sprendimas', 'kodel', 'nauda', 'savoLesos', 'testinumas'] as const) j[k] = tx(o[k]);
   j.priemone = typeof o.priemone === 'string' ? o.priemone : null;
-  j.procentai = typeof o.procentai === 'number' ? o.procentai : null; j.riba = typeof o.riba === 'number' ? o.riba : null;
+  j.procentai = typeof o.procentai === 'number' ? o.procentai : null; j.riba = typeof o.riba === 'number' ? o.riba : null; j.prasoma = typeof o.prasoma === 'number' && o.prasoma > 0 ? o.prasoma : null;
   j.pirkiniai = eil(o.pirkiniai).map((y) => ({ pav: tx(y.pav), kiekis: sk(y.kiekis, 1), kaina: sk(y.kaina, 0), kam: tx(y.kam), pasiulymas: y.pasiulymas === true }));
   j.rodikliai = eil(o.rodikliai).map((y) => ({ pav: tx(y.pav), dabar: tx(y.dabar), bus: tx(y.bus), kada: tx(y.kada) }));
   j.darbai = eil(o.darbai).map((y) => ({ pav: tx(y.pav), nuo: Math.max(1, sk(y.nuo, 1)), trukme: Math.max(1, sk(y.trukme, 1)) }));
@@ -62,7 +64,7 @@ export function suderinkJuodrasti(x: unknown): Juodrastis | null {
 /** Tik pirkiniai su pavadinimu: tie patys, kurie rodomi sąmatos lentelėje. */
 export const suPavadinimu = (j: Juodrastis) => j.pirkiniai.filter((x) => x.pav.trim());
 export const isViso = (j: Juodrastis) => Math.round(suPavadinimu(j).reduce((s, p) => s + p.kiekis * p.kaina, 0) * 100) / 100;
-export const paramaIs = (j: Juodrastis) => skaiciuokParama(isViso(j), j.procentai, j.riba);
+export const paramaIs = (j: Juodrastis) => (j.prasoma ? fiksuotaParama(isViso(j), j.prasoma, j.riba) : skaiciuokParama(isViso(j), j.procentai, j.riba));
 
 export type Zingsnis = 'pareiskejas' | 'problema' | 'sprendimas' | 'islaidos' | 'rezultatai' | 'grafikas' | 'testinumas' | 'rizikos';
 export const ZINGSNIAI: { id: Zingsnis; pav: string; skyrius: string }[] = [
@@ -83,7 +85,8 @@ const FORMA_VARD: Record<string, string> = {
 const menesiai = (d: DarboEilute) => (d.trukme === 1 ? `${d.nuo}` : `${d.nuo}–${d.nuo + d.trukme - 1}`);
 
 /** Vieno skyriaus tekstas. Ko nėra – pažymima „papildyti“, o ne sugalvojama. */
-export function skyrius(z: Zingsnis, j: Juodrastis, pr: Profilis): Blokas[] {
+export function skyrius(z: Zingsnis, j: Juodrastis, pr: Profilis, pp: Priemone | null = null): Blokas[] {
+  const pirk = pp?.tvarka === 'pirma_pirkti';
   const b: Blokas[] = [];
   const p = (t: string, truksta: string) => { const s = tvarkyk(t); if (s) for (const e of s.split('\n')) b.push({ t: 'p', tekstas: e }); else b.push({ t: 'truksta', tekstas: truksta }); };
   switch (z) {
@@ -120,7 +123,7 @@ export function skyrius(z: Zingsnis, j: Juodrastis, pr: Profilis): Blokas[] {
     }
     case 'grafikas': {
       const e = j.darbai.filter((x) => x.pav.trim()).sort((x, y) => x.nuo - y.nuo);
-      if (e.length) { b.push({ t: 'lentele', antraste: ['Darbas', 'Mėnuo nuo sutarties'], eilutes: e.map((x) => [x.pav.trim(), menesiai(x)]), desineje: [1], plociai: [70, 30] }); b.push({ t: 'p', tekstas: `Visa trukmė – ${Math.max(...e.map((x) => x.nuo + x.trukme - 1))} mėn. nuo sutarties pasirašymo.` }); }
+      if (e.length) { b.push({ t: 'lentele', antraste: ['Darbas', pirk ? 'Mėnuo nuo pirkimo' : 'Mėnuo nuo sutarties'], eilutes: e.map((x) => [x.pav.trim(), menesiai(x)]), desineje: [1], plociai: [70, 30] }); b.push({ t: 'p', tekstas: `Visa trukmė – ${Math.max(...e.map((x) => x.nuo + x.trukme - 1))} mėn. nuo ${pirk ? 'pirkimo' : 'sutarties pasirašymo'}.` }); }
       else b.push({ t: 'truksta', tekstas: 'darbai ir jų trukmė' });
       break;
     }
@@ -156,7 +159,7 @@ export function santrauka(j: Juodrastis): string {
 export function dokumentas(j: Juodrastis, pr: Profilis, p: Priemone | null, data: string): Dokumentas0 {
   const blokai: Blokas[] = [{ t: 'h', tekstas: 'Santrauka' }]; const s = santrauka(j);
   blokai.push(s ? { t: 'p', tekstas: s } : { t: 'truksta', tekstas: 'santrauka atsiras užpildžius kitus skyrius' });
-  ZINGSNIAI.forEach((z) => { blokai.push({ t: 'h', tekstas: z.skyrius }, ...skyrius(z.id, j, pr)); });
+  ZINGSNIAI.forEach((z) => { blokai.push({ t: 'h', tekstas: z.skyrius }, ...skyrius(z.id, j, pr, p)); });
   return {
     pavadinimas: j.pavadinimas.trim() || 'Projekto aprašymas', paantraste: [...(p ? [`${p.pavadinimas} (${p.skelbia})`] : []), `Juodraštis, ${data}`], blokai,
     porasta: 'Juodraštis parengtas pagal pareiškėjo atsakymus. Prieš teikdami palyginkite su kvietimo aprašu.',
@@ -183,7 +186,7 @@ export function patikra(j: Juodrastis, pr: Profilis, p: Priemone | null): Pastab
   if (j.pirkiniai.some((x) => !x.pav.trim() && x.kaina > 0)) d('islaidos', true, 'Yra pirkinys su kaina, bet be pavadinimo. Kol jo neįrašėte, į sumą jo neskaičiuojame.');
   for (const x of e) { if (!x.kaina) d('islaidos', true, `„${x.pav.trim()}“ neturi kainos.`); if (!x.kam.trim()) d('islaidos', false, `Parašykite, kam reikia „${x.pav.trim()}“.`); }
   const be = e.filter((x) => !x.pasiulymas && x.kaina > 0); if (be.length) d('islaidos', false, `Dar neturite tiekėjo pasiūlymo raštu: ${be.map((x) => x.pav.trim()).join(', ')}.`);
-  if (viso > 0 && !par) d('islaidos', true, 'Nenurodyta, kokią dalį dengia parama.');
+  if (viso > 0 && !par) d('islaidos', true, p?.fiksuota ? 'Įrašykite, kokios išmokos prašote.' : 'Nenurodyta, kokią dalį dengia parama.');
   if (par?.apribota) d('islaidos', false, `Prašoma suma apribota iki ${eurai(j.riba!)}. Visa, kas viršija, – jūsų pinigai.`);
   if (par && p?.suma.min && par.parama < p.suma.min) d('islaidos', true, `Paramos suma (${eurai(par.parama)}) mažesnė už mažiausią galimą – ${eurai(p.suma.min)}.`);
   const savi = atsargiai(pr.nuosavos_lesos); if (par && savi !== undefined && par.savi > savi) d('islaidos', false, `Jūsų dalis – ${eurai(par.savi)}, o anketoje nurodėte turintys ${atsakymoTekstas('nuosavos_lesos', pr)}. Parašykite, iš kur bus likusi suma.`);
@@ -201,7 +204,7 @@ export function patikra(j: Juodrastis, pr: Profilis, p: Priemone | null): Pastab
   if (!j.nauda.trim()) d('rezultatai', false, 'Parašykite, kam iš to bus naudos.');
   if (!j.darbai.some((x) => x.pav.trim())) d('grafikas', true, 'Surašykite darbus ir jų trukmę.');
   laukas('testinumas', j.testinumas, 'Parašykite, iš ko veikla gyvuos pasibaigus paramai.', 40);
-  const ri = j.rizikos.filter((x) => x.rizika.trim()); if (ri.length < 2) d('rizikos', false, 'Įvardykite bent dvi rizikas. Projektas be rizikų atrodo neapgalvotas.');
+  const ri = j.rizikos.filter((x) => x.rizika.trim()); if (ri.length < 2) d('rizikos', !ri.length, 'Įvardykite bent dvi rizikas. Projektas be rizikų atrodo neapgalvotas.');
   for (const x of ri) if (!x.atsakas.trim()) d('rizikos', true, `Ką darysite, jei „${x.rizika.trim()}“?`);
   return r;
 }

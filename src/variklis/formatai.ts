@@ -24,7 +24,7 @@ export const sujungti = (s: string[], jungtukas = 'ir') => (s.length < 2 ? s.joi
 const beTukstanciu = (s: string) => (/^[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(s) ? s.replaceAll('.', '') : s).replace(',', '.');
 /** „12 500,50“ → 12500.5; tuščia ar klaidinga – null */
 export function skaitytiSkaiciu(t: string): number | null {
-  const s = beTukstanciu(t.replace(/[\s\u00a0€%]/g, ''));
+  const s = beTukstanciu(t.replace(/\s*(eur|eurai|eurų|euro|eurus)\.?\s*$/i, '').replace(/[\s\u00a0€%]/g, ''));
   if (!s || !/^\d*\.?\d*$/.test(s) || s === '.') return null;
   return Number(s);
 }

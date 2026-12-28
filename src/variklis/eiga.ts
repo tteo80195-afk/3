@@ -20,6 +20,10 @@ export function kasPirma(p: Priemone): Patarimas | null {
   return { kas: 'nezinoma', antraste: 'Prieš pirkdami paklauskite', tekstas: `Šaltinyje neradome, ar išlaidos turi būti patirtos iki ar po paraiškos.${p.saskaita?.pastaba ? ` ${p.saskaita.pastaba}` : ''}` };
 }
 
+/** Kai pirma perkama, pažymos ir prašymas – po pirkimo: jos galioja trumpai. */
+export const pirmasZingsnis = (p: Priemone): string | undefined => (p.tvarka === 'pirma_pirkti' && /pažym|prašym/i.test(p.pirma_diena[0] ?? '') ? 'Paklauskite skelbėjo, ar pirkinys tinka, tada pirkite. Pažymas imkite tik po pirkimo.' : p.pirma_diena[0]);
+export const pirmaDiena = (p: Priemone): string[] => { const z = pirmasZingsnis(p); return z && z !== p.pirma_diena[0] ? [z, ...p.pirma_diena] : p.pirma_diena; };
+
 export interface SaskaitosAtsakymas { tinka: boolean; iki: string; tekstas: string }
 
 /** Iki kada galima prašyti pagal sąskaitos datą ir ar per tą laiką bus kam prašyti. */

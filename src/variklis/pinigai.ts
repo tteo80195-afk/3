@@ -13,11 +13,24 @@ export function skaiciuokParama(projektas: number, procentai: number | null, rib
   return { parama, savi: apv(projektas - parama), apribota: riba !== null && pagalDali > riba };
 }
 
+export function fiksuotaParama(projektas: number, suma: number | null | undefined, riba: number | null): Parama | null {
+  if (!suma || !(projektas > 0)) return null;
+  const parama = riba === null ? suma : Math.min(suma, riba); return { parama, savi: apv(Math.max(0, projektas - parama)), apribota: suma > parama };
+}
+/** „600–1 200 €“ be „per mėnesį“ atrodytų kaip visa suma. */
+export const perMenesi = (p: Priemone) => (/^[\d\s–-]+€ per mėnesį/.test(p.suma.tekstas ?? '') ? ' per mėnesį' : '');
+
 /** Kaip dažniausiai išmokama. Tai prielaida: schemoje tokio lauko nėra, vartotojas gali pakeisti. */
 export const ismokamaIskart = (p: Priemone) => p.tipas === 'paskola' || p.tipas === 'investicija' || p.tipas === 'ismoka';
 /** Ar priemonė apskritai duoda pinigų į rankas. */
 export const duodaPinigu = (p: Priemone) => p.tipas !== 'paslauga' && p.tipas !== 'garantija';
 export const grazinama = (p: Priemone) => p.tipas === 'paskola' || p.tipas === 'garantija';
+
+/** Kai nuo projekto kainos neišeina nė mažiausia galima suma – kiek bent turėtų kainuoti projektas. Kitaip null. */
+export function reikiaProjekto(p: Priemone, projektas: number | null, procentai: number | null): number | null {
+  if (!projektas || !p.suma.min || p.fiksuota || p.tipas === 'ismoka' || p.tipas === 'paslauga') return null;
+  const reikia = Math.ceil(apv(p.suma.min / ((procentai || 100) / 100))); return projektas < reikia ? reikia : null;
+}
 
 export interface SrautoIvestis {
   projektas: number;
@@ -30,6 +43,8 @@ export interface SrautoIvestis {
   ismokaMen: number;
   /** Kompensacija už jau nupirktą daiktą: pirkimas eina prieš paraišką. */
   pirmaPirk?: boolean;
+  /** Kiek mėnesių po pirkimo dar laukiama, kol prasidės priėmimas. */
+  laukiaMen?: number;
 }
 export const SRAUTO_PRIELAIDOS = { sprendimasMen: 3, darbaiMen: 3, ismokaMen: 2 };
 
@@ -40,14 +55,14 @@ export interface Srautas {
   isAnksto: number;
   truksta: number;
   trukstaNuoMen: number | null;
-  /** Kada gaunama paskutinė paramos dalis. */
+  /** Po kiek mėnesių gaunama paskutinė paramos dalis: nuo paraiškos, o kai pirma perkama – nuo pirkimo mėnesio. */
   grizimoMen: number;
 }
 
 /** Pinigų judėjimas mėnesiais nuo paraiškos pateikimo. Išlaidos dalijamos tolygiai. */
 export function piniguSrautas(i: SrautoIvestis): Srautas {
   const S = Math.max(0, Math.round(i.sprendimasMen)); const D = Math.max(1, Math.round(i.darbaiMen)); const I = Math.max(0, Math.round(i.ismokaMen));
-  const pradzia = i.pirmaPirk ? 0 : S; const pabaiga = pradzia + D; const galas = pabaiga + (i.pirmaPirk ? S : 0) + I;
+  const pradzia = i.pirmaPirk ? 0 : S; const pabaiga = pradzia + D; const pateikta = pabaiga + (i.pirmaPirk ? Math.max(0, i.laukiaMen ?? 0) : 0); const galas = pateikta + (i.pirmaPirk ? S : 0) + I;
   const av = i.pirmaPirk ? 0 : apv(i.parama * Math.min(100, Math.max(0, i.avansas)) / 100); const likusi = apv(i.parama - av);
   let kaupta = 0; let isAnksto = 0; let trukstaNuoMen: number | null = null;
   const menesiai: Menuo[] = [];
@@ -61,14 +76,14 @@ export function piniguSrautas(i: SrautoIvestis): Srautas {
     kaupta = dugnas + gale;
     const ivykiai: string[] = [];
     if (m === 0 && !i.pirmaPirk) ivykiai.push('Pateikiate paraišką');
-    if (m === (i.pirmaPirk ? pabaiga + S : S) && S > 0) ivykiai.push('Sprendimas');
+    if (m === (i.pirmaPirk ? pateikta + S : S) && S > 0) ivykiai.push('Sprendimas');
     if (pradzioje > 0) ivykiai.push(likusi > 0 ? 'Gaunate avansą' : 'Gaunate pinigus');
     if (m === pradzia + 1) ivykiai.push(i.pirmaPirk ? 'Perkate ir sumokate patys' : 'Pradedate pirkti');
-    if (m === pabaiga) ivykiai.push(i.pirmaPirk ? 'Teikiate prašymą su sąskaitomis' : 'Darbai baigti, teikiate ataskaitą');
+    if (m === pateikta) ivykiai.push(i.pirmaPirk ? 'Teikiate prašymą su sąskaitomis' : 'Darbai baigti, teikiate ataskaitą');
     if (gale > 0) ivykiai.push(av > 0 ? 'Gaunate likusią dalį' : 'Gaunate paramą');
     menesiai.push({ men: m, islaidos: apv(islaidos), iplaukos: apv(pradzioje + gale), likutis: apv(i.savi + kaupta), dugnas: apv(i.savi + dugnas), ivykiai });
   }
-  return { menesiai, isAnksto: apv(isAnksto), truksta: apv(Math.max(0, isAnksto - i.savi)), trukstaNuoMen, grizimoMen: likusi > 0 ? galas : pradzia + 1 };
+  return { menesiai, isAnksto: apv(isAnksto), truksta: apv(Math.max(0, isAnksto - i.savi)), trukstaNuoMen, grizimoMen: likusi > 0 ? galas - (i.pirmaPirk ? 1 : 0) : pradzia + 1 };
 }
 
 /** Ko reikia pakopai parinkti. `mano['daiktas_3000']`: 1 – bent vienas daiktas tiek kainuoja, 0 – ne. */
@@ -86,7 +101,7 @@ function pagalPakopas(visos: Pakopa[], a: DaliesAplinkybes): { tikra: Pakopa | n
     // Atsakymas apie vieną ribą tinka ir kitoms: brangesnis už 10 000 € brangesnis ir už 3 000 €.
     const ats = Object.entries(a.mano ?? {}).flatMap(([k, y]) => (k.startsWith('daiktas_') ? [[Number(k.slice(8)), y] as const] : []));
     const daiktas = !v || v === zemiausia || ats.some(([n, y]) => y === 1 && n >= v) ? true : ats.some(([n, y]) => y === 0 && n <= v) ? false : null;
-    return { x, ne: r.includes('NE') || daiktas === false, neaisku: r.includes('NEZINOMA'), daiktas };
+    return { x, ne: r.includes('NE') || daiktas === false, neaisku: !!x.klausti || r.includes('NEZINOMA'), daiktas };
   }).filter((y) => !y.ne);
   const geriau = (p: Pakopa, q: Pakopa) => pakopos1(projektas, q) - pakopos1(projektas, p);
   const tikra = s.filter((y) => y.daiktas && !y.neaisku).map((y) => y.x).sort(geriau)[0] ?? null;
@@ -121,13 +136,14 @@ export function tiksloDalis(p: Priemone, tikslai: readonly string[] = [], a: Dal
 
 export interface Skaiciavimas { procentai: number | null; riba: number | null; /** Mažiausiai, kai dalis priklauso nuo aplinkybių. */ maziausiai: Parama | null; /** Kiek dar gali būti, jei paaiškėtų viena sąlyga. */ gali: GalButi | null; savi: number | undefined; avansas: number; laikas: typeof SRAUTO_PRIELAIDOS; parama: Parama | null; srautas: Srautas | null }
 /** Vienas skaičiavimas visiems ekranams: šaltinio ir anketos reikšmės su žmogaus pataisymais iš skaičiuoklės. */
-export function skaiciuokPriemone(p: Priemone, projektas: number, anketosSavi: number | undefined, mano: Record<string, number> = {}, tikslai: readonly string[] = [], profilis?: Profilis): Skaiciavimas {
+export function skaiciuokPriemone(p: Priemone, projektas: number, anketosSavi: number | undefined, mano: Record<string, number> = {}, tikslai: readonly string[] = [], profilis?: Profilis, laukiaMen = 0): Skaiciavimas {
   const dalis = tiksloDalis(p, tikslai, { profilis, projektas, mano }); const pirmaPirk = p.tvarka === 'pirma_pirkti';
   const procentai = mano.procentai ?? dalis.iki; const riba = mano.riba ?? dalis.riba;
   const savi = mano.savi ?? anketosSavi; const avansas = mano.avansas ?? p.avansas ?? (ismokamaIskart(p) ? 100 : 0);
   const laikas = { sprendimasMen: mano.sprendimasMen ?? p.trukmes?.sprendimas_men ?? SRAUTO_PRIELAIDOS.sprendimasMen, darbaiMen: mano.darbaiMen ?? (pirmaPirk ? 1 : SRAUTO_PRIELAIDOS.darbaiMen), ismokaMen: mano.ismokaMen ?? p.trukmes?.ismokejimas_men ?? SRAUTO_PRIELAIDOS.ismokaMen };
-  const parama = skaiciuokParama(projektas, procentai, riba);
+  // Fiksuota išmoka nuo kainos nepriklauso: žmogus įrašo sumą, o ne procentą.
+  const parama = p.fiksuota ? fiksuotaParama(projektas, mano.suma, riba) : skaiciuokParama(projektas, procentai, riba);
   const maziausiai = mano.procentai === undefined && parama && dalis.nuo ? skaiciuokParama(projektas, dalis.nuo, riba) : null;
   const gali = mano.procentai === undefined && mano.riba === undefined && dalis.gali && dalis.gali.suma > (parama?.parama ?? 0) ? dalis.gali : null;
-  return { procentai, riba, gali, maziausiai: maziausiai && maziausiai.parama < parama!.parama ? maziausiai : null, savi, avansas, laikas, parama, srautas: parama && piniguSrautas({ projektas, parama: parama.parama, savi: savi ?? 0, avansas, ...laikas, pirmaPirk }) };
+  return { procentai, riba, gali, maziausiai: maziausiai && maziausiai.parama < parama!.parama ? maziausiai : null, savi, avansas, laikas, parama, srautas: parama && piniguSrautas({ projektas, parama: parama.parama, savi: savi ?? 0, avansas, ...laikas, pirmaPirk, laukiaMen }) };
 }

@@ -2,9 +2,10 @@ import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { keisk, perjunk, useBukle, useSiandien } from '../saugykla';
 import { eilute, eilutes, PRIEMONES } from '../duomenys';
-import { dataZodziais, vilniausData } from '../variklis/datos';
-import { eurai, euraiCentais } from '../variklis/formatai';
+import { dataZodziais, kiek, vilniausData } from '../variklis/datos';
+import { beTasko, eurai, euraiCentais, mazoji } from '../variklis/formatai';
 import { tekstu } from '../variklis/dokumentas';
+import type { Priemone } from '../tipai';
 import { papildyk } from '../variklis/klausimai';
 import {
   dokumentas, isViso, priesSiunciant, naujasJuodrastis, paramaIs, patikra, skyrius, suderinkJuodrasti, ZINGSNIAI, type Juodrastis, type Pastaba, type Zingsnis,
@@ -111,6 +112,8 @@ const DARBAI: Record<Rusis, [string, number, number][]> = {
   ukis: [['Sutartis su tiekėju ir užsakymas', 1, 1], ['Įrengimas', 2, 2], ['Išbandymas lauke', 4, 1], ['Ataskaita ir mokėjimo prašymas', 5, 1]],
   bendruomene: [['Pirkiniai', 1, 1], ['Savanorių darbai', 2, 2], ['Pirmas renginys', 4, 1], ['Ataskaita', 5, 1]],
 };
+/** Kai pinigus grąžina už jau nupirktą daiktą, sutarties su skelbėju prieš pirkimą nebūna. */
+export const PIRMA_PIRKTI: [string, number, number][] = [['Paklausti skelbėjo, ar pirkinys tinka, ir nupirkti', 1, 1], ['Apmokėti pavedimu, gauti sąskaitą', 1, 1], ['Pateikti prašymą su sąskaitomis', 2, 1], ['Sulaukti sprendimo ir išmokos', 3, 4]];
 const RIZIKOS: [string, string][] = [
   ['Pabrangs įranga', 'Kainą fiksuosime pasiūlyme raštu, o skirtumą padengsime savo lėšomis.'],
   ['Vėluos pristatymas', 'Sutartyje nurodysime terminą ir delspinigius, grafike paliksime mėnesio atsargą.'],
@@ -140,11 +143,11 @@ export function Paraiska({ id, zingsnis }: { id: string; zingsnis?: string }) {
         })}
         <a href={`#/paraiska/${id}/perziura`} aria-current={perziura ? 'step' : undefined}>Peržiūra</a>
       </nav>
-      {perziura ? <Perziura j={j} pastabos={pastabos} d={() => dokumentas(j, pr, p, dataZodziais(siandien))} set={set} pr={pr} /> : (
+      {perziura ? <Perziura j={j} p={p} pastabos={pastabos} d={() => dokumentas(j, pr, p, dataZodziais(siandien))} set={set} pr={pr} /> : (
         <div class="par-dvi">
           <section key={z.id}>
             <h1 tabIndex={-1}>{z.pav}</h1>
-            <Forma z={z.id} j={j} set={set} />
+            <Forma z={z.id} j={j} p={p} set={set} />
             <p class="mygtukai">
               <a class="mygtukas" href={`#/paraiska/${id}/${kitas ? kitas.id : 'perziura'}`}>{kitas ? `Toliau: ${kitas.pav.toLowerCase()}` : 'Peržiūrėti visą'}</a>
               {nr > 0 && <a href={`#/paraiska/${id}/${ZINGSNIAI[nr - 1]!.id}`}>Atgal</a>}
@@ -152,8 +155,8 @@ export function Paraiska({ id, zingsnis }: { id: string; zingsnis?: string }) {
           </section>
           <aside>
             <h2>Taip atrodys paraiškoje</h2>
-            <div class="popierius" aria-live="off"><h3>{z.skyrius}</h3><Blokai b={skyrius(z.id, j, pr)} /></div>
-            <Kopijuoti tekstas={() => tekstu(skyrius(z.id, j, pr))} />
+            <div class="popierius" aria-live="off"><h3>{z.skyrius}</h3><Blokai b={skyrius(z.id, j, pr, p)} /></div>
+            <Kopijuoti tekstas={() => tekstu(skyrius(z.id, j, pr, p))} />
             <Pastabos p={pastabos.filter((x) => x.z === z.id)} id={id} />
           </aside>
         </div>
@@ -171,13 +174,16 @@ function Pastabos({ p, id, suSkyrium }: { p: Pastaba[]; id: string; suSkyrium?: 
   );
 }
 
+/** „263 ženklai“, „1 041 ženklas“. */
+export const zenklu = (n: number) => kiek(n, 'ženklas', 'ženklai', 'ženklų').replace(/^\d+/, n.toLocaleString('lt-LT'));
+
 function Kopijuoti({ tekstas, etikete = 'Kopijuoti šį skyrių' }: { tekstas: () => string; etikete?: string }) {
   const [z, setZ] = useState('');
   const t = tekstas();
   return (
     <p class="kopijuoti">
       <button type="button" class="tylus" onClick={async () => { try { await navigator.clipboard.writeText(t); setZ('Nukopijuota.'); } catch { setZ('Naršyklė neleido kopijuoti. Pažymėkite tekstą ranka.'); } }}>{etikete}</button>
-      <span>{t.length.toLocaleString('lt-LT')} ženklų</span> <span role="status">{z}</span>
+      <span>{zenklu(t.length)}</span> <span role="status">{z}</span>
     </p>
   );
 }
@@ -194,26 +200,27 @@ function PriesSiunciant({ j, pr }: { j: Juodrastis; pr: Parameters<typeof skyriu
   );
 }
 
-function Perziura({ j, pastabos, d, set, pr }: { j: Juodrastis; pastabos: Pastaba[]; d: () => ReturnType<typeof dokumentas>; set: (x: Partial<Juodrastis>) => void; pr: Parameters<typeof skyrius>[2] }) {
+function Perziura({ j, p, pastabos, d, set, pr }: { j: Juodrastis; p: Priemone | null; pastabos: Pastaba[]; d: () => ReturnType<typeof dokumentas>; set: (x: Partial<Juodrastis>) => void; pr: Parameters<typeof skyrius>[2] }) {
   return (
     <div class="par-dvi perziura">
       <section>
         <h1 tabIndex={-1}>Peržiūra</h1>
         <TekstoLaukas etikete="Projekto pavadinimas" reiksme={j.pavadinimas} keisti={(pavadinimas) => set({ pavadinimas })} vietoj="pvz., Naujos staklės baldų dirbtuvėms" pagalba="Trumpai: ką įsigysite ir kam." />
         <Atsisiuntimas d={d} />
+        {!!p?.dokumentai?.length && <p class="pastaba">Skelbėjas prašo savo dokumentų, pirmiausia: {mazoji(beTasko(p.dokumentai[0]!))}. Šis tekstas padės juos užpildyti, bet jų nepakeis.</p>}
         <h2>Ką dar pataisyti</h2>
         <Pastabos p={pastabos} id={j.id} suSkyrium />
         <PriesSiunciant j={j} pr={pr} />
         <h2>Kopijuoti po skyrių</h2>
         <p>Jei paraiška pildoma internetu, kopijuokite kiekvieną skyrių atskirai.</p>
-        {ZINGSNIAI.map((z) => <Kopijuoti key={z.id} etikete={z.skyrius} tekstas={() => tekstu(skyrius(z.id, j, pr))} />)}
+        {ZINGSNIAI.map((z) => <Kopijuoti key={z.id} etikete={z.skyrius} tekstas={() => tekstu(skyrius(z.id, j, pr, p))} />)}
       </section>
       <aside><DokumentoPerziura d={d()} /></aside>
     </div>
   );
 }
 
-function Forma({ z, j, set }: { z: Zingsnis; j: Juodrastis; set: (x: Partial<Juodrastis>) => void }) {
+function Forma({ z, j, p, set }: { z: Zingsnis; j: Juodrastis; p: Priemone | null; set: (x: Partial<Juodrastis>) => void }) {
   const b = useBukle(); const f = b.atsakymai.formos ?? [];
   const rusis: Rusis = f.includes('ukininkas') ? 'ukis' : f.some((x) => ['bendruomene', 'asociacija', 'vsi'].includes(x)) ? 'bendruomene' : 'verslas';
   type T = 'veikla' | 'patirtis' | 'problema' | 'zala' | 'sprendimas' | 'kodel' | 'nauda' | 'savoLesos' | 'testinumas';
@@ -221,6 +228,7 @@ function Forma({ z, j, set }: { z: Zingsnis; j: Juodrastis; set: (x: Partial<Juo
   const eil = <K extends 'pirkiniai' | 'rodikliai' | 'darbai' | 'rizikos'>(k: K, i: number, x: Partial<Juodrastis[K][number]>) => set({ [k]: (j[k] as object[]).map((y, n) => (n === i ? { ...y, ...x } : y)) });
   const imti = (k: 'pirkiniai' | 'rodikliai' | 'darbai' | 'rizikos', i: number) => set({ [k]: (j[k] as object[]).filter((_, n) => n !== i) });
 
+  const pirk = p?.tvarka === 'pirma_pirkti'; const darbai = pirk ? PIRMA_PIRKTI : DARBAI[rusis];
   switch (z) {
     case 'pareiskejas': return <>
       {!f.length && <p class="ispejimas">Dar neatsakėte į anketą, todėl formos ir vietos paraiškoje nėra. <a href="#/">Atsakyti</a></p>}
@@ -242,10 +250,10 @@ function Forma({ z, j, set }: { z: Zingsnis; j: Juodrastis; set: (x: Partial<Juo
         ))}
         <p><button type="button" class="mygtukas antras" onClick={() => set({ pirkiniai: [...j.pirkiniai, { pav: '', kiekis: 1, kaina: 0, kam: '', pasiulymas: false }] })}>Pridėti pirkinį</button></p>
         <p>Iš viso: <b>{euraiCentais(isViso(j))}</b>{r && <>. Paramos prašote <b>{eurai(r.parama)}</b>, jūsų dalis <b>{eurai(r.savi)}</b></>}</p>
-        <div class="dvi">
+        {p?.fiksuota ? <SkaiciausLaukas etikete="Kokios išmokos prašote" vienetas="€" max={j.riba ?? 1e9} reiksme={j.prasoma ?? undefined} keisti={(n) => set({ prasoma: n || null })} pagalba={`Išmoka fiksuota, ne dalis nuo kainos${j.riba ? `. Daugiausia ${eurai(j.riba)}` : ''}.`} /> : <div class="dvi">
           <SkaiciausLaukas etikete="Kokią dalį dengia parama" vienetas="%" max={100} reiksme={j.procentai ?? undefined} keisti={(n) => set({ procentai: n ?? null })} pagalba={j.procentai === null ? 'Raskite kvietimo apraše.' : undefined} />
           <SkaiciausLaukas etikete="Didžiausia paramos suma" vienetas="€" max={1e9} reiksme={j.riba ?? undefined} keisti={(n) => set({ riba: n ?? null })} />
-        </div>
+        </div>}
         {Q('savoLesos', 'Iš kur paimsite savo dalį pinigų?', 'Ir iš ko sumokėsite, kol parama dar neišmokėta.')}
       </>;
     }
@@ -262,15 +270,15 @@ function Forma({ z, j, set }: { z: Zingsnis; j: Juodrastis; set: (x: Partial<Juo
       {Q('nauda', 'Kam dar iš to bus naudos?')}
     </>;
     case 'grafikas': return <>
-      {!j.darbai.length && <p><button type="button" class="mygtukas" onClick={() => set({ darbai: DARBAI[rusis].map(([pav, nuo, trukme]) => ({ pav, nuo, trukme })) })}>Pasiūlyti įprastą grafiką</button></p>}
+      {!j.darbai.length && <p><button type="button" class="mygtukas" onClick={() => set({ darbai: darbai.map(([pav, nuo, trukme]) => ({ pav, nuo, trukme })) })}>Pasiūlyti įprastą grafiką</button></p>}
       {j.darbai.map((x, i) => (
         <Eilute key={i} pav={`Darbas ${i + 1}`} imti={() => imti('darbai', i)}>
           <TekstoLaukas etikete="Ką darysite?" reiksme={x.pav} keisti={(pav) => eil('darbai', i, { pav })} />
-          <div class="dvi"><SkaiciausLaukas etikete="Pradžia (mėnuo nuo sutarties)" max={60} reiksme={x.nuo} keisti={(n) => eil('darbai', i, { nuo: Math.max(1, Math.round(n ?? 1)) })} /><SkaiciausLaukas etikete="Trukmė" vienetas="mėn." max={60} reiksme={x.trukme} keisti={(n) => eil('darbai', i, { trukme: Math.max(1, Math.round(n ?? 1)) })} /></div>
+          <div class="dvi"><SkaiciausLaukas etikete={pirk ? 'Pradžia (mėnuo nuo pirkimo)' : 'Pradžia (mėnuo nuo sutarties)'} max={60} reiksme={x.nuo} keisti={(n) => eil('darbai', i, { nuo: Math.max(1, Math.round(n ?? 1)) })} /><SkaiciausLaukas etikete="Trukmė" vienetas="mėn." max={60} reiksme={x.trukme} keisti={(n) => eil('darbai', i, { trukme: Math.max(1, Math.round(n ?? 1)) })} /></div>
         </Eilute>
       ))}
       <p><button type="button" class="mygtukas antras" onClick={() => set({ darbai: [...j.darbai, { pav: '', nuo: Math.max(1, ...j.darbai.map((d) => d.nuo + d.trukme)), trukme: 1 }] })}>Pridėti darbą</button></p>
-      <p class="kodel">Mėnesius skaičiuokite nuo sutarties, ne nuo šiandien. Pirkti anksčiau dažnai negalima.</p>
+      <p class="kodel">{pirk ? 'Mėnesius skaičiuokite nuo pirkimo. Prašymą teikite tik viską nupirkę ir apmokėję.' : 'Mėnesius skaičiuokite nuo sutarties, ne nuo šiandien. Pirkti anksčiau dažnai negalima.'}</p>
     </>;
     case 'testinumas': return Q('testinumas', 'Iš ko veikla gyvuos, kai parama baigsis?', 'Kas mokės už priežiūrą, elektrą, žmones?');
     case 'rizikos': return <>

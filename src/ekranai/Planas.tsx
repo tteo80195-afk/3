@@ -4,9 +4,9 @@ import { eilutes, type Eilute } from '../duomenys';
 import { ics, priemonesIvykiai, grafikas } from '../variklis/kalendorius';
 import { dataZodziais } from '../variklis/datos';
 import { beTasko, eurai, euruTarpas } from '../variklis/formatai';
-import { dokumentai } from '../variklis/dokumentai';
+import { reikalingi } from '../variklis/dokumentai';
 import { papildyk } from '../variklis/klausimai';
-import { kasPirma } from '../variklis/eiga';
+import { kasPirma, pirmaDiena } from '../variklis/eiga';
 import { atsisiusti, pavadinimas, Skelbia, sumosTekstas, terminoTekstas, TIPU_PAV } from '../ui/bendri';
 
 export function ManoPlanas() {
@@ -16,7 +16,7 @@ export function ManoPlanas() {
   const mano = b.planas.map((id) => eil.find((e) => e.p.id === id)).filter((e): e is Eilute => !!e);
   const siulomos = eil.filter((e) => (e.grupe === 'gali_dabar' || e.grupe === 'ruoskis') && !b.planas.includes(e.p.id)).slice(0, 5);
   const iv = mano.flatMap((e) => priemonesIvykiai(e.p, siandien, true));
-  const dok = [...new Map(mano.flatMap((e) => dokumentai(e.p, papildyk(b.atsakymai))).map((d) => [d.id, d])).values()];
+  const dok = [...new Map(mano.flatMap((e) => reikalingi(e.p, papildyk(b.atsakymai))).map((d) => [d.id, d])).values()];
   const nuoroda = `${location.href.split('#')[0]}#/atidaryti/${koduok(b)}`;
 
   return (
@@ -37,7 +37,7 @@ export function ManoPlanas() {
       {dok.length > 0 && (
         <section class="pl-dok">
           <h2>Dokumentai</h2>
-          <ul class="zymimi">{dok.map((d) => <li key={d.id}><label class="zymimas"><input type="checkbox" checked={b.turimiDokumentai.includes(d.id)} onChange={() => perjunk('turimiDokumentai', d.id)} /><span>{d.pavadinimas}</span></label></li>)}</ul>
+          <ul class="zymimi">{dok.map((d) => <li key={d.id}><label class="zymimas"><input type="checkbox" checked={b.turimiDokumentai.includes(d.id) || b.atlikta.includes(d.id)} onChange={() => perjunk(d.id.includes(':dok:') ? 'atlikta' : 'turimiDokumentai', d.id)} /><span>{d.pavadinimas}</span></label></li>)}</ul>
         </section>
       )}
       {siulomos.length > 0 && (
@@ -64,9 +64,9 @@ function PlanoDalis({ e, siandien }: { e: Eilute; siandien: string }) {
   return (
     <section class="pl-dalis">
       <div class="pl-pav"><h2><a href={`#/priemone/${p.id}`}>{pavadinimas(p)}</a></h2><button type="button" class="nuoroda nespausdinti" onClick={() => perjunk('planas', p.id)} aria-label={`Išimti: ${p.pavadinimas}`}>Išimti</button></div><Skelbia p={p} />
-      <p class="pl-faktai">{TIPU_PAV[p.tipas]}. {beTasko(terminoTekstas(p, v, siandien))}. {parama ? <>{p.tipas === 'paskola' ? 'Paskola iki' : 'Duotų iki'} {euruTarpas((m ?? parama).parama, parama.parama)}, jūsų dalis {euruTarpas(parama.savi, (m ?? parama).savi)}, sumokėti iš anksto {eurai(srautas!.isAnksto)}.</> : <>Suma: {beTasko(sumosTekstas(p, e.dalis.riba))}.{v.tikslasSutampa === false && ' Šiai priemonei reikia atskiro projekto.'}</>}{e.turejoPrasideti && <> <b>{v.laikas}</b></>}{pirma && <> <b>{pirma.antraste}.</b> {pirma.tekstas}</>}{p.tik_jei && <> Tinka tik jei {p.tik_jei}.</>}</p>
+      <p class="pl-faktai">{TIPU_PAV[p.tipas]}. {beTasko(terminoTekstas(p, v, siandien))}. {parama ? <>{p.tipas === 'paskola' ? 'Paskola iki' : 'Duotų iki'} {euruTarpas((m ?? parama).parama, parama.parama)}, jūsų dalis {euruTarpas(parama.savi, (m ?? parama).savi)}, sumokėti iš anksto {eurai(srautas!.isAnksto)}.{e.aplinkybes.trukstaPinigu && <> <b>Jums trūksta {eurai(srautas!.truksta)}.</b> <a class="nespausdinti" href="#/pinigai">Kaip pergyventi iki išmokos</a></>}</> : <>Suma: {beTasko(sumosTekstas(p, e.dalis.riba))}.{v.tikslasSutampa === false && ' Šiai priemonei reikia atskiro projekto.'}{e.reikiaProjekto && ` Reikia didesnio projekto: bent ${eurai(e.reikiaProjekto)}.`}</>}{e.turejoPrasideti && <> <b>{v.laikas}</b></>}{pirma && <> <b>{pirma.antraste}.</b> {pirma.tekstas}</>}{p.tik_jei && <> Tinka tik jei {p.tik_jei}.</>}</p>
       <div class="pl-stulpeliai">
-        <div><h3>Pirma diena</h3><ol>{p.pirma_diena.map((d) => <li key={d}>{d}</li>)}</ol>
+        <div><h3>Pirma diena</h3><ol>{pirmaDiena(p).map((d) => <li key={d}>{d}</li>)}</ol>
           {g.length > 0 && <><h3>Datos</h3><ul>{g.map((d) => <li key={d.id}><b>{dataZodziais(d.data, false)}</b> {d.tekstas}.{d.pastaba && ` ${d.pastaba}`}</li>)}</ul></>}
         </div>
         <div>

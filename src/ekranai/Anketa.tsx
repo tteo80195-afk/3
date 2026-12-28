@@ -102,15 +102,15 @@ export function KeliosFormos() {
 }
 
 function dar(e: Eilute[]) {
-  const visos = e.filter((x) => x.grupe !== 'nepatikrinta' && !['uzdarytas', 'sustabdytas'].includes(x.p.statusas) && x.v.laikas !== 'Terminas pasibaigė.');
-  return { visos, uzdarytos: e.length - visos.length, lieka: visos.filter((x) => x.grupe !== 'netinka' && x.grupe !== 'kitam_tikslui') };
+  const visos = e.filter((x) => !x.nepatikrinta && !['uzdarytas', 'sustabdytas'].includes(x.p.statusas) && x.v.laikas !== 'Terminas pasibaigė.');
+  return { visos, uzdarytos: e.length - visos.length, lieka: visos.filter((x) => !['netinka', 'kitam_tikslui', 'permaza'].includes(x.grupe)) };
 }
 
 /** Gyvas lapas: kurios galimybės dar lieka ir ką atsakėte. */
 function Lapas({ klausimai, dabar, eil, a }: { klausimai: Klausimas[]; dabar: Laukas; eil: Eilute[]; a: Profilis }) {
   const b = useBukle();
   const { visos, lieka, uzdarytos } = dar(eil);
-  const zenklas = (e: Eilute): [Verdiktas | 'kitam', string] => (e.grupe === 'netinka' ? ['netinka', 'netinka'] : e.grupe === 'kitam_tikslui' ? ['kitam', 'kitam tikslui']
+  const zenklas = (e: Eilute): [Verdiktas | 'kitam', string] => (e.grupe === 'netinka' ? ['netinka', 'netinka'] : e.grupe === 'kitam_tikslui' ? ['kitam', 'kitam tikslui'] : e.grupe === 'permaza' ? ['kitam', 'didesniam projektui']
     : e.v.verdiktas === 'patikslink' ? ['patikslink', 'dar tikriname'] : e.v.verdiktas === 'ruoskis' ? ['ruoskis', 'ruoškitės'] : ['gali_dabar', 'tinka']);
   // Kai priemonių daug, rodome pirmiausia dar galimas, kad lapas nevirstų sąrašu.
   const tvarka = [...visos].sort((x, y) => Number(lieka.includes(y)) - Number(lieka.includes(x)) || x.p.pavadinimas.localeCompare(y.p.pavadinimas, 'lt')).slice(0, 12);

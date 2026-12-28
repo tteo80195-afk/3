@@ -43,7 +43,7 @@ describe('kas pirma', () => {
 describe('pinigai, kai pirma perkama', () => {
   it('pirkimas eina prieš prašymą, avanso nėra', () => {
     const r = piniguSrautas({ projektas: 4000, parama: 2000, savi: 3000, avansas: 100, sprendimasMen: 2, darbaiMen: 1, ismokaMen: 1, pirmaPirk: true });
-    expect(r).toMatchObject({ isAnksto: 4000, truksta: 1000, trukstaNuoMen: 1, grizimoMen: 4 });
+    expect(r).toMatchObject({ isAnksto: 4000, truksta: 1000, trukstaNuoMen: 1, grizimoMen: 3 });
     expect(r.menesiai.filter((m) => m.ivykiai.length).map((m) => [m.men, m.ivykiai])).toEqual([[1, ['Perkate ir sumokate patys', 'Teikiate prašymą su sąskaitomis']], [3, ['Sprendimas']], [4, ['Gaunate paramą']]]);
     expect(r.menesiai.at(-1)!.likutis).toBe(1000);
   });

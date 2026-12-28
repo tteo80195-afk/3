@@ -1,5 +1,5 @@
 import type { Priemone, Profilis } from '../tipai';
-import { dokumentai } from './dokumentai';
+import { reikalingi } from './dokumentai';
 import { kiek } from './datos';
 import type { Vertinimas } from './vertink';
 
@@ -17,8 +17,8 @@ export function sansai(p: Priemone, v: Vertinimas, pr: Profilis, a: Aplinkybes):
   const didina: string[] = []; const mazina: string[] = [];
   if (vietine(p) && !v.neaisku.length) didina.push('Kreiptis gali tik jūsų savivaldybės žmonės');
   if (a.patirtis === 'gavo') didina.push('Jau esate gavę paramą, žinote tvarką');
-  const dok = dokumentai(p, pr);
-  if (dok.length && dok.every((d) => a.turimi.has(d.id))) didina.push('Turite visus dažniausiai prašomus dokumentus');
+  const dok = reikalingi(p, pr);
+  if (dok.length && dok.every((d) => a.turimi.has(d.id))) didina.push('Turite visus prašomus dokumentus');
   if (pr.skolos === false && p.tipas !== 'paslauga') didina.push('Neturite skolų VMI ir „Sodrai“');
   if (pr.skolos === true) mazina.push('Turite skolą VMI ar „Sodrai“');
   for (const i of v.ispejimai) mazina.push(i.salyga.tekstas);
@@ -46,7 +46,7 @@ export function darboValandos(p: Priemone, pr: Profilis, a: Aplinkybes): Valando
     paskola: [5, 10], garantija: [3, 6], investicija: [30, 60], ismoka: [2, 5], paslauga: [1, 3],
   } as Record<Priemone['tipas'], [number, number]>)[p.tipas];
   const sudetis = [{ tekstas: 'Paraiškos pildymas ir derinimas', nuo, iki }];
-  const truksta = dokumentai(p, pr).filter((d) => !a.turimi.has(d.id));
+  const truksta = reikalingi(p, pr).filter((d) => !a.turimi.has(d.id));
   const val = truksta.reduce((s, d) => s + d.valandos, 0);
   if (val) sudetis.push({ tekstas: `Dokumentai, kurių dar neturite (${truksta.length})`, nuo: val * 0.7, iki: val * 1.4 });
   if (a.patirtis === 'pirma') sudetis.push({ tekstas: 'Pirmas kartas: taisyklių skaitymas, klaidų taisymas', nuo: nuo * 0.25, iki: iki * 0.4 });
