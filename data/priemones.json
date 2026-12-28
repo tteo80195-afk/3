@@ -9948,8 +9948,8 @@
     "statusas": "atviras",
     "suma": {
       "min": null,
-      "max": 25000,
-      "tekstas": "iki pusės panaudotos „Verslumo skatinimas 3“ paskolos, bet ne daugiau kaip 25 000 €"
+      "max": 12500,
+      "tekstas": "iki pusės panaudotos „Verslumo skatinimas 3“ paskolos, taigi iki 12 500 €"
     },
     "intensyvumas": {
       "max": null,
@@ -9991,7 +9991,8 @@
       "Darbuotojui mokama bent minimali alga",
       "Mokama ne ilgiau kaip 18 mėnesių",
       "Didesnė suma – už žmones su negalia, pabėgėlius, vyresnius nei 55 m. ar ilgai nedirbusius",
-      "Per trejus metus gauta smulki (de minimis) valstybės pagalba neviršija ribos"
+      "Per trejus metus gauta smulki (de minimis) valstybės pagalba neviršija ribos",
+      "Jei ėmėte dvi tokias paskolas, riba gali būti didesnė: pasitikslinkite"
     ],
     "pirma_diena": [
       "Pirmiausia pasitikrinkite, ar jūsų paskola yra „Verslumo skatinimas 3“.",
@@ -10009,7 +10010,7 @@
     "irodymai": [
       {
         "laukas": "suma",
-        "citata": "25 000,00 €",
+        "citata": "50 proc. faktiškai pagal skatinamąją priemonę VSF3 išduotos ir panaudotos paskolos lėšų sumos",
         "url": "https://esinvesticijos.lt/kvietimai/darbo-uzmokescio-kompensavimas"
       },
       {

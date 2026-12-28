@@ -6,13 +6,17 @@
    {
     "citata": "50 proc. faktiškai pagal skatinamąją priemonę VSF3 išduotos ir panaudotos paskolos lėšų sumos, bet ne daugiau kaip 25 000 Eur",
     "url": "https://esinvesticijos.lt/kvietimai/darbo-uzmokescio-kompensavimas"
+   },
+   {
+    "citata": "vienam paskolos gavėjui galėtų būti suteiktos ne daugiau kaip dvi paskolos po 25 tūkst. Eur",
+    "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-verslumo-skatinimas-3-199"
    }
   ],
   "laukai": {
    "suma": {
     "min": null,
-    "max": 25000,
-    "tekstas": "iki pusės panaudotos „Verslumo skatinimas 3“ paskolos, bet ne daugiau kaip 25 000 €"
+    "max": 12500,
+    "tekstas": "iki pusės panaudotos „Verslumo skatinimas 3“ paskolos, taigi iki 12 500 €"
    },
    "intensyvumas": {
     "max": null,
@@ -29,7 +33,8 @@
     "Darbuotojui mokama bent minimali alga",
     "Mokama ne ilgiau kaip 18 mėnesių",
     "Didesnė suma – už žmones su negalia, pabėgėlius, vyresnius nei 55 m. ar ilgai nedirbusius",
-    "Per trejus metus gauta smulki (de minimis) valstybės pagalba neviršija ribos"
+    "Per trejus metus gauta smulki (de minimis) valstybės pagalba neviršija ribos",
+    "Jei ėmėte dvi tokias paskolas, riba gali būti didesnė: pasitikslinkite"
    ],
    "trukmes": {
     "sprendimas_men": 2,
@@ -40,7 +45,7 @@
   "irodymai": [
    {
     "laukas": "suma",
-    "citata": "25 000,00 €",
+    "citata": "50 proc. faktiškai pagal skatinamąją priemonę VSF3 išduotos ir panaudotos paskolos lėšų sumos",
     "url": "https://esinvesticijos.lt/kvietimai/darbo-uzmokescio-kompensavimas"
    },
    {
@@ -50,7 +55,7 @@
    }
   ],
   "rasta": [
-   "Buvo „iki 25 000 €“, šaltinyje – ne daugiau kaip pusė panaudotos paskolos: iš 25 000 € paskolos išeina iki 12 500 €.",
+   "Buvo „iki 25 000 €“, šaltinyje – ne daugiau kaip pusė panaudotos paskolos: iš vienos didžiausios 25 000 € paskolos išeina iki 12 500 €. Bendra 25 000 € riba pasiekiama tik panaudojus dvi tokias paskolas.",
    "Buvo „iki 100 % išlaidų“, šaltinyje – fiksuota 528,19 € arba 792,28 € suma per mėnesį už darbuotoją.",
    "Buvo „už naujai įdarbintus“, šaltinyje tokios sąlygos nėra."
   ]

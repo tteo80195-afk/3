@@ -109,6 +109,10 @@ describe('suma – tik tam, kam priemonė skirta', () => {
     const k = eilute(p('svv-radviliskio-r'), { ...TUSCIA, atsakymai: PROF['kirpeja-liudijimas']! } as Bukle, D); expect(k.dalis).toEqual({ nuo: null, iki: 20, riba: 2000 });
     const vyr = eilute(p('svv-radviliskio-r'), { ...TUSCIA, projektoSuma: 5000, atsakymai: { ...PROF['kirpeja-liudijimas']!, formos: ['mb'], veiklos_men: 6, amzius: undefined } } as Bukle, D); expect(vyr).toMatchObject({ parama: { parama: 1000 }, gali: { suma: 2500, vienetas: null } });
   });
+  it('atlyginimo kompensacija – pusė paskolos: iš vienos 25 000 € paskolos daugiausia 12 500 €', () => {
+    const x = e('esfa-darbo-uzmokestis', b(['idarbinimas'], 100000)); expect(x.p.suma.max).toBe(12500); expect(sumosTekstas(x.p, x.dalis.riba)).toMatch(/^iki 12\s500\s€$/);
+    expect(JSON.stringify([x.p.suma, x.p.irodymai, x.p.rankines_salygos, kiekDuotu(x)])).not.toMatch(/25\s000/);
+  });
   it('jaunas iki 29 m. pirmus 12 mėn. – 80 % be klausimo apie daiktą; kitiems lieka 50 %', () => {
     const x = (kita: object) => e('svv-siauliu-r', { ...b(['iranga']), atsakymai: { ...PROF.elektrikas!, tikslai: ['iranga'], veiklos_men: 8, formos: ['individuali_veikla'], amzius: 24, ...kita } } as Bukle);
     expect(x({})).toMatchObject({ dalis: { iki: 80, riba: 3000 }, gali: null, parama: { parama: 3000 } });
