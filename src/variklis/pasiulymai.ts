@@ -5,6 +5,7 @@ import { dataZodziais, pridetiDienu } from './datos';
 import { beTasko, didzioji, eurai } from './formatai';
 import { klausimas } from './klausimai';
 import type { Klientas } from './klientai';
+import { priemonesIvykiai, type Ivykis } from './kalendorius';
 
 /** Kada apie priemonę kalbėti: baigiasi per mėnesį, prasideda per pusantro (dokumentams reikia laiko), atvira be artimo termino. */
 export type Kada = 'baigiasi' | 'prasideda' | 'atvira';
@@ -54,4 +55,11 @@ export function laiskasKlientui(s: KlientoSarasas): string {
     ...(klausti.length ? [`Kad patikrinčiau tiksliau, parašykite:\n${klausti.map((l) => `– ${klausimas(l).klausimas}`).join('\n')}`] : []),
     'Sprendimą priima skelbėjas, todėl paramos pažadėti negaliu. Jei domina, atsakykite – parengsime dokumentų sąrašą.',
   ].join('\n\n');
+}
+
+/** Vienas įvykis kiekvienai datai, aprašyme – kuriems klientams ji svarbi. */
+export function klientuIvykiai(s: KlientoSarasas[], siandien: string): Ivykis[] {
+  const m = new Map<string, { p: Eilute['p']; kam: string[] }>();
+  for (const x of s) for (const { e } of x.siulyti) { const y = m.get(e.p.id) ?? { p: e.p, kam: [] }; y.kam.push(x.k.vardas); m.set(e.p.id, y); }
+  return [...m.values()].flatMap(({ p, kam }) => priemonesIvykiai(p, siandien, false).map((i) => ({ ...i, uid: `klientai-${i.uid}`, aprasymas: `Klientai (${kam.length}): ${kam.join(', ')}\n${i.aprasymas ?? ''}` }))).sort((a, b) => a.data.localeCompare(b.data));
 }

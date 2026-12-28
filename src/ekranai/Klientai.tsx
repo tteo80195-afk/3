@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import pavyzdys from '../../data/klientai-pavyzdys.csv?raw';
 import { useSiandien } from '../saugykla';
 import { istrinkKlientus, keiskKlientus, useKlientai } from '../klientuSaugykla';
+import { ics } from '../variklis/kalendorius';
 import { csv, importuok, importuokEilutes, isBaitu, STULPELIAI, type Bedos, type Importas } from '../variklis/klientai';
 import { arSenasXls, arXlsx, skaitykXlsx } from '../variklis/excel';
-import { BAIGIASI_PER, kadaTekstas, kiekDuotu, laiskasKlientui, PRASIDEDA_PER, pasitikslinti, suTasku, visiKlientai, type KlientoSarasas, type Pasiulymas } from '../variklis/pasiulymai';
+import { BAIGIASI_PER, kadaTekstas, kiekDuotu, klientuIvykiai, laiskasKlientui, PRASIDEDA_PER, pasitikslinti, suTasku, visiKlientai, type KlientoSarasas, type Pasiulymas } from '../variklis/pasiulymai';
 import { atsakymoTekstas, atsakyta, KLAUSIMAI, klausimas } from '../variklis/klausimai';
 import { dataZodziais, kiek } from '../variklis/datos';
 import { beTasko, didzioji, sujungti } from '../variklis/formatai';
@@ -88,6 +89,7 @@ function Sarasas({ s, siandien }: { s: KlientoSarasas[]; siandien: string }) {
     for (const x of visi) for (const p of x.siulyti) { const e = m.get(p.e.p.id) ?? { p, k: [] }; e.k.push({ s: x, p }); m.set(p.e.p.id, e); }
     const eile = { baigiasi: 0, prasideda: 1, atvira: 2 }; return [...m.values()].sort((x, y) => eile[x.p.kada] - eile[y.p.kada] || (x.p.data ?? '9').localeCompare(y.p.data ?? '9') || y.k.length - x.k.length);
   }, [s]);
+  const iv = useMemo(() => klientuIvykiai(s, siandien), [s, siandien]);
   const lentele = () => atsisiusti(csv([['Klientas', 'Savivaldybė', 'Priemonė', 'Skelbia', 'Kada', 'Data', 'Kiek duotų', 'Tinka tik jei', 'Ko paklausti', 'Pasiūlyta', 'Šaltinis'],
     ...visi.flatMap((x) => x.siulyti.map((p) => [x.k.vardas, x.k.atsakymai.savivaldybe ?? '', p.e.p.pavadinimas, p.e.p.skelbia, suTasku(kadaTekstas(p)), p.data ?? '', kiekDuotu(p.e), p.e.p.tik_jei ?? '', p.truksta.map((l) => klausimas(l).trumpai).join(', '), b.pasiulyta[raktas(x.k.id, p.e.p.id)] ?? '', p.e.p.saltiniai.find((y) => y.oficialus)?.url ?? '']))]), `kam-siulyti-${siandien.slice(0, 7)}.csv`, 'text/csv;charset=utf-8');
   return (
@@ -96,6 +98,7 @@ function Sarasas({ s, siandien }: { s: KlientoSarasas[]; siandien: string }) {
       <p class="ivadas">Baigiasi per {BAIGIASI_PER} dieną, prasideda per {PRASIDEDA_PER} dienas arba atvira dabar. Tik pinigai, kurių grąžinti nereikia.{pasiulyta > 0 && ` Jau pasiūlyta: ${pasiulyta}.`}</p>
       <div class="mygtukai nespausdinti">
         <button type="button" class="mygtukas" onClick={lentele} disabled={!visi.length}>Atsisiųsti lentelę (.csv)</button>
+        {iv.length > 0 && <button type="button" class="mygtukas antras" onClick={() => atsisiusti(ics(iv, new Date()), 'klientu-terminai.ics', 'text/calendar;charset=utf-8')}>Datos kalendoriui (.ics)</button>}
         <button type="button" class="mygtukas antras" onClick={() => window.print()}>Spausdinti</button>
         <button type="button" class="mygtukas antras" aria-expanded={ikelti} onClick={() => setIkelti(!ikelti)}>Keisti klientus</button>
       </div>

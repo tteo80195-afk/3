@@ -56,7 +56,7 @@ export function Skaiciuokle({ p, atskiras }: { p: Priemone; atskiras: boolean })
                 {pirk && <p class="pastaba">Prašymą atmetus, {eurai(projektas)} liktų jūsų išlaida.</p>}
                 {paskola && <p class="pastaba">Šiuos pinigus reikės grąžinti su palūkanomis.</p>}
                 {savi === undefined ? <p class="pastaba">Nenurodėte, kiek turite savų pinigų, todėl skaičiuojame nuo nulio.</p>
-                  : s.truksta > 0 ? <p class="ispejimas"><strong>Pinigų pritrūks {s.trukstaNuoMen} mėnesį: trūks {eurai(s.truksta)}.</strong> Sumažinkite projektą arba tarkitės mokėti dalimis.</p>
+                  : s.truksta > 0 ? <p class="ispejimas"><strong>Pinigų pritrūks {s.trukstaNuoMen}-ą mėnesį: trūks {eurai(s.truksta)}.</strong> Sumažinkite projektą arba tarkitės mokėti dalimis. <a href="#/pinigai">Kaip pergyventi iki išmokos</a></p>
                     : <p class="gerai">Savų pinigų užtenka visam laikotarpiui.</p>}
                 <details><summary>Pinigai kiekvieną mėnesį</summary><SrautoGrafikas s={s} /></details>
               </>

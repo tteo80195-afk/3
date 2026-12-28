@@ -5,7 +5,7 @@ import { ikelk } from '../src/variklis/schema';
 import { SAVIVALDYBES } from '../src/variklis/savivaldybes';
 import { arSenasXls, arXlsx, skaitykXlsx } from '../src/variklis/excel';
 import { csv, importuok, importuokEilutes, isBaitu, langelis, rastiSavivaldybe, skaidyk } from '../src/variklis/klientai';
-import { kadaTekstas, laiskasKlientui, visiKlientai } from '../src/variklis/pasiulymai';
+import { klientuIvykiai, kadaTekstas, laiskasKlientui, visiKlientai } from '../src/variklis/pasiulymai';
 
 const D = '2026-12-28'; const P = ikelk(tikri); const PVZ = readFileSync('data/klientai-pavyzdys.csv', 'utf8');
 const vienas = (h: string, e: string) => importuok(`Klientas;Forma;Savivaldybė;${h}\nA;MB;Utenos r.;${e}`, D);
@@ -62,6 +62,9 @@ describe('ką kam siūlyti', () => {
   it('laiškas klientui: suma, data, pirmas žingsnis, jokio pažado', () => {
     const t = laiskasKlientui(r('elektrikas')); expect(t).toMatch(/3\s000\s€/); expect(t).toContain('Prasideda vasario'); expect(t).toContain('pažadėti negaliu'); expect(t).not.toMatch(/undefined|null|NaN/);
     for (const x of s) expect(laiskasKlientui(x)).not.toMatch(/undefined|null|NaN/);
+  });
+  it('kalendorius: viena data – vienas įvykis su klientų sąrašu', () => {
+    const iv = klientuIvykiai(s, D); expect(new Set(iv.map((i) => i.uid)).size).toBe(iv.length); expect(iv.every((i) => i.data >= D)).toBe(true); expect(iv.find((i) => i.uid === 'klientai-svv-siauliu-r-nuo')).toMatchObject({ data: '2027-02-01', aprasymas: expect.stringContaining('Klientai (1): Pvz. 01 elektrikas') });
   });
   it('200 klientų – greičiau nei per 5 s', () => {
     const k = importuok(PVZ, D).klientai; const daug = Array.from({ length: 200 }, (_, i) => ({ ...k[i % 30]!, id: `k${i}` })); const t = performance.now(); visiKlientai(daug, D, P); expect(performance.now() - t).toBeLessThan(5000);
