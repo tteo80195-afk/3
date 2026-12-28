@@ -80,7 +80,12 @@ const saknis = (t: string) => t.replace(/(ius|iai|ys|is|as|us|os|es|ai|ia|io|iu|
 const SAKNYS = SAVIVALDYBES.map((s) => { const [v, r] = [paprastai(s).replace(/ [mr]$/, ''), / ([mr])\.$/.exec(s)?.[1]]; return { s, v, sk: v.split(' ').map(saknis).join(' '), r }; });
 /** „Šiaulių raj. sav.“, „Vilnius“, „Kauno rajonas“ → mūsų pavadinimas; kai neaišku, miestas ar rajonas, – null ir du variantai. */
 export function rastiSavivaldybe(t: string): { sav: string | null; galimos: string[] } {
-  const p = paprastai(t.replace(/.*,\s*(?=\S)/, (x) => (/\b(sav|raj|m|r)\b/i.test(t.slice(x.length)) ? '' : x))); const r = /\b(r|raj|rajon\w*)\b/.test(p) ? 'r' : /\b(m|miest\w*)\b/.test(p) ? 'm' : undefined;
+  // Adresas „Kauno r. sav., Garliava, Vytauto g. 1“: pirma dalis, kurioje parašyta savivaldybė, tada nuo galo.
+  const d = t.split(',').map((x) => x.trim()).filter((x) => x && !/\b(g|pr|al|pl|k|mstl)\.|\d/.test(x)); const r = [...d.filter((x) => /\b(sav|raj|r)\b/i.test(x)), ...[...d].reverse()].map(vienaVieta);
+  return r.find((x) => x.sav) ?? r.find((x) => x.galimos.length) ?? { sav: null, galimos: [] };
+}
+function vienaVieta(t: string): { sav: string | null; galimos: string[] } {
+  const p = paprastai(t); const r = /\b(r|raj|rajon\w*)\b/.test(p) ? 'r' : /\b(m|miest\w*)\b/.test(p) ? 'm' : undefined;
   const zodis = p.replace(/\b(sav|savivaldyb\w*|r|raj|rajon\w*|m|miest\w*|g)\b/g, ' ').replace(/\s+/g, ' ').trim();
   if (!zodis) return { sav: null, galimos: [] };
   const sk = zodis.split(' ').map(saknis).join(' ');
@@ -135,20 +140,29 @@ function klientas(e: string[], st: (Stulpelis | undefined)[], nr: number, siandi
 }
 
 export function importuok(tekstas: string, siandien = vilniausData(new Date())): Importas {
-  const t = tekstas.replace(/^\ufeff/, '').replace(/^sep=.\r?\n/i, ''); const tuscias = (klaida: string): Importas => ({ klientai: [], bedos: [], nepanaudoti: [], klaida });
-  if (/^PK\u0003\u0004|^\u00d0\u00cf/.test(t)) return tuscias('Tai „Excel“ failas. Programoje „Excel“ pasirinkite „Įrašyti kaip“ ir „CSV“ arba nukopijuokite lentelę ir įklijuokite čia.');
+  const t = tekstas.replace(/^\ufeff/, '').replace(/^sep=.\r?\n/i, '');
   const pirma = t.trimStart().split(/\r?\n/, 1)[0] ?? ''; if (!pirma.trim()) return tuscias('Failas tuščias.');
-  const eil = skaidyk(t, skirtukas(pirma)); const st = eil[0]!.map((x) => PAGAL_ANTRASTE.get(paprastai(x)));
-  if (!st.includes('savivaldybe') && !st.includes('formos')) return tuscias('Pirmoje eilutėje neradome stulpelių „Forma“ ir „Savivaldybė“. Pasiimkite šabloną ir pasižiūrėkite, kaip pavadinti stulpelius.');
-  if (eil.length < 2) return tuscias('Yra tik antraštė, klientų nėra.');
-  if (eil.length - 1 > DAUGIAUSIA_KLIENTU) return tuscias(`Per daug eilučių. Vienu metu – iki ${DAUGIAUSIA_KLIENTU} klientų.`);
+  return importuokEilutes(skaidyk(t, skirtukas(pirma)), siandien);
+}
+const tuscias = (klaida: string): Importas => ({ klientai: [], bedos: [], nepanaudoti: [], klaida });
+
+/** Lentelė jau suskaidyta langeliais: iš CSV, įklijuota arba iš „Excel“. */
+export function importuokEilutes(visos: string[][], siandien = vilniausData(new Date())): Importas {
+  // Virš antraštės buhalterės dažnai turi pavadinimą ar datą – ieškome pirmos eilutės, kurioje yra žinomi stulpeliai.
+  const h = visos.slice(0, 10).findIndex((e) => e.some((x) => ['formos', 'savivaldybe'].includes(PAGAL_ANTRASTE.get(paprastai(x)) ?? ''))); const eil = visos.slice(Math.max(0, h)); if (!eil.length) return tuscias('Failas tuščias.');
+  const st = eil[0]!.map((x) => PAGAL_ANTRASTE.get(paprastai(x)));
+  if (!st.includes('savivaldybe') && !st.includes('formos')) return tuscias('Neradome stulpelių „Forma“ ir „Savivaldybė“. Pasiimkite šabloną ir pasižiūrėkite, kaip pavadinti stulpelius.');
+  const yra = eil.slice(1).filter((e) => e.some((x) => x.trim())).length;
+  if (!yra) return tuscias('Yra tik antraštė, klientų nėra.');
+  if (yra > DAUGIAUSIA_KLIENTU) return tuscias(`Per daug eilučių. Vienu metu – iki ${DAUGIAUSIA_KLIENTU} klientų.`);
   // Tas pats stulpelis du kartus – imame pirmą.
   st.forEach((s, i) => { if (s && st.indexOf(s) < i) st[i] = undefined; });
   const naudoti = new Map<string, number>(); const bedos: Bedos[] = []; const klientai: Klientas[] = [];
   eil.slice(1).forEach((e, i) => {
+    if (!e.some((x) => x.trim())) return;
     const { k, bedos: b } = klientas(e, st, i + 1, siandien); const pagr = paprastai(k.vardas).replace(/ /g, '-') || `klientas-${i + 1}`; const n = (naudoti.get(pagr) ?? 0) + 1; naudoti.set(pagr, n);
     if (n > 1) { k.vardas = `${k.vardas} (${n})`; b.push('toks klientas faile jau yra, pridėjome numerį'); }
-    k.id = n > 1 ? `${pagr}-${n}` : pagr; klientai.push(k); if (b.length) bedos.push({ eilute: i + 2, vardas: k.vardas, tekstas: b.join('; ') });
+    k.id = n > 1 ? `${pagr}-${n}` : pagr; klientai.push(k); if (b.length) bedos.push({ eilute: i + 2 + Math.max(0, h), vardas: k.vardas, tekstas: b.join('; ') });
   });
   return { klientai, bedos, nepanaudoti: eil[0]!.filter((x, i) => x && !st[i]), klaida: null };
 }

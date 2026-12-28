@@ -21,6 +21,7 @@ export function keiskKlientus(f: (b: KlientuBukle) => Partial<KlientuBukle>): bo
   try { localStorage.setItem(KLIENTU_RAKTAS, JSON.stringify(dabar)); } catch { gerai = false; }
   pranesk(); return gerai;
 }
+export const gaukKlientus = () => dabar;
 export function istrinkKlientus() { dabar = TUSCIA; try { localStorage.removeItem(KLIENTU_RAKTAS); } catch { /* nėra ko trinti */ } pranesk(); }
 if (typeof window !== 'undefined') window.addEventListener('storage', (e) => { if (e.key === KLIENTU_RAKTAS || e.key === null) { dabar = skaityk(); pranesk(); } });
 export function useKlientai(): KlientuBukle {

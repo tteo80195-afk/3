@@ -167,7 +167,7 @@ test('30 klientų CSV: įkeliama, sąrašas atsiranda greitai, pažymima, atsisi
 test('klientų CSV su klaidomis: eilutė įvardijama, nežinomi stulpeliai neįrašomi, ištrinama', async ({ page }) => {
   await atverk(page, {}, 'klientai');
   const ikelk = (t: string) => page.locator('input[type=file]').setInputFiles({ name: 'k.csv', mimeType: 'text/csv', buffer: Buffer.from(t) });
-  await ikelk('a;b\n1;2'); await expect(page.getByRole('alert')).toContainText('neradome stulpelių');
+  await ikelk('a;b\n1;2'); await expect(page.getByRole('alert')).toContainText('Neradome stulpelių');
   await ikelk('Klientas;Forma;Savivaldybė;El. paštas\nK-1;MB;Vilniaus;x@y.lt\nK-2;UAB;Trakų r.;'); await expect(page.locator('.ikelimas')).toContainText('2 eilutė, K-1'); await expect(page.locator('.ikelimas')).toContainText('El. paštas');
   await page.getByRole('button', { name: 'Tęsti' }).click(); await expect(h1(page)).not.toContainText('Kam iš klientų');
   expect(await page.evaluate(() => localStorage.getItem('paramu-radaras-klientai'))).not.toContain('x@y.lt');
@@ -187,4 +187,14 @@ test('grynieji: didžiausia trūkstama suma, mėnuo, paskolos ir palūkanos', as
   await page.getByLabel(/metines palūkanas/).fill('9'); await expect(page.locator('.tiltas')).toContainText(/Palūkanos kainuotų apie/);
   await page.getByLabel('Kada teiksite').selectOption('2027-05'); await expect(page.locator('.laiko-juosta li').first()).toContainText('2027 m. gegužė');
   await page.getByLabel('Kiek savų pinigų turite').fill('9000'); await expect(page.getByRole('heading', { name: 'Savų pinigų užteks' })).toBeVisible(); await expect(page.locator('.tiltas')).toHaveCount(0);
+});
+test('klientai iš „Excel“ failo naršyklėje', async ({ page }) => {
+  await atverk(page, {}, 'klientai'); await page.locator('input[type=file]').setInputFiles('testai/klientai.xlsx'); await expect(h1(page)).toHaveText(/iš 30 klientų/);
+  await page.getByRole('button', { name: 'Keisti klientus' }).click(); await page.locator('input[type=file]').setInputFiles({ name: 'k.xlsx', mimeType: 'application/zip', buffer: Buffer.from('PK\u0003\u0004sugadinta') }); await expect(page.getByRole('alert')).toContainText('perskaityti nepavyko');
+});
+test('kopija: klientai atsisiunčiami ir atkuriami kartu', async ({ page }) => {
+  await atverk(page, ZMONES.elektrikas, 'klientai'); await page.getByRole('button', { name: /Išbandyti su 30/ }).click(); await page.locator('.kl-eilutes input').first().check(); await page.goto(`${T}#/duomenys`);
+  const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Atsisiųsti kopiją' }).click()]); const kelias = await f.path();
+  await page.getByRole('button', { name: /Ištrinti mano duomenis/ }).click(); await expect(page.locator('main')).toContainText('klientų sąrašas (30)'); await page.getByRole('button', { name: 'Ištrinti viską' }).click();
+  await page.locator('input[type=file]').setInputFiles(kelias); await expect(page.locator('main')).toContainText('Kopija įkelta'); await page.goto(`${T}#/klientai`); await expect(page.locator('.ivadas')).toContainText('Jau pasiūlyta: 1');
 });

@@ -19,7 +19,7 @@ Sėkmės mokesčio (procento nuo paramos) neimame: jis skatintų žadėti ir kel
 - Ji jau turi duomenis: formą, savivaldybę, pajamas, darbuotojus. Meistras juos vestų pats.
 - Ji pati uždirba: už paraiškos parengimą klientui sąskaitą išrašo ji, ne mes.
 
-**Kas veikia dabar** (`#/klientai`): CSV iš „Excel“ (kabliataškiai, kableliai, abi lietuviškos koduotės), nesuprastų langelių sąrašas su eilutės numeriu, klientai pagal skubumą, vaizdas pagal priemonę, laiškas klientui, žyma „pasiūlyta“, lentelė atgal į „Excel“. Pavyzdinis 30 išgalvotų klientų failas naršyklėje apdorojamas greičiau nei per sekundę; žmogaus laikas failui parengti nematuotas.
+**Kas veikia dabar** (`#/klientai`): „Excel“ (.xlsx) arba CSV failas (kabliataškiai, kableliai, abi lietuviškos koduotės), nesuprastų langelių sąrašas su eilutės numeriu, klientai pagal skubumą, vaizdas pagal priemonę, laiškas klientui, žyma „pasiūlyta“, lentelė atgal į „Excel“. Pavyzdinis 30 išgalvotų klientų failas naršyklėje apdorojamas greičiau nei per sekundę; žmogaus laikas failui parengti nematuotas.
 
 **Kas nemokama, kas mokama (planas).** Iki 5 klientų – nemokamai. 29 € per mėnesį – iki 100 klientų ir mėnesio pradžios laiškas „kas pasikeitė jūsų klientams“. Šiandien ribų nėra ir nieko neapmokestiname.
 

@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import pavyzdys from '../../data/klientai-pavyzdys.csv?raw';
 import { useSiandien } from '../saugykla';
 import { istrinkKlientus, keiskKlientus, useKlientai } from '../klientuSaugykla';
-import { csv, importuok, isBaitu, STULPELIAI, type Bedos, type Importas } from '../variklis/klientai';
+import { csv, importuok, importuokEilutes, isBaitu, STULPELIAI, type Bedos, type Importas } from '../variklis/klientai';
+import { arSenasXls, arXlsx, skaitykXlsx } from '../variklis/excel';
 import { BAIGIASI_PER, kadaTekstas, kiekDuotu, laiskasKlientui, PRASIDEDA_PER, suTasku, tikJei, visiKlientai, type KlientoSarasas, type Pasiulymas } from '../variklis/pasiulymai';
 import { atsakymoTekstas, atsakyta, KLAUSIMAI, klausimas } from '../variklis/klausimai';
 import { dataZodziais, kiek } from '../variklis/datos';
@@ -38,7 +39,7 @@ const ANTRASTE = pavyzdys.split('\n', 1)[0]!.trim().split(';');
 /** Failas, įklijuota lentelė arba išgalvotas pavyzdys – tas pats kelias. */
 function Ikelimas({ baigta }: { baigta?: () => void }) {
   const b = useKlientai(); const [t, setT] = useState(''); const [klaida, setKlaida] = useState(''); const [r, setR] = useState<Importas | null>(null);
-  const imk = (tekstas: string) => { const x = importuok(tekstas); setKlaida(x.klaida ?? ''); if (x.klaida) { setR(null); return; } if (x.bedos.length || x.nepanaudoti.length || b.klientai.length) setR(x); else irasyk(x, false); };
+  const imk = (lentele: string | string[][]) => { const x = typeof lentele === 'string' ? importuok(lentele) : importuokEilutes(lentele); setKlaida(x.klaida ?? ''); if (x.klaida) { setR(null); return; } if (x.bedos.length || x.nepanaudoti.length || b.klientai.length) setR(x); else irasyk(x, false); };
   const irasyk = (x: Importas, prideti: boolean) => {
     const nauji = new Set(x.klientai.map((k) => k.id));
     const ok = keiskKlientus((s) => ({ klientai: prideti ? [...s.klientai.filter((k) => !nauji.has(k.id)), ...x.klientai] : x.klientai, pasiulyta: prideti ? s.pasiulyta : Object.fromEntries(Object.entries(s.pasiulyta).filter(([k]) => nauji.has(k.split('|')[0]!))) }));
@@ -47,7 +48,9 @@ function Ikelimas({ baigta }: { baigta?: () => void }) {
   return (
     <div class="ikelimas">
       <p class="mygtukai">
-        <label class="mygtukas">Įkelti CSV failą<input class="tik-skaitytuvui" type="file" accept=".csv,.txt,.tsv,text/csv,text/plain" onChange={async (e) => { const f = e.currentTarget.files?.[0]; e.currentTarget.value = ''; if (!f) return; if (f.size > 5e6) { setKlaida('Failas per didelis. Daugiausia – 5 MB.'); return; } imk(isBaitu(await f.arrayBuffer())); }} /></label>
+        <label class="mygtukas">Įkelti „Excel“ arba CSV failą<input class="tik-skaitytuvui" type="file" accept=".xlsx,.xls,.csv,.txt,.tsv,text/csv,text/plain" onChange={async (e) => { const f = e.currentTarget.files?.[0]; e.currentTarget.value = ''; if (!f) return; if (f.size > 5e6) { setKlaida('Failas per didelis. Daugiausia – 5 MB.'); return; } const d = new Uint8Array(await f.arrayBuffer());
+          if (arSenasXls(d)) { setR(null); setKlaida('Tai senas „Excel“ formatas (.xls) arba slaptažodžiu apsaugotas failas. Įrašykite jį kaip .xlsx be slaptažodžio arba nukopijuokite lentelę ir įklijuokite.'); return; }
+          if (!arXlsx(d)) { imk(isBaitu(d)); return; } try { imk(await skaitykXlsx(d)); } catch { setR(null); setKlaida('Šio „Excel“ failo perskaityti nepavyko. Nukopijuokite lentelę ir įklijuokite.'); } }} /></label>
         {!b.klientai.length && <button type="button" class="mygtukas antras" onClick={() => imk(pavyzdys)}>Išbandyti su 30 išgalvotų klientų</button>}
       </p>
       <details><summary>Arba nukopijuokite lentelę iš „Excel“ ir įklijuokite</summary>

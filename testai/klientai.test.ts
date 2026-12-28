@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import tikri from '../data/priemones.json';
 import { ikelk } from '../src/variklis/schema';
 import { SAVIVALDYBES } from '../src/variklis/savivaldybes';
-import { csv, importuok, isBaitu, langelis, rastiSavivaldybe, skaidyk } from '../src/variklis/klientai';
+import { arSenasXls, arXlsx, skaitykXlsx } from '../src/variklis/excel';
+import { csv, importuok, importuokEilutes, isBaitu, langelis, rastiSavivaldybe, skaidyk } from '../src/variklis/klientai';
 import { kadaTekstas, laiskasKlientui, visiKlientai } from '../src/variklis/pasiulymai';
 
 const D = '2026-12-28'; const P = ikelk(tikri); const PVZ = readFileSync('data/klientai-pavyzdys.csv', 'utf8');
@@ -39,10 +40,11 @@ describe('CSV skaitymas', () => {
   it('visos 60 savivaldybių atpažįstamos įvairiai parašytos', () => {
     for (const s of SAVIVALDYBES) for (const t of [s, `${s} sav.`, s.replace(' r.', ' raj.'), s.replace(' r.', ' rajono savivaldybė').replace(' m.', ' miesto savivaldybė'), s.toUpperCase()]) expect(rastiSavivaldybe(t).sav, t).toBe(s);
     for (const [t, s] of [['Vilnius', 'Vilniaus m.'], ['Kaunas', 'Kauno m.'], ['Šiauliai', 'Šiaulių m.'], ['Panevėžys', 'Panevėžio m.'], ['Alytus', 'Alytaus m.'], ['Klaipėda', 'Klaipėdos m.'], ['Utena', 'Utenos r.'], ['Jonava', 'Jonavos r.'], ['Biržai', 'Biržų r.'], ['Kelmė', 'Kelmės r.'], ['Trakai', 'Trakų r.'], ['Visaginas', 'Visagino'], ['Kazlų Rūda', 'Kazlų Rūdos'], ['Neringa', 'Neringos'], ['Zarasai', 'Zarasų r.'], ['Rokiškis', 'Rokiškio r.']]) expect(rastiSavivaldybe(t!).sav, t).toBe(s);
+    for (const [t, s] of [['Kauno r. sav., Garliava, Vytauto g. 1', 'Kauno r.'], ['Vilniaus g. 5, Utena', 'Utenos r.'], ['Gedimino pr. 1, LT-01103, Vilnius', 'Vilniaus m.'], ['Kėdainiai, Kėdainių r.', 'Kėdainių r.']]) expect(rastiSavivaldybe(t!).sav, t).toBe(s);
     expect(rastiSavivaldybe('Kauno').galimos).toEqual(['Kauno m.', 'Kauno r.']); expect(rastiSavivaldybe('Ryga')).toEqual({ sav: null, galimos: [] });
   });
   it('netinkami failai – aiškus sakinys', () => {
-    for (const t of ['', 'a;b\n1;2', 'Forma;Savivaldybė', 'PK\u0003\u0004xx']) { const r = importuok(t, D); expect(r.klaida, t).toBeTruthy(); expect(r.klientai).toEqual([]); }
+    for (const t of ['', 'a;b\n1;2', 'Forma;Savivaldybė']) { const r = importuok(t, D); expect(r.klaida, t).toBeTruthy(); expect(r.klientai).toEqual([]); }
   });
 });
 
@@ -67,4 +69,12 @@ describe('ką kam siūlyti', () => {
 });
 it('CSV išvestis saugi „Excel“ programai', () => {
   expect(langelis('=1+1')).toBe("'=1+1"); expect(langelis('a;"b"')).toBe('"a;""b"""'); expect(csv([['a', 1.5]])).toBe('\ufeffa;1,5\r\n');
+});
+describe('„Excel“ failas', () => {
+  const b = new Uint8Array(readFileSync('testai/klientai.xlsx'));
+  it('tas pats sąrašas iš .xlsx duoda tuos pačius klientus: datos, sumos, taip/ne, paslėptas lapas, antraštė trečioje eilutėje, tuščia eilutė viduryje', async () => {
+    const r = importuokEilutes(await skaitykXlsx(b), D); expect(r.klaida).toBeNull(); expect(r.bedos).toEqual([]); expect(r.klientai).toEqual(importuok(PVZ, D).klientai);
+  });
+  it('klaidos eilutė sutampa su „Excel“ eilute', async () => { const e = await skaitykXlsx(b); e[15]![1] = 'kažkas'; expect(importuokEilutes(e, D).bedos.map((x) => x.eilute)).toEqual([16]); });
+  it('sugadintas ar ne tas failas – klaida, o ne pakibimas', async () => { await expect(skaitykXlsx(b.slice(0, 2000))).rejects.toThrow(); expect(arXlsx(new TextEncoder().encode('Forma;'))).toBe(false); expect(arSenasXls(new Uint8Array([0xd0, 0xcf, 0x11, 0xe0]))).toBe(true); });
 });
