@@ -1,51 +1,36 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { LaukoId } from '../tipai';
-import { keisti, useBusena } from '../saugykla';
-import { atsakymoTekstas, matomiKlausimai, type Klausimas } from '../variklis/klausimai';
-import { visosEilutes, type Eilute } from '../duomenys';
-import { eiti, SkaiciausLaukas } from '../ui/bendri';
-import type { Verdiktas } from '../variklis/taisykles';
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import type { Laukas, Profilis } from '../tipai';
+import { atsakyk, gauk, useBukle, useSiandien } from '../saugykla';
+import { anketosKlausimai, atsakymoTekstas, atsakyta, klausimas, type Klausimas } from '../variklis/klausimai';
+import type { Verdiktas } from '../variklis/vertink';
+import { eilutes, PRIEMONES, type Eilute } from '../duomenys';
+import { eiti, SukciuIspejimas } from '../ui/bendri';
+import { Atsakymas } from '../ui/Atsakymas';
 
 export function Anketa({ pradzia, klausimoId }: { pradzia: boolean; klausimoId?: string }) {
-  const b = useBusena();
-  const { atsakymai: a, nezinau } = b;
-  const klausimai = matomiKlausimai(a);
-  const atsakyta = (id: LaukoId) => a[id] !== undefined || nezinau[id];
-  const nr = pradzia ? 0 : Math.max(0, klausimai.findIndex((k) => k.id === klausimoId));
+  const b = useBukle();
+  const siandien = useSiandien();
+  const { atsakymai: a, nezinau: n } = b;
+  const klausimai = useMemo(() => anketosKlausimai(a, n, b.eile, PRIEMONES, siandien), [b, siandien]);
+  const eil = useMemo(() => eilutes(b, siandien), [b, siandien]);
+  const rasta = klausimai.findIndex((k) => k.id === klausimoId);
+  const nr = pradzia ? 0 : Math.max(0, rasta);
   const k = klausimai[nr]!;
-  const pirmasNeatsakytas = klausimai.find((x) => !atsakyta(x.id));
+  const [klaida, setKlaida] = useState('');
+  const pirmasNeatsakytas = klausimai.find((x) => !atsakyta(x.id, a, n));
+  const pradeta = klausimai.some((x) => atsakyta(x.id, a, n));
 
-  // Pradžios puslapis yra pirmas klausimas; jei nurodytas nerodomas klausimas – grįžtam į galiojantį.
-  useEffect(() => { if (!pradzia && !klausimai.some((x) => x.id === klausimoId)) eiti(`anketa/${(pirmasNeatsakytas ?? klausimai[0]!).id}`); }, [klausimoId]);
+  useEffect(() => { setKlaida(''); if (!pradzia && rasta < 0) eiti(pirmasNeatsakytas ? `anketa/${pirmasNeatsakytas.id}` : 'rezultatai'); }, [klausimoId]);
 
-  const irasyti = (id: LaukoId, v: unknown) => keisti((s) => {
-    const n = { ...s.nezinau }; delete n[id];
-    const at = { ...s.atsakymai } as Record<string, unknown>;
-    if (v === undefined) delete at[id]; else at[id] = v;
-    return { atsakymai: at, nezinau: n };
-  });
+  // Po atsakymo sąrašas gali pasikeisti, todėl kitą klausimą skaičiuojame iš ką tik įrašytos būklės.
   const toliau = () => {
-    const nauji = matomiKlausimai({ ...a, ...dabartiniai() });
+    const g = gauk();
+    const nauji = anketosKlausimai(g.atsakymai, g.nezinau, g.eile, PRIEMONES, siandien);
     const i = nauji.findIndex((x) => x.id === k.id);
-    const kitas = nauji[i + 1];
+    const kitas = nauji[i + 1] && i >= 0 ? nauji[i + 1] : nauji.find((x) => !atsakyta(x.id, g.atsakymai, g.nezinau));
     eiti(kitas ? `anketa/${kitas.id}` : 'rezultatai');
   };
-  // Po irasyti() komponentas dar neperpieštas, todėl naujausius atsakymus imame tiesiai.
-  const eilutes = useMemo(() => visosEilutes(b), [b]);
-  const naujausi = useRef(a); naujausi.current = a;
-  const dabartiniai = () => naujausi.current;
-  const pasirinkti = (id: LaukoId, v: unknown) => {
-    irasyti(id, v);
-    naujausi.current = { ...a, [id]: v } as typeof a;
-    toliau();
-  };
-  const neZino = () => {
-    keisti((s) => {
-      const at = { ...s.atsakymai }; delete at[k.id];
-      return { atsakymai: at, nezinau: { ...s.nezinau, [k.id]: true } };
-    });
-    toliau();
-  };
+  const { visos, lieka } = dar(eil);
 
   return (
     <div class="anketa">
@@ -53,12 +38,10 @@ export function Anketa({ pradzia, klausimoId }: { pradzia: boolean; klausimoId?:
         {pradzia ? (
           <>
             <h1 tabIndex={-1}>Kokią paramą <mark>realiai</mark> galite gauti?</h1>
-            <p class="ivadas">Atsakykite į klausimus – užtruks apie 3 minutes. Prie kiekvienos paramos pasakysime, ar ji jums tinka ir kodėl, kiek teks įdėti savų pinigų ir nuo ko pradėti.</p>
-            {klausimai.some((x) => atsakyta(x.id)) && (
+            <p class="ivadas">Atsakykite į klausimus – užtruks iki 3 minučių. Pasakysime, kas jums tinka ir kodėl, kiek savų pinigų reikės ir ką daryti pirmą dieną.</p>
+            {pradeta && (
               <p class="testi">
-                {pirmasNeatsakytas
-                  ? <a class="mygtukas" href={`#/anketa/${pirmasNeatsakytas.id}`}>Tęsti anketą</a>
-                  : <a class="mygtukas" href="#/rezultatai">Mano rezultatai</a>}
+                {pirmasNeatsakytas ? <a class="mygtukas" href={`#/anketa/${pirmasNeatsakytas.id}`}>Tęsti anketą</a> : <a class="mygtukas" href="#/rezultatai">Mano rezultatai</a>}
                 {pirmasNeatsakytas && <a href="#/rezultatai">Rodyti rezultatus dabar</a>}
               </p>
             )}
@@ -67,119 +50,66 @@ export function Anketa({ pradzia, klausimoId }: { pradzia: boolean; klausimoId?:
           <div class="eiga">
             <progress max={klausimai.length} value={nr} aria-label="Anketos eiga" />
             <span>{nr + 1} iš {klausimai.length}</span>
-            <span class="tik-telefone">Dar gali tikti: <b>{dar(eilutes).lieka.length}</b> iš {dar(eilutes).visos.length}</span>
+            <span class="tik-telefone">Dar gali tikti: <b>{lieka.length}</b> iš {visos.length}</span>
           </div>
         )}
-        <KlausimoForma k={k} pradzia={pradzia} reiksme={a[k.id]} irasyti={(v) => irasyti(k.id, v)} pasirinkti={(v) => pasirinkti(k.id, v)} toliau={toliau} />
+        {pradzia ? <h2>{k.klausimas}</h2> : <><h1 tabIndex={-1}>{k.klausimas}</h1><p class="kodel">{k.kodel}</p></>}
+        <Atsakymas k={k} reiksme={a[k.id]} etikete={k.klausimas} rinktis={(v) => { atsakyk(k.id, v); toliau(); }} zymeti={(v) => { setKlaida(''); atsakyk(k.id, v); }} />
+        {k.tipas === 'keli' && <button type="button" class="mygtukas" onClick={() => (atsakyta(k.id, gauk().atsakymai, gauk().nezinau) ? toliau() : setKlaida('Pažymėkite bent vieną arba spauskite „Nežinau“.'))}>Toliau</button>}
+        {klaida && <p class="klaida" role="alert">{klaida}</p>}
         <div class="zingsniai">
           {!pradzia && <button type="button" class="tylus" onClick={() => eiti(nr <= 1 ? '' : `anketa/${klausimai[nr - 1]!.id}`)}>Atgal</button>}
-          {k.nezinau && <button type="button" class="tylus" onClick={neZino}>{k.nezinau}</button>}
+          <button type="button" class="tylus" aria-pressed={!!n[k.id]} onClick={() => { atsakyk(k.id, null); toliau(); }}>Nežinau</button>
+          {k.id === 'formos' && <a class="tylus" href="#/formos">Turiu kelias formas</a>}
         </div>
+        {pradzia && <SukciuIspejimas trumpas />}
       </section>
-      <Lapas klausimai={klausimai} dabar={k.id} eilutes={eilutes} />
+      <Lapas klausimai={klausimai} dabar={k.id} eil={eil} a={a} />
     </div>
   );
 }
 
-function KlausimoForma({ k, pradzia, reiksme, irasyti, pasirinkti, toliau }: {
-  k: Klausimas; pradzia: boolean; reiksme: unknown; irasyti: (v: unknown) => void; pasirinkti: (v: unknown) => void; toliau: () => void;
-}) {
-  const Antraste = pradzia ? 'h2' : 'h1';
-  const kelis = (reiksme as string[] | undefined) ?? [];
-  const [klaida, setKlaida] = useState('');
+/** Retesnis atvejis: žmogus turi kelias veiklos formas (pvz., ūkis ir individuali veikla). */
+export function KeliosFormos() {
+  const b = useBukle();
+  const [klaida, setKlaida] = useState(false);
+  const k: Klausimas = { ...klausimas('formos'), tipas: 'keli' };
   return (
-    <form onSubmit={(e) => {
-      e.preventDefault();
-      if (reiksme === undefined || (Array.isArray(reiksme) && !reiksme.length)) return setKlaida(k.tipas === 'keli' ? 'Pažymėkite bent vieną.' : 'Įrašykite arba pasirinkite atsakymą.');
-      toliau();
-    }}>
-      <Antraste tabIndex={-1} id="kl">{k.klausimas}</Antraste>
-      {!pradzia && <p class="kodel">{k.kodel}</p>}
-      {k.tipas === 'vienas' && (
-        <div class="variantai" role="group" aria-labelledby="kl">
-          {k.variantai!.map((v) => (
-            <button type="button" key={v.id} class="variantas" aria-pressed={reiksme === v.id} onClick={() => pasirinkti(v.id)}>
-              <b>{v.tekstas}</b>{v.paaiskinimas && <small>{v.paaiskinimas}</small>}
-            </button>
-          ))}
-        </div>
-      )}
-      {k.tipas === 'keli' && (
-        <>
-          <div class="variantai" role="group" aria-labelledby="kl">
-            {k.variantai!.map((v) => (
-              <label key={v.id} class="variantas">
-                <input type="checkbox" checked={kelis.includes(v.id)} onChange={(e) => {
-                  setKlaida('');
-                  const n = e.currentTarget.checked ? [...kelis, v.id] : kelis.filter((x) => x !== v.id);
-                  irasyti(n.length ? n : undefined);
-                }} />
-                <b>{v.tekstas}</b>
-              </label>
-            ))}
-          </div>
-          <button class="mygtukas">Toliau</button>
-        </>
-      )}
-      {k.tipas === 'skaicius' && (
-        <>
-          <div class="greiti" role="group" aria-labelledby="kl">
-            {k.greiti!.map((g) => (
-              <button type="button" key={g.reiksme} class="variantas" aria-pressed={reiksme === g.reiksme} onClick={() => pasirinkti(g.reiksme)}>{g.tekstas}</button>
-            ))}
-          </div>
-          <div class="tikslus">
-            <SkaiciausLaukas etikete="Arba įrašykite tiksliai" vienetas={k.vienetas} max={k.max} reiksme={reiksme as number | undefined} keisti={(n) => { setKlaida(''); irasyti(n); }} />
-            <button class="mygtukas">Toliau</button>
-          </div>
-        </>
-      )}
-      {k.tipas === 'sarasas' && (
-        <div class="tikslus">
-          <div class="laukas">
-            <label for="sarasas">Savivaldybė</label>
-            <select id="sarasas" value={(reiksme as string) ?? ''} onChange={(e) => { setKlaida(''); irasyti(e.currentTarget.value || undefined); }}>
-              <option value="">Pasirinkite</option>
-              {k.variantai!.map((v) => <option key={v.id} value={v.id}>{v.tekstas}</option>)}
-            </select>
-          </div>
-          <button class="mygtukas">Toliau</button>
-        </div>
-      )}
-      {klaida && <p class="klaida" role="alert">{klaida}</p>}
-    </form>
+    <section class="siauras">
+      <h1 tabIndex={-1}>Pažymėkite visas formas, kurias turite</h1>
+      <p class="kodel">Priemonė tiks, jei tinka bent viena iš jų.</p>
+      <Atsakymas k={k} reiksme={b.atsakymai.formos} etikete="Veiklos formos" rinktis={() => {}} zymeti={(v) => { setKlaida(false); atsakyk('formos', v); }} />
+      {klaida && <p class="klaida" role="alert">Pažymėkite bent vieną.</p>}
+      <button type="button" class="mygtukas" onClick={() => (b.atsakymai.formos?.length ? eiti('anketa/savivaldybe') : setKlaida(true))}>Toliau</button>
+    </section>
   );
 }
 
-function dar(eilutes: Eilute[]) {
-  const visos = eilutes.filter((e) => e.busena.busena === 'atvira' || e.busena.busena === 'planuojama');
-  return { visos, lieka: visos.filter((e) => e.sprendimas.verdiktas === 'tinka' || e.sprendimas.verdiktas === 'truksta') };
+function dar(e: Eilute[]) {
+  const visos = e.filter((x) => x.grupe !== 'nepatikrinta' && !['uzdarytas', 'sustabdytas'].includes(x.p.statusas) && x.v.laikas !== 'Terminas pasibaigė.');
+  return { visos, lieka: visos.filter((x) => x.grupe !== 'netinka' && x.grupe !== 'kitam_tikslui') };
 }
 
-/** Gyvas lapas: ką atsakėte ir kurios paramos dar lieka. */
-function Lapas({ klausimai, dabar, eilutes }: { klausimai: Klausimas[]; dabar: LaukoId; eilutes: Eilute[] }) {
-  const b = useBusena();
-  const { visos: veikiancios, lieka } = dar(eilutes);
-  const pagalPav = [...veikiancios].sort((x, y) => x.priemone.pavadinimas.localeCompare(y.priemone.pavadinimas, 'lt'));
-  const zenklas: Record<Verdiktas, string> = { tinka: 'tinka', truksta: 'dar tikriname', kolkas: 'kol kas ne', netinka: 'netinka' };
-  const atsakyti = klausimai.filter((k) => b.atsakymai[k.id] !== undefined || b.nezinau[k.id]);
+/** Gyvas lapas: kurios galimybės dar lieka ir ką atsakėte. */
+function Lapas({ klausimai, dabar, eil, a }: { klausimai: Klausimas[]; dabar: Laukas; eil: Eilute[]; a: Profilis }) {
+  const b = useBukle();
+  const { visos, lieka } = dar(eil);
+  const zenklas = (e: Eilute): [Verdiktas | 'kitam', string] => (e.grupe === 'netinka' ? ['netinka', 'netinka'] : e.grupe === 'kitam_tikslui' ? ['kitam', 'kitam tikslui']
+    : e.v.verdiktas === 'patikslink' ? ['patikslink', 'dar tikriname'] : e.v.verdiktas === 'ruoskis' ? ['ruoskis', 'ruoškitės'] : ['gali_dabar', 'tinka']);
+  // Kai priemonių daug, rodome pirmiausia dar galimas, kad lapas nevirstų sąrašu.
+  const tvarka = [...visos].sort((x, y) => Number(lieka.includes(y)) - Number(lieka.includes(x)) || x.p.pavadinimas.localeCompare(y.p.pavadinimas, 'lt')).slice(0, 12);
+  const atsakyti = klausimai.filter((k) => atsakyta(k.id, b.atsakymai, b.nezinau));
   return (
     <aside class="lapas" aria-label="Kas lieka po jūsų atsakymų">
-      <p class="lieka" aria-live="polite"><b>{lieka.length}</b><span>iš {veikiancios.length} paramų dar gali tikti</span></p>
+      <p class="lieka" aria-live="polite"><b>{lieka.length}</b><span>iš {visos.length} galimybių dar gali tikti</span></p>
       <ul class="radaras">
-        {pagalPav.map((e) => (
-          <li key={e.priemone.id} class={`r-${e.sprendimas.verdiktas}`}>
-            <span>{e.priemone.pavadinimas}</span><em>{zenklas[e.sprendimas.verdiktas]}</em>
-          </li>
-        ))}
+        {tvarka.map((e) => { const [kl, t] = zenklas(e); return <li key={e.p.id} class={`r-${kl}`}><span>{e.p.pavadinimas}</span><em>{t}</em></li>; })}
+        {visos.length > tvarka.length && <li><span>ir dar {visos.length - tvarka.length}</span></li>}
       </ul>
       {atsakyti.length > 0 && (
         <dl>
           {atsakyti.map((k) => (
-            <div key={k.id} class={k.id === dabar ? 'dabar' : ''}>
-              <dt>{k.trumpai}</dt>
-              <dd><a href={`#/anketa/${k.id}`} title="Keisti">{atsakymoTekstas(k.id, b.atsakymai, b.nezinau)}</a></dd>
-            </div>
+            <div key={k.id} class={k.id === dabar ? 'dabar' : ''}><dt>{k.trumpai}</dt><dd><a href={`#/anketa/${k.id}`} title="Keisti">{atsakymoTekstas(k.id, a, b.nezinau)}</a></dd></div>
           ))}
         </dl>
       )}

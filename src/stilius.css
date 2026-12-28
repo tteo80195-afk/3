@@ -89,7 +89,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--melyna); width: 22
 /* Antspaudas */
 .antspaudas { display: inline-block; font: 800 1.15rem/1 var(--h); letter-spacing: .02em; padding: 8px 10px 7px; border: 2.5px solid; outline: 1px solid; outline-offset: 2px; border-radius: 3px; transform: rotate(-4deg); white-space: nowrap; background: var(--lapas); }
 .antspaudas.didelis { font-size: 1.7rem; padding: 12px 16px 11px; }
-.a-tinka { color: var(--zalia); } .a-truksta { color: var(--melyna); } .a-kolkas { color: var(--gintaras); } .a-netinka { color: var(--raudona); }
+.a-gali_dabar { color: var(--zalia); } .a-patikslink { color: var(--melyna); } .a-laukti { color: var(--rasalas-2); } .a-ruoskis { color: var(--gintaras); } .a-netinka { color: var(--raudona); }
 
 /* Anketa */
 .anketa { display: grid; gap: 32px; }
@@ -118,7 +118,7 @@ label.variantas { flex-wrap: nowrap; }
 .radaras li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid #e4e8f2; font-size: .95rem; line-height: 1.3; }
 .radaras em { font-style: normal; font-weight: 650; white-space: nowrap; }
 .r-netinka span { text-decoration: line-through; color: var(--rasalas-2); } .r-netinka em { color: var(--raudona); }
-.r-tinka em { color: var(--zalia); } .r-kolkas em { color: var(--gintaras); } .r-truksta em { color: var(--rasalas-2); font-weight: 400; }
+.r-gali_dabar em { color: var(--zalia); } .r-ruoskis em { color: var(--gintaras); } .r-patikslink em, .r-kitam em { color: var(--rasalas-2); font-weight: 400; }
 .lapas dl div { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 6px 0; border-top: 1px solid #e4e8f2; font-size: .95rem; }
 .lapas dt { color: var(--rasalas-2); } .lapas dd { margin: 0; font-weight: 600; }
 
@@ -150,8 +150,8 @@ label.variantas { flex-wrap: nowrap; }
 .salygos li { display: grid; gap: 2px; padding: 12px 16px 12px 50px; position: relative; border-top: 1px solid #e4e8f2; }
 .salygos li:first-child { border: 0; }
 .salygos li::before { position: absolute; left: 14px; top: 11px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 800 .95rem/1 var(--t); color: #fff; }
-.s-taip::before { content: '✓'; background: var(--zalia); } .s-ne::before { content: '✕'; background: var(--raudona); } .s-nezinoma::before { content: '?'; background: var(--melyna); }
-.s-ne.privalumas::before { content: '–'; background: #7a819c; }
+.s-TAIP::before { content: '✓'; background: var(--zalia); } .s-NE::before { content: '✕'; background: var(--raudona); } .s-NEZINOMA::before { content: '?'; background: var(--melyna); }
+.s-NE.minksta::before { content: '!'; background: var(--gintaras); }
 .salygos b { font-weight: 650; } .salygos span { color: var(--rasalas-2); font-size: .98rem; } .salygos em { font-style: normal; color: var(--raudona); font-weight: 600; }
 
 /* Tekstiniai puslapiai */
@@ -166,17 +166,101 @@ label.variantas { flex-wrap: nowrap; }
 
 @media (min-width: 640px) {
   .variantai { grid-template-columns: 1fr 1fr; }
-  .skaiciai { grid-template-columns: repeat(4, auto); justify-content: start; gap: 12px 44px; }
-  .kortele { grid-template-columns: 130px 1fr; padding: 24px; }
+  .skaiciai { display: flex; flex-wrap: wrap; gap: 12px 36px; }
+  .kortele { grid-template-columns: 160px minmax(0, 1fr); padding: 24px; }
 }
 @media (min-width: 960px) {
+  .k-dvi { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
   main { padding: 48px 16px 72px; }
   .anketa { grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: 64px; }
 }
 @media (min-width: 960px) { .tik-telefone { display: none; } }
-@media (max-width: 639px) {
+@media (max-width: 719px) {
+  .virsus nav { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; background: var(--melyna); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); gap: 2px; }
+  .virsus nav a { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 4px 2px; display: grid; place-items: center; text-align: center; font-size: .95rem; line-height: 1.1; }
+  .apacia { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   .virsus { padding-top: 4px; padding-bottom: 4px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .variantas, .mygtukas { transition: background-color .12s, border-color .12s; }
+}
+
+/* Kortelių detalės */
+h4 { font: 700 1.05rem/1.3 var(--t); margin: 0 0 .4em; }
+.kiekis { font-weight: 500; color: var(--rasalas-2); }
+.tipas { font-weight: 600; }
+.tipas.grazinama { color: var(--gintaras); }
+.projektas { max-width: 460px; margin-top: 20px; }
+.varneles, .saukteliai, .kodel-ne { list-style: none; padding: 0; }
+.varneles li, .saukteliai li { position: relative; padding-left: 26px; margin-bottom: 4px; }
+.varneles li::before { content: '✓'; position: absolute; left: 2px; font-weight: 800; color: var(--zalia); }
+.saukteliai li { color: var(--gintaras); } .saukteliai li::before { content: '!'; position: absolute; left: 7px; font-weight: 800; }
+.kodel-ne { margin: 2px 0 0; color: var(--rasalas-2); }
+.pirmas { background: var(--melyna-s); padding: 12px 14px; border-radius: 4px; }
+.dalinai { background: var(--gintaras-s); padding: 12px 14px; border-radius: 4px; margin-bottom: 1em; } .dalinai ul { margin: 4px 0 0; }
+.saltinis { font-size: .95rem; color: var(--rasalas-2); overflow-wrap: anywhere; }
+details > summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+.kortele details { margin-bottom: 8px; }
+.patikslinimas { border: 2px solid var(--melyna); border-radius: 4px; padding: 16px 14px; margin-bottom: 16px; background: #f8f9ff; }
+.patikslinimas h4 { font: 800 1.3rem/1.15 var(--h); }
+.patikslinimas .variantai { margin-bottom: 12px; }
+.variantai.skaiciu { grid-template-columns: 1fr 1fr; }
+.gerai { color: var(--zalia); font-weight: 600; }
+
+/* Skaičiuoklė */
+.skaiciuokle { display: grid; gap: 24px; background: var(--lapas); border: 1px solid var(--linija); padding: 18px 16px; }
+.skaiciuokle > * { min-width: 0; }
+.grafikas { margin: 20px 0 0; }
+.grafikas figcaption { font-weight: 650; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.legenda { font-weight: 400; color: var(--rasalas-2); } .legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin: 0 4px 0 10px; }
+i.g-gerai { background: var(--melyna); } i.g-truksta { background: var(--raudona); }
+path.g-gerai { fill: var(--melyna); } path.g-truksta { fill: var(--raudona); }
+.grafikas svg { max-width: 100%; display: block; }
+.g-nulis { stroke: #8b93b0; stroke-width: 1; }
+.g-suma { font: 700 15px var(--t); fill: var(--rasalas); } .g-men { font: 400 13px var(--t); fill: var(--rasalas-2); }
+.g-paaiskinimas { min-height: 3em; font-size: .97rem; color: var(--rasalas-2); margin: 6px 0; } .g-paaiskinimas b { color: var(--rasalas); }
+.slenka { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px 8px 0; border-top: 1px solid #e4e8f2; vertical-align: top; } th { font-weight: 600; border: 0; }
+td:last-child, th:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.iverciai { display: grid; gap: 28px; }
+.segmentai { display: flex; flex-wrap: wrap; gap: 8px; }
+.segmentai button { min-height: 44px; padding: 8px 14px; border: 1.5px solid #a9b1cb; background: var(--lapas); border-radius: 4px; cursor: pointer; font-weight: 600; }
+.segmentai button[aria-pressed=true] { background: var(--melyna); border-color: var(--melyna); color: #fff; }
+
+/* Žymimi sąrašai */
+.zymimi { list-style: none; padding: 0; background: var(--lapas); border: 1px solid var(--linija); }
+.zymimi li + li { border-top: 1px solid #e4e8f2; }
+.zymimas { display: flex; gap: 14px; padding: 12px 16px; cursor: pointer; } .zymimas input { margin-top: 2px; }
+.zymimas span { flex: 1; } .zymimas small { display: block; }
+.zymimas:has(input:checked) > span { color: var(--rasalas-2); text-decoration: line-through; text-decoration-color: #9aa2bd; } .zymimas:has(input:checked) small { display: none; }
+
+/* Terminai */
+.menuo { margin-top: 28px; } .menuo h2 span { font-weight: 500; color: var(--rasalas-2); }
+.menuo ol { list-style: none; padding: 0; background: var(--lapas); border: 1px solid var(--linija); }
+.menuo li { display: grid; grid-template-columns: 64px 1fr; } .menuo li + li { border-top: 1px solid var(--linija); }
+.menuo time { font: 800 2rem/1 var(--h); text-align: center; padding-top: 16px; font-variant-numeric: tabular-nums; }
+.menuo .iki time { background: var(--melyna); color: #fff; } .menuo .nuo time { background: var(--melyna-s); color: var(--melyna); }
+.menuo li > div { padding: 12px 16px; } .menuo li p { margin: 0; } .menuo li a { font-weight: 700; font-size: 1.12rem; } .menuo .zymos { margin-top: 4px; }
+
+/* Mano planas */
+.pl-dalis { background: var(--lapas); border: 1px solid var(--linija); padding: 18px 16px; margin: 16px 0; }
+.pl-pav { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.pl-stulpeliai { display: grid; gap: 8px 32px; } .pl-dalis h3 { font-size: 1.15rem; margin-bottom: .3em; }
+.pl-kontaktai { margin: 0; font-size: .95rem; color: var(--rasalas-2); overflow-wrap: anywhere; }
+.su-mygtuku { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.nuorodos-tekstas { overflow-wrap: anywhere; } .tik-spausdinant { display: none; }
+
+@media (min-width: 640px) { .iverciai, .pl-stulpeliai { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .skaiciuokle { grid-template-columns: 300px 1fr; gap: 48px; padding: 28px; } .variantai.skaiciu { grid-template-columns: repeat(3, 1fr); } .pl-dok ul { display: grid; grid-template-columns: 1fr 1fr; } .pl-dok li:nth-child(2) { border: 0; } }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; font-size: 9.5pt; line-height: 1.35; } main { padding: 0; max-width: none; }
+  .virsus, .apacia, .nespausdinti, .praleisti { display: none !important; } .tik-spausdinant { display: block; }
+  h1 { font-size: 20pt; margin-bottom: 4pt; } h2 { font-size: 13pt; } .pl-dalis h3 { font-size: 10.5pt; }
+  p, ul, ol { margin-bottom: 4pt; } a { color: inherit; text-decoration: none; }
+  .pl-dalis { border: 0; border-top: 1.5pt solid #000; padding: 6pt 0; margin: 0; break-inside: avoid; } .pl-stulpeliai { grid-template-columns: 1fr 1fr; }
+  .pl-dok { break-inside: avoid; border-top: 1.5pt solid #000; padding-top: 6pt; } .pl-dok .zymimi { border: 0; display: grid; grid-template-columns: 1fr 1fr; } .pl-dok li + li { border: 0; } .zymimas { padding: 2pt 0; gap: 6pt; }
+  input[type=checkbox] { width: 10pt; height: 10pt; }
 }

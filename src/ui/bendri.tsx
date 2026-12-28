@@ -1,9 +1,11 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useId, useState } from 'preact/hooks';
-import type { Verdiktas } from '../variklis/taisykles';
-import type { BusenosIsvada } from '../variklis/busena';
-import type { Priemone } from '../tipai';
+import type { Verdiktas, Vertinimas } from '../variklis/vertink';
+import type { Priemone, Tipas } from '../tipai';
 import { dataZodziais, dienu } from '../variklis/datos';
+import { eurai, skaicius } from '../variklis/formatai';
+import { grazinama } from '../variklis/pinigai';
+import { patikrintaPries, SENA_PO } from '../duomenys';
 
 export function useKelias(): string[] {
   const imti = () => location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
@@ -11,35 +13,52 @@ export function useKelias(): string[] {
   useEffect(() => {
     const f = () => { set(imti()); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', f);
+    set(imti()); // adresas galėjo pasikeisti dar prieš pradedant klausytis
     return () => window.removeEventListener('hashchange', f);
   }, []);
   return k;
 }
 export const eiti = (k: string) => { location.hash = `#/${k}`; };
 
-export const VERDIKTAI: Record<Verdiktas, string> = { tinka: 'Tinka', truksta: 'Gali tikti', kolkas: 'Kol kas ne', netinka: 'Netinka' };
+export const VERDIKTAI: Record<Verdiktas, string> = { gali_dabar: 'Tinka', ruoskis: 'Ruoškitės', patikslink: 'Reikia atsakymo', laukti: 'Laukti', netinka: 'Netinka' };
+export const TIPU_PAV: Record<Tipas, string> = {
+  dotacija: 'Dotacija', subsidija: 'Subsidija', paskola: 'Paskola – reikės grąžinti', garantija: 'Paskolos garantija – pinigų neduoda',
+  investicija: 'Investicija – mainais už įmonės dalį', ismoka: 'Išmoka', paslauga: 'Paslauga – pinigų neduoda',
+};
 
 export function Antspaudas({ v, didelis }: { v: Verdiktas; didelis?: boolean }) {
   return <span class={`antspaudas a-${v}${didelis ? ' didelis' : ''}`}>{VERDIKTAI[v]}</span>;
 }
+export const DemoZyma = () => <span class="demo">DEMO – tokios paramos nėra</span>;
+export const TipoZyma = ({ p }: { p: Priemone }) => <span class={`tipas${grazinama(p) ? ' grazinama' : ''}`}>{TIPU_PAV[p.tipas]}</span>;
 
-export function DemoZyma() {
-  return <span class="demo">DEMO – tikros paramos nėra</span>;
+export function terminoTekstas(p: Priemone, v: Vertinimas, siandien: string): string {
+  const { nuo, iki, tekstas } = p.terminas;
+  if (p.statusas === 'sustabdytas') return 'Priėmimas sustabdytas';
+  if (iki && iki < siandien) return `Baigėsi ${dataZodziais(iki)}`;
+  if (p.statusas === 'uzdarytas') return 'Uždaryta';
+  if (nuo && nuo > siandien) return `Nuo ${dataZodziais(nuo)}${iki ? ` iki ${dataZodziais(iki, nuo.slice(0, 4) !== iki.slice(0, 4))}` : ''}`;
+  if (iki) return `Iki ${dataZodziais(iki)} – ${v.likoDienu === 0 ? 'šiandien paskutinė diena' : `${liko(v.likoDienu!)}`}`;
+  return tekstas ?? (p.statusas === 'nuolatinis' ? 'Priimama nuolat' : 'Terminas šaltinyje nenurodytas');
+}
+const liko = (n: number) => `liko ${dienu(n)}`;
+
+export function sumosTekstas(p: Priemone): string {
+  const { min, max, tekstas } = p.suma;
+  if (max !== null) return `${min ? `${skaicius(min)}–` : 'iki '}${eurai(max)}`;
+  return tekstas ?? 'šaltinyje nenurodyta';
 }
 
-export function BusenosZyma({ b, p }: { b: BusenosIsvada; p: Priemone }) {
-  const pav = { atvira: 'Atvira', planuojama: 'Planuojama', uzdaryta: 'Uždaryta', nepatikrinta: 'Nepatikrinta' }[b.busena];
-  return <span class={`busena b-${b.busena}`}>{p.demo && b.busena !== 'uzdaryta' ? `${pav} (bandomoji)` : pav}</span>;
-}
-
-export function terminoTekstas(p: Priemone, b: BusenosIsvada): string {
-  const { tipas, pradzia, pabaiga } = p.terminas;
-  if (tipas === 'nezinomas') return 'Terminas nežinomas';
-  if (b.busena === 'planuojama' && pradzia) return `Nuo ${dataZodziais(pradzia)}`;
-  if (!pabaiga) return tipas === 'testinis' ? 'Priimama nuolat' : 'Terminas nežinomas';
-  if (b.busena === 'uzdaryta') return `Baigėsi ${dataZodziais(pabaiga)}`;
-  if (b.likoDienu === 0) return `Baigiasi šiandien${pabaiga.length > 10 ? `, ${pabaiga.slice(11)} val.` : ''}`;
-  return `Iki ${dataZodziais(pabaiga)}${b.likoDienu !== null ? ` (liko ${dienu(b.likoDienu)})` : ''}`;
+export function Saltinis({ p, siandien }: { p: Priemone; siandien: string }) {
+  if (p.demo) return <p class="saltinis">Šaltinio nėra: tai bandomasis įrašas.</p>;
+  const pries = patikrintaPries(p, siandien);
+  return (
+    <p class="saltinis">
+      {p.saltiniai.length ? <>Šaltinis: {p.saltiniai.map((s, i) => <>{i > 0 && ', '}<a key={s.url} href={s.url} target="_blank" rel="noreferrer noopener">{s.pavadinimas}</a>{!s.oficialus && ' (neoficialus)'}</>)}. </> : 'Šaltinio nėra. '}
+      {p.patikrinta ? `Tikrinta ${dataZodziais(p.patikrinta)}` : 'Netikrinta.'}
+      {pries !== null && pries > SENA_PO && <strong class="pastaba"> Tikrinta seniai – pasitikrinkite šaltinyje.</strong>}
+    </p>
+  );
 }
 
 /** „12 500,50“ → 12500.5; tuščia ar klaidinga – null */
@@ -105,7 +124,7 @@ export function SukciuIspejimas({ trumpas }: { trumpas?: boolean }) {
     <aside class="ispejimas">
       <strong>Niekas negali garantuoti paramos.</strong>{' '}
       {trumpas
-        ? <>Jei kas nors žada „100 %“ arba prašo pinigų už „vietą eilėje“, tai apgavystė. <a href="#/apsauga">Kaip atpažinti</a></>
+        ? <>Jei kas nors ją žada arba prašo pinigų už „vietą eilėje“, tai apgavystė. <a href="#/apsauga">Kaip atpažinti</a></>
         : <>Sprendimą priima tik skelbėjas. Šis puslapis padeda pasirengti, bet nieko nepažada.</>}
     </aside>
   );

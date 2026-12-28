@@ -1,0 +1,797 @@
+[
+  {
+    "id": "demo-iranga-kaimo-meistrams",
+    "demo": true,
+    "pavadinimas": "DEMO: Įranga kaimo meistrams",
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": 3000,
+      "max": 40000,
+      "tekstas": "Iki 40000 €"
+    },
+    "intensyvumas": {
+      "max": 60,
+      "tekstas": "Iki 60 % tinkamų išlaidų"
+    },
+    "terminas": {
+      "nuo": "2026-12-01",
+      "iki": "2027-02-26",
+      "tekstas": null
+    },
+    "tikslai": [
+      "iranga"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Verslininkams ir mažoms įmonėms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Veikla vyksta kaimo vietovėje"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 9,
+        "jei_ne": "netinka",
+        "tekstas": "Ne daugiau kaip 9 darbuotojai"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Nėra skolų VMI ir „Sodrai“"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "ispeja",
+        "tekstas": "Pranašumas veikiantiems bent 12 mėnesių"
+      }
+    ],
+    "rankines_salygos": [
+      "Pirkiniai dar neužsakyti ir nesumokėti"
+    ],
+    "pirma_diena": [
+      "Perskaitykite sąlygas nuo pradžios iki galo.",
+      "Paprašykite trijų tiekėjų kainos pasiūlymų raštu.",
+      "Pasitikrinkite, ar neturite skolų VMI ir „Sodrai“."
+    ],
+    "atmetimo_rizika": "Dažniausiai atmetama, kai pirkiniai užsakyti anksčiau, nei pateikta paraiška.",
+    "saltiniai": [],
+    "patikrinta": null,
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "demo-saules-elektrine",
+    "demo": true,
+    "pavadinimas": "DEMO: Saulės elektrinė mažai įmonei",
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "tipas": "subsidija",
+    "statusas": "atviras",
+    "suma": {
+      "min": 1000,
+      "max": 15000,
+      "tekstas": "Iki 15000 €"
+    },
+    "intensyvumas": {
+      "max": 30,
+      "tekstas": "Iki 30 % tinkamų išlaidų"
+    },
+    "terminas": {
+      "nuo": "2026-11-10",
+      "iki": "2027-01-29",
+      "tekstas": null
+    },
+    "tikslai": [
+      "energetika"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Verslininkams, ūkininkams ir mažoms įmonėms"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 49,
+        "jei_ne": "netinka",
+        "tekstas": "Ne daugiau kaip 49 darbuotojai"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Nėra skolų VMI ir „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Turite teisę naudotis stogu ar sklypu",
+      "Pirkiniai dar neužsakyti"
+    ],
+    "pirma_diena": [
+      "Perskaitykite sąlygas nuo pradžios iki galo.",
+      "Paprašykite trijų tiekėjų kainos pasiūlymų raštu.",
+      "Pasitikrinkite, ar neturite skolų VMI ir „Sodrai“."
+    ],
+    "atmetimo_rizika": "Dažniausiai atmetama, kai pirkiniai užsakyti anksčiau, nei pateikta paraiška.",
+    "saltiniai": [],
+    "patikrinta": null,
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "demo-pirmas-verslas",
+    "demo": true,
+    "pavadinimas": "DEMO: Pirmasis verslas",
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "tipas": "subsidija",
+    "statusas": "atviras",
+    "suma": {
+      "min": 1000,
+      "max": 12000,
+      "tekstas": "Iki 12000 €"
+    },
+    "intensyvumas": {
+      "max": 75,
+      "tekstas": "Iki 75 % tinkamų išlaidų"
+    },
+    "terminas": {
+      "nuo": "2027-01-04",
+      "iki": "2027-03-15",
+      "tekstas": null
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga"
+    ],
+    "salygos": [
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 12,
+        "jei_ne": "netinka",
+        "tekstas": "Veikiate ne ilgiau kaip metus arba dar nepradėjote"
+      },
+      {
+        "laukas": "uzt_registruotas",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Esate registruoti Užimtumo tarnyboje"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Nėra skolų VMI ir „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Pirkiniai dar neužsakyti ir nesumokėti"
+    ],
+    "pirma_diena": [
+      "Perskaitykite sąlygas nuo pradžios iki galo.",
+      "Paprašykite trijų tiekėjų kainos pasiūlymų raštu.",
+      "Pasitikrinkite, ar neturite skolų VMI ir „Sodrai“."
+    ],
+    "atmetimo_rizika": "Dažniausiai atmetama, kai pirkiniai užsakyti anksčiau, nei pateikta paraiška.",
+    "saltiniai": [],
+    "patikrinta": null,
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "demo-smulkaus-ukio-technika",
+    "demo": true,
+    "pavadinimas": "DEMO: Smulkaus ūkio technika",
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": 5000,
+      "max": 60000,
+      "tekstas": "Iki 60000 €"
+    },
+    "intensyvumas": {
+      "max": 50,
+      "tekstas": "Iki 50 % tinkamų išlaidų"
+    },
+    "terminas": {
+      "nuo": "2027-02-01",
+      "iki": "2027-03-31",
+      "tekstas": null
+    },
+    "tikslai": [
+      "ukio_modernizavimas",
+      "iranga"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Tik ūkininkams"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Nėra skolų VMI ir „Sodrai“"
+      },
+      {
+        "laukas": "amzius",
+        "op": "ne_daugiau",
+        "reiksme": 40,
+        "jei_ne": "ispeja",
+        "tekstas": "Pranašumas iki 40 metų"
+      }
+    ],
+    "rankines_salygos": [
+      "Pirkiniai dar neužsakyti ir nesumokėti"
+    ],
+    "pirma_diena": [
+      "Perskaitykite sąlygas nuo pradžios iki galo.",
+      "Paprašykite trijų tiekėjų kainos pasiūlymų raštu.",
+      "Pasitikrinkite, ar neturite skolų VMI ir „Sodrai“."
+    ],
+    "atmetimo_rizika": "Dažniausiai atmetama, kai pirkiniai užsakyti anksčiau, nei pateikta paraiška.",
+    "saltiniai": [],
+    "patikrinta": null,
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "demo-jaunasis-ukininkas",
+    "demo": true,
+    "pavadinimas": "DEMO: Jaunojo ūkininko pradžia",
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "tipas": "ismoka",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": 10000,
+      "max": 35000,
+      "tekstas": "Iki 35000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": "2027-04-05",
+      "iki": "2027-05-31",
+      "tekstas": null
+    },
+    "tikslai": [
+      "ukio_modernizavimas",
+      "steigimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "ukininkas",
+          "gyventojas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Ūkininkams ir planuojantiems ūkininkauti"
+      },
+      {
+        "laukas": "amzius",
+        "op": "ne_daugiau",
+        "reiksme": 40,
+        "jei_ne": "netinka",
+        "tekstas": "Ne vyresniems kaip 40 metų"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 24,
+        "jei_ne": "netinka",
+        "tekstas": "Ūkininkaujate ne ilgiau kaip 2 metus"
+      }
+    ],
+    "rankines_salygos": [
+      "Pirkiniai dar neužsakyti ir nesumokėti"
+    ],
+    "pirma_diena": [
+      "Perskaitykite sąlygas nuo pradžios iki galo.",
+      "Paprašykite trijų tiekėjų kainos pasiūlymų raštu.",
+      "Pasitikrinkite, ar neturite skolų VMI ir „Sodrai“."
+    ],
+    "atmetimo_rizika": "Dažniausiai atmetama, kai pirkiniai užsakyti anksčiau, nei pateikta paraiška.",
+    "saltiniai": [],
+    "patikrinta": null,
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Paramos dalis (procentais) dar nepaskelbta"
+    ]
+  },
+  {
+    "id": "demo-bendruomenes-erdve",
+    "demo": true,
+    "pavadinimas": "DEMO: Gyva bendruomenės erdvė",
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": 500,
+      "max": 8000,
+      "tekstas": "Iki 8000 €"
+    },
+    "intensyvumas": {
+      "max": 95,
+      "tekstas": "Iki 95 % tinkamų išlaidų"
+    },
+    "terminas": {
+      "nuo": "2026-12-15",
+      "iki": "2027-02-10",
+      "tekstas": null
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "patalpos"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Bendruomenėms ir ne pelno organizacijoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Veikla vyksta kaimo vietovėje"
+      }
+    ],
+    "rankines_salygos": [
+      "Pirkiniai dar neužsakyti ir nesumokėti"
+    ],
+    "pirma_diena": [
+      "Sušaukite trumpą narių susirinkimą ir surašykite protokolą.",
+      "Nufotografuokite erdvę, kurią norite tvarkyti.",
+      "Surašykite, ką pirksite ir kiek tai kainuos."
+    ],
+    "atmetimo_rizika": "Dažniausiai atmetama, kai pirkiniai užsakyti anksčiau, nei pateikta paraiška.",
+    "saltiniai": [],
+    "patikrinta": null,
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "demo-skaitmeniniai-irankiai",
+    "demo": true,
+    "pavadinimas": "DEMO: Skaitmeniniai įrankiai mažoms įmonėms",
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "tipas": "subsidija",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": 1000,
+      "max": 10000,
+      "tekstas": "Iki 10000 €"
+    },
+    "intensyvumas": {
+      "max": 50,
+      "tekstas": "Iki 50 % tinkamų išlaidų"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Priimama nuolat"
+    },
+    "tikslai": [
+      "skaitmeninimas",
+      "di"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "mb",
+          "uab",
+          "ii"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Tik juridiniams asmenims"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "netinka",
+        "tekstas": "Įmonė veikia bent metus"
+      },
+      {
+        "laukas": "apyvarta",
+        "op": "ne_maziau",
+        "reiksme": 20000,
+        "jei_ne": "netinka",
+        "tekstas": "Metų pajamos bent 20 000 €"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Nėra skolų VMI ir „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Pirkiniai dar neužsakyti ir nesumokėti"
+    ],
+    "pirma_diena": [
+      "Perskaitykite sąlygas nuo pradžios iki galo.",
+      "Paprašykite trijų tiekėjų kainos pasiūlymų raštu.",
+      "Pasitikrinkite, ar neturite skolų VMI ir „Sodrai“."
+    ],
+    "atmetimo_rizika": "Dažniausiai atmetama, kai pirkiniai užsakyti anksčiau, nei pateikta paraiška.",
+    "saltiniai": [],
+    "patikrinta": null,
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "demo-pirmas-darbuotojas",
+    "demo": true,
+    "pavadinimas": "DEMO: Pirmasis darbuotojas",
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "tipas": "subsidija",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 6000,
+      "tekstas": "Iki 6000 €"
+    },
+    "intensyvumas": {
+      "max": 50,
+      "tekstas": "Iki 50 % tinkamų išlaidų"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Priimama nuolat"
+    },
+    "tikslai": [
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Darbdaviams"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 9,
+        "jei_ne": "netinka",
+        "tekstas": "Ne daugiau kaip 9 darbuotojai"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Nėra skolų VMI ir „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Pirkiniai dar neužsakyti ir nesumokėti"
+    ],
+    "pirma_diena": [
+      "Perskaitykite sąlygas nuo pradžios iki galo.",
+      "Paprašykite trijų tiekėjų kainos pasiūlymų raštu.",
+      "Pasitikrinkite, ar neturite skolų VMI ir „Sodrai“."
+    ],
+    "atmetimo_rizika": "Dažniausiai atmetama, kai pirkiniai užsakyti anksčiau, nei pateikta paraiška.",
+    "saltiniai": [],
+    "patikrinta": null,
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "demo-lengvatine-paskola",
+    "demo": true,
+    "pavadinimas": "DEMO: Lengvatinė paskola smulkiajam",
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "tipas": "paskola",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": 5000,
+      "max": 50000,
+      "tekstas": "Iki 50000 €"
+    },
+    "intensyvumas": {
+      "max": 90,
+      "tekstas": "Iki 90 % tinkamų išlaidų"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Priimama nuolat"
+    },
+    "tikslai": [
+      "iranga",
+      "apyvartines",
+      "patalpos",
+      "transportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Verslininkams, ūkininkams ir mažoms įmonėms"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 6,
+        "jei_ne": "netinka",
+        "tekstas": "Veikiate bent pusmetį"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Nėra skolų VMI ir „Sodrai“"
+      },
+      {
+        "laukas": "apyvarta",
+        "op": "ne_maziau",
+        "reiksme": 25000,
+        "jei_ne": "ispeja",
+        "tekstas": "Lengviau gauti, kai metų pajamos bent 25 000 €"
+      }
+    ],
+    "rankines_salygos": [
+      "Gebėsite grąžinti paskolą net pablogėjus pardavimams"
+    ],
+    "pirma_diena": [
+      "Perskaitykite sąlygas nuo pradžios iki galo.",
+      "Paprašykite trijų tiekėjų kainos pasiūlymų raštu.",
+      "Pasitikrinkite, ar neturite skolų VMI ir „Sodrai“."
+    ],
+    "atmetimo_rizika": "Atmetama, kai pajamų nepakanka įmokoms.",
+    "saltiniai": [],
+    "patikrinta": null,
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "demo-uzsienio-parodos",
+    "demo": true,
+    "pavadinimas": "DEMO: Lietuviški gaminiai užsienio parodose",
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": 1500,
+      "max": 9000,
+      "tekstas": "Iki 9000 €"
+    },
+    "intensyvumas": {
+      "max": 70,
+      "tekstas": "Iki 70 % tinkamų išlaidų"
+    },
+    "terminas": {
+      "nuo": "2026-11-02",
+      "iki": "2026-12-18",
+      "tekstas": null
+    },
+    "tikslai": [
+      "eksportas",
+      "rinkodara"
+    ],
+    "salygos": [
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "gamyba",
+          "maistas",
+          "kultura"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Patys gaminate produktus"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Nėra skolų VMI ir „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Pirkiniai dar neužsakyti ir nesumokėti"
+    ],
+    "pirma_diena": [
+      "Perskaitykite sąlygas nuo pradžios iki galo.",
+      "Paprašykite trijų tiekėjų kainos pasiūlymų raštu.",
+      "Pasitikrinkite, ar neturite skolų VMI ir „Sodrai“."
+    ],
+    "atmetimo_rizika": "Dažniausiai atmetama, kai pirkiniai užsakyti anksčiau, nei pateikta paraiška.",
+    "saltiniai": [],
+    "patikrinta": null,
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "demo-mokymai-meistrams",
+    "demo": true,
+    "pavadinimas": "DEMO: Mokymai meistrams",
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "tipas": "subsidija",
+    "statusas": "atviras",
+    "suma": {
+      "min": 100,
+      "max": 2000,
+      "tekstas": "Iki 2000 €"
+    },
+    "intensyvumas": {
+      "max": 80,
+      "tekstas": "Iki 80 % tinkamų išlaidų"
+    },
+    "terminas": {
+      "nuo": "2026-10-15",
+      "iki": "2027-06-30",
+      "tekstas": null
+    },
+    "tikslai": [
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Statybos ir gamybos sritims"
+      }
+    ],
+    "rankines_salygos": [
+      "Pirkiniai dar neužsakyti ir nesumokėti"
+    ],
+    "pirma_diena": [
+      "Išsirinkite kursus ir paprašykite programos bei kainos raštu.",
+      "Pasitikrinkite, ar mokymų teikėjas atitinka reikalavimus."
+    ],
+    "atmetimo_rizika": "Dažniausiai atmetama, kai pirkiniai užsakyti anksčiau, nei pateikta paraiška.",
+    "saltiniai": [],
+    "patikrinta": null,
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "demo-savivaldybes-smulkiesiems",
+    "demo": true,
+    "pavadinimas": "DEMO: Savivaldybės pagalba smulkiajam verslui",
+    "skelbia": "DEMO skelbėjas (neegzistuoja)",
+    "tipas": "subsidija",
+    "statusas": "atviras",
+    "suma": {
+      "min": 200,
+      "max": 3000,
+      "tekstas": "Iki 3000 €"
+    },
+    "intensyvumas": {
+      "max": 50,
+      "tekstas": "Iki 50 % tinkamų išlaidų"
+    },
+    "terminas": {
+      "nuo": "2027-01-11",
+      "iki": "2027-03-01",
+      "tekstas": null
+    },
+    "tikslai": [
+      "iranga",
+      "rinkodara",
+      "steigimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "yra",
+        "reiksme": [
+          "Ukmergės r.",
+          "Utenos r."
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Veikiate Ukmergės arba Utenos rajone"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 9,
+        "jei_ne": "netinka",
+        "tekstas": "Ne daugiau kaip 9 darbuotojai"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Nėra skolų VMI ir „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Pirkiniai dar neužsakyti ir nesumokėti"
+    ],
+    "pirma_diena": [
+      "Perskaitykite sąlygas nuo pradžios iki galo.",
+      "Paprašykite trijų tiekėjų kainos pasiūlymų raštu.",
+      "Pasitikrinkite, ar neturite skolų VMI ir „Sodrai“."
+    ],
+    "atmetimo_rizika": "Dažniausiai atmetama, kai pirkiniai užsakyti anksčiau, nei pateikta paraiška.",
+    "saltiniai": [],
+    "patikrinta": null,
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  }
+]

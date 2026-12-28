@@ -1,25 +1,38 @@
-/** Dažniausi paraiškų dokumentai. Tai bendras darbinis sąrašas; galutinis visada yra kvietimo apraše. */
-export interface Dokumentas {
-  pavadinimas: string;
-  kur: string;
-  /** Mūsų įvertis, kiek valandų užtrunka, jei dokumento dar nėra. */
-  valandos: number;
-}
+import type { Priemone, Profilis } from '../tipai';
 
-export const DOKUMENTAI: Record<string, Dokumentas> = {
-  registracija: { pavadinimas: 'Veiklos registracijos įrodymas', kur: 'Įmonei – Registrų centro išrašas, individualiai veiklai – VMI pažyma, ūkiui – ūkininko ūkio registracijos pažymėjimas.', valandos: 0.5 },
-  finansai: { pavadinimas: 'Praėjusių metų finansinės ataskaitos arba deklaracija', kur: 'Paprašykite buhalterio arba atsisiųskite savo pateiktą deklaraciją iš VMI sistemos.', valandos: 1 },
-  mokesciai: { pavadinimas: 'Pažyma, kad nėra skolų VMI ir „Sodrai“', kur: 'Užsakoma internetu prisijungus prie VMI ir „Sodros“ paskyrų. Dažnai galioja ribotą laiką, tad neskubėkite per anksti.', valandos: 0.5 },
-  pasiulymai: { pavadinimas: 'Pirkinių komerciniai pasiūlymai (kainos)', kur: 'Paprašykite bent trijų tiekėjų to paties daikto kainos raštu, su data ir rekvizitais.', valandos: 4 },
-  verslo_planas: { pavadinimas: 'Verslo planas arba projekto aprašymas', kur: 'Juodraštį galite susidėti šio puslapio vedlyje, skiltyje „Paraiškos“.', valandos: 12 },
-  biudzetas: { pavadinimas: 'Projekto biudžetas (sąmata)', kur: 'Vedlys iš jūsų pirkinių sąrašo sudarys lentelę.', valandos: 2 },
-  de_minimis: { pavadinimas: 'Deklaracija apie gautą de minimis pagalbą', kur: 'Formą prideda kvietimo skelbėjas. Gautas sumas galite pasitikrinti pagalbos registre arba paprašyti skelbėjo.', valandos: 0.5 },
-  finansavimas: { pavadinimas: 'Įrodymas, kad turite savo dalį pinigų', kur: 'Banko sąskaitos išrašas arba banko sprendimas dėl paskolos.', valandos: 1.5 },
-  patalpos: { pavadinimas: 'Patalpų ar žemės nuosavybės arba nuomos dokumentai', kur: 'Registrų centro išrašas arba nuomos sutartis. Pasitikrinkite, ar sutartis galios visą projekto laiką.', valandos: 1.5 },
-  leidimai: { pavadinimas: 'Statybos ar kiti leidimai', kur: 'Kreipkitės į savivaldybę. Gali užtrukti ilgiausiai iš visų dokumentų, tad aiškinkitės pirmą savaitę.', valandos: 8 },
-  igaliojimas: { pavadinimas: 'Įgaliojimas arba susirinkimo protokolas', kur: 'Reikia, jei teikia ne vadovas arba sprendimą turi priimti nariai.', valandos: 2 },
-  cv: { pavadinimas: 'Gyvenimo aprašymas ir kvalifikacijos įrodymai', kur: 'Diplomai, pažymėjimai, darbų nuotraukos, klientų rekomendacijos.', valandos: 1.5 },
-  darbo_vieta: { pavadinimas: 'Darbo vietos aprašymas', kur: 'Pareigos, atlyginimas, darbo laikas, kokios priemonės reikalingos.', valandos: 1.5 },
-  paseliai: { pavadinimas: 'Pasėlių deklaracija ir valdos duomenys', kur: 'Atsisiunčiama iš žemės ūkio informacinių sistemų arba gaunama seniūnijoje.', valandos: 1 },
-  bendruomenes_pritarimas: { pavadinimas: 'Gyventojų poreikio įrodymas', kur: 'Trumpa apklausa, parašų lapas arba susirinkimo protokolas.', valandos: 3 },
-};
+/** Dažniausi paraiškų dokumentai. Tai bendras darbinis sąrašas – galutinis visada yra kvietimo apraše. */
+export interface Dokumentas { id: string; pavadinimas: string; kur: string; /** Mūsų įvertis, jei dokumento dar nėra. */ valandos: number }
+
+const D = {
+  registracija: { pavadinimas: 'Veiklos registracijos įrodymas', kur: 'Įmonei – Registrų centro išrašas, individualiai veiklai – VMI pažyma, ūkiui – registracijos pažymėjimas.', valandos: 0.5 },
+  finansai: { pavadinimas: 'Praėjusių metų finansinės ataskaitos arba deklaracija', kur: 'Paprašykite buhalterio arba atsisiųskite pateiktą deklaraciją iš VMI sistemos.', valandos: 1 },
+  mokesciai: { pavadinimas: 'Pažyma apie skolas VMI ir „Sodrai“', kur: 'Užsakoma internetu VMI ir „Sodros“ paskyrose. Galioja ribotą laiką, tad neužsakykite per anksti.', valandos: 0.5 },
+  pasiulymai: { pavadinimas: 'Kainų pasiūlymai iš tiekėjų', kur: 'Paprašykite bent trijų tiekėjų to paties daikto kainos raštu, su data ir rekvizitais.', valandos: 4 },
+  planas: { pavadinimas: 'Projekto aprašymas arba verslo planas', kur: 'Juodraštį galite susidėti čia, skiltyje „Paraiškos“.', valandos: 10 },
+  biudzetas: { pavadinimas: 'Projekto sąmata', kur: 'Paraiškos vedlys ją sudaro iš jūsų pirkinių sąrašo.', valandos: 1.5 },
+  de_minimis: { pavadinimas: 'Deklaracija apie jau gautą paramą', kur: 'Formą prideda skelbėjas. Jei nepamenate, kiek gavote, paklauskite jo.', valandos: 0.5 },
+  lesos: { pavadinimas: 'Įrodymas, kad turite savo dalį pinigų', kur: 'Banko sąskaitos išrašas arba banko raštas dėl paskolos.', valandos: 1 },
+  patalpos: { pavadinimas: 'Patalpų ar žemės dokumentai', kur: 'Registrų centro išrašas arba nuomos sutartis. Pasitikrinkite, ar ji galios visą projekto laiką.', valandos: 1.5 },
+  protokolas: { pavadinimas: 'Susirinkimo protokolas arba įgaliojimas', kur: 'Reikia, kai sprendimą priima nariai arba paraišką teikia ne vadovas.', valandos: 2 },
+  uzt: { pavadinimas: 'Užimtumo tarnybos registracija', kur: 'Registruojamasi internetu Užimtumo tarnybos sistemoje.', valandos: 1 },
+  darbo_vieta: { pavadinimas: 'Darbo vietos aprašymas', kur: 'Pareigos, atlyginimas, darbo laikas ir reikalingos priemonės.', valandos: 1 },
+} satisfies Record<string, Omit<Dokumentas, 'id'>>;
+
+export function dokumentai(p: Priemone, pr: Profilis): Dokumentas[] {
+  const id = new Set<keyof typeof D>();
+  const gyventojas = pr.formos?.length === 1 && pr.formos[0] === 'gyventojas';
+  const t = new Set(p.tikslai);
+  const nori = (x: string) => t.has(x) && (!pr.tikslai?.length || pr.tikslai.includes(x));
+  if (!gyventojas) id.add('registracija');
+  if (p.tipas !== 'paslauga') {
+    if (!gyventojas) { id.add('finansai'); id.add('mokesciai'); }
+    if (p.tipas === 'paskola' || p.tipas === 'garantija' || p.tipas === 'investicija') id.add('planas');
+    if (p.tipas === 'dotacija' || p.tipas === 'subsidija') { id.add('pasiulymai'); id.add('biudzetas'); id.add('lesos'); if (!gyventojas) id.add('de_minimis'); }
+    if (p.tipas === 'dotacija') id.add('planas');
+  }
+  if (nori('patalpos') || nori('energetika')) id.add('patalpos');
+  if (nori('idarbinimas')) id.add('darbo_vieta');
+  if (pr.formos?.some((f) => ['bendruomene', 'asociacija', 'vsi', 'kooperatyvas'].includes(f))) id.add('protokolas');
+  if (p.salygos.some((s) => s.laukas === 'uzt_registruotas')) id.add('uzt');
+  return [...id].map((i) => ({ id: i, ...D[i] }));
+}

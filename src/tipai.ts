@@ -1,92 +1,68 @@
-/** Bendri duomenų tipai. Priemonių schema tikrinama `variklis/schema.ts`. */
+/** Tipai pagal DUOMENYS/SCHEMA.md (v1, šaka `uzduotys`). */
 
-export type Busena = 'atvira' | 'planuojama' | 'uzdaryta' | 'nepatikrinta';
+export const TIPAI = ['dotacija', 'subsidija', 'paskola', 'garantija', 'investicija', 'ismoka', 'paslauga'] as const;
+export const STATUSAI = ['atviras', 'nuolatinis', 'planuojamas', 'uzdarytas', 'sustabdytas'] as const;
+export const OP = ['bent_viena', 'yra', 'lygu', 'ne_maziau', 'ne_daugiau'] as const;
+export const FORMOS = ['gyventojas', 'individuali_veikla', 'verslo_liudijimas', 'mb', 'uab', 'ii', 'kooperatyvas', 'asociacija', 'bendruomene', 'vsi', 'ukininkas'] as const;
+export const SEKTORIAI = ['statyba', 'gamyba', 'paslaugos', 'prekyba', 'it', 'zemes_ukis', 'maistas', 'turizmas', 'kultura', 'socialine', 'sveikata', 'gynyba', 'transportas', 'kita'] as const;
+export const TIKSLAI = ['steigimas', 'iranga', 'skaitmeninimas', 'di', 'mtep', 'eksportas', 'idarbinimas', 'mokymai', 'energetika', 'patalpos', 'apyvartines', 'intelektine_nuosavybe', 'rinkodara', 'bendruomenes_veikla', 'ukio_modernizavimas', 'transportas'] as const;
+export const REGIONAI = ['sostines', 'vvl'] as const;
 
-export type Reiksme = string | number | boolean;
-export type Operatorius = 'lygu' | 'nelygu' | 'vienas_is' | 'nera_tarp' | 'turi_bent_viena' | 'bent' | 'daugiausia';
+export type Tipas = (typeof TIPAI)[number];
+export type Statusas = (typeof STATUSAI)[number];
+export type Op = (typeof OP)[number];
+export type Forma = (typeof FORMOS)[number];
+export type Tikslas = (typeof TIKSLAI)[number];
 
-/** Viena patikrinama sąlyga: anketos laukas, operatorius, reikšmė. */
-export interface Salyga {
-  laukas: LaukoId;
-  op: Operatorius;
-  reiksme: Reiksme | Reiksme[];
+/** Tikslus skaičius arba intervalas, kai žmogus pasirinko „2–4“. `iki: null` – be viršutinės ribos. */
+export type Skaicius = number | { nuo: number; iki: number | null };
+
+export interface Profilis {
+  formos?: string[] | null;
+  veiklos_men?: Skaicius | null;
+  darbuotojai?: Skaicius | null;
+  apyvarta?: Skaicius | null;
+  savivaldybe?: string | null;
+  /** Išvedamas iš savivaldybės. */
+  regionas?: string | null;
+  kaimo_vietove?: boolean | null;
+  amzius?: Skaicius | null;
+  uzt_registruotas?: boolean | null;
+  sektorius?: string | null;
+  tikslai?: string[] | null;
+  skolos?: boolean | null;
+  de_minimis_3m?: Skaicius | null;
+  nuosavos_lesos?: Skaicius | null;
 }
+export type Laukas = keyof Profilis;
 
-export interface Taisykle {
-  id: string;
-  /** butina – netenkinus netinka; privalumas – keičia tikimybę; */
-  rusis: 'butina' | 'privalumas';
-  /** Tenkinama, kai tenkinama BENT VIENA sąlyga iš sąrašo. */
-  arba: Salyga[];
-  /** Sąlyga žmonių kalba, pvz. „Įmonė veikia bent 12 mėnesių“. */
+export interface Salyga {
+  laukas: Laukas;
+  op: Op;
+  reiksme: string | number | boolean | (string | number | boolean)[];
+  jei_ne: 'netinka' | 'ispeja';
   tekstas: string;
-  /** Ką daryti, kad tiktų. Jei nėra, sąlygos pakeisti negalima. */
-  kaipIstaisyti?: string;
-  /** Nuoroda į dokumento punktą. */
-  saltinis?: string;
 }
 
 export interface Priemone {
   id: string;
-  demo: boolean;
   pavadinimas: string;
   skelbia: string;
-  kamSkirta: string;
-  santrauka: string;
-  rusis: 'subsidija' | 'lengvatine_paskola' | 'garantija' | 'kompensacija';
-  suma: { nuo: number | null; iki: number | null; pastaba?: string };
-  /** Didžiausia dalis, kurią padengia parama (0–1). null – nežinoma. */
-  intensyvumas: number | null;
-  /** Didesnis ar mažesnis intensyvumas tam tikriems pareiškėjams (imamas pirmas tinkantis). */
-  intensyvumoIsimtys?: { kai: Salyga; intensyvumas: number; tekstas: string }[];
-  ismokejimas: { budas: 'po_islaidu' | 'avansas' | 'dalimis' | 'nezinoma'; avansas?: number; pastaba?: string };
-  terminas: {
-    tipas: 'data' | 'testinis' | 'nezinomas';
-    /** YYYY-MM-DD arba YYYY-MM-DDTHH:MM, Vilniaus laiku */
-    pradzia: string | null;
-    pabaiga: string | null;
-  };
-  atranka: 'konkursas' | 'eile' | 'nezinoma';
-  /** Kokia dalis paraiškų finansuota anksčiau. Tik su šaltiniu. */
-  sekmesDalis: { reiksme: number; saltinis: string } | null;
-  darboValandos: { nuo: number; iki: number };
-  /** Mėnesiai nuo paraiškos pateikimo iki sprendimo ir nuo ataskaitos iki išmokėjimo. */
-  trukmes: { vertinimasMen: number | null; ismokejimasMen: number | null };
-  salygos: Taisykle[];
-  dokumentai: string[];
-  finansuojama: string[];
-  nefinansuojama: string[];
-  nuoroda: string | null;
+  tipas: Tipas;
+  statusas: Statusas;
+  suma: { min: number | null; max: number | null; tekstas: string | null };
+  /** `max` – procentais. */
+  intensyvumas: { max: number | null; tekstas: string | null };
+  terminas: { nuo: string | null; iki: string | null; tekstas: string | null };
+  tikslai: string[];
+  salygos: Salyga[];
+  rankines_salygos: string[];
+  pirma_diena: string[];
+  atmetimo_rizika: string | string[] | null;
+  saltiniai: { pavadinimas: string; url: string; oficialus: boolean }[];
   patikrinta: string | null;
-  busena: Busena;
-  /** Tik DEMO įrašams: kokią būseną imituoti. */
-  demoBusena?: 'atvira' | 'planuojama';
+  patikimumas: 'patvirtinta' | 'dalinai';
+  ko_nezinom: string[];
+  /** Tik bandomiesiems įrašams (data/demo.json). */
+  demo?: true;
 }
-
-/* ---------- Anketa ---------- */
-
-export type LaukoId =
-  | 'forma' | 'sritis' | 'vieta' | 'savivaldybe' | 'veiklosMenesiai' | 'darbuotojai' | 'pajamos'
-  | 'amzius' | 'tikslai' | 'projektoSuma' | 'saviPinigai' | 'skolos' | 'pradeta' | 'deMinimis'
-  | 'hektarai' | 'patirtis';
-
-export interface Atsakymai {
-  forma?: 'planuoja' | 'individuali' | 'imone' | 'ukininkas' | 'bendruomene';
-  sritis?: string;
-  vieta?: 'kaimas' | 'miestelis' | 'miestas' | 'didmiestis';
-  savivaldybe?: string;
-  veiklosMenesiai?: number;
-  darbuotojai?: number;
-  pajamos?: number;
-  amzius?: number;
-  tikslai?: string[];
-  projektoSuma?: number;
-  saviPinigai?: number;
-  skolos?: 'nera' | 'yra' | 'isdestyta';
-  pradeta?: 'ne' | 'taip';
-  deMinimis?: number;
-  hektarai?: number;
-  patirtis?: 'pirma' | 'teike' | 'gavo';
-}
-/** Laukai, į kuriuos žmogus sąmoningai atsakė „nežinau“. */
-export type Nezinau = Partial<Record<LaukoId, true>>;

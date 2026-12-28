@@ -6,3 +6,4 @@ test-results
 playwright-report
 dist-vienas
 nuotraukos
+dist-e2e

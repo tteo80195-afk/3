@@ -4,12 +4,12 @@ Atsako mažoms įmonėms, meistrams, ūkininkams ir bendruomenėms: kokia parama
 
 Visi atsakymai lieka naršyklėje. Serverio, paskyrų ir mokėjimų nėra.
 
-**Šiuo metu `data/priemones.json` yra tik bandomieji įrašai, pažymėti DEMO. Tokių paramų nėra.**
+Tikri duomenys ateina iš šakos `uzduotys` (`DUOMENYS/priemones.json`) į `data/priemones.json`. **Kol jų nėra, programa rodo bandomuosius įrašus, pažymėtus DEMO. Tokių paramų nėra.**
 
 ## Paleidimas
 
 ```bash
-npm install
+npm ci
 ```
 ```bash
 npm run dev
@@ -20,7 +20,8 @@ npm run dev
 | Komanda | Ką daro |
 |---|---|
 | `npm test` | variklio testai |
-| `npm run duomenys` | patikrina `data/priemones.json` ir parodo šiandienos būsenas |
+| `npm run e2e` | naršyklės testai (reikia „Chromium“: `npx playwright install chromium`) |
+| `npm run duomenys` | parsiunčia `priemones.json` iš `origin/uzduotys`, patikrina pagal schemą; klaida – nenulinis išėjimo kodas |
 | `npm run build` | tipų patikra ir surinkimas į `dist/` |
 | `npm run foto` | po surinkimo nufotografuoja visus ekranus 390x844 ir 1440x900 |
 

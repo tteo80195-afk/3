@@ -5,5 +5,5 @@
     "noUnusedLocals": true, "jsx": "react-jsx", "jsxImportSource": "preact",
     "resolveJsonModule": true, "skipLibCheck": true, "noEmit": true, "types": ["node", "vite/client"]
   },
-  "include": ["src", "testai", "scripts/*.ts", "vite.config.ts"]
+  "include": ["src", "testai", "e2e", "scripts/*.ts", "vite.config.ts", "playwright.config.ts"]
 }

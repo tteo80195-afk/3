@@ -1,0 +1,58 @@
+import { useMemo } from 'preact/hooks';
+import { useBukle, useSiandien } from '../saugykla';
+import { eilutes, type Eilute } from '../duomenys';
+import { ics, priemonesIvykiai } from '../variklis/kalendorius';
+import { MENESIAI, dienu } from '../variklis/datos';
+import { didzioji } from '../variklis/formatai';
+import { dienuSkirtumas } from '../variklis/vertink';
+import { atsisiusti, DemoZyma, TipoZyma } from '../ui/bendri';
+
+interface Irasas { data: string; rusis: 'iki' | 'nuo'; e: Eilute }
+
+export function Terminai() {
+  const b = useBukle(); const siandien = useSiandien();
+  const eil = useMemo(() => eilutes(b, siandien).filter((e) => e.grupe !== 'netinka' && e.grupe !== 'nepatikrinta' && !['uzdarytas', 'sustabdytas'].includes(e.p.statusas)), [b, siandien]);
+  const irasai: Irasas[] = eil.flatMap((e) => {
+    const { nuo, iki } = e.p.terminas; const r: Irasas[] = [];
+    if (nuo && nuo > siandien) r.push({ data: nuo, rusis: 'nuo', e });
+    if (iki && iki >= siandien) r.push({ data: iki, rusis: 'iki', e });
+    return r;
+  }).sort((x, y) => x.data.localeCompare(y.data));
+  const menesiai = [...new Set(irasai.map((i) => i.data.slice(0, 7)))];
+  const nuolat = eil.filter((e) => e.v.verdiktas !== 'laukti' && !e.p.terminas.iki && !(e.p.terminas.nuo && e.p.terminas.nuo > siandien));
+  const visi = eil.flatMap((e) => priemonesIvykiai(e.p, siandien, false));
+  return (
+    <div class="terminai">
+      <h1 tabIndex={-1}>Terminai</h1>
+      {irasai.length ? (
+        <>
+          <p class="ivadas">Datos galimybių, kurių jūsų atsakymai neatmetė. Netinkamų čia nerodome.</p>
+          <p><button type="button" class="mygtukas" onClick={() => atsisiusti(ics(visi, new Date()), 'paramu-terminai.ics', 'text/calendar;charset=utf-8')}>Įsidėti visas datas į kalendorių (.ics)</button></p>
+          {menesiai.map((m) => (
+            <section key={m} class="menuo">
+              <h2>{didzioji(MENESIAI[Number(m.slice(5)) - 1]!)} <span>{m.slice(0, 4)}</span></h2>
+              <ol>
+                {irasai.filter((i) => i.data.startsWith(m)).map((i) => {
+                  const liko = dienuSkirtumas(siandien, i.data);
+                  return (
+                    <li key={i.rusis + i.e.p.id} class={i.rusis}>
+                      <time dateTime={i.data}>{Number(i.data.slice(8))}</time>
+                      <div>
+                        <p>{i.rusis === 'iki' ? 'Paskutinė diena' : 'Pradeda priimti'} – {liko === 0 ? 'šiandien' : `po ${dienuKilm(liko)}`}</p>
+                        <a href={`#/priemone/${i.e.p.id}`}>{i.e.p.pavadinimas}</a>
+                        <p class="zymos">{i.e.p.demo && <DemoZyma />}<TipoZyma p={i.e.p} />{i.e.grupe === 'kitam_tikslui' && <span>Kitam tikslui</span>}{i.e.grupe === 'patikslink' && <span>Trūksta jūsų atsakymo</span>}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          ))}
+        </>
+      ) : <p class="ivadas">Artimiausių terminų nėra. <a href="#/">Patikrinkite, kas jums tinka</a></p>}
+      {nuolat.length > 0 && <section><h2>Be paskutinės dienos</h2><ul class="trumpos">{nuolat.map((e) => <li key={e.p.id}><a href={`#/priemone/${e.p.id}`}>{e.p.pavadinimas}</a><p>{e.p.terminas.tekstas ?? 'Terminas šaltinyje nenurodytas'}</p></li>)}</ul></section>}
+    </div>
+  );
+}
+/** po 1 dienos, po 5 dienų, po 21 dienos */
+const dienuKilm = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? `${n} dienos` : `${dienu(n).split(' ')[0]} dienų`);

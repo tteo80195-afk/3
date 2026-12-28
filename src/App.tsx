@@ -1,22 +1,27 @@
-import { useEffect } from 'preact/hooks';
+import { useLayoutEffect } from 'preact/hooks';
 import { useKelias } from './ui/bendri';
-import { saugojimasVeikia, useBusena } from './saugykla';
-import { Anketa } from './ekranai/Anketa';
+import { saugojimasVeikia, useBukle } from './saugykla';
+import { Anketa, KeliosFormos } from './ekranai/Anketa';
 import { Rezultatai } from './ekranai/Rezultatai';
 import { PriemonesPuslapis } from './ekranai/Priemone';
+import { Terminai } from './ekranai/Terminai';
+import { Atidaryti, ManoPlanas } from './ekranai/Planas';
 import { Apsauga } from './ekranai/Apsauga';
 import { ManoDuomenys } from './ekranai/ManoDuomenys';
 
 const MENIU = [
-  { kelias: '', tekstas: 'Patikra', aktyvus: ['', 'anketa', 'rezultatai', 'priemone'] },
+  { kelias: '', tekstas: 'Patikra', aktyvus: ['', 'anketa', 'formos', 'rezultatai', 'priemone'] },
+  { kelias: 'terminai', tekstas: 'Terminai', aktyvus: ['terminai'] },
+  { kelias: 'planas', tekstas: 'Mano planas', aktyvus: ['planas'] },
 ];
 
 export function App() {
   const kelias = useKelias();
-  useBusena();
+  useBukle();
   const [pirmas = '', antras] = kelias;
 
-  useEffect(() => { document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true }); }, [kelias.join('/')]);
+  // Iškart, dar prieš piešiant: kitaip greitas Tab ar Enter nukryptų į seną vietą.
+  useLayoutEffect(() => { document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true }); }, [pirmas, antras]);
 
   return (
     <>
@@ -44,6 +49,10 @@ export function App() {
 function Ekranas({ pirmas, antras }: { pirmas: string; antras?: string }) {
   switch (pirmas) {
     case '': case 'anketa': return <Anketa pradzia={pirmas === ''} klausimoId={antras} />;
+    case 'formos': return <KeliosFormos />;
+    case 'terminai': return <Terminai />;
+    case 'planas': return <ManoPlanas />;
+    case 'atidaryti': return <Atidaryti key={antras} kodas={antras ?? ''} />;
     case 'rezultatai': return <Rezultatai />;
     case 'priemone': return <PriemonesPuslapis key={antras} id={antras ?? ''} />;
     case 'apsauga': return <Apsauga />;

@@ -1,0 +1,19 @@
+import type { Skaicius } from '../tipai';
+
+const TARPAS = '\u00a0';
+export const skaicius = (n: number) => Math.round(n).toLocaleString('lt-LT').replace(/\s/g, TARPAS);
+export const eurai = (n: number) => `${skaicius(n)}${TARPAS}€`;
+export const euraiCentais = (n: number) => `${n.toLocaleString('lt-LT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\s/g, TARPAS)}${TARPAS}€`;
+
+export function skaiciausTekstas(s: Skaicius, vienetas: string): string {
+  if (typeof s === 'number') return `${skaicius(s)}${TARPAS}${vienetas}`;
+  if (s.iki === null) return `${skaicius(s.nuo)}${TARPAS}${vienetas} ar daugiau`;
+  if (s.nuo === 0) return `iki ${skaicius(s.iki)}${TARPAS}${vienetas}`;
+  return `${skaicius(s.nuo)}–${skaicius(s.iki)}${TARPAS}${vienetas}`;
+}
+/** Atsargus skaičius skaičiavimams: iš intervalo imama apatinė riba. */
+export const atsargiai = (s: Skaicius | null | undefined): number | undefined => (s == null ? undefined : typeof s === 'number' ? s : s.nuo);
+
+export const didzioji = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+export const beTasko = (t: string) => t.trim().replace(/[.;\s]+$/, '');
+export const sujungti = (s: string[]) => (s.length < 2 ? s.join('') : `${s.slice(0, -1).join(', ')} ir ${s.at(-1)}`);

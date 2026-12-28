@@ -1,178 +1,133 @@
-import type { Operatorius, Priemone } from '../tipai';
+import { FORMOS, OP, REGIONAI, SEKTORIAI, STATUSAI, TIKSLAI, TIPAI, type Op, type Priemone } from '../tipai';
 import { arData } from './datos';
-import { DOKUMENTAI } from './dokumentai';
-import { KLAUSIMAI } from './klausimai';
+import { SAVIVALDYBES } from './savivaldybes';
+import { beSav } from './vertink';
 
-/** Griežtas priemonių failo tikrinimas: nežinomi laukai, blogi tipai ir nepagrįstos būsenos yra klaidos. */
-
-const OP: Operatorius[] = ['lygu', 'nelygu', 'vienas_is', 'nera_tarp', 'turi_bent_viena', 'bent', 'daugiausia'];
-
-type Obj = Record<string, unknown>;
-
+/** Griežtas priemonių failo tikrinimas pagal DUOMENYS/SCHEMA.md. */
 export interface Patikra { klaidos: string[]; perspejimai: string[] }
+type Obj = Record<string, unknown>;
+type K = (t: string) => void;
 
-/** Domenai, kuriuos laikome oficialiais. Kiti gauna perspėjimą, ne klaidą. */
-const OFICIALUS = [
-  'lrv.lt', 'lrs.lt', 'esinvesticijos.lt', 'nma.lt', 'inovacijuagentura.lt', 'uzt.lt', 'cpva.lt', 'apva.lt', 'ltkt.lt', 'invega.lt', 'iltebankas.lt', 'ilte.lt',
-  'zudc.lt', 'zuikvc.lt', 'europa.eu', 'litfood.lt', 'smf.lt', 'vmi.lt', 'sodra.lt', 'registrucentras.lt', 'esf.lt',
-];
-export function arOficialus(url: string): boolean {
-  let h: string;
-  try { h = new URL(url).hostname.replace(/^www\./, ''); } catch { return false; }
-  return OFICIALUS.some((d) => h === d || h.endsWith(`.${d}`));
+const LAUKAI: Record<string, 'tekstai' | 'skaicius' | 'tekstas' | 'tiesa'> = {
+  formos: 'tekstai', tikslai: 'tekstai', savivaldybe: 'tekstas', regionas: 'tekstas', sektorius: 'tekstas',
+  veiklos_men: 'skaicius', darbuotojai: 'skaicius', apyvarta: 'skaicius', amzius: 'skaicius', de_minimis_3m: 'skaicius', nuosavos_lesos: 'skaicius',
+  kaimo_vietove: 'tiesa', uzt_registruotas: 'tiesa', skolos: 'tiesa',
+};
+const GALIMOS: Record<string, readonly string[]> = { formos: FORMOS, tikslai: TIKSLAI, regionas: REGIONAI, sektorius: SEKTORIAI, savivaldybe: SAVIVALDYBES };
+
+const BUTINI = ['id', 'pavadinimas', 'skelbia', 'tipas', 'statusas', 'suma', 'intensyvumas', 'terminas', 'tikslai', 'salygos', 'rankines_salygos',
+  'pirma_diena', 'atmetimo_rizika', 'saltiniai', 'patikrinta', 'patikimumas', 'ko_nezinom'];
+
+/** Failas gali būti sąrašas arba objektas su lauku `priemones`. */
+export function sarasas(duomenys: unknown): unknown {
+  return duomenys && typeof duomenys === 'object' && !Array.isArray(duomenys) && 'priemones' in duomenys ? (duomenys as Obj).priemones : duomenys;
 }
 
-export function patikrintiPriemones(duomenys: unknown): Patikra {
-  const klaidos: string[] = [];
-  const perspejimai: string[] = [];
-  if (!Array.isArray(duomenys)) return { klaidos: ['Failas turi būti priemonių sąrašas.'], perspejimai };
-  const id = new Set<string>();
-  duomenys.forEach((p, i) => {
-    const kas = p && typeof p === 'object' && typeof (p as Obj).id === 'string' ? (p as Obj).id as string : `įrašas nr. ${i + 1}`;
-    const k = (t: string) => klaidos.push(`${kas}: ${t}`);
-    tikrintiViena(p, k, (t) => perspejimai.push(`${kas}: ${t}`));
-    if (id.has(kas)) k('toks id jau yra');
-    id.add(kas);
+export function tikrinkPriemones(failas: unknown): Patikra {
+  const klaidos: string[] = []; const perspejimai: string[] = [];
+  const s = sarasas(failas);
+  if (!Array.isArray(s)) return { klaidos: ['Failas turi būti priemonių sąrašas.'], perspejimai };
+  const matyti = new Set<string>();
+  s.forEach((p, i) => {
+    const id = p && typeof (p as Obj).id === 'string' && (p as Obj).id ? String((p as Obj).id) : `įrašas nr. ${i + 1}`;
+    if (matyti.has(id)) klaidos.push(`${id}: toks id jau yra`);
+    matyti.add(id);
+    viena(p, (t) => klaidos.push(`${id}: ${t}`), (t) => perspejimai.push(`${id}: ${t}`));
   });
   return { klaidos, perspejimai };
 }
 
-function tikrintiViena(p: unknown, k: (t: string) => void, persp: (t: string) => void) {
-  if (!p || typeof p !== 'object' || Array.isArray(p)) return k('turi būti objektas');
-  const o = p as Obj;
-  const BUTINI = ['id', 'demo', 'pavadinimas', 'skelbia', 'kamSkirta', 'santrauka', 'rusis', 'suma', 'intensyvumas', 'ismokejimas', 'terminas', 'atranka',
-    'sekmesDalis', 'darboValandos', 'trukmes', 'salygos', 'dokumentai', 'finansuojama', 'nefinansuojama', 'nuoroda', 'patikrinta', 'busena'];
-  laukai(o, BUTINI, ['intensyvumoIsimtys', 'demoBusena'], '', k);
-  if (klaidingas(o, BUTINI)) return;
+function viena(p: unknown, k: K, persp: K) {
+  if (!arObj(p)) return k('turi būti objektas');
+  const truksta = BUTINI.filter((l) => !(l in p));
+  truksta.forEach((l) => k(`trūksta lauko „${l}“`));
+  Object.keys(p).filter((l) => !BUTINI.includes(l) && l !== 'demo').forEach((l) => persp(`laukas „${l}“ schemoje neaprašytas, programa jo nerodo`));
+  if (truksta.length) return;
 
-  for (const l of ['id', 'pavadinimas', 'skelbia', 'kamSkirta', 'santrauka']) tekstas(o[l], l, k);
-  if (typeof o.id === 'string' && !/^[a-z0-9-]+$/.test(o.id)) k('id gali turėti tik mažąsias raides be lietuviškų ženklų, skaičius ir brūkšnelį');
-  if (typeof o.demo !== 'boolean') k('demo turi būti true arba false');
-  vienasIs(o.rusis, ['subsidija', 'lengvatine_paskola', 'garantija', 'kompensacija'], 'rusis', k);
-  vienasIs(o.atranka, ['konkursas', 'eile', 'nezinoma'], 'atranka', k);
-  vienasIs(o.busena, ['atvira', 'planuojama', 'uzdaryta', 'nepatikrinta'], 'busena', k);
-
-  const suma = obj(o.suma, 'suma', ['nuo', 'iki'], ['pastaba'], k);
+  for (const l of ['id', 'pavadinimas', 'skelbia']) if (!tekstas(p[l])) k(`${l} turi būti netuščias tekstas`);
+  vienas(p.tipas, TIPAI, 'tipas', k); vienas(p.statusas, STATUSAI, 'statusas', k); vienas(p.patikimumas, ['patvirtinta', 'dalinai'], 'patikimumas', k);
+  const suma = objSu(p.suma, 'suma', ['min', 'max', 'tekstas'], k);
   if (suma) {
-    skArNull(suma.nuo, 'suma.nuo', 0, Infinity, k);
-    skArNull(suma.iki, 'suma.iki', 0, Infinity, k);
-    if (typeof suma.nuo === 'number' && typeof suma.iki === 'number' && suma.nuo > suma.iki) k('suma.nuo didesnė už suma.iki');
+    skArNull(suma.min, 'suma.min', Infinity, k); skArNull(suma.max, 'suma.max', Infinity, k); tekArNull(suma.tekstas, 'suma.tekstas', k);
+    if (typeof suma.min === 'number' && typeof suma.max === 'number' && suma.min > suma.max) k('suma.min didesnė už suma.max');
   }
-  skArNull(o.intensyvumas, 'intensyvumas', 0, 1, k);
-  if (o.intensyvumoIsimtys !== undefined) {
-    if (!Array.isArray(o.intensyvumoIsimtys)) k('intensyvumoIsimtys turi būti sąrašas');
-    else o.intensyvumoIsimtys.forEach((x, i) => {
-      const v = `intensyvumoIsimtys[${i}]`;
-      const e = obj(x, v, ['kai', 'intensyvumas', 'tekstas'], [], k);
-      if (!e) return;
-      salyga(e.kai, `${v}.kai`, k);
-      skArNull(e.intensyvumas, `${v}.intensyvumas`, 0, 1, k);
-      tekstas(e.tekstas, `${v}.tekstas`, k);
-    });
+  const int = objSu(p.intensyvumas, 'intensyvumas', ['max', 'tekstas'], k);
+  if (int) {
+    skArNull(int.max, 'intensyvumas.max', 100, k); tekArNull(int.tekstas, 'intensyvumas.tekstas', k);
+    if (typeof int.max === 'number' && int.max > 0 && int.max <= 1) persp(`intensyvumas.max = ${int.max}: ar tikrai procentai, o ne dalis?`);
   }
-  const ism = obj(o.ismokejimas, 'ismokejimas', ['budas'], ['avansas', 'pastaba'], k);
-  if (ism) {
-    vienasIs(ism.budas, ['po_islaidu', 'avansas', 'dalimis', 'nezinoma'], 'ismokejimas.budas', k);
-    if (ism.budas === 'avansas') {
-      if (typeof ism.avansas !== 'number' || ism.avansas <= 0 || ism.avansas > 1) k('kai būdas „avansas“, reikia ismokejimas.avansas (0–1)');
-    }
-  }
-  const t = obj(o.terminas, 'terminas', ['tipas', 'pradzia', 'pabaiga'], [], k);
+  const t = objSu(p.terminas, 'terminas', ['nuo', 'iki', 'tekstas'], k);
   if (t) {
-    vienasIs(t.tipas, ['data', 'testinis', 'nezinomas'], 'terminas.tipas', k);
-    for (const l of ['pradzia', 'pabaiga']) if (t[l] !== null && (typeof t[l] !== 'string' || !arData(t[l] as string))) k(`terminas.${l} turi būti tikra data (YYYY-MM-DD arba YYYY-MM-DDTHH:MM) arba null`);
-    if (t.tipas === 'data' && t.pabaiga === null) k('kai terminas.tipas „data“, reikia pabaigos');
-    if (typeof t.pradzia === 'string' && typeof t.pabaiga === 'string' && t.pradzia > t.pabaiga) k('terminas prasideda vėliau, nei baigiasi');
+    for (const l of ['nuo', 'iki']) if (t[l] !== null && !data(t[l])) k(`terminas.${l} turi būti tikra data YYYY-MM-DD arba null`);
+    if (data(t.nuo) && data(t.iki) && (t.nuo as string) > (t.iki as string)) k('terminas prasideda vėliau, nei baigiasi');
+    tekArNull(t.tekstas, 'terminas.tekstas', k);
+    if (p.statusas === 'atviras' && t.iki === null && !t.tekstas) persp('atviras kvietimas be termino ir be paaiškinimo');
   }
-  if (o.sekmesDalis !== null) {
-    const s = obj(o.sekmesDalis, 'sekmesDalis', ['reiksme', 'saltinis'], [], k);
-    if (s) { skArNull(s.reiksme, 'sekmesDalis.reiksme', 0, 1, k); nuoroda(s.saltinis, 'sekmesDalis.saltinis', k); }
-  }
-  const v = obj(o.darboValandos, 'darboValandos', ['nuo', 'iki'], [], k);
-  if (v && !(typeof v.nuo === 'number' && typeof v.iki === 'number' && v.nuo > 0 && v.nuo <= v.iki)) k('darboValandos turi būti 0 < nuo ≤ iki');
-  const tr = obj(o.trukmes, 'trukmes', ['vertinimasMen', 'ismokejimasMen'], [], k);
-  if (tr) { skArNull(tr.vertinimasMen, 'trukmes.vertinimasMen', 0, 36, k); skArNull(tr.ismokejimasMen, 'trukmes.ismokejimasMen', 0, 36, k); }
+  if (!Array.isArray(p.tikslai) || !p.tikslai.length) k('tikslai turi būti netuščias sąrašas');
+  else p.tikslai.forEach((x) => vienas(x, TIKSLAI, 'tikslai', k));
+  if (!Array.isArray(p.salygos)) k('salygos turi būti sąrašas'); else p.salygos.forEach((s, i) => salyga(s, `salygos[${i}]`, k));
+  for (const l of ['rankines_salygos', 'pirma_diena', 'ko_nezinom']) if (!Array.isArray(p[l]) || !(p[l] as unknown[]).every(tekstas)) k(`${l} turi būti tekstų sąrašas`);
+  if (Array.isArray(p.pirma_diena) && (p.pirma_diena.length < 1 || p.pirma_diena.length > 5)) persp(`pirma_diena turi ${p.pirma_diena.length} žingsn. (reikia 1–5)`);
+  const r = p.atmetimo_rizika;
+  if (!(r === null || tekstas(r) || (Array.isArray(r) && r.every(tekstas)))) k('atmetimo_rizika turi būti tekstas, tekstų sąrašas arba null');
+  if (!Array.isArray(p.saltiniai)) k('saltiniai turi būti sąrašas');
+  else p.saltiniai.forEach((s, i) => {
+    const o = objSu(s, `saltiniai[${i}]`, ['pavadinimas', 'url', 'oficialus'], k);
+    if (!o) return;
+    if (!tekstas(o.pavadinimas)) k(`saltiniai[${i}].pavadinimas turi būti tekstas`);
+    if (typeof o.oficialus !== 'boolean') k(`saltiniai[${i}].oficialus turi būti true arba false`);
+    let ok = false; try { ok = /^https?:$/.test(new URL(o.url as string).protocol); } catch { /* bloga nuoroda */ }
+    if (!ok) k(`saltiniai[${i}].url nėra nuoroda`);
+  });
+  if (p.patikrinta !== null && !data(p.patikrinta)) k('patikrinta turi būti data YYYY-MM-DD arba null');
 
-  if (!Array.isArray(o.salygos)) k('salygos turi būti sąrašas');
-  else {
-    const ids = new Set<string>();
-    o.salygos.forEach((s, i) => {
-      const kur = `salygos[${i}]`;
-      const e = obj(s, kur, ['id', 'rusis', 'arba', 'tekstas'], ['kaipIstaisyti', 'saltinis'], k);
-      if (!e) return;
-      tekstas(e.id, `${kur}.id`, k); tekstas(e.tekstas, `${kur}.tekstas`, k);
-      if (ids.has(e.id as string)) k(`${kur}: sąlygos id kartojasi`);
-      ids.add(e.id as string);
-      vienasIs(e.rusis, ['butina', 'privalumas'], `${kur}.rusis`, k);
-      if (e.kaipIstaisyti !== undefined) tekstas(e.kaipIstaisyti, `${kur}.kaipIstaisyti`, k);
-      if (e.saltinis !== undefined) tekstas(e.saltinis, `${kur}.saltinis`, k);
-      if (!Array.isArray(e.arba) || e.arba.length === 0) k(`${kur}.arba turi būti netuščias sąrašas`);
-      else e.arba.forEach((x, j) => salyga(x, `${kur}.arba[${j}]`, k));
-    });
-  }
-  for (const l of ['dokumentai', 'finansuojama', 'nefinansuojama']) {
-    if (!Array.isArray(o[l]) || (o[l] as unknown[]).some((x) => typeof x !== 'string' || !x.trim())) k(`${l} turi būti tekstų sąrašas`);
-  }
-  if (Array.isArray(o.dokumentai)) for (const d of o.dokumentai) if (typeof d === 'string' && !(d in DOKUMENTAI)) k(`nežinomas dokumentas „${d}“`);
-
-  // Šaltinio taisyklės – svarbiausia apsauga nuo išgalvotų faktų.
-  if (o.nuoroda !== null) nuoroda(o.nuoroda, 'nuoroda', k);
-  if (o.patikrinta !== null && (typeof o.patikrinta !== 'string' || !arData(o.patikrinta) || o.patikrinta.length !== 10)) k('patikrinta turi būti data YYYY-MM-DD arba null');
-  if (o.busena !== 'nepatikrinta') {
-    if (o.nuoroda === null) k(`būsena „${String(o.busena)}“ negalima be oficialios nuorodos – žymėkite „nepatikrinta“`);
-    if (o.patikrinta === null) k(`būsena „${String(o.busena)}“ negalima be patikrinimo datos – žymėkite „nepatikrinta“`);
-  }
-  if (o.busena === 'atvira' && t?.tipas === 'nezinomas') k('atvira priemonė turi turėti aiškų terminą');
-  if (o.busena === 'atvira' && Array.isArray(o.salygos) && o.salygos.length === 0) k('atvira priemonė turi turėti bent vieną sąlygą');
-  if (typeof o.nuoroda === 'string' && !arOficialus(o.nuoroda)) persp(`nuoroda neatrodo oficiali: ${o.nuoroda}`);
-  if (o.demo === true) {
-    if (typeof o.pavadinimas === 'string' && !o.pavadinimas.startsWith('DEMO')) k('bandomojo įrašo pavadinimas turi prasidėti „DEMO“');
-    if (o.busena !== 'nepatikrinta') k('bandomasis įrašas gali būti tik „nepatikrinta“');
-    if (o.nuoroda !== null || o.patikrinta !== null) k('bandomasis įrašas negali turėti nuorodos ar patikrinimo datos');
-    vienasIs(o.demoBusena, ['atvira', 'planuojama'], 'demoBusena', k);
-  } else if (o.demoBusena !== undefined) k('demoBusena leidžiama tik bandomiesiems įrašams');
+  if (p.demo !== undefined) {
+    if (p.demo !== true) k('demo gali būti tik true');
+    if (!String(p.pavadinimas).startsWith('DEMO')) k('bandomojo įrašo pavadinimas turi prasidėti „DEMO“');
+    if ((Array.isArray(p.saltiniai) && p.saltiniai.length) || p.patikrinta !== null) k('bandomasis įrašas negali turėti šaltinių ar patikrinimo datos');
+  } else if (nepatikrinta(p as unknown as Priemone)) persp('nėra oficialaus šaltinio arba patikrinimo datos – programa rodys kaip „nepatikrinta“');
 }
 
-function salyga(x: unknown, kur: string, k: (t: string) => void) {
-  const s = obj(x, kur, ['laukas', 'op', 'reiksme'], [], k);
+/** Be oficialaus šaltinio ir patikrinimo datos įrašas nerodomas kaip atviras. */
+export const nepatikrinta = (p: Priemone): boolean => !p.demo && (!p.patikrinta || !Array.isArray(p.saltiniai) || !p.saltiniai.some((s) => s?.oficialus === true));
+
+function salyga(x: unknown, kur: string, k: K) {
+  const s = objSu(x, kur, ['laukas', 'op', 'reiksme', 'jei_ne', 'tekstas'], k);
   if (!s) return;
-  const q = KLAUSIMAI.find((q) => q.id === s.laukas);
-  if (!q) return k(`${kur}: nežinomas anketos laukas „${String(s.laukas)}“`);
-  if (!OP.includes(s.op as Operatorius)) return k(`${kur}: nežinomas operatorius „${String(s.op)}“`);
-  const op = s.op as Operatorius;
-  const skaicius = q.tipas === 'skaicius';
-  if ((op === 'bent' || op === 'daugiausia') && (!skaicius || typeof s.reiksme !== 'number')) return k(`${kur}: „${op}“ tinka tik skaičiams`);
-  const sarasas = op === 'vienas_is' || op === 'nera_tarp' || op === 'turi_bent_viena';
-  if (sarasas !== Array.isArray(s.reiksme)) return k(`${kur}: „${op}“ ${sarasas ? 'reikia sąrašo' : 'reikia vienos reikšmės'}`);
-  if (Array.isArray(s.reiksme) && s.reiksme.length === 0) return k(`${kur}: tuščias reikšmių sąrašas`);
-  if ((q.tipas === 'keli') !== (op === 'turi_bent_viena')) return k(`${kur}: laukui „${q.id}“ šis operatorius netinka`);
-  if (skaicius) { if ([s.reiksme].flat().some((r) => typeof r !== 'number')) k(`${kur}: reikšmė turi būti skaičius`); return; }
-  for (const r of [s.reiksme].flat()) if (!q.variantai!.some((v) => v.id === r)) k(`${kur}: „${String(r)}“ nėra tarp lauko „${q.id}“ variantų`);
+  vienas(s.jei_ne, ['netinka', 'ispeja'], `${kur}.jei_ne`, k);
+  if (!tekstas(s.tekstas)) k(`${kur}.tekstas turi būti netuščias tekstas`);
+  const rusis = LAUKAI[s.laukas as string];
+  if (!rusis) return k(`${kur}: nežinomas laukas „${String(s.laukas)}“`);
+  if (!OP.includes(s.op as Op)) return k(`${kur}: nežinomas op „${String(s.op)}“`);
+  const op = s.op as Op;
+  if (op === 'ne_maziau' || op === 'ne_daugiau') {
+    if (rusis !== 'skaicius' || typeof s.reiksme !== 'number') k(`${kur}: „${op}“ tinka tik skaičiams`);
+    return;
+  }
+  if ((op === 'bent_viena' || op === 'yra') && (!Array.isArray(s.reiksme) || !s.reiksme.length)) return k(`${kur}: „${op}“ reikia netuščio sąrašo`);
+  if (op === 'lygu' && Array.isArray(s.reiksme)) return k(`${kur}: „lygu“ reikia vienos reikšmės`);
+  const reikia = rusis === 'skaicius' ? 'number' : rusis === 'tiesa' ? 'boolean' : 'string';
+  for (const r of [s.reiksme].flat()) {
+    if (typeof r !== reikia) { k(`${kur}: reikšmė „${String(r)}“ netinka laukui „${String(s.laukas)}“`); continue; }
+    const g = GALIMOS[s.laukas as string];
+    if (g && !g.includes(s.laukas === 'savivaldybe' ? beSav(r as string) : r as string)) k(`${kur}: „${String(r)}“ nėra tarp lauko „${String(s.laukas)}“ reikšmių`);
+  }
 }
 
-const klaidingas = (o: Obj, b: string[]) => b.some((l) => !(l in o));
-function laukai(o: Obj, butini: string[], galimi: string[], kur: string, k: (t: string) => void) {
-  const pr = kur ? `${kur}.` : '';
-  for (const l of butini) if (!(l in o)) k(`trūksta lauko „${pr}${l}“`);
-  for (const l of Object.keys(o)) if (!butini.includes(l) && !galimi.includes(l)) k(`nežinomas laukas „${pr}${l}“`);
+const arObj = (x: unknown): x is Obj => !!x && typeof x === 'object' && !Array.isArray(x);
+const tekstas = (x: unknown): boolean => typeof x === 'string' && !!x.trim();
+const data = (x: unknown): boolean => typeof x === 'string' && x.length === 10 && arData(x);
+function objSu(x: unknown, kur: string, l: string[], k: K): Obj | null {
+  if (!arObj(x)) { k(`${kur} turi būti objektas`); return null; }
+  const t = l.filter((y) => !(y in x)); t.forEach((y) => k(`trūksta lauko „${kur}.${y}“`));
+  return t.length ? null : x;
 }
-function obj(x: unknown, kur: string, butini: string[], galimi: string[], k: (t: string) => void): Obj | null {
-  if (!x || typeof x !== 'object' || Array.isArray(x)) { k(`${kur} turi būti objektas`); return null; }
-  laukai(x as Obj, butini, galimi, kur, k);
-  return klaidingas(x as Obj, butini) ? null : x as Obj;
-}
-function tekstas(x: unknown, kur: string, k: (t: string) => void) { if (typeof x !== 'string' || !x.trim()) k(`${kur} turi būti netuščias tekstas`); }
-function vienasIs(x: unknown, v: string[], kur: string, k: (t: string) => void) { if (!v.includes(x as string)) k(`${kur} turi būti vienas iš: ${v.join(', ')}`); }
-function skArNull(x: unknown, kur: string, nuo: number, iki: number, k: (t: string) => void) {
-  if (x !== null && (typeof x !== 'number' || !Number.isFinite(x) || x < nuo || x > iki)) k(`${kur} turi būti skaičius${iki === Infinity ? '' : ` nuo ${nuo} iki ${iki}`} arba null`);
-}
-function nuoroda(x: unknown, kur: string, k: (t: string) => void) {
-  try { if (new URL(x as string).protocol !== 'https:') throw 0; } catch { k(`${kur} turi būti https nuoroda`); }
-}
+function vienas(x: unknown, v: readonly string[], kur: string, k: K) { if (!v.includes(x as string)) k(`${kur}: „${String(x)}“ nėra tarp galimų (${v.join(', ')})`); }
+function skArNull(x: unknown, kur: string, max: number, k: K) { if (x !== null && !(typeof x === 'number' && Number.isFinite(x) && x >= 0 && x <= max)) k(`${kur} turi būti neneigiamas skaičius${max === Infinity ? '' : ` iki ${max}`} arba null`); }
+function tekArNull(x: unknown, kur: string, k: K) { if (x !== null && typeof x !== 'string') k(`${kur} turi būti tekstas arba null`); }
 
-/** Įkelia ir patikrina; meta klaidą, jei bent vienas įrašas netinkamas. */
-export function ikeltiPriemones(duomenys: unknown): Priemone[] {
-  const { klaidos } = patikrintiPriemones(duomenys);
+export function ikelk(failas: unknown): Priemone[] {
+  const { klaidos } = tikrinkPriemones(failas);
   if (klaidos.length) throw new Error(`Priemonių failas netinkamas:\n${klaidos.join('\n')}`);
-  return duomenys as Priemone[];
+  return sarasas(failas) as Priemone[];
 }

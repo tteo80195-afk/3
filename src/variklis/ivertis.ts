@@ -1,109 +1,59 @@
-import type { Atsakymai, Nezinau, Priemone } from '../tipai';
-import { DOKUMENTAI } from './dokumentai';
-import { pradiniaiPinigai, skaiciuotiPinigus, type PinigaiIsvada } from './pinigai';
-import { spresti, type Sprendimas } from './taisykles';
+import type { Priemone, Profilis } from '../tipai';
+import { dokumentai } from './dokumentai';
+import type { Vertinimas } from './vertink';
 
 /**
- * Tikimybės ir darbo valandų įvertis.
- * Tai ne statistika: jei oficialios sėkmės dalies nėra, pradedame nuo atviros prielaidos
- * ir parodome kiekvieną pataisą, kad žmogus galėtų nesutikti.
+ * Tikimybės ir darbo valandų įvertis. Tai MŪSŲ prielaidos, ne statistika:
+ * kiekviena dedamoji parodoma, o verdikto (tinka / netinka) jis niekada nekeičia.
  */
+export type Patirtis = 'pirma' | 'teike' | 'gavo';
 export interface Dedamoji { tekstas: string; pokytis: number }
+export interface Tikimybe { nuo: number; iki: number; lygis: 'maža' | 'vidutinė' | 'didesnė'; sudetis: Dedamoji[] }
 
-export interface Tikimybe {
-  nuo: number; iki: number;
-  lygis: 'maža' | 'vidutinė' | 'didesnė';
-  sudetis: Dedamoji[];
-  /** Ar pradinis skaičius paimtas iš šaltinio. */
-  isSaltinio: boolean;
+const PRADINE: Record<Priemone['tipas'], [number, string]> = {
+  dotacija: [30, 'dotacijoms dažnai rengiami konkursai'],
+  subsidija: [40, 'subsidijos dažniau skiriamos pagal aiškias sąlygas'],
+  paskola: [45, 'paskolai svarbiausia, ar gebėsite grąžinti'],
+  garantija: [45, 'sprendžia bankas kartu su garantijos davėju'],
+  investicija: [10, 'investuotojai atsirenka nedaug įmonių'],
+  ismoka: [55, 'išmokos dažniau skiriamos visiems atitinkantiems'],
+  paslauga: [65, 'paslaugoms atranka dažniausiai švelni'],
+};
+
+export interface Aplinkybes { patirtis: Patirtis | null; trukstaPinigu: boolean; turimi: ReadonlySet<string> }
+
+export function tikimybe(p: Priemone, v: Vertinimas, pr: Profilis, a: Aplinkybes): Tikimybe | null {
+  if (v.verdiktas === 'netinka' || v.verdiktas === 'laukti') return null;
+  const [pradzia, kodel] = PRADINE[p.tipas];
+  let t = pradzia;
+  const sudetis: Dedamoji[] = [{ tekstas: `Pradžia: ${kodel}`, pokytis: pradzia }];
+  const pridek = (tekstas: string, pokytis: number) => { t += pokytis; sudetis.push({ tekstas, pokytis }); };
+  for (const i of v.ispejimai) pridek(`Netenkinate pageidavimo: ${i.salyga.tekstas}`, -10);
+  for (const i of v.isvados) if (i.salyga.jei_ne === 'ispeja' && i.rezultatas === 'TAIP') pridek(`Tenkinate pageidavimą: ${i.salyga.tekstas}`, 5);
+  if (v.neaisku.length) pridek('Dar ne viską atsakėte', -5);
+  if (a.patirtis === 'pirma') pridek('Pirma jūsų paraiška', -5);
+  if (a.patirtis === 'gavo') pridek('Jau esate gavę paramą', 10);
+  if (a.trukstaPinigu) pridek('Neužtenka savų pinigų laukiant išmokos', -10);
+  if (v.verdiktas === 'gali_dabar' && v.likoDienu !== null && v.likoDienu < 14) pridek(`Liko mažai laiko (${v.likoDienu} d.)`, -10);
+  const dok = dokumentai(p, pr);
+  if (dok.length && dok.every((d) => a.turimi.has(d.id))) pridek('Turite visus dažniausiai prašomus dokumentus', 5);
+  t = Math.min(75, Math.max(5, t));
+  return { nuo: Math.max(1, t - 15), iki: Math.min(85, t + 15), lygis: t < 25 ? 'maža' : t < 50 ? 'vidutinė' : 'didesnė', sudetis };
 }
-
-const PRADINE = { konkursas: 0.35, eile: 0.5, nezinoma: 0.3 } as const;
-
-export interface Aplinkybes { turimiDokumentai: ReadonlySet<string>; likoDienu: number | null; pinigai: PinigaiIsvada }
-
-export function tikimybe(p: Priemone, s: Sprendimas, a: Atsakymai, ap: Aplinkybes): Tikimybe | null {
-  if (s.verdiktas === 'netinka' || s.verdiktas === 'kolkas') return null;
-  const sudetis: Dedamoji[] = [];
-  let t: number;
-  if (p.sekmesDalis) {
-    t = p.sekmesDalis.reiksme;
-    sudetis.push({ tekstas: 'Pradžia: tiek paraiškų finansuota anksčiau (yra šaltinis)', pokytis: t });
-  } else {
-    t = PRADINE[p.atranka];
-    const k = { konkursas: 'konkursas – vertinami balai', eile: 'finansuojama iš eilės, kol yra pinigų', nezinoma: 'atrankos būdas nežinomas' }[p.atranka];
-    sudetis.push({ tekstas: `Pradžia: mūsų prielaida, nes statistikos neturime (${k})`, pokytis: t });
-  }
-  const prideti = (tekstas: string, pokytis: number) => { t += pokytis; sudetis.push({ tekstas, pokytis }); };
-
-  for (const i of s.isvados.filter((x) => x.taisykle.rusis === 'privalumas' && x.rezultatas !== 'nezinoma')) {
-    prideti(`${i.rezultatas === 'taip' ? 'Turite privalumą' : 'Neturite privalumo'}: ${i.taisykle.tekstas}`, i.rezultatas === 'taip' ? 0.05 : -0.04);
-  }
-  if (a.patirtis === 'gavo') prideti('Jau esate gavę paramą', 0.05);
-  if (a.patirtis === 'pirma') prideti('Tai pirma jūsų paraiška', -0.05);
-  if (ap.pinigai.truksta > 0) prideti('Neužtenka savų pinigų laukiant išmokos', -0.1);
-  const reikia = p.dokumentai.length;
-  if (reikia) {
-    const turi = p.dokumentai.filter((d) => ap.turimiDokumentai.has(d)).length;
-    if (turi === reikia) prideti('Turite visus dokumentus', 0.05);
-  }
-  if (ap.likoDienu !== null && ap.likoDienu >= 0 && ap.likoDienu < 14) prideti(`Liko mažai laiko (${ap.likoDienu} d.)`, -0.1);
-  if (s.verdiktas === 'truksta') prideti('Dar ne viskas atsakyta', -0.05);
-
-  t = Math.min(0.8, Math.max(0.05, t));
-  const plotis = p.sekmesDalis ? 0.08 : 0.15;
-  const nuo = Math.max(0.03, t - plotis); const iki = Math.min(0.9, t + plotis);
-  return { nuo: apv5(nuo), iki: apv5(iki), lygis: t < 0.25 ? 'maža' : t < 0.5 ? 'vidutinė' : 'didesnė', sudetis, isSaltinio: !!p.sekmesDalis };
-}
-const apv5 = (x: number) => Math.max(1, Math.round(x * 20) * 5);
 
 export interface Valandos { nuo: number; iki: number; sudetis: { tekstas: string; nuo: number; iki: number }[] }
 
-export function darboValandos(p: Priemone, a: Atsakymai, turimi: ReadonlySet<string>): Valandos {
-  const sudetis = [{ tekstas: 'Paraiškos pildymas ir derinimas', ...p.darboValandos }];
-  const truksta = p.dokumentai.filter((d) => !turimi.has(d));
-  const dok = truksta.reduce((s, d) => s + (DOKUMENTAI[d]?.valandos ?? 1), 0);
-  if (dok) sudetis.push({ tekstas: `Dokumentai, kurių dar neturite (${truksta.length})`, nuo: dok * 0.7, iki: dok * 1.4 });
-  if (a.patirtis === 'pirma') {
-    sudetis.push({ tekstas: 'Pirmas kartas: taisyklių skaitymas ir klaidų taisymas', nuo: p.darboValandos.nuo * 0.25, iki: p.darboValandos.iki * 0.4 });
-  }
-  return {
-    nuo: Math.max(1, Math.round(sudetis.reduce((s, x) => s + x.nuo, 0))),
-    iki: Math.max(1, Math.round(sudetis.reduce((s, x) => s + x.iki, 0))),
-    sudetis: sudetis.map((x) => ({ ...x, nuo: Math.round(x.nuo), iki: Math.round(x.iki) })),
-  };
-}
-
-export interface Ivertinimas {
-  priemone: Priemone;
-  sprendimas: Sprendimas;
-  pinigai: PinigaiIsvada;
-  spejimai: string[];
-  /** Projekto kaina, nuo kurios skaičiuota, ir ar ji mažesnė už žmogaus norimą. */
-  projektas: number;
-  sumazinta: boolean;
-  tikimybe: Tikimybe | null;
-  valandos: Valandos;
-  /** Parama × tikimybės vidurys ÷ valandų vidurys. Paskoloms neskaičiuojama. */
-  valandosVerte: number | null;
-}
-
-export function ivertinti(p: Priemone, a: Atsakymai, n: Nezinau, turimi: ReadonlySet<string>, likoDienu: number | null): Ivertinimas {
-  const sprendimas = spresti(p, a, n);
-  const { ivestis, spejimai, sumazinta } = pradiniaiPinigai(p, a);
-  const pinigai = skaiciuotiPinigus(ivestis);
-  const t = tikimybe(p, sprendimas, a, { turimiDokumentai: turimi, likoDienu, pinigai });
-  const valandos = darboValandos(p, a, turimi);
-  const dovanojama = p.rusis === 'subsidija' || p.rusis === 'kompensacija';
-  const valandosVerte = t && dovanojama && a.projektoSuma !== undefined
-    ? (pinigai.parama * ((t.nuo + t.iki) / 200)) / ((valandos.nuo + valandos.iki) / 2) : null;
-  return { priemone: p, sprendimas, pinigai, spejimai, projektas: ivestis.suma, sumazinta, tikimybe: t, valandos, valandosVerte };
-}
-
-const EILE = { tinka: 0, truksta: 1, kolkas: 2, netinka: 3 } as const;
-export function rikiuoti(x: Ivertinimas[]): Ivertinimas[] {
-  // Grąžinami pinigai – po dovanojamų.
-  const grazinama = (i: Ivertinimas) => Number(i.priemone.rusis === 'lengvatine_paskola' || i.priemone.rusis === 'garantija');
-  const verte = (i: Ivertinimas) => (i.tikimybe ? i.pinigai.parama * (i.tikimybe.nuo + i.tikimybe.iki) : 0);
-  return [...x].sort((a, b) => EILE[a.sprendimas.verdiktas] - EILE[b.sprendimas.verdiktas] || grazinama(a) - grazinama(b) || verte(b) - verte(a));
+export function darboValandos(p: Priemone, pr: Profilis, a: Aplinkybes): Valandos {
+  const didele = (p.suma.max ?? 0) > 30000; const maza = p.suma.max !== null && p.suma.max <= 5000;
+  const [nuo, iki] = ({
+    dotacija: didele ? [20, 40] : maza ? [6, 12] : [12, 24], subsidija: didele ? [12, 24] : maza ? [3, 6] : [6, 14],
+    paskola: [5, 10], garantija: [3, 6], investicija: [30, 60], ismoka: [2, 5], paslauga: [1, 3],
+  } as Record<Priemone['tipas'], [number, number]>)[p.tipas];
+  const sudetis = [{ tekstas: 'Paraiškos pildymas ir derinimas', nuo, iki }];
+  const truksta = dokumentai(p, pr).filter((d) => !a.turimi.has(d.id));
+  const val = truksta.reduce((s, d) => s + d.valandos, 0);
+  if (val) sudetis.push({ tekstas: `Dokumentai, kurių dar neturite (${truksta.length})`, nuo: val * 0.7, iki: val * 1.4 });
+  if (a.patirtis === 'pirma') sudetis.push({ tekstas: 'Pirmas kartas: taisyklių skaitymas, klaidų taisymas', nuo: nuo * 0.25, iki: iki * 0.4 });
+  const s = (k: 'nuo' | 'iki') => Math.max(1, Math.round(sudetis.reduce((x, y) => x + y[k], 0)));
+  return { nuo: s('nuo'), iki: s('iki'), sudetis: sudetis.map((x) => ({ ...x, nuo: Math.round(x.nuo), iki: Math.round(x.iki) })) };
 }

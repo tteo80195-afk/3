@@ -1,47 +1,129 @@
 import { useMemo } from 'preact/hooks';
-import { useBusena } from '../saugykla';
-import { PRIEMONES, visosEilutes } from '../duomenys';
-import { Antspaudas, BusenosZyma, DemoZyma, SukciuIspejimas, terminoTekstas } from '../ui/bendri';
-import { klausimas } from '../variklis/klausimai';
-import { dataZodziais } from '../variklis/datos';
+import { keisk, perjunk, useBukle, useSiandien } from '../saugykla';
+import { eilute, PRIEMONES, type Eilute } from '../duomenys';
+import { Antspaudas, atsisiusti, DemoZyma, failoVardas, Saltinis, SukciuIspejimas, terminoTekstas, TipoZyma } from '../ui/bendri';
+import { atsakymoTekstas, klausimas, papildyk } from '../variklis/klausimai';
+import { dataZodziais, valandu } from '../variklis/datos';
+import { grafikas, ics, priemonesIvykiai } from '../variklis/kalendorius';
+import { dokumentai } from '../variklis/dokumentai';
+import { duodaPinigu } from '../variklis/pinigai';
+import { Dalinai } from './Rezultatai';
+import { Skaiciuokle } from './Skaiciuokle';
+import type { Laukas } from '../tipai';
 
 export function PriemonesPuslapis({ id }: { id: string }) {
-  const b = useBusena();
+  const b = useBukle(); const siandien = useSiandien();
   const p = PRIEMONES.find((x) => x.id === id);
-  const e = useMemo(() => visosEilutes({ ...b, rodytiDemo: true }).find((x) => x.priemone.id === id), [b, id]);
-  if (!p || !e) return <section class="siauras"><h1 tabIndex={-1}>Tokios priemonės nėra</h1><p><a class="mygtukas" href="#/rezultatai">Į rezultatus</a></p></section>;
-  const s = e.sprendimas;
+  const e = useMemo(() => p && eilute(p, b, siandien), [b, p, siandien]);
+  if (!p || !e) return <section class="siauras"><h1 tabIndex={-1}>Tokios galimybės nėra</h1><p>Gal ji pašalinta iš sąrašo.</p><p><a class="mygtukas" href="#/rezultatai">Į rezultatus</a></p></section>;
+  const v = e.v; const itraukta = b.planas.includes(p.id);
+  const rizikos = p.atmetimo_rizika ? [p.atmetimo_rizika].flat() : [];
   return (
     <article class="priemone">
       <header class="p-virsus">
-        <p><a href="#/rezultatai">← Rezultatai</a></p>
-        <div class="p-pav"><h1 tabIndex={-1}>{p.pavadinimas}</h1><Antspaudas v={s.verdiktas} didelis /></div>
-        <p class="zymos">{p.demo && <DemoZyma />}<BusenosZyma b={e.busena} p={p} /> <span>{terminoTekstas(p, e.busena)}</span></p>
-        <p class="ivadas">{p.santrauka}</p>
-        {e.busena.pastaba && <p class="pastaba">{e.busena.pastaba}</p>}
+        <p><a href="#/rezultatai">Visi rezultatai</a></p>
+        <div class="p-pav"><h1 tabIndex={-1}>{p.pavadinimas}</h1><Antspaudas v={v.verdiktas} didelis /></div>
+        <p class="zymos">{p.demo && <DemoZyma />}<TipoZyma p={p} /><span>{terminoTekstas(p, v, siandien)}</span></p>
+        <p>Skelbia: {p.skelbia}{p.suma.tekstas && `. ${p.suma.tekstas}`}</p>
+        {v.laikas && <p class="pastaba">{v.laikas}</p>}
+        <p class="mygtukai"><button type="button" class="mygtukas" aria-pressed={itraukta} onClick={() => perjunk('planas', p.id)}>{itraukta ? 'Plane ✓' : 'Į mano planą'}</button>{itraukta && <a href="#/planas">Atidaryti planą</a>}</p>
       </header>
       <section>
-        <h2>Ar tinka</h2>
-        <p class="nes">{s.priezastis}</p>
-        <ul class="salygos">
-          {s.isvados.map((i) => (
-            <li key={i.taisykle.id} class={`s-${i.rezultatas}${i.taisykle.rusis === 'privalumas' ? ' privalumas' : ''}`}>
-              <b>{i.taisykle.tekstas}{i.taisykle.rusis === 'privalumas' && <small> (privalumas, ne reikalavimas)</small>}</b>
-              <span>Jūsų atsakymas: {i.jusu}</span>
-              {i.rezultatas === 'ne' && i.taisykle.rusis === 'butina' && <em>{i.taisykle.kaipIstaisyti ?? 'Šios sąlygos pakeisti negalite.'}</em>}
-              {i.truksta.length > 0 && <a href={`#/anketa/${i.truksta[0]}`}>Atsakyti: {klausimas(i.truksta[0]!).trumpai.toLowerCase()}</a>}
-              {i.taisykle.saltinis && <small>{i.taisykle.saltinis}</small>}
-            </li>
+        <h2>{v.verdiktas === 'netinka' ? 'Kodėl netinka' : v.verdiktas === 'patikslink' ? 'Ką jau žinome ir ko trūksta' : 'Kodėl tinka'}</h2>
+        <Salygos e={e} />
+        <Dalinai p={p} />
+        {p.rankines_salygos.length > 0 && <><h3>Pasitikrinkite patys</h3><p>Šių sąlygų pagal jūsų atsakymus patikrinti negalime.</p><ul>{p.rankines_salygos.map((r) => <li key={r}>{r}</li>)}</ul></>}
+        {rizikos.length > 0 && <><h3>Dėl ko dažniausiai atmeta</h3>{rizikos.map((r) => <p key={r}>{r}</p>)}</>}
+      </section>
+      {duodaPinigu(p) && <section><h2>Pinigai: kiek duotų ir kada grįš</h2><Skaiciuokle p={p} /></section>}
+      <Darbai e={e} siandien={siandien} />
+      <Ivertis e={e} />
+      <section><h2>Šaltinis</h2><Saltinis p={p} siandien={siandien} /></section>
+      <SukciuIspejimas />
+    </article>
+  );
+}
+
+function Salygos({ e }: { e: Eilute }) {
+  const b = useBukle(); const a = papildyk(b.atsakymai);
+  if (!e.v.isvados.length) return <p>Šaltinyje nėra sąlygų, kurias galėtume patikrinti patys. Žiūrėkite sąrašą žemiau.</p>;
+  return (
+    <ul class="salygos">
+      {e.v.isvados.map((i) => {
+        const l: Laukas = i.salyga.laukas; const minksta = i.salyga.jei_ne === 'ispeja'; const kl = l === 'regionas' ? 'savivaldybe' : l;
+        return (
+          <li key={i.salyga.tekstas} class={`s-${i.rezultatas}${minksta ? ' minksta' : ''}`}>
+            <b>{i.salyga.tekstas}{minksta && <small> (pageidavimas, ne reikalavimas)</small>}</b>
+            <span>{klausimas(kl).trumpai}: {atsakymoTekstas(kl, a, b.nezinau)} <a href={kl === 'formos' ? '#/' : `#/anketa/${kl}`}>{i.rezultatas === 'NEZINOMA' ? 'Atsakyti' : 'Keisti'}</a></span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function Darbai({ e, siandien }: { e: Eilute; siandien: string }) {
+  const b = useBukle(); const { p } = e;
+  const g = grafikas(p, siandien); const iv = priemonesIvykiai(p, siandien, true);
+  const dok = dokumentai(p, papildyk(b.atsakymai));
+  const turi = dok.filter((d) => b.turimiDokumentai.includes(d.id)).length;
+  const Eil = ({ id, children }: { id: string; children: preact.ComponentChildren }) => {
+    const r = `${p.id}:${id}`;
+    return <li><label class="zymimas"><input type="checkbox" checked={b.atlikta.includes(r)} onChange={() => perjunk('atlikta', r)} /><span>{children}</span></label></li>;
+  };
+  return (
+    <>
+      <section>
+        <h2>Ką daryti pirmą dieną</h2>
+        {p.pirma_diena.length ? <ol class="zymimi">{p.pirma_diena.map((d, i) => <Eil key={d} id={`d${i}`}>{d}</Eil>)}</ol> : <p>Žingsnių dar neturime. Pradėkite nuo kvietimo aprašo šaltinyje.</p>}
+        {g.length > 0 && (
+          <>
+            <h3>Toliau iki termino</h3>
+            <ol class="zymimi">{g.map((d) => <Eil key={d.id} id={d.id}><b>{dataZodziais(d.data)}</b> {d.tekstas}</Eil>)}</ol>
+            <p>Datas paskaičiavome nuo termino atgal, su kelių dienų atsarga.</p>
+          </>
+        )}
+        {iv.length > 0 && <p><button type="button" class="mygtukas antras" onClick={() => atsisiusti(ics(iv, new Date()), `${failoVardas(p.pavadinimas)}.ics`, 'text/calendar;charset=utf-8')}>Įsidėti datas į kalendorių (.ics)</button></p>}
+      </section>
+      <section>
+        <h2>Dokumentai: turite {turi} iš {dok.length}</h2>
+        <p>Tai dažniausiai prašomi dokumentai. Tikslus sąrašas yra kvietimo apraše.</p>
+        <ul class="zymimi">
+          {dok.map((d) => (
+            <li key={d.id}><label class="zymimas"><input type="checkbox" checked={b.turimiDokumentai.includes(d.id)} onChange={() => perjunk('turimiDokumentai', d.id)} /><span><b>{d.pavadinimas}</b><small>{d.kur}</small></span></label></li>
           ))}
         </ul>
       </section>
-      <section>
-        <h2>Šaltinis</h2>
-        {p.nuoroda
-          ? <p><a href={p.nuoroda} target="_blank" rel="noreferrer">Oficialus kvietimas ({p.skelbia})</a>. Tikrinta {p.patikrinta ? dataZodziais(p.patikrinta) : 'nežinia kada'}</p>
-          : <p>Oficialios nuorodos neturime. {p.demo ? 'Tai bandomasis įrašas, tokios paramos nėra.' : 'Kol jos nėra, šiuo įrašu nesiremkite.'}</p>}
-      </section>
-      <SukciuIspejimas />
-    </article>
+    </>
+  );
+}
+
+function Ivertis({ e }: { e: Eilute }) {
+  const b = useBukle(); const { tikimybe: t, valandos: w } = e;
+  return (
+    <section>
+      <h2>Kiek darbo ir kokia tikimybė</h2>
+      <p>Tai mūsų įvertis, ne skelbėjo statistika. Žemiau matote, iš ko jis sudėtas.</p>
+      <div class="laukas patirtis">
+        <span class="etikete" id="pat">Ar esate teikę paraišką paramai?</span>
+        <div class="segmentai" role="group" aria-labelledby="pat">
+          {([['pirma', 'Ne, pirmas kartas'], ['teike', 'Taip, bet negavau'], ['gavo', 'Taip, gavau']] as const).map(([id, tx]) => (
+            <button type="button" key={id} aria-pressed={b.patirtis === id} onClick={() => keisk(() => ({ patirtis: b.patirtis === id ? null : id }))}>{tx}</button>
+          ))}
+        </div>
+      </div>
+      <div class="iverciai">
+        <div>
+          <h3>Darbas: {w.nuo}–{valandu(w.iki)}</h3>
+          <table><tbody>{w.sudetis.map((x) => <tr key={x.tekstas}><td>{x.tekstas}</td><td>{x.nuo}–{x.iki} val.</td></tr>)}</tbody></table>
+        </div>
+        {t && (
+          <div>
+            <h3>Tikimybė: {t.lygis}, {t.nuo}–{t.iki} %</h3>
+            <table><tbody>{t.sudetis.map((x, i) => <tr key={x.tekstas}><td>{x.tekstas}</td><td>{i ? (x.pokytis > 0 ? '+' : '−') : ''}{Math.abs(x.pokytis)} %</td></tr>)}</tbody></table>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }

@@ -49,11 +49,6 @@ export function pridetiDienu(data: string, n: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-/** Kiek kalendorinių dienų nuo `nuo` iki `iki`. */
-export function dienuSkirtumas(nuo: string, iki: string): number {
-  return Math.round((Date.parse(`${iki.slice(0, 10)}T00:00:00Z`) - Date.parse(`${nuo.slice(0, 10)}T00:00:00Z`)) / 86_400_000);
-}
-
 export const MENESIAI_KILM = ['sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'birželio', 'liepos', 'rugpjūčio', 'rugsėjo', 'spalio', 'lapkričio', 'gruodžio'];
 export const MENESIAI = ['sausis', 'vasaris', 'kovas', 'balandis', 'gegužė', 'birželis', 'liepa', 'rugpjūtis', 'rugsėjis', 'spalis', 'lapkritis', 'gruodis'];
 

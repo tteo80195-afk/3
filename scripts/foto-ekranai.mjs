@@ -1,18 +1,20 @@
-/** Bandomasis meistras: visi atsakymai išgalvoti. */
+/** Bandomasis elektrikas: visi atsakymai išgalvoti. */
 export const BUSENA = {
-  v: 1, nezinau: {}, turimiDokumentai: ['registracija'], skaiciuokles: {}, atlikta: [], rodytiDemo: null, juodrasciai: {}, pirkimai: {},
-  atsakymai: {
-    forma: 'individuali', sritis: 'gamyba', tikslai: ['iranga', 'mokymai'], vieta: 'miestelis', savivaldybe: 'Ukmergės r.', veiklosMenesiai: 24, darbuotojai: 0,
-    pajamos: 25000, amzius: 35, projektoSuma: 18000, saviPinigai: 5000, pradeta: 'ne', skolos: 'nera', deMinimis: 0, patirtis: 'pirma',
-  },
+  v: 2, nezinau: {}, eile: ['formos', 'savivaldybe', 'tikslai', 'skolos', 'darbuotojai', 'sektorius', 'nuosavos_lesos'],
+  atsakymai: { formos: ['individuali_veikla'], savivaldybe: 'Ukmergės r.', tikslai: ['iranga', 'mokymai'], skolos: false, darbuotojai: 0, sektorius: 'statyba', nuosavos_lesos: { nuo: 3000, iki: 9999 } },
+  projektoSuma: 18000, patirtis: 'pirma', turimiDokumentai: ['registracija'], skaiciuokles: {}, planas: ['demo-iranga-kaimo-meistrams', 'demo-mokymai-meistrams', 'demo-savivaldybes-smulkiesiems'], atlikta: [], juodrasciai: {}, pirkimai: {},
 };
-export const TUSCIA = { ...BUSENA, atsakymai: {}, turimiDokumentai: [] };
+export const TUSCIA = { ...BUSENA, atsakymai: {}, eile: [], projektoSuma: null, patirtis: null, turimiDokumentai: [], planas: [] };
+const KAIMAS = { ...BUSENA, atsakymai: { ...BUSENA.atsakymai, kaimo_vietove: true, veiklos_men: { nuo: 24, iki: 35 } }, eile: [...BUSENA.eile, 'kaimo_vietove', 'veiklos_men'] };
 export const EKRANAI = [
   { vardas: 'pradzia', kelias: '', busena: TUSCIA },
+  { vardas: 'anketa-savivaldybe', kelias: 'anketa/savivaldybe' },
   { vardas: 'anketa-tikslai', kelias: 'anketa/tikslai' },
-  { vardas: 'anketa-suma', kelias: 'anketa/projektoSuma' },
+  { vardas: 'anketa-lesos', kelias: 'anketa/nuosavos_lesos' },
   { vardas: 'rezultatai', kelias: 'rezultatai' },
-  { vardas: 'priemone', kelias: 'priemone/demo-iranga-kaimo-meistrams' },
+  { vardas: 'priemone', kelias: 'priemone/demo-iranga-kaimo-meistrams', busena: KAIMAS },
+  { vardas: 'terminai', kelias: 'terminai' },
+  { vardas: 'planas', kelias: 'planas', busena: KAIMAS },
   { vardas: 'apsauga', kelias: 'apsauga' },
   { vardas: 'duomenys', kelias: 'duomenys' },
 ];

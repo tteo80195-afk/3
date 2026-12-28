@@ -1,0 +1,107 @@
+import type { Laukas, Priemone, Profilis, Salyga, Skaicius } from '../tipai';
+
+/**
+ * Tinkamumo variklis pagal DUOMENYS/SCHEMA.md.
+ * Grynos funkcijos: data perduodama parametru, jokio atsitiktinumo.
+ */
+export type Trireiksme = 'TAIP' | 'NE' | 'NEZINOMA';
+export type Verdiktas = 'gali_dabar' | 'ruoskis' | 'patikslink' | 'laukti' | 'netinka';
+
+export interface SalygosIsvada { salyga: Salyga; rezultatas: Trireiksme }
+
+export interface Vertinimas {
+  verdiktas: Verdiktas;
+  /** Visos sąlygos su rezultatais, ta pačia tvarka kaip duomenyse. */
+  isvados: SalygosIsvada[];
+  /** Kietos sąlygos, kurių žmogus netenkina – visos, ne tik pirma. */
+  netinkaDel: SalygosIsvada[];
+  /** Kietos sąlygos, kurioms trūksta atsakymo. */
+  neaisku: SalygosIsvada[];
+  /** Minkštos sąlygos, kurių netenkina: neatmeta, bet įspėjame. */
+  ispejimai: SalygosIsvada[];
+  /** Laukai, kurių atsakymo trūksta kietoms sąlygoms. */
+  trukstaLauku: Laukas[];
+  /** Ar priemonės tikslai kertasi su žmogaus tikslais; null – tikslai nenurodyti. */
+  tikslasSutampa: boolean | null;
+  /** Paaiškinimas dėl statuso ar termino. */
+  laikas: string | null;
+  /** Dienos iki termino pabaigos (0 – šiandien); null – termino nėra. */
+  likoDienu: number | null;
+}
+
+const SOSTINES = ['Vilniaus m.', 'Vilniaus r.', 'Elektrėnų', 'Šalčininkų r.', 'Širvintų r.', 'Švenčionių r.', 'Trakų r.', 'Ukmergės r.'];
+export const beSav = (s: string) => s.replace(/\s*(sav\.?|savivaldybė)$/i, '').replace(/\bmiesto$/, 'm.').replace(/\brajono$/, 'r.').trim();
+export function regionas(savivaldybe: string | null | undefined): string | null {
+  if (!savivaldybe) return null;
+  return SOSTINES.includes(beSav(savivaldybe)) ? 'sostines' : 'vvl';
+}
+
+const ribos = (s: Skaicius): [number, number] => (typeof s === 'number' ? [s, s] : [s.nuo, s.iki ?? Infinity]);
+const isSkaicius = (v: unknown): v is Skaicius => typeof v === 'number' || (!!v && typeof v === 'object' && 'nuo' in v);
+
+export function tikrinkSalyga(s: Salyga, p: Profilis): Trireiksme {
+  let v: unknown = p[s.laukas];
+  if (s.laukas === 'regionas' && v == null) v = regionas(p.savivaldybe);
+  if (v === null || v === undefined || (Array.isArray(v) && v.length === 0)) return 'NEZINOMA';
+  const lyginti = (x: unknown) => (s.laukas === 'savivaldybe' && typeof x === 'string' ? beSav(x) : x);
+  const t = (b: boolean): Trireiksme => (b ? 'TAIP' : 'NE');
+
+  switch (s.op) {
+    case 'bent_viena': case 'yra': {
+      const sarasas = [s.reiksme].flat().map(lyginti);
+      if (isSkaicius(v)) return intervalas(v, sarasas as number[]);
+      return t([v].flat().some((x) => sarasas.includes(lyginti(x) as string)));
+    }
+    case 'lygu':
+      if (isSkaicius(v)) return intervalas(v, [s.reiksme as number]);
+      if (Array.isArray(v)) return t(v.length === 1 && v[0] === s.reiksme);
+      return t(lyginti(v) === lyginti(s.reiksme));
+    case 'ne_maziau': case 'ne_daugiau': {
+      if (!isSkaicius(v) || typeof s.reiksme !== 'number') return 'NEZINOMA';
+      const [nuo, iki] = ribos(v);
+      // Jei riba patenka į intervalo vidų, atsakymo dar nežinome – spėti negalima.
+      if (s.op === 'ne_maziau') return nuo >= s.reiksme ? 'TAIP' : iki < s.reiksme ? 'NE' : 'NEZINOMA';
+      return iki <= s.reiksme ? 'TAIP' : nuo > s.reiksme ? 'NE' : 'NEZINOMA';
+    }
+  }
+}
+function intervalas(v: Skaicius, sarasas: number[]): Trireiksme {
+  const [nuo, iki] = ribos(v);
+  if (nuo === iki) return sarasas.includes(nuo) ? 'TAIP' : 'NE';
+  return sarasas.some((x) => x >= nuo && x <= iki) ? 'NEZINOMA' : 'NE';
+}
+
+export function dienuSkirtumas(nuo: string, iki: string): number {
+  return Math.round((Date.parse(`${iki}T00:00:00Z`) - Date.parse(`${nuo}T00:00:00Z`)) / 86_400_000);
+}
+
+/** Ką leidžia statusas ir terminas, neatsižvelgiant į žmogų. Terminas šiandien – dar galima. */
+export function laikoVerdiktas(p: Priemone, siandien: string): { verdiktas: 'gali_dabar' | 'ruoskis' | 'laukti'; laikas: string | null } {
+  const { nuo, iki } = p.terminas;
+  if (p.statusas === 'sustabdytas') return { verdiktas: 'laukti', laikas: 'Paraiškų priėmimas sustabdytas.' };
+  if (p.statusas === 'uzdarytas') return { verdiktas: 'laukti', laikas: 'Paraiškos nebepriimamos.' };
+  if (iki && iki < siandien) return { verdiktas: 'laukti', laikas: 'Terminas pasibaigė.' };
+  if (p.statusas === 'planuojamas') {
+    return { verdiktas: 'ruoskis', laikas: nuo && nuo <= siandien ? 'Planuota pradžia jau praėjo. Pasitikrinkite šaltinyje, ar kvietimas paskelbtas.' : 'Kvietimas planuojamas, bet dar nepaskelbtas.' };
+  }
+  if (nuo && nuo > siandien) return { verdiktas: 'ruoskis', laikas: 'Paraiškos dar nepradėtos priimti.' };
+  return { verdiktas: 'gali_dabar', laikas: null };
+}
+
+/** `siandien` – kalendorinė data YYYY-MM-DD (Vilniaus laiku). */
+export function vertink(profilis: Profilis, priemone: Priemone, siandien: string): Vertinimas {
+  const isvados = priemone.salygos.map((salyga) => ({ salyga, rezultatas: tikrinkSalyga(salyga, profilis) }));
+  const kietos = isvados.filter((i) => i.salyga.jei_ne === 'netinka');
+  const netinkaDel = kietos.filter((i) => i.rezultatas === 'NE');
+  const neaisku = kietos.filter((i) => i.rezultatas === 'NEZINOMA');
+  const ispejimai = isvados.filter((i) => i.salyga.jei_ne === 'ispeja' && i.rezultatas === 'NE');
+  const trukstaLauku = [...new Set(neaisku.map((i) => (i.salyga.laukas === 'regionas' ? 'savivaldybe' : i.salyga.laukas)))];
+  const { verdiktas: pagalLaika, laikas } = laikoVerdiktas(priemone, siandien);
+  const tikslai = profilis.tikslai;
+  return {
+    verdiktas: netinkaDel.length ? 'netinka' : neaisku.length ? 'patikslink' : pagalLaika,
+    isvados, netinkaDel, neaisku, ispejimai, trukstaLauku, laikas,
+    tikslasSutampa: tikslai?.length ? priemone.tikslai.some((t) => tikslai.includes(t)) : null,
+    likoDienu: priemone.terminas.iki ? dienuSkirtumas(siandien, priemone.terminas.iki) : null,
+  };
+}
