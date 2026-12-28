@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'preact/hooks';
 import { atsakyk, keisk, useBukle, useSiandien } from '../saugykla';
 import { eilutes, pakopa, type Eilute } from '../duomenys';
-import { juosta, menesiKada, menesioTrumpai, menesioVardas, planas, pridekMenesiu, tiltoKaina, type Juosta } from '../variklis/grynieji';
+import { juosta, menesiKada, menesioTrumpai, menesioVardas, pridekMenesiu, priemonesPlanas, tiltoKaina, type Juosta } from '../variklis/grynieji';
 import { derinys } from '../variklis/deriniai';
 import { dataZodziais, menesiu } from '../variklis/datos';
 import { atsargiai, eurai } from '../variklis/formatai';
 import { SrautoGrafikas } from '../ui/SrautoGrafikas';
+import { IsmokosLaukas } from './Skaiciuokle';
 import { pavadinimas, SkaiciausLaukas, Skelbia, sumosTekstas } from '../ui/bendri';
 
 export function Grynieji() {
@@ -17,7 +18,7 @@ export function Grynieji() {
   const [rinktos, setRinktos] = useState<string[]>(() => galimos.filter((e, i) => !i || b.skaiciuokles[e.p.id]?.projektas).map((e) => e.p.id));
   const mano = galimos.filter((e) => rinktos.includes(e.p.id)); const savi = atsargiai(b.atsakymai.nuosavos_lesos) ?? 0;
   const pirma = (e: Eilute) => e.p.tvarka === 'pirma_pirkti';
-  const pl = (e: Eilute) => { const x = b.skaiciuokles[e.p.id]?.pradzia; return planas(e.p.terminas, pirma(e), b.skaiciuokles[e.p.id]?.darbaiMen ?? 1, siandien, x ? `${Math.floor(x / 100)}-${String(x % 100).padStart(2, '0')}` : undefined); };
+  const pl = (e: Eilute) => priemonesPlanas(e.p, siandien, b.skaiciuokles[e.p.id]);
   const j = juosta(mano.filter((e) => e.srautas).map((e) => ({ pav: e.p.pavadinimas, pradzia: pl(e).srautoPradzia, s: e.srautas! })), savi);
   const irasyk = (id: string, k: string, n: number | undefined) => keisk((s) => { const x = { ...s.skaiciuokles[id] }; if (n === undefined) delete x[k]; else x[k] = n; return { skaiciuokles: { ...s.skaiciuokles, [id]: x } }; });
   if (!galimos.length) return <section class="siauras"><h1 tabIndex={-1}>Kada išleisite, kada grįš</h1><p>Pirma pasirinkite, kokios paramos sieksite.</p><p><a class="mygtukas" href={b.eile.length ? '#/rezultatai' : '#/'}>{b.eile.length ? 'Mano rezultatai' : 'Pradėti patikrą'}</a></p></section>;
@@ -31,7 +32,8 @@ export function Grynieji() {
           <li key={e.p.id}><label class="zymimas be-remo"><input type="checkbox" checked={yra} onChange={() => setRinktos((r) => (yra ? r.filter((x) => x !== e.p.id) : [...r, e.p.id]))} /><span>{pavadinimas(e.p)}<Skelbia p={e.p} /></span></label>
             {yra && <div class="laukai-dvi"><SkaiciausLaukas etikete="Kiek kainuos pirkinys" vienetas="€" reiksme={e.projektas ?? undefined} keisti={(n) => irasyk(e.p.id, 'projektas', n)} max={1e9} />
               <div class="laukas"><label for={`pr-${e.p.id}`}>{pirma(e) ? 'Kada pirksite' : 'Kada teiksite'}</label><select id={`pr-${e.p.id}`} value={pl(e).menuo} onChange={(x) => irasyk(e.p.id, 'pradzia', Number(x.currentTarget.value.replace('-', '')))}>{Array.from({ length: 24 }, (_, i) => pridekMenesiu(siandien.slice(0, 7), i)).map((m) => <option key={m} value={m}>{menesioVardas(m)}</option>)}</select></div></div>}
-            {yra && !e.srautas && <p class="pastaba">{e.projektas ? <>Šaltinyje neparašyta, kokią dalį dengia. <a href={`#/priemone/${e.p.id}`}>Įrašykite ją skaičiuoklėje</a>.</> : 'Įrašykite, kiek kainuos pirkinys.'}</p>}
+            {yra && !!e.projektas && e.p.fiksuota && <IsmokosLaukas p={e.p} />}
+            {yra && !e.srautas && !(e.projektas && e.p.fiksuota) && <p class="pastaba">{e.reikiaProjekto ? `Reikia didesnio projekto: bent ${eurai(e.reikiaProjekto)}.` : e.projektas ? <>Šaltinyje neparašyta, kokią dalį dengia. <a href={`#/priemone/${e.p.id}`}>Įrašykite ją skaičiuoklėje</a>.</> : 'Įrašykite, kiek kainuos pirkinys.'}</p>}
             {yra && pl(e).pavelavo && <p class="ispejimas"><strong>Pavėluotumėte.</strong> {pirma(e) ? `Prašymą teiktumėte ${menesiKada(pl(e).teikimas)}, o priėmimas` : 'Priėmimas'} baigiasi {dataZodziais(e.p.terminas.iki!)}</p>}
             {yra && (e.p.statusas === 'uzdarytas' || e.p.statusas === 'sustabdytas') && <p class="pastaba">Dabar uždaryta. Mėnesį, kai vėl priims, įrašykite patys.</p>}
             {yra && !e.p.terminas.nuo && e.p.statusas === 'planuojamas' && <p class="pastaba">Priėmimo pradžia nepaskelbta. Mėnesį pakeiskite patys.</p>}</li>); })}</ul>
@@ -41,17 +43,23 @@ export function Grynieji() {
   );
 }
 
+/** Skaičiai tie patys, kuriais skaičiuota: skirtingoms priemonėms jie skiriasi. */
+export function laikoTekstas(mano: Pick<Eilute, 'laikas'>[]): string {
+  const t = new Set(mano.flatMap(({ laikas: l }) => (l ? [`sprendimas – ${l.sprendimasMen}, pirkimas ir darbai – ${l.darbaiMen}, išmoka – ${l.ismokaMen} mėn.`] : [])));
+  return `Laikas dažniausiai yra mūsų prielaida${t.size === 1 ? `: ${[...t][0]}` : '.'}`;
+}
+
 function Atsakymas({ j, savi, mano, eil }: { j: Juosta; savi: number; mano: Eilute[]; eil: Eilute[] }) {
   const m = (n: number) => pridekMenesiu(j.pirmas, n);
   return (
     <>
       <div role="status">{j.truksta > 0 ? <><h2>Labiausiai trūks <mark>{eurai(j.truksta)}</mark></h2><p>{j.kada === j.nuo ? `Tai bus ${menesiKada(m(j.kada!))}.` : `Pirmą kartą pritrūks ${menesiKada(m(j.nuo!))}, labiausiai – ${menesiKada(m(j.kada!))}.`}</p></> : <><h2>Savų pinigų užteks</h2><p>Mažiausiai liks {eurai(Math.min(...j.menesiai.map((x) => x.dugnas)))}.</p></>}</div>
-      <SrautoGrafikas s={{ menesiai: j.menesiai.map((x) => ({ ...x, likutis: x.dugnas })) }} menesis={(n) => [menesioTrumpai(m(n)), menesioVardas(m(n))]} antraste="Kiek pinigų turėsite (mažiausiai per mėnesį)" />
+      <SrautoGrafikas s={j} menesis={(n) => [menesioTrumpai(m(n)), menesioVardas(m(n))]} />
       <h3>Mėnuo po mėnesio</h3>
       <ol class="laiko-juosta">{j.menesiai.filter((x) => x.ivykiai.length || x.islaidos || x.iplaukos).map((x) => <li key={x.men}><b>{menesioVardas(m(x.men))}</b><div>{x.islaidos > 0 && <p class="lj-minus">Sumokate {eurai(x.islaidos)}</p>}{x.iplaukos > 0 && <p class="lj-plius">Gaunate {eurai(x.iplaukos)}</p>}{x.ivykiai.map((t) => <p key={t}>{t}</p>)}</div></li>)}</ol>
       <p>Iš viso sumokėsite {eurai(j.sumokesite)}, grįš {eurai(j.gausite)}.</p>
       {j.truksta > 0 && <Tiltas j={j} savi={savi} mano={mano} eil={eil} />}
-      <p class="saltinis">Sprendimo, darbų ir išmokos laikas dažniausiai yra mūsų prielaida: 3, 3 ir 2 mėnesiai. Pakeisti galite kiekvienos priemonės skaičiuoklėje. Jei paramos neskirtų, visą sumą sumokėtumėte patys.</p>
+      <p class="saltinis">{laikoTekstas(mano)} Pakeisti galite kiekvienos priemonės skaičiuoklėje. Jei paramos neskirtų, visą sumą sumokėtumėte patys.</p>
     </>
   );
 }

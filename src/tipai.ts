@@ -49,7 +49,7 @@ export interface Salyga {
 export interface TiksloDalis { nuo?: number; iki: number | null; riba?: number }
 
 /** Skirtingi procentai skirtingiems pirkiniams. `vienetas_nuo` – mažiausia vieno daikto kaina be PVM. */
-export interface Pakopa { tikslai: string[]; procentai: number | null; riba: number | null; tekstas: string; vienetas_nuo?: number; salygos?: Salyga[] }
+export interface Pakopa { tikslai: string[]; procentai: number | null; riba: number | null; tekstas: string; vienetas_nuo?: number; salygos?: Salyga[]; /** Priklauso nuo to, kaip projektą vertins skelbėjas, – anketa to nepasako. */ klausti?: true }
 
 export interface Priemone {
   id: string;

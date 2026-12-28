@@ -5,7 +5,8 @@ import { busimasProfilis, vertink, type Vertinimas } from './variklis/vertink';
 import { papildyk } from './variklis/klausimai';
 import { atsargiai } from './variklis/formatai';
 import { darboValandos, sansai, vietine, type Aplinkybes, type Sansai, type Valandos } from './variklis/ivertis';
-import { duodaPinigu, skaiciuokPriemone, tiksloDalis, type Dalis, type GalButi, type Parama, type Srautas } from './variklis/pinigai';
+import { duodaPinigu, reikiaProjekto, type SRAUTO_PRIELAIDOS, skaiciuokPriemone, tiksloDalis, type Dalis, type GalButi, type Parama, type Srautas } from './variklis/pinigai';
+import { priemonesPlanas } from './variklis/grynieji';
 import { dienuSkirtumas } from './variklis/vertink';
 import type { Bukle } from './saugykla';
 
@@ -14,7 +15,7 @@ export const nelauzyk = (x: unknown): unknown => JSON.parse(JSON.stringify(x).re
 export const PRIEMONES = ikelk(nelauzyk(zali));
 export const DEMO = __BANDOMIEJI__ && PRIEMONES.some((p) => p.demo);
 
-export type Grupe = 'gali_dabar' | 'ruoskis' | 'patikslink' | 'kitam_tikslui' | 'pirma_kita' | 'laukti' | 'nepatikrinta' | 'netinka';
+export type Grupe = 'gali_dabar' | 'ruoskis' | 'patikslink' | 'permaza' | 'kitam_tikslui' | 'pirma_kita' | 'laukti' | 'nepatikrinta' | 'netinka';
 
 export interface Eilute {
   p: Priemone;
@@ -22,6 +23,8 @@ export interface Eilute {
   grupe: Grupe;
   parama: Parama | null;
   srautas: Srautas | null;
+  /** Mėnesiai, kuriais paremtas srautas. */
+  laikas: typeof SRAUTO_PRIELAIDOS | null;
   /** Kiek duotų mažiausiai, kai dalis priklauso nuo aplinkybių. */
   maziausiai: Parama | null;
   /** Dalis ir riba būtent šiam žmogui ir jo tikslams. */
@@ -30,6 +33,8 @@ export interface Eilute {
   gali: GalButi | null;
   /** Projekto suma, kuriai skaičiuota. Priemonei kitam tikslui – tik jei žmogus įrašė atskirą. */
   projektas: number | null;
+  /** Projektas per mažas mažiausiai galimai sumai: kiek bent turėtų kainuoti. */
+  reikiaProjekto: number | null;
   /** Planuotas kvietimas, kurio pradžia jau atėjo: galbūt jau atviras. */
   turejoPrasideti: boolean;
   aplinkybes: Aplinkybes;
@@ -38,6 +43,8 @@ export interface Eilute {
   perDidele: boolean;
   /** Siaura paskirtis (`tik_jei`) žmogaus srityje įprasta. */
   tiketina: boolean;
+  /** Nėra patikrinto oficialaus šaltinio – net jei žmogui netinka. */
+  nepatikrinta: boolean;
 }
 
 const virsutine = (s: Profilis['apyvarta']): number | null => (s === null || s === undefined ? null : typeof s === 'number' ? s : s.iki);
@@ -45,13 +52,14 @@ const virsutine = (s: Profilis['apyvarta']): number | null => (s === null || s =
 export function eilute(p: Priemone, b: Bukle, siandien: string): Eilute {
   const profilis: Profilis = papildyk(b.atsakymai);
   const v = vertink(profilis, p, siandien);
-  const grupe: Grupe = v.verdiktas === 'netinka' ? 'netinka' : nepatikrinta(p) ? 'nepatikrinta' : v.verdiktas === 'laukti' ? 'laukti' : v.tikslasSutampa === false ? 'kitam_tikslui' : p.reikia_pirma ? 'pirma_kita' : v.verdiktas;
   const projektas = b.skaiciuokles[p.id]?.projektas ?? (v.tikslasSutampa === false ? null : b.projektoSuma);
   const tada = busimasProfilis(profilis, p, siandien).profilis; // pakopos pagal veiklos trukmę – priėmimo pradžiai, kaip ir sąlygos
-  const { parama, srautas, savi, maziausiai, gali } = duodaPinigu(p) ? skaiciuokPriemone(p, projektas ?? 0, atsargiai(profilis.nuosavos_lesos), b.skaiciuokles[p.id], b.atsakymai.tikslai ?? [], tada) : { parama: null, srautas: null, savi: undefined, maziausiai: null, gali: null };
   const dalis = tiksloDalis(p, b.atsakymai.tikslai ?? [], { profilis: tada, projektas, mano: b.skaiciuokles[p.id] });
+  const reikia = reikiaProjekto(p, projektas, b.skaiciuokles[p.id]?.procentai ?? dalis.iki);
+  const grupe: Grupe = v.verdiktas === 'netinka' ? 'netinka' : nepatikrinta(p) ? 'nepatikrinta' : v.verdiktas === 'laukti' ? 'laukti' : p.reikia_pirma ? 'pirma_kita' : v.tikslasSutampa === false ? 'kitam_tikslui' : reikia ? 'permaza' : v.verdiktas;
+  const { laikas, parama, srautas, savi, maziausiai, gali } = duodaPinigu(p) && !reikia ? skaiciuokPriemone(p, projektas ?? 0, atsargiai(profilis.nuosavos_lesos), b.skaiciuokles[p.id], b.atsakymai.tikslai ?? [], tada, priemonesPlanas(p, siandien, b.skaiciuokles[p.id]).laukiaMen) : { laikas: null, parama: null, srautas: null, savi: undefined, maziausiai: null, gali: null };
   const aplinkybes: Aplinkybes = { patirtis: b.patirtis, turimi: new Set(b.turimiDokumentai), trukstaPinigu: savi !== undefined && !!srautas && srautas.truksta > 0 };
-  return { p, v, grupe, parama, srautas, maziausiai, dalis, gali, projektas, turejoPrasideti: turejoPrasideti(p, siandien), aplinkybes, sansai: grupe === 'nepatikrinta' ? null : sansai(p, v, profilis, aplinkybes), valandos: darboValandos(p, profilis, aplinkybes), perDidele: perDidele(p, virsutine(profilis.apyvarta)), tiketina: !!p.tiketina?.includes(profilis.sektorius ?? '') };
+  return { p, v, laikas, grupe, nepatikrinta: nepatikrinta(p), parama, srautas, maziausiai, dalis, gali, projektas, reikiaProjekto: reikia, turejoPrasideti: turejoPrasideti(p, siandien), aplinkybes, sansai: grupe === 'nepatikrinta' ? null : sansai(p, v, profilis, aplinkybes), valandos: darboValandos(p, profilis, aplinkybes), perDidele: perDidele(p, virsutine(profilis.apyvarta)), tiketina: !!p.tiketina?.includes(profilis.sektorius ?? '') };
 }
 
 /** Kiek siaurai skirta: tenkinamos kietos sąlygos be formos ir be „visos sritys, išskyrus vieną“. Kuo siauriau, tuo mažiau konkurentų. */
@@ -70,6 +78,13 @@ export const nebespes = (e: Eilute) => e.v.likoDienu !== null && e.v.likoDienu <
 export const turejoPrasideti = (p: Priemone, siandien: string) => p.statusas === 'planuojamas' && !!p.terminas.nuo && p.terminas.nuo <= siandien && (!p.terminas.iki || p.terminas.iki >= siandien);
 /** Rodome pačiame viršuje: rytoj gali būti per vėlu. */
 const skubu = (e: Eilute) => e.turejoPrasideti && e.grupe === 'ruoskis' && pakopa(e.p) === 0 && !e.perDidele && !e.p.tik_jei;
+
+/** Skirta naujai pradedantiems, o žmogus dirba ilgiau ar trukmės nepasakė: antraštėje nežadame. */
+export const abejotina = (e: Eilute) => e.v.isvados.some((i) => i.salyga.laukas === 'veiklos_men' && i.salyga.op === 'ne_daugiau' && i.salyga.jei_ne === 'ispeja' && i.rezultatas !== 'TAIP');
+/** „Tinka tik jei …“, o pagal žmogaus sritį tai mažai tikėtina: nerašome „Tinka“ ir į „jums tinka“ neskaičiuojame. */
+export const salygine = (e: Eilute) => !!e.p.tik_jei && !e.tiketina;
+/** Stipendija kelionei nėra pinigai įrankiams: išmoka dengia ne visus žmogaus tikslus. */
+export const neTamTikslui = (p: Priemone, tikslai: readonly string[]) => p.tipas === 'ismoka' && tikslai.some((t) => !p.tikslai.includes(t));
 
 /** Pakopos: 0 – pinigai, kurių grąžinti nereikia, 1 – paskolos ir investicijos, 2 – garantijos, 3 – paslaugos. */
 export const pakopa = (p: Priemone) => ({ dotacija: 0, subsidija: 0, ismoka: 0, paskola: 1, investicija: 1, garantija: 2, paslauga: 3 })[p.tipas];
@@ -91,7 +106,7 @@ function nauda(e: Eilute, b: Pick<Bukle, 'atsakymai' | 'projektoSuma'>): number 
 const greit = (p: Priemone, siandien: string) => !!p.terminas.nuo && dienuSkirtumas(siandien, p.terminas.nuo) <= 183;
 export function svarbiausia(eil: Eilute[], siandien: string): Eilute | null {
   const tinka = eil.filter((e) => (e.grupe === 'gali_dabar' || e.grupe === 'ruoskis') && !nebespes(e));
-  const tiksli = (e: Eilute) => !e.perDidele && (!e.p.tik_jei || e.tiketina); const pirma = tinka.find(tiksli) ?? tinka[0] ?? null;
+  const tiksli = (e: Eilute) => !e.perDidele && !salygine(e) && !(pakopa(e.p) === 0 && abejotina(e)); const pirma = tinka.find(tiksli) ?? tinka[0] ?? null;
   // Kvietimo be datos ar tolimo nesiūlome pirma, kol yra negrąžinamų pinigų, kurių galima prašyti jau dabar.
   if (pirma && pakopa(pirma.p) === 0 && pirma.grupe === 'ruoskis' && !pirma.turejoPrasideti && !greit(pirma.p, siandien)) return tinka.find((e) => tiksli(e) && e.grupe === 'gali_dabar' && pakopa(e.p) === 0 && e.p.tipas !== 'ismoka') ?? pirma;
   return pirma;
@@ -100,10 +115,9 @@ export function svarbiausia(eil: Eilute[], siandien: string): Eilute | null {
 /** Visos priemonės, surikiuotos: pirma negrąžinami pinigai, tada paskolos, garantijos, paslaugos. */
 export function eilutes(b: Bukle, siandien: string, priemones = PRIEMONES): Eilute[] {
   const tikslai = b.atsakymai.tikslai ?? [];
-  // Stipendija kelionei nėra pinigai įrankiams: jei išmoka dengia ne visus tikslus, ji eina po paskolų.
-  const laiptas = ({ p }: Eilute) => (p.tipas === 'ismoka' && tikslai.some((t) => !p.tikslai.includes(t)) ? 1.5 : pakopa(p));
+  const laiptas = ({ p }: Eilute) => (neTamTikslui(p, tikslai) ? 1.5 : pakopa(p)); // po paskolų
   // Siauros paskirties priemonė savo pakopoje eina po tų, kurios tinka be papildomo „tik jei“, nebent pagal sritį „tik jei“ greičiausiai tenkinamas.
-  const siaura = (e: Eilute) => Number(!!e.p.tik_jei && !e.tiketina);
+  const siaura = (e: Eilute) => Number(salygine(e));
   return priemones.map((p) => eilute(p, b, siandien)).map((e) => ({ e, n: nauda(e, b) }))
     .sort((x, y) => Number(skubu(y.e)) - Number(skubu(x.e)) || laiptas(x.e) - laiptas(y.e) || siaura(x.e) - siaura(y.e) || y.n - x.n || x.e.p.pavadinimas.localeCompare(y.e.p.pavadinimas, 'lt')).map((x) => x.e);
 }

@@ -1,4 +1,6 @@
 import type { Menuo, Srautas } from './pinigai';
+import { grafikas } from './kalendorius';
+import type { Priemone } from '../tipai';
 import { MENESIAI, MENESIAI_KADA } from './datos';
 
 /** Viena priemonė laiko juostoje: jos srautas ir kalendoriaus mėnuo, kurį teikiama paraiška. */
@@ -25,10 +27,15 @@ export const teikimoMenuo = (nuo: string | null, siandien: string) => (nuo && nu
  * Kai pirma perkama, žmogus renkasi pirkimo mėnesį. Numatytasis – toks, kad prašymą teiktų jau prasidėjus priėmimui,
  * bet ne praeityje. Srauto nulinis mėnuo yra mėnuo prieš pirkimą.
  */
-export function planas(p: { nuo: string | null; iki: string | null }, pirmaPirk: boolean, darbaiMen: number, siandien: string, pasirinkta?: string): { menuo: string; srautoPradzia: string; teikimas: string; pavelavo: boolean } {
-  const dabar = siandien.slice(0, 7); const teikti = teikimoMenuo(p.nuo, siandien); const D = Math.max(1, Math.round(darbaiMen)) - 1; const siulomas = pirmaPirk ? [dabar, pridekMenesiu(teikti, -D)].sort().at(-1)! : teikti;
-  const m = pasirinkta && pasirinkta >= dabar ? pasirinkta : siulomas; const teikimas = pirmaPirk ? pridekMenesiu(m, D) : m;
-  return { menuo: m, srautoPradzia: pirmaPirk ? pridekMenesiu(m, -1) : m, teikimas, pavelavo: !!p.iki && teikimas > p.iki.slice(0, 7) };
+export function planas(p: { nuo: string | null; iki: string | null }, pirmaPirk: boolean, darbaiMen: number, siandien: string, pasirinkta?: string, pagalPlana?: string): { menuo: string; srautoPradzia: string; teikimas: string; pavelavo: boolean; laukiaMen: number } {
+  const dabar = siandien.slice(0, 7); const teikti = teikimoMenuo(p.nuo, siandien); const D = Math.max(1, Math.round(darbaiMen)) - 1; const siulomas = pirmaPirk ? [dabar, pagalPlana && pagalPlana <= teikti ? pridekMenesiu(pagalPlana, -D) : pagalPlana ?? pridekMenesiu(teikti, -D)].sort().at(-1)! : teikti;
+  const m = pasirinkta && pasirinkta >= dabar ? pasirinkta : siulomas; const nupirkta = pridekMenesiu(m, D); const teikimas = pirmaPirk ? (nupirkta < teikti ? teikti : nupirkta) : m;
+  return { menuo: m, srautoPradzia: pirmaPirk ? pridekMenesiu(m, -1) : m, teikimas, pavelavo: !!p.iki && teikimas > p.iki.slice(0, 7), laukiaMen: pirmaPirk ? nr(teikimas) - nr(nupirkta) : 0 };
+}
+/** Tas pats pirkimo mėnuo kaip plane; žmogus gali pasirinkti kitą (`pradzia` – 202703). */
+export function priemonesPlanas(p: Priemone, siandien: string, mano: Record<string, number> = {}) {
+  const pirma = p.tvarka === 'pirma_pirkti'; const x = mano.pradzia;
+  return planas(p.terminas, pirma, mano.darbaiMen ?? 1, siandien, x ? `${Math.floor(x / 100)}-${String(x % 100).padStart(2, '0')}` : undefined, pirma ? grafikas(p, siandien).find((d) => d.id === 'pirkti')?.data.slice(0, 7) : undefined);
 }
 
 const apv = (n: number) => Math.round(n * 100) / 100;

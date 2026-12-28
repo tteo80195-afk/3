@@ -6,7 +6,7 @@ import { Antspaudas, atsisiusti, DemoZyma, failoVardas, Irodymai, Kontaktai, pav
 import { atsakymoTekstas, klausimas, papildyk } from '../variklis/klausimai';
 import { dataZodziais } from '../variklis/datos';
 import { grafikas, ics, priemonesIvykiai } from '../variklis/kalendorius';
-import { kasPirma, pagalSaskaita } from '../variklis/eiga';
+import { kasPirma, pagalSaskaita, pirmaDiena } from '../variklis/eiga';
 import { darboTrukme } from '../variklis/ivertis';
 import { dokumentai } from '../variklis/dokumentai';
 import { beTasko, didzioji } from '../variklis/formatai';
@@ -64,6 +64,7 @@ export function PriemonesPuslapis({ id }: { id: string }) {
 }
 
 function Salygos({ e }: { e: Eilute }) {
+  const p0 = e.p;
   const b = useBukle(); const a = papildyk(b.atsakymai);
   if (!e.v.isvados.length) return <p>Šaltinyje nėra sąlygų, kurias galėtume patikrinti patys. Žiūrėkite sąrašą žemiau.</p>;
   const taip = e.v.isvados.filter((i) => i.salyga.jei_ne === 'netinka' && i.rezultatas === 'TAIP'); const kitos = e.v.isvados.filter((i) => i.rezultatas !== 'TAIP');
@@ -73,7 +74,7 @@ function Salygos({ e }: { e: Eilute }) {
         const l: Laukas = i.salyga.laukas; const minksta = i.salyga.jei_ne === 'ispeja'; const kl = l === 'regionas' ? 'savivaldybe' : l;
         return (
           <li key={i.salyga.tekstas} class={`s-${i.rezultatas}${minksta ? ' minksta' : ''}`}>
-            <b>{i.salyga.tekstas}{minksta && <small> (pageidavimas, ne reikalavimas)</small>}</b>
+            <b>{i.salyga.tekstas}{minksta && !(p0.tik_jei && l === 'sektorius') && <small> (pageidavimas, ne reikalavimas)</small>}</b>
             <span>{klausimas(kl).trumpai}: {atsakymoTekstas(kl, a, b.nezinau)} <a href={kl === 'formos' ? '#/' : `#/anketa/${kl}`}>{i.rezultatas === 'NEZINOMA' ? 'Atsakyti' : 'Keisti'}</a></span>
             {i.pastaba && <small>{i.pastaba}</small>}
           </li>
@@ -124,7 +125,7 @@ function PirmaDiena({ e }: { e: Eilute }) {
     <section class="pirma-diena">
       <h2>Ką daryti pirmą dieną</h2>
       {p.kontaktai && <p class="kontaktai">Pasiteirauti: <Kontaktai t={p.kontaktai} /></p>}
-      {p.pirma_diena.length ? <ol class="zymimi">{p.pirma_diena.map((d, i) => <DarboEilute key={d} r={`${p.id}:d${i}`}>{d}</DarboEilute>)}</ol> : <p>Žingsnių dar neturime. Pradėkite nuo kvietimo aprašo šaltinyje.</p>}
+      {p.pirma_diena.length ? <ol class="zymimi">{pirmaDiena(p).map((d) => <DarboEilute key={d} r={`${p.id}:d${p.pirma_diena.indexOf(d)}`}>{d}</DarboEilute>)}</ol> : <p>Žingsnių dar neturime. Pradėkite nuo kvietimo aprašo šaltinyje.</p>}
     </section>
   );
 }
