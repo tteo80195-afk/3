@@ -8,6 +8,7 @@ import { dataZodziais, kiek } from '../variklis/datos';
 import { papildyk } from '../variklis/klausimai';
 import { suderinkJuodrasti, type Juodrastis } from '../variklis/juodrastis';
 import { arImone, daugiausia, formaPagal, formosIrasai, klausimaiKam, patikraForma, pradinesReiksmes, prasomaDalis, reikiaPriedo, rusiuSuma, suderinkReiksmes, ZINGSNIAI, type Forma, type Klausimas, type Reiksmes, type Truksta } from '../variklis/formos';
+import { FormosVaizdas } from '../ui/FormosVaizdas';
 import { atsisiusti, failoVardas, SkaiciausLaukas, SukciuIspejimas, TekstoLaukas } from '../ui/bendri';
 
 /** Formos failai įdėti į programą: naršyklė jų iš niekur nesisiunčia, veikia ir be interneto. */
@@ -136,11 +137,18 @@ function Failas({ f, r, imone, siandien, truksta, adresas, kam }: { f: Forma; r:
       {f.kartu && <p>Savivaldybė prašo dviejų formų. Užpildėme abi iš tų pačių atsakymų.</p>}
       <p class="mygtukai">{(f.kartu ? [f.kartu, f] : [f]).map((x) => <button key={x.failas} type="button" class="mygtukas" disabled={b === 'dirba'} onClick={() => gauti(x)}>{svarbu.length ? 'Atsisiųsti nebaigtą formą' : 'Atsisiųsti užpildytą formą'}{f.kartu && `: ${x.trumpai}`} (.docx)</button>)}</p>
       <p role="status">{b === 'gerai' && 'Atsisiųsta. Atverkite, perskaitykite ir tik tada pasirašykite.'}{b === 'klaida' && 'Nepavyko užpildyti. Atsisiųskite tuščią formą iš savivaldybės ir perrašykite tekstus iš šio puslapio.'}</p>
+      {(f.kartu ? [f.kartu, f] : [f]).map((x) => <Perskaityti key={x.failas} f={x} r={r} imone={imone} siandien={siandien} />)}
       <h2>Tada</h2>
       <ol><li>Pasirašykite. Parašo vietą palikome tuščią.</li><li>{f.kurSiusti}</li>{f.zinotina.map((x) => <li key={x}>{x}</li>)}</ol>
       <SukciuIspejimas trumpas />
     </>
   );
+}
+
+/** Visa forma ekrane: telefone .docx dažnai nėra kuo atverti. */
+function Perskaityti(p: { f: Forma; r: Reiksmes; imone: boolean; siandien: string }) {
+  const [atverta, setAtverta] = useState(false);
+  return <details onToggle={(e) => setAtverta(e.currentTarget.open)}><summary>Perskaityti visą formą čia{p.f.trumpai && `: ${p.f.trumpai}`}</summary>{atverta && <FormosVaizdas {...p} />}</details>;
 }
 
 function Formoje({ f, r, imone, z, siandien }: { f: Forma; r: Reiksmes; imone: boolean; z: string; siandien: string }) {

@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { importuok } from '../src/variklis/klientai';
 import { visiKlientai } from '../src/variklis/pasiulymai';
 import { PAVYZDINES_FORMOS, PAVYZDINIAI, pavyzdziuLentele } from '../src/variklis/pavyzdys';
-import { formaPagal, formosIrasai, patikraForma } from '../src/variklis/formos';
+import { FORMOS, formaPagal, formosIrasai, patikraForma } from '../src/variklis/formos';
 import { pildykXml } from '../src/variklis/docxforma';
 import { docxVaizdas, IKI, NUO, type Blokas } from '../src/variklis/docxvaizdas';
 import { zipFailai } from '../src/variklis/zip';
@@ -25,4 +25,7 @@ test('formos vaizdas: savivaldybės tekstas, mūsų įrašai pažymėti, langeli
   const visas = pildykXml(xml, formosIrasai(f, r, imone, '2026-12-28').map((i) => ('tekstas' in i ? { ...i, tekstas: NUO + i.tekstas + IKI } : i)), f.zenklai);
   const dalys = (b: Blokas[]): { t: string; musu: boolean }[] => b.flatMap((x) => (x.rusis === 'p' ? x.dalys : x.eilutes.flat().flatMap((l) => dalys(l.blokai)))); const d = dalys(docxVaizdas(visas));
   expect(d.filter((x) => x.musu).map((x) => x.t)).toEqual(expect.arrayContaining(['PAVYZDYS, UAB „Išgalvoti metalo gaminiai“', '000000000', 'X'])); expect(d.filter((x) => !x.musu).map((x) => x.t).join(' ')).toContain('Pareiškėjo pavadinimas'); expect(d.some((x) => /[\ue000\ue001]/.test(x.t))).toBe(false);
+});
+test('kiekvieną savivaldybės formą galima parodyti ekrane', async () => {
+  for (const f of FORMOS) { const xml = new TextDecoder().decode(await zipFailai(new Uint8Array(skaityk(`formos/${f.failas}.docx`))).get('word/document.xml')!()); const t = JSON.stringify(docxVaizdas(xml)); expect(t.length, f.priemone).toBeGreaterThan(2000); for (const z of f.zenklai) expect(t.replace(/\s+/g, ' '), `${f.priemone}: ${z.yra}`).toContain(z.yra.split(' ')[0]!); }
 });
