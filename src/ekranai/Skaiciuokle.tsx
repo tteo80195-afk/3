@@ -56,7 +56,7 @@ export function Skaiciuokle({ p, atskiras }: { p: Priemone; atskiras: boolean })
                   <div><dt>Sumokėti iš anksto</dt><dd>{eurai(s.isAnksto)}</dd></div>
                   <div><dt>{paskola ? 'Pinigai jūsų sąskaitoje' : 'Pinigai grįš'}</dt><dd>po {menesiuKilm(s.grizimoMen)}{pirk && <small>nuo pirkimo</small>}</dd></div>
                 </dl>
-                {m && <p>Dalis priklauso nuo to, kam leisite: nuo {dalis.nuo} iki {dalis.iki} %.</p>}
+                {m && <p>{dalis.nuo! < dalis.iki! ? `Dalis priklauso nuo to, kam leisite: nuo ${dalis.nuo} iki ${dalis.iki} %.` : 'Suma priklauso nuo to, kam leisite: skirtingiems pirkiniams – skirtingos ribos.'}</p>}
                 <GalButiDaugiau p={p} gali={gali} />
                 {r.apribota && !gali && <p>Daugiau nei {eurai(riba!)} neduotų.</p>}
                 {pirk && <p class="pastaba">Prašymą atmetus, {eurai(projektas)} liktų jūsų išlaida.</p>}

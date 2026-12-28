@@ -222,7 +222,7 @@ Per vieną iš keturių pilnų paleidimų vienas naršyklės testas krito ir nep
 | 40. Duomenų suliejimas | Jūsų priimtos pataisos išimtos iš `pataisos.json`; liko naujos, rastos per dvigubą patikrą. Jurbarko r. žemėlapyje – „sąlygas patikrinome“ | `npm run duomenys` be klaidų | |
 | 41. Laiškas ir CSV | Prie kiekvienos priemonės – kada pirkti; tas pats CSV stulpelyje „Pirkimo tvarka“ | testas visoms trims reikšmėms | |
 | 42. Pradžia | Viena eilutė „Tikriname N galimybių“, sąrašas tik po pirmo atsakymo | e2e: ne daugiau 1 400 px (390 px pločio telefone, be poraštės) | |
-| 43. Švari pabaiga | README, šis failas, darbo medis švarus | švari kopija: `npm ci`, `npm run build`, 371 variklio ir 159 naršyklės testai praeina | |
+| 43. Švari pabaiga | README, šis failas, darbo medis švarus | švari kopija: `npm ci`, `npm run build`, 373 variklio ir 159 naršyklės testai praeina | |
 
 **Iš antro bandymo su išgalvotais žmonėmis ištaisyta:** miesto verslui nebesiūlomi kaimo kvietimai, per jauna veikla įvardijama, pinigų ekranas ima tuos pačius savus pinigus kaip skaičiuoklė, formoje neleidžiama prašyti daugiau, nei kainuoja.
 
@@ -243,6 +243,12 @@ Pagalbininkas, nematęs kodo, perėjo visą kelią su savo išgalvota 12 klient�
 | Vilniaus r. formoje iš 6 darbuotojų 1 200 galėjo gyventi rajone | Klaida prie laukelio |
 
 Palikta: CSV stulpelyje „Pirkimo tvarka“ – tie patys žodžiai kaip laiške klientui („pasitarkite su manimi“), nes taip prašyta 41 užduotyje.
+
+### Ribų matematika (17:28): viena tikra klaida, 17 programų
+
+Kai žmogus pažymėdavo du tikslus, programa imdavo didžiausią procentą iš vieno ir didžiausią ribą iš kito. Šiaulių r. steigimui duoda 100 % iki 150 €, įrangai – 80 % iki 3 000 €, o ekranas rodydavo 100 % iki 3 000 €. Tai galėjo nutikti 17 programų, kuriose skirtingiems tikslams skiriasi ir procentas, ir riba (pvz., Šiaulių r., Vilniaus r., Kėdainių r., Zarasų r.). Dabar procentas ir riba visada imami iš to paties tikslo – to, kuris duoda daugiausia.
+
+`testai/ribos.test.ts` tikrina kiekvieną priemonę su visais vadovo profiliais, visomis tikslų poromis ir 13 kainų nuo 1 € iki 90 mln. €: parama neviršija ribos, procento ir kainos, su sava dalimi sudaro visą kainą, o brangesniam projektui neduodama mažiau.
 
 **Dėl `svv-anyksciu-r`:** vienas pagalbininkas užblokuotą Anykščių puslapį buvo atvėręs per kopiją kitu adresu. To turinio nenaudojome: programoje rodomas jūsų pačių įrašas be mūsų pataisų.
 
