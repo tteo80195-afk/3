@@ -41,7 +41,7 @@ function Vedlys({ f, zingsnis, kl }: { f: Forma; zingsnis?: string; kl?: Klienta
   useLayoutEffect(() => { const n = juosta.current; const a = n?.querySelector<HTMLElement>('[aria-current]'); if (n && a) n.scrollLeft = a.offsetLeft - 16; }, [zingsnis]);
   const isSaugyklos = suderinkReiksmes(f, (kl ? kb : b).formos[raktas]);
   // Pradinis užpildymas – vieną kartą; vėliau galioja tik tai, ką žmogus čia pataisė.
-  const [pradines] = useState(() => { if (kl) return pradinesReiksmes(f, pr, kl.projektoSuma, null); const j = Object.values(b.juodrasciai).map(suderinkJuodrasti).filter((x): x is Juodrastis => x?.priemone === f.priemone).sort((x, y) => y.keista.localeCompare(x.keista))[0]; return pradinesReiksmes(f, pr, b.projektoSuma, j ?? null); });
+  const [pradines] = useState(() => { if (kl) return pradinesReiksmes(f, pr, kl.projektoSuma, null, kl.vardas); const j = Object.values(b.juodrasciai).map(suderinkJuodrasti).filter((x): x is Juodrastis => x?.priemone === f.priemone).sort((x, y) => y.keista.localeCompare(x.keista))[0]; return pradinesReiksmes(f, pr, b.projektoSuma, j ?? null); });
   const issaugota = isSaugyklos ?? pradines; const r: Reiksmes = { ...issaugota, t: { ...issaugota.t, ...jautrus } };
   // Pasirinkimo „Įmonė“ nesaugome: po perkrovimo jį atspėjame iš atsakymų, kuriuos turi tik įmonė.
   const imone = imoneRanka ?? forma ?? !!(r.t.kodas || r.t.vadovas);

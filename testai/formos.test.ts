@@ -4,6 +4,7 @@ import { FORMOS, formosIrasai, KAISIADORIU, KAISIADORIU_IDEJA, KAUNO_R, PASVALIO
 import { medis, pildykDocx, pildykXml, tekstasIs } from '../src/variklis/docxforma';
 import { rasykZip, zipFailai } from '../src/variklis/zip';
 import priemones from '../data/priemones.json';
+import type { Profilis } from '../src/tipai';
 
 const failas = (f: Forma) => new Uint8Array(readFileSync(`data/formos/${f.failas}.docx`));
 const xmlIs = async (b: Uint8Array) => new TextDecoder().decode(await zipFailai(b).get('word/document.xml')!());
@@ -99,4 +100,10 @@ describe('tikros savivaldybių formos', () => {
     expect(await gauk(false)).toEqual(['00000000000', 'IV-1']); expect(await gauk(true)).toEqual(['302000000', '']);
   });
   it('ilgas tekstas neišmetamas', () => { expect(suderinkReiksmes(VILNIAUS_R, { ...VR, t: { problema: 'a'.repeat(7000) } })!.t.problema).toHaveLength(7000); });
+});
+it('už klientą: įmonės vardas ir skolų atsakymai iš lentelės, kodas į vardą nepatenka', () => {
+  const pr = { formos: ['mb'], savivaldybe: 'Pasvalio r.', skolos: false } as Profilis;
+  expect(pradinesReiksmes(PASVALIO_R, pr, null, null, 'MB „Pasvalio kepinys“').t.vardas).toBe('MB „Pasvalio kepinys“'); expect(pradinesReiksmes(PASVALIO_R, pr, null, null, 'Vardenis Pavardenis').t.vardas).toBe('Vardenis Pavardenis');
+  for (const v of ['K-014', 'Pvz. 08 metalo gaminiai', 'keramikė']) expect(pradinesReiksmes(PASVALIO_R, pr, null, null, v).t.vardas, v).toBeUndefined();
+  expect(pradinesReiksmes(PASVALIO_R, pr, null, null).b).toMatchObject({ vmi: true, sodra: true, skolingas: false }); expect(pradinesReiksmes(PASVALIO_R, { ...pr, skolos: true }, null, null).b.vmi).toBeUndefined();
 });

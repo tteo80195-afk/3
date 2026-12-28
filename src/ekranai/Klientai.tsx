@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import pavyzdys from '../../data/klientai-pavyzdys.csv?raw';
 import { useSiandien } from '../saugykla';
 import { istrinkKlientus, keiskKlientus, useKlientai } from '../klientuSaugykla';
@@ -9,7 +9,7 @@ import { BAIGIASI_PER, galiButi, kadaTekstas, kiekDuotu, klientuIvykiai, laiskas
 import { ATSAKYMO, isViso, isVisoTekstas, KODEL, kodelNieko, type Kodel } from '../variklis/kodel';
 import { atsakymoTekstas, atsakyta, KLAUSIMAI, klausimas } from '../variklis/klausimai';
 import { dataZodziais, kiek } from '../variklis/datos';
-import { beTasko, didzioji, sujungti } from '../variklis/formatai';
+import { beTasko, didzioji, eurai, sujungti } from '../variklis/formatai';
 import { formaPagal } from '../variklis/formos';
 import { atsisiusti, pavadinimas, Skelbia, TekstoLaukas, TipoZyma } from '../ui/bendri';
 
@@ -49,7 +49,7 @@ function Ikelimas({ baigta }: { baigta?: () => void }) {
     // Bevardžio id yra eilutės numeris: naujame sąraše tuo numeriu gali būti kitas žmogus.
     const nauji = new Set(x.klientai.filter((k) => !k.bevardis).map((k) => k.id));
     const like = <T,>(o: Record<string, T>): Record<string, T> => (prideti ? o : Object.fromEntries(Object.entries(o).filter(([k]) => nauji.has(k.slice(0, k.lastIndexOf('|'))))));
-    const ok = keiskKlientus((s) => ({ klientai: prideti ? sujunkKlientus(s.klientai, x.klientai) : x.klientai, pasiulyta: like(s.pasiulyta), formos: like(s.formos) }));
+    const ok = keiskKlientus((s) => ({ klientai: prideti ? sujunkKlientus(s.klientai, x.klientai) : x.klientai, pasiulyta: like(s.pasiulyta), formos: like(s.formos), laiskai: like(s.laiskai) }));
     setR(null); setT(''); if (!ok) { setKlaida('Naršyklė neleido išsaugoti sąrašo. Uždarius puslapį jis dings.'); return; } baigta?.();
   };
   return (
@@ -145,7 +145,9 @@ function Eilute({ s }: { s: KlientoSarasas }) {
 
 function Klientas({ s, siandien }: { s: KlientoSarasas; siandien: string }) {
   const kodel = useMemo(() => kodelNieko(s, siandien), [s, siandien]); const laiskas = laiskasKlientui(s, kodel?.klientui ?? null);
-  const [t, setT] = useState(laiskas); const [z, setZ] = useState(''); useEffect(() => setT(laiskas), [laiskas]);
+  const b = useKlientai(); const [z, setZ] = useState(''); const r = `${s.k.id}|`; const savas = b.laiskai[r]; const t = savas ?? laiskas;
+  // Pataisytas laiškas lieka prie kliento; kol nepataisytas – visada pagal šios dienos sąrašą.
+  const setT = (y: string | null) => keiskKlientus((x) => { const l = { ...x.laiskai }; if (y === null || y === laiskas) delete l[r]; else l[r] = y; return { laiskai: l }; });
   const at = KLAUSIMAI.filter((k) => atsakyta(k.id, s.k.atsakymai, {}));
   return (
     <div class="klientas">
@@ -160,8 +162,8 @@ function Klientas({ s, siandien }: { s: KlientoSarasas; siandien: string }) {
         {s.veliau.length > 0 && <><h2>Vėliau</h2><ul class="trumpos">{s.veliau.map((e) => <li key={e.p.id}><a href={`#/priemone/${e.p.id}`}>{pavadinimas(e.p)}</a><Skelbia p={e.p} /><p>{e.p.terminas.nuo ? `Prasideda ${dataZodziais(e.p.terminas.nuo)}` : 'Data dar nepaskelbta'}</p></li>)}</ul></>}
       </div><aside>
         <h2>Laiškas klientui</h2><TekstoLaukas etikete="Galite pataisyti" reiksme={t} keisti={setT} eilutes={16} />
-        <p class="mygtukai"><button type="button" class="mygtukas" onClick={async () => { try { await navigator.clipboard.writeText(t); setZ('Nukopijuota.'); } catch { setZ('Naršyklė neleido kopijuoti. Pažymėkite tekstą ranka.'); } }}>Kopijuoti laišką</button><span role="status">{z}</span></p>
-        <h2>Ką žinome</h2>{at.length ? <dl class="suvestine">{at.map((k) => <div key={k.id}><dt>{k.trumpai}</dt><dd>{atsakymoTekstas(k.id, s.k.atsakymai)}</dd></div>)}</dl> : <p>Nieko. Užpildykite lentelę ir įkelkite iš naujo.</p>}
+        <p class="mygtukai"><button type="button" class="mygtukas" onClick={async () => { try { await navigator.clipboard.writeText(t); setZ('Nukopijuota.'); } catch { setZ('Naršyklė neleido kopijuoti. Pažymėkite tekstą ranka.'); } }}>Kopijuoti laišką</button>{savas !== undefined && <button type="button" class="tylus" onClick={() => setT(null)}>Grąžinti pradinį tekstą</button>}<span role="status">{z}</span></p>
+        <h2>Ką žinome</h2>{at.length ? <dl class="suvestine">{at.map((k) => <div key={k.id}><dt>{k.trumpai}</dt><dd>{atsakymoTekstas(k.id, s.k.atsakymai)}</dd></div>)}{s.k.projektoSuma !== null && <div><dt>Projekto suma</dt><dd>{eurai(s.k.projektoSuma)}</dd></div>}</dl> : <p>Nieko. Užpildykite lentelę ir įkelkite iš naujo.</p>}
       </aside></div>
     </div>
   );

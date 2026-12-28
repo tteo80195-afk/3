@@ -286,3 +286,8 @@ test('klientų lentelė įkeliama išjungus internetą', async ({ page, context 
   await atverk(page, {}, 'pavyzdys'); await expect(page.locator('.formos-vaizdas mark').first()).toBeVisible(); await page.waitForLoadState('networkidle'); await context.setOffline(true);
   await page.getByRole('link', { name: 'Įkelti savo lentelę' }).click(); await page.locator('input[type=file]').setInputFiles('data/klientai-pavyzdys.csv'); await expect(h1(page)).toContainText('iš 30 klientų');
 });
+test('pataisytas laiškas klientui išlieka, pradinį galima grąžinti', async ({ page }) => {
+  await atverk(page, {}, 'klientai'); await page.locator('input[type=file]').setInputFiles('data/klientai-pavyzdys.csv'); await page.getByRole('link', { name: 'Pvz. 09 keramikė' }).click();
+  const l = page.getByLabel('Galite pataisyti'); await expect(l).toHaveValue(/Laba diena/); await l.fill('Sveiki, turiu gerų žinių.'); await page.reload(); await expect(l).toHaveValue('Sveiki, turiu gerų žinių.');
+  await expect(page.locator('.suvestine')).toContainText('Projekto suma'); await page.getByRole('button', { name: 'Grąžinti pradinį tekstą' }).click(); await expect(l).toHaveValue(/Laba diena/);
+});

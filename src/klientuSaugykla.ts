@@ -3,16 +3,16 @@ import { valykProfili } from './saugykla';
 import type { Klientas } from './variklis/klientai';
 
 /** Klientų sąrašas laikomas atskirai nuo žmogaus paties atsakymų ir taip pat tik šioje naršyklėje. */
-export interface KlientuBukle { v: 1; klientai: Klientas[]; /** `klientas|priemonė` → kada pasiūlyta. */ pasiulyta: Record<string, string>; /** `klientas|priemonė` → pildoma savivaldybės forma (be asmens kodo ir sąskaitos). */ formos: Record<string, unknown> }
+export interface KlientuBukle { v: 1; klientai: Klientas[]; /** `klientas|priemonė` → kada pasiūlyta. */ pasiulyta: Record<string, string>; /** `klientas|priemonė` → pildoma savivaldybės forma (be asmens kodo ir sąskaitos). */ formos: Record<string, unknown>; /** `klientas|` → buhalterės pataisytas laiškas. */ laiskai: Record<string, string> }
 export const KLIENTU_RAKTAS = 'paramu-radaras-klientai';
-const TUSCIA: KlientuBukle = { v: 1, klientai: [], pasiulyta: {}, formos: {} };
+const TUSCIA: KlientuBukle = { v: 1, klientai: [], pasiulyta: {}, formos: {}, laiskai: {} };
 
 export function suderinkKlientus(x: unknown): KlientuBukle {
   const o = x as KlientuBukle | null; if (!o || typeof o !== 'object' || o.v !== 1 || !Array.isArray(o.klientai)) return TUSCIA;
   const klientai = o.klientai.filter((k) => k && typeof k.id === 'string' && typeof k.vardas === 'string').map((k) => ({ id: k.id, vardas: k.vardas, atsakymai: valykProfili(k.atsakymai), projektoSuma: typeof k.projektoSuma === 'number' && k.projektoSuma > 0 ? k.projektoSuma : null }));
   const pasiulyta = Object.fromEntries(Object.entries(o.pasiulyta && typeof o.pasiulyta === 'object' ? o.pasiulyta : {}).filter(([, d]) => /^\d{4}-\d{2}-\d{2}$/.test(String(d))));
-  const yra = new Set(klientai.map((k) => k.id)); const formos = Object.fromEntries(Object.entries(o.formos && typeof o.formos === 'object' ? o.formos : {}).filter(([k]) => yra.has(k.slice(0, k.lastIndexOf('|')))));
-  return { v: 1, klientai, pasiulyta, formos };
+  const yra = new Set(klientai.map((k) => k.id)); const esamu = <T,>(y: Record<string, T> | undefined) => Object.fromEntries(Object.entries(y && typeof y === 'object' ? y : {}).filter(([k]) => yra.has(k.slice(0, k.lastIndexOf('|')))));
+  return { v: 1, klientai, pasiulyta, formos: esamu(o.formos), laiskai: Object.fromEntries(Object.entries(esamu(o.laiskai)).filter(([, t]) => typeof t === 'string')) };
 }
 const skaityk = () => { try { return suderinkKlientus(JSON.parse(localStorage.getItem(KLIENTU_RAKTAS) ?? 'null')); } catch { return TUSCIA; } };
 let dabar = skaityk(); const klausytojai = new Set<() => void>(); const pranesk = () => klausytojai.forEach((f) => f());

@@ -295,11 +295,14 @@ export function formosIrasai(f: Forma, r: Reiksmes, imone: boolean, siandien: st
 }
 export const reikiaPriedo = (p: Priedas, r: Reiksmes, imone: boolean) => (p.kada === undefined ? true : p.kada === 'zmogus' ? !imone : p.kada.some((x) => x in r.rusys));
 
+/** Kodas „K-014“ ar „keramikė“ – ne pareiškėjo vardas, todėl į formą rašome tik tai, kas panašu į įmonę ar žmogų. */
+const tikrasVardas = (v: string) => (/(^|\s)(UAB|MB|AB|IĮ|VšĮ|ŽŪB|ŽŪK|KB)(\s|$|,)|„[^“”]+[“”]/u.test(v) || /^\p{Lu}\p{Ll}+(\s\p{Lu}[\p{L}-]+)+$/u.test(v.trim()) ? v : undefined);
 /** Ką jau žinome iš anketos ir juodraščio – kad to paties neklaustume dukart. Tik tikslius skaičius: intervalo į formą nerašome. */
-export function pradinesReiksmes(f: Forma, pr: Profilis, projektas: number | null, j: Juodrastis | null): Reiksmes {
+export function pradinesReiksmes(f: Forma, pr: Profilis, projektas: number | null, j: Juodrastis | null, klientas?: string): Reiksmes {
   const tikslus = (l: Laukas) => { const v = pr[l] as unknown; return typeof v === 'number' ? v : undefined; }; const nuo = atsargiai(pr.veiklos_men); const r: Reiksmes = structuredClone(TUSCIOS);
   const n = (k: string, v: number | undefined) => { if (v !== undefined && f.klausimai.some((x) => x.id === k)) r.n[k] = v; }; const b = (k: string, v: boolean | undefined) => { if (v !== undefined && f.klausimai.some((x) => x.id === k)) r.b[k] = v; }; const t = (k: string, v: string | undefined) => { if (v?.trim() && f.klausimai.some((x) => x.id === k)) r.t[k] = v.trim(); };
   n('darbuotojai', tikslus('darbuotojai')); n('pajamos', tikslus('apyvarta')); n('amzius', tikslus('amzius'));
+  if (klientas) t('vardas', tikrasVardas(klientas)); if (pr.skolos === false) { b('vmi', true); b('sodra', true); b('skolingas', false); }
   b('nauja', nuo === undefined || (typeof pr.veiklos_men === 'object' && pr.veiklos_men && nuo < 24 && (pr.veiklos_men.iki ?? 99) >= 24) ? undefined : nuo < 24); b('jaunas', r.n.amzius === undefined ? undefined : r.n.amzius >= 18 && r.n.amzius <= 29); b('paslaugos', pr.sektorius ? ['paslaugos', 'gamyba', 'statyba', 'it'].includes(pr.sektorius) || undefined : undefined);
   const tinka = f.rusys.filter((x) => x.tikslai.some((y) => (pr.tikslai as string[] | undefined)?.includes(y))).slice(0, f.daugiausiaRusiu?.n ?? 9); for (const x of tinka) r.rusys[x.id] = !f.samatosEiluciu && tinka.length === 1 && projektas ? projektas : 0;
   if (j) {

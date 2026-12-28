@@ -1,6 +1,6 @@
 # Pirmas pokalbis su buhaltere
 
-Vienas lapas pokalbiui. Niekam nesiųstas. Skaičiai – iš 30 išgalvotų klientų pavyzdžio, tikrinta 2026-12-28.
+Vienas lapas pokalbiui. Niekam nesiųstas. Skaičiai – iš 10 išgalvotų klientų pavyzdžio, tikrinta 2026-12-28. Kitą dieną jie gali skirtis: programa skaičiuoja pagal tos dienos terminus, todėl prieš pokalbį peržiūrėti.
 
 ## Problema (30 sekundžių)
 
@@ -8,11 +8,29 @@ Vienas lapas pokalbiui. Niekam nesiųstas. Skaičiai – iš 30 išgalvotų klie
 
 ## Pavyzdys (2 minutės)
 
-1. Atidaryti `#/klientai`, spausti „Išbandyti su 30 išgalvotų klientų“ arba įkelti jos lentelę su kodais vietoj vardų.
-2. Viršuje: **„Šį mėnesį siūlykite 15 iš 30 klientų“** ir „Iš viso galima kreiptis dėl iki 161 400 €“. Iškart pasakyti: tai didžiausios skelbimų sumos, ne laukiamos.
-3. Atverti „Pvz. 09 keramikė“: iki 9 750 €, baigiasi sausio 27 d. Parodyti, kodėl tinka, ir paruoštą laišką klientei.
-4. Nuslinkti žemyn: prie kitų 15 klientų parašyta, kodėl šį mėnesį nieko ir ką vieną dalyką sužinoti.
-5. „Pvz. 08 metalo gaminiai“: „Pildyti savivaldybės formą“ – kliento duomenys iš lentelės jau įrašyti, atsisiunčiama tikra savivaldybės .docx. Tokių formų kol kas dvi: Vilniaus r. ir Pasvalio r.
+Atidaryti `#/klientai`, spausti **„Pažiūrėkite su 10 pavyzdinių klientų“**. Klientai išgalvoti ir taip pažymėti, programos ir forma tikros. Jos pačios sąrašas nepaliečiamas.
+
+| Laikas | Ką rodyti | Ką pasakyti |
+|---|---|---|
+| 0:00 | „Šį mėnesį siūlykite 7 iš 10 klientų“ | „Tiek darbo per mėnesį: septyni laiškai. Kitiems trims parašyta, kodėl nieko.“ |
+| 0:30 | Paspausti „Pvz. 09 keramikė“ | „Iki 9 750 €, baigiasi sausio 27 d. Štai kodėl tinka, štai skelbimas, štai laiškas jai.“ |
+| 1:00 | „Pvz. 08 metalo gaminiai“, 3 dalis | „Tai tikra Vilniaus rajono paraiška. Geltonai – ką įrašėme. Galite atsisiųsti.“ |
+| 1:30 | „Įkelti savo lentelę“ | „Pabandykime su penkiais jūsų klientais. Vietoj vardų rašykite kodus.“ |
+
+Sumą „Iš viso galima kreiptis dėl…“ iškart paaiškinti: tai didžiausios skelbimų sumos, ne laukiamos.
+
+## Ko ji paklaus per pirmas 30 sekundžių
+
+Tai mūsų spėjimas: su tikra buhaltere dar nekalbėta. Po pokalbio įrašyti, ko klausė iš tikrųjų. Šie atsakymai, išskyrus kainą, yra ir pavyzdžio ekrane.
+
+| Klausimas | Atsakymas |
+|---|---|
+| Kur keliaus mano klientų duomenys? | Niekur. Programa neturi serverio, sąrašas lieka jūsų naršyklėje. Galite išjungti internetą ir įkelti lentelę – veiks. |
+| Čia tikros programos ar gražus pavyzdys? | Klientai išgalvoti, programos tikros. Prie kiekvienos yra skelbimo nuoroda ir diena, kada tikrinome. |
+| O jei suklysite? | Gali nutikti. Per savo patikrą iš naujo atvėrėme 71 šaltinį, 33 įrašuose radome klaidų ir jas ištaisėme. Todėl prieš siųsdama laišką atverkite skelbimą. |
+| Ar klientas tikrai gaus? | Nežinome ir nežadame. Sprendžia savivaldybė ar kitas skelbėjas. |
+| Kiek laiko man tai užims? | Reikia dviejų stulpelių: formos ir savivaldybės. Kuo daugiau stulpelių, tuo tikslesnis atsakymas. |
+| Kiek kainuoja? | Šiandien nieko. Toliau – žr. „Kaina“. |
 
 ## Ką gauna ir ko negauna
 
@@ -21,6 +39,7 @@ Vienas lapas pokalbiui. Niekam nesiųstas. Skaičiai – iš 30 išgalvotų klie
 | Kam, ką ir iki kada siūlyti, su šaltiniu ir patikros data | Garantijos, kad paramą skirs |
 | Laišką klientui ir terminus savo kalendoriui | Priminimų paštu: jų dar nėra |
 | Klientų duomenys lieka jos naršyklėje | Visų savivaldybių: dalis dar nepatikrinta, taip ir parašyta |
+| Užpildytą tikrą formą keturiose savivaldybėse: Vilniaus r., Pasvalio r., Kaišiadorių r., Kauno r. | Kitų savivaldybių formų; pasirašo ir pateikia klientas |
 
 ## Kaina
 
