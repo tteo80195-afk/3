@@ -96,6 +96,8 @@ export interface Priemone {
   terminas_is?: string;
   /** Fiksuota išmoka, o ne dalis nuo išlaidų. */
   fiksuota?: true;
+  /** Skaičiuojama nuo darbuotojo atlyginimo, o ne nuo projekto kainos: sumos iš projekto neskaičiuojame, rodome `suma.tekstas`. */
+  pagrindas?: 'atlyginimas';
   trukmes?: { sprendimas_men: number | null; ismokejimas_men: number | null };
   patikrinta: string | null;
   patikimumas: 'patvirtinta' | 'dalinai';

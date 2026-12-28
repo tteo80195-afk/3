@@ -10,7 +10,7 @@ import { pavadinimas, Skelbia, TipoZyma } from '../ui/bendri';
 export function manoPokyciai(b: Bukle, eil: Eilute[], siandien: string): P | null {
   if (!b.matyta || b.matyta.data >= siandien) return null;
   const pagal = new Map(eil.map((e) => [e.p.id, e]));
-  const tinka = (id: string) => { const e = pagal.get(id)!; return e.grupe !== 'nepatikrinta' && (b.planas.includes(id) || (!e.v.netinkaDel.length && !e.v.neaisku.length && e.v.tikslasSutampa !== false && !e.perDidele && !e.p.reikia_pirma)); };
+  const tinka = (id: string) => { const e = pagal.get(id)!; return e.grupe !== 'nepatikrinta' && (b.planas.includes(id) || (!e.v.netinkaDel.length && !e.v.neaisku.length && e.v.tikslasSutampa !== false && !e.dalis.neduoda && !e.perDidele && !e.p.reikia_pirma)); };
   return pokyciai(b.matyta, eil.map((e) => e.p), (p) => tinka(p.id), b.planas, siandien);
 }
 export const pazymekMatyta = (siandien: string) => keisk(() => ({ matyta: uzfiksuok(PRIEMONES, siandien) }));

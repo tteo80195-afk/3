@@ -106,8 +106,8 @@ describe('suma – tik tam, kam priemonė skirta', () => {
     expect(x(5000)).toMatchObject({ parama: { parama: 1500 }, gali: { suma: 3000, vienetas: 3000 } }); expect(x(5000, 0)).toMatchObject({ parama: { parama: 1500 }, gali: null }); expect(x(5000, 1)).toMatchObject({ parama: { parama: 3000 }, gali: null });
     expect(x(2000)).toMatchObject({ parama: { parama: 1000 }, gali: null }); expect(x(5000, undefined, 30)).toMatchObject({ parama: { parama: 1500 }, gali: null });
     expect(x(20000, undefined, 30)).toMatchObject({ parama: { parama: 1500 }, gali: { suma: 3000, vienetas: 10000 } }); expect(x(200)).toMatchObject({ parama: null });
-    const k = eilute(p('svv-radviliskio-r'), { ...TUSCIA, atsakymai: PROF['kirpeja-liudijimas']! } as Bukle, D); expect(k.dalis).toMatchObject({ iki: 50, riba: 3000 });
-    const vyr = eilute(p('svv-radviliskio-r'), { ...TUSCIA, projektoSuma: 5000, atsakymai: { ...PROF['kirpeja-liudijimas']!, amzius: undefined } } as Bukle, D); expect(vyr).toMatchObject({ parama: { parama: 1000 }, gali: { suma: 2500, vienetas: null } });
+    const k = eilute(p('svv-radviliskio-r'), { ...TUSCIA, atsakymai: PROF['kirpeja-liudijimas']! } as Bukle, D); expect(k.dalis).toEqual({ nuo: null, iki: 20, riba: 2000 });
+    const vyr = eilute(p('svv-radviliskio-r'), { ...TUSCIA, projektoSuma: 5000, atsakymai: { ...PROF['kirpeja-liudijimas']!, formos: ['mb'], veiklos_men: 6, amzius: undefined } } as Bukle, D); expect(vyr).toMatchObject({ parama: { parama: 1000 }, gali: { suma: 2500, vienetas: null } });
   });
   it('jaunas iki 29 m. pirmus 12 mėn. – 80 % be klausimo apie daiktą; kitiems lieka 50 %', () => {
     const x = (kita: object) => e('svv-siauliu-r', { ...b(['iranga']), atsakymai: { ...PROF.elektrikas!, tikslai: ['iranga'], veiklos_men: 8, formos: ['individuali_veikla'], amzius: 24, ...kita } } as Bukle);
@@ -125,8 +125,8 @@ describe('suma – tik tam, kam priemonė skirta', () => {
   });
   it('dalis pagal tikslą, o ne didžiausia programoje', () => {
     expect(tiksloDalis(p('svv-raseiniu-r'), ['iranga'])).toEqual({ nuo: null, iki: 50, riba: 500 });
-    expect(tiksloDalis(p('svv-kedainiu-r'), ['iranga'])).toEqual({ nuo: null, iki: 60, riba: 3000 });
-    expect(tiksloDalis(p('svv-kedainiu-r'), ['iranga', 'skaitmeninimas'])).toEqual({ nuo: 60, iki: 70, riba: 3000 });
+    const nauja = { profilis: { veiklos_men: 8 } }; expect(tiksloDalis(p('svv-kedainiu-r'), ['iranga'], nauja)).toEqual({ nuo: null, iki: 60, riba: 3000 });
+    expect(tiksloDalis(p('svv-kedainiu-r'), ['iranga', 'skaitmeninimas'], nauja)).toEqual({ nuo: 60, iki: 70, riba: 3000 });
     expect(tiksloDalis(p('svv-druskininku'), ['iranga'])).toEqual({ nuo: null, iki: null, riba: 3000 });
     expect(tiksloDalis(p('ukio-peremimas'), ['steigimas'])).toEqual({ nuo: null, iki: 100, riba: 70000 }); expect(tiksloDalis(p('ukio-peremimas'), ['steigimas', 'ukio_modernizavimas'])).toEqual({ nuo: 80, iki: 100, riba: 200000 });
     expect(skaiciuokPriemone(p('kaimo-bendruomenes'), 2000, 0, {}, ['bendruomenes_veikla'])).toMatchObject({ parama: { parama: 2000 }, maziausiai: { parama: 1900, savi: 100 } });
