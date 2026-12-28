@@ -13,8 +13,8 @@ Patikrinta 2026-12-28. **O** – oficialus šaltinis, **A** – antrinis (tiekė
 | Kas | Riba be PVM | Šaltinis |
 |---|---|---|
 | Neskelbiama apklausa, galima kviesti vieną tiekėją | iki 15 000 € | O |
-| Mažos vertės pirkimas: prekės ir paslaugos | mažiau nei 70 000 € | A |
-| Mažos vertės pirkimas: darbai | mažiau nei 174 000 € | A |
+| Mažos vertės pirkimas: prekės ir paslaugos | mažiau nei 70 000 € | O: [VPĮ 4 str. komentaras](https://klausk.vpt.lt/hc/lt/articles/360016426679--4-straipsnis-Pirkimo-vert%C4%97s-ribos) |
+| Mažos vertės pirkimas: darbai | mažiau nei 174 000 € | O: [VPĮ 4 str. komentaras](https://klausk.vpt.lt/hc/lt/articles/360016426679--4-straipsnis-Pirkimo-vert%C4%97s-ribos) |
 | Sutartis gali būti žodinė | iki 15 000 € | A |
 
 Pirkimo skaidyti į dalis, kad tilptų į ribą, pirkėjas negali.
@@ -51,12 +51,12 @@ Kontrolinis sąrašas prieš pateikiant:
 - Kiekvienas reikalavimas turi eilutę: reikalavimas, mūsų atsakymas, įrodymo failas.
 - Pirkėjo formos nepakeistos. Radus klaidą, klausti pirkėjo, o ne taisyti pačiam.
 - EBVPD užpildytas už save ir už kiekvieną, kurio pajėgumais remiamasi.
-- Kainos išskaidymas paruoštas. 30 % ar daugiau žemesnę nei kitų vidurkis kainą teks pagrįsti [A].
+- Kainos išskaidymas paruoštas. Didesniuose pirkimuose 30 % ar daugiau už vidurkį mažesnę kainą privaloma pagrįsti. Mažos vertės pirkime ši taisyklė pirkėjui neprivaloma, bet jis vis tiek gali paprašyti pagrindimo [O: [VPĮ 57 str. komentaras](https://klausk.vpt.lt/hc/lt/articles/360016398820-57-straipsnis-Ne%C4%AFprastai-ma%C5%BEa-pasi%C5%ABlyta-kaina)].
 - CVP IS būsena „pateikta“, ne „juodraštis“.
 - Po termino kainos ir siūlomo daikto pakeisti nebegalima. Į pirkėjo prašymą patikslinti atsakyti laiku.
 
 ## Ko nežinome
 
-- 70 000 ir 174 000 € ribų nepatikrinome pačiame teisės akte (e-tar puslapio atidaryti nepavyko).
+- 70 000 ir 174 000 € ribos paimtos iš VPT komentaro paieškos ištraukos, ne iš paties įstatymo. 2025 m. viešai svarstyta jas didinti (iki 80 000 ir 300 000 €); ar tai priimta, nežinome.
 - „Tiekėjo ABC“ skaitytas tik paieškos ištraukomis, failo atidaryti nepavyko.
 - 2027 m. įstatymo pakeitimų, jei jų yra, netikrinome.

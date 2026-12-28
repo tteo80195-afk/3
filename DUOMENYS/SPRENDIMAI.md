@@ -15,3 +15,9 @@
 | 12-28 | „Realiausia“ rodo dotaciją prieš paskolą, vietinę prieš ES | Elektrikui 3 mln. € paskola nėra atsakymas. |
 | 12-28 | Tikimybių procentų nerodome | Joks šaltinis jų neskelbia; išgalvotas skaičius griauna pasitikėjimą. |
 | 12-28 | Senojo puslapio startuolių priemonės neįtrauktos | Jos skirtos kitiems produktams. Laikas skirtas savivaldybėms, kurios tinka meistrams. |
+| 12-28 | Statusas `patvirtintas` priimtas į schemą (siūlė Code) | „Datos paskelbtos, bet dar nepriima“ ir „priima dabar“ žmogui yra skirtingi dalykai. |
+| 12-28 | Naujas laukas `pakopos` | Šiaulių r. ir Radviliškyje procentas priklauso nuo daikto kainos ir savininko amžiaus. Vienas skaičius „iki 80 %“ elektrikui žadėjo dvigubai per daug. |
+| 12-28 | „Iniciatyvos Kaunui“ lieka vienas įrašas | Du atskiri to paties kvietimo įrašai žmogui atrodo kaip papildomi pinigai. |
+| 12-28 | Raseiniams, Molėtams, Radviliškiui, Šilutei ir Šiaulių r. – „pirma pirkti“ | Šaltiniai kalba apie jau patirtas išlaidas. Šiaulių r. tvarka iki galo neparašyta, todėl prie įrašo lieka „ko nežinome“. |
+| 12-28 | Kainų puslapis neviešinamas, kol savininkas nenusprendė | Vartotojas mokamų paslaugų neprašė, o 149 € kaina už paslaugą, kurios nėra, kenkia programai, kuri pati įspėja apie sukčius. |
+| 12-28 | Užimtumo tarnybos subsidijoms „de minimis“ teiginys sušvelnintas | Tarnybos puslapis mini de minimis, o ministro įsakymas – valstybės pagalbos reglamentą. Vienareikšmio atsakymo neradome. |

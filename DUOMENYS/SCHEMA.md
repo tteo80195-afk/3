@@ -10,7 +10,7 @@ Code jo netaiso ranka, o pasiima: `git fetch origin && git show origin/uzduotys:
 | `id` | pastovus trumpas kodas |
 | `pavadinimas`, `skelbia` | kaip oficialiame šaltinyje |
 | `tipas` | `dotacija`, `subsidija`, `paskola`, `garantija`, `investicija`, `ismoka`, `paslauga` (pinigų neduoda) |
-| `statusas` | `atviras` (datos paskelbtos ar nustatytos tvarkoje; `nuo` gali būti ateityje, tada iki tos dienos `ruoskis`), `nuolatinis`, `planuojamas` (datos preliminarios arba nežinomos), `uzdarytas`, `sustabdytas` |
+| `statusas` | `atviras` (priimama dabar), `patvirtintas` (datos paskelbtos ar nustatytos tvarkoje, priėmimas dar neprasidėjo; nuo `nuo` dienos tampa atviras), `nuolatinis`, `planuojamas` (datos preliminarios arba nežinomos), `uzdarytas`, `sustabdytas` |
 | `suma` | `{min, max, tekstas}` eurais; `null` = šaltinyje nenurodyta |
 | `intensyvumas` | `{max, tekstas}`; `max` procentais; `null` = nenurodyta |
 | `terminas` | `{nuo, iki, tekstas}`; datos `YYYY-MM-DD` arba `null` |
@@ -32,6 +32,7 @@ Code jo netaiso ranka, o pasiima: `git fetch origin && git show origin/uzduotys:
 | `dokumentai` | sąrašas tekstų |
 | `avansas` | procentai, išmokami prieš išlaidas; `0` = grąžinama tik už jau sumokėtas išlaidas; lauko nėra = nežinoma |
 | `trukmes` | `{sprendimas_men, ismokejimas_men}`, kiekvienas gali būti `null` |
+| `pakopos` | skirtingi procentai skirtingiems pirkiniams: `[{tikslai, procentai, riba, tekstas, vienetas_nuo?, salygos?}]`. `vienetas_nuo` – mažiausia vieno daikto kaina be PVM. Tinka tik pakopos, kurių `salygos` nėra NE. Turi pirmenybę prieš `suma.max` ir `intensyvumas.max` |
 | `tvarka` | `pirma_pirkti` (pinigai grąžinami tik už jau patirtas išlaidas) arba `pirma_teikti` (pirkus ar įdarbinus anksčiau, parama prarandama). Jei lauko nėra, šaltinyje nerasta: rodyti „pasitikslinkite“ |
 | `konkurencija` | tekstas su tikrais skaičiais, pvz. „2026 m. gautos 568 paraiškos“ |
 
@@ -47,7 +48,7 @@ Code jo netaiso ranka, o pasiima: `git fetch origin && git show origin/uzduotys:
 
 1. Bent viena kieta NE → `netinka` (rodyti visas NE priežastis, ne tik pirmą)
 2. Kitaip bent viena kieta NEŽINOMA → `patikslink` (rodyti, kurio atsakymo trūksta)
-3. Kitaip pagal statusą ir terminą šiandien: `atviras`/`nuolatinis` ir terminas nepraėjęs → `gali_dabar`; `planuojamas` arba `nuo` ateityje → `ruoskis`; `uzdarytas`, `sustabdytas` ar praėjęs terminas → `laukti`
+3. Kitaip pagal statusą ir terminą šiandien: `atviras`/`nuolatinis` ir terminas nepraėjęs → `gali_dabar`; `planuojamas` arba `nuo` ateityje → `ruoskis`; `patvirtintas` nuo `nuo` iki `iki` → `gali_dabar`; `uzdarytas`, `sustabdytas` ar praėjęs terminas → `laukti`
 4. Jei `tikslai` nesikerta su vartotojo tikslais, priemonė ne atmetama, o rodoma atskirai („tinka tau, bet ne šiam tikslui“).
 
 `atviras` su praėjusiu `terminas.iki` visada tampa `laukti`, kad pasenę duomenys nemeluotų.
