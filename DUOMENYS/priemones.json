@@ -1550,9 +1550,9 @@
    "tekstas": "2026 m.: 75 % mokesčių, konsultacijai 90 %"
   },
   "terminas": {
-   "nuo": null,
-   "iki": null,
-   "tekstas": "2027 m. kvietimas ruošiamas, data nepaskelbta. 2026 m. prasidėjo vasario 2 d."
+   "nuo": "2027-02-01",
+   "iki": "2027-12-03",
+   "tekstas": "2027 m. vasario 1 – gruodžio 3 d., kol nesibaigė čekiai"
   },
   "tikslai": [
    "intelektine_nuosavybe"
@@ -1576,12 +1576,17 @@
   ],
   "pirma_diena": [
    "Nemokamai pasitikrinkite TMview, ar jūsų pavadinimas laisvas",
-   "Vasario pradžioje kasdien tikrinkite EUIPO puslapį: 2026 m. ženklų čekiai baigėsi anksčiau laiko"
+   "Paraišką teik vasario 1 d.: 2026 m. ženklų čekiai baigėsi anksčiau laiko"
   ],
   "atmetimo_rizika": "Prekių ženklas pateiktas ir apmokėtas dar negavus čekio.",
   "saltiniai": [
    {
-    "pavadinimas": "Švedijos patentų tarnyba apie EUIPO fondą",
+    "pavadinimas": "Austrijos patentų tarnyba: 2027 m. datos",
+    "url": "https://www.patentamt.at/en/sme-fund",
+    "oficialus": true
+   },
+   {
+    "pavadinimas": "Švedijos patentų tarnyba: čekių dydžiai",
     "url": "https://www.prv.se/en/entrepreneurs/sme-fund/",
     "oficialus": true
    }
@@ -1589,7 +1594,8 @@
   "patikrinta": "2026-12-28",
   "patikimumas": "dalinai",
   "ko_nezinom": [
-   "2027 m. data, sumos ir taisyklės nepaskelbtos",
+   "2027 m. atskirų čekių sumos",
+   "Datas skelbia Austrijos patentų tarnyba, EUIPO puslapio neatidarėme",
    "Ar individualios veiklos pakanka: pasitikrinkite prieš teikdami"
   ],
   "avansas": 0
@@ -5267,5 +5273,283 @@
   ],
   "avansas": 0,
   "konkurencija": "2027–2028 m. skirta 6 mln. €"
+ },
+ {
+  "id": "step-defence",
+  "pavadinimas": "STEP defence: gynybos technologijų kūrimas ir gamyba",
+  "skelbia": "Inovacijų agentūra",
+  "tipas": "dotacija",
+  "statusas": "planuojamas",
+  "suma": {
+   "min": null,
+   "max": 4000000,
+   "tekstas": "iki 4 mln. € projektui"
+  },
+  "intensyvumas": {
+   "max": null,
+   "tekstas": null
+  },
+  "terminas": {
+   "nuo": "2027-01-29",
+   "iki": "2027-06-30",
+   "tekstas": "planuojama 2027 m. sausio 29 – birželio 30 d."
+  },
+  "tikslai": [
+   "mtep",
+   "iranga"
+  ],
+  "salygos": [
+   {
+    "laukas": "formos",
+    "op": "bent_viena",
+    "reiksme": [
+     "mb",
+     "uab",
+     "ii"
+    ],
+    "jei_ne": "netinka",
+    "tekstas": "Tik įmonėms"
+   },
+   {
+    "laukas": "sektorius",
+    "op": "yra",
+    "reiksme": [
+     "gynyba",
+     "gamyba",
+     "it"
+    ],
+    "jei_ne": "netinka",
+    "tekstas": "Gynybos ir saugumo technologijoms, jų dalims ar gamybos mašinoms"
+   }
+  ],
+  "rankines_salygos": [
+   "Ankstesniame kvietime mažai įmonei reikėjo bent 300 000 € metinių pajamų; naujas slenkstis dar nepaskelbtas"
+  ],
+  "pirma_diena": [
+   "Kartą per savaitę tikrinkite kvietimo puslapį: datos jau kartą nukeltos",
+   "Jei pajamos mažesnės nei 150 000 €, planuokite tik partnerio vaidmenį"
+  ],
+  "atmetimo_rizika": "Per mažos pajamos arba gaminys nepatenka į gynybos technologijų sąrašą.",
+  "saltiniai": [
+   {
+    "pavadinimas": "ES investicijos, kvietimas 02-141-K",
+    "url": "https://esinvesticijos.lt/kvietimai/step-defence",
+    "oficialus": true
+   },
+   {
+    "pavadinimas": "Ankstesnio kvietimo reikalavimai",
+    "url": "https://www.esinvesticijos.lt/uploads/documents/docs/2026-03/23ea6328a358419fa0847e48be5a794f45b657b3c0366c8f82d84c9bedb4637a.pdf",
+    "oficialus": true
+   }
+  ],
+  "patikrinta": "2026-12-28",
+  "patikimumas": "dalinai",
+  "ko_nezinom": [
+   "Finansavimo procentas",
+   "Pajamų ir veiklos trukmės reikalavimai (rengiami)"
+  ],
+  "konkurencija": "Visam kvietimui planuojama 33,2 mln. €"
+ },
+ {
+  "id": "skaitmeniniu-inovaciju-centrai",
+  "pavadinimas": "Nemokamos skaitmeninimo konsultacijos ir bandymai",
+  "skelbia": "Trys Europos skaitmeninių inovacijų centrai Lietuvoje",
+  "tipas": "paslauga",
+  "statusas": "nuolatinis",
+  "suma": {
+   "min": null,
+   "max": null,
+   "tekstas": "pinigų neduoda: paslaugos nemokamos"
+  },
+  "intensyvumas": {
+   "max": 100,
+   "tekstas": "įmonei nemokama"
+  },
+  "terminas": {
+   "nuo": null,
+   "iki": null,
+   "tekstas": "Kreiptis galima bet kada"
+  },
+  "tikslai": [
+   "skaitmeninimas",
+   "di",
+   "mokymai"
+  ],
+  "salygos": [
+   {
+    "laukas": "formos",
+    "op": "bent_viena",
+    "reiksme": [
+     "mb",
+     "uab",
+     "ii"
+    ],
+    "jei_ne": "netinka",
+    "tekstas": "Mažoms ir vidutinėms įmonėms"
+   }
+  ],
+  "rankines_salygos": [
+   "Paslauga įskaitoma kaip valstybės arba de minimis pagalba"
+  ],
+  "pirma_diena": [
+   "Aprašykite vieną darbą, kurį norite automatizuoti",
+   "Parašykite savo regiono centrui ir paprašykite „bandymo prieš investuojant“"
+  ],
+  "atmetimo_rizika": "Prašymas per platus: centras negali suprasti, ką išbandyti.",
+  "saltiniai": [
+   {
+    "pavadinimas": "Ekonomikos ir inovacijų ministerija",
+    "url": "https://eimin.lrv.lt/public/canonical/1795066161/7223/SIC+EDIH%20papildytas%20ATT%202026-10-29.pdf",
+    "oficialus": true
+   }
+  ],
+  "patikrinta": "2026-12-28",
+  "patikimumas": "dalinai",
+  "ko_nezinom": [
+   "Ar priimami dirbantys pagal individualią veiklą",
+   "Ministerijos dokumentą matėme tik iš dalies"
+  ]
+ },
+ {
+  "id": "bendruomenine-veikla",
+  "pavadinimas": "Stiprinti bendruomeninę veiklą savivaldybėse",
+  "skelbia": "Socialinės apsaugos ir darbo ministerija, konkursą skelbia savivaldybė",
+  "tipas": "dotacija",
+  "statusas": "uzdarytas",
+  "suma": {
+   "min": 1000,
+   "max": 4500,
+   "tekstas": "Raseinių r. 2026 m.: 1 000–4 500 € projektui; kitur riba gali skirtis"
+  },
+  "intensyvumas": {
+   "max": null,
+   "tekstas": null
+  },
+  "terminas": {
+   "nuo": null,
+   "iki": null,
+   "tekstas": "2026 m. savivaldybės priėmė birželį ir liepos pradžioje; 2027 m. datos nepaskelbtos"
+  },
+  "tikslai": [
+   "bendruomenes_veikla"
+  ],
+  "salygos": [
+   {
+    "laukas": "formos",
+    "op": "bent_viena",
+    "reiksme": [
+     "bendruomene",
+     "asociacija"
+    ],
+    "jei_ne": "netinka",
+    "tekstas": "Bendruomeninėms organizacijoms"
+   }
+  ],
+  "rankines_salygos": [
+   "Juridinių asmenų registre reikia nevyriausybinės organizacijos žymos",
+   "Viena organizacija teikia vieną paraišką",
+   "Raseinių r. ilgalaikiam turtui galima skirti iki 30 % lėšų"
+  ],
+  "pirma_diena": [
+   "Pasitikrinkite Registrų centre, ar turite NVO žymą: jei ne, sutvarkykite dabar",
+   "Gegužę paklauskite savo savivaldybės, kada bus konkursas"
+  ],
+  "atmetimo_rizika": "Nėra NVO žymos registre.",
+  "saltiniai": [
+   {
+    "pavadinimas": "Raseinių rajono savivaldybė (2026 m.)",
+    "url": "https://raseiniai.lt/skelbimas/kvietimas-teikti-paraiskas-pagal-nevyriausybiniu-organizaciju-veiklos-stiprinimo-veiksmu-plano-priemone-stiprinti-bendruomenine-veikla-savivaldybese/",
+    "oficialus": true
+   },
+   {
+    "pavadinimas": "Kauno miesto savivaldybė",
+    "url": "https://www.kaunas.lt/nevyriausybines-organizacijos/programa-remti-bendruomenine-veikla-savivaldybese/",
+    "oficialus": true
+   }
+  ],
+  "patikrinta": "2026-12-28",
+  "patikimumas": "dalinai",
+  "ko_nezinom": [
+   "Jūsų savivaldybės suma ir data"
+  ],
+  "konkurencija": "Raseinių r. 2026 m. visiems skirta 31 056 €"
+ },
+ {
+  "id": "kulturos-stipendija",
+  "pavadinimas": "Stipendija kultūros ir meno kūrėjui",
+  "skelbia": "Lietuvos kultūros taryba",
+  "tipas": "ismoka",
+  "statusas": "uzdarytas",
+  "suma": {
+   "min": 800,
+   "max": 800,
+   "tekstas": "800 € per mėnesį, iki 1 metų"
+  },
+  "intensyvumas": {
+   "max": null,
+   "tekstas": null
+  },
+  "terminas": {
+   "nuo": null,
+   "iki": "2026-10-15",
+   "tekstas": "2027 m. stipendijoms priėmimas baigėsi; 2026 m. prasidėjo rugpjūčio 20 d."
+  },
+  "tikslai": [
+   "mokymai"
+  ],
+  "salygos": [
+   {
+    "laukas": "formos",
+    "op": "bent_viena",
+    "reiksme": [
+     "gyventojas",
+     "individuali_veikla",
+     "verslo_liudijimas"
+    ],
+    "jei_ne": "netinka",
+    "tekstas": "Pavieniam kūrėjui"
+   },
+   {
+    "laukas": "amzius",
+    "op": "ne_maziau",
+    "reiksme": 18,
+    "jei_ne": "netinka",
+    "tekstas": "Kūrėjas turi būti pilnametis"
+   },
+   {
+    "laukas": "sektorius",
+    "op": "lygu",
+    "reiksme": "kultura",
+    "jei_ne": "netinka",
+    "tekstas": "Kultūros ir meno kūrybai, taip pat etninei kultūrai"
+   }
+  ],
+  "rankines_salygos": [
+   "Skiriama kūrybai, ne įrankiams ar verslui",
+   "Pradedančiojo stipendijai reikia, kad menų ar humanitarinės studijos būtų baigtos per 3 metus",
+   "Gavus stipendiją, kitą galima prašyti tik po metų pertraukos"
+  ],
+  "pirma_diena": [
+   "Iki rugpjūčio susidėkite kūrybos aplanką ir aprašykite vieną kūrybinį sumanymą",
+   "Rugpjūčio 20 d. pasitikrinkite ltkt.lt"
+  ],
+  "atmetimo_rizika": "Aprašytas verslo planas, o ne kūryba.",
+  "saltiniai": [
+   {
+    "pavadinimas": "Lietuvos kultūros taryba: 2027 m. stipendijos",
+    "url": "https://www.ltkt.lt/naujiena/kurejus-kvieciame-teikti-paraiskas-stipendijoms-1345",
+    "oficialus": true
+   },
+   {
+    "pavadinimas": "Pradedančiojo kūrėjo stipendijos sąlygos",
+    "url": "https://lktis.ltkt.lt/invitations/pradedanciojo-kurejo-stipendijos-kulturos-ir-meno-kurejams-2027",
+    "oficialus": true
+   }
+  ],
+  "patikrinta": "2026-12-28",
+  "patikimumas": "patvirtinta",
+  "ko_nezinom": [
+   "2028 m. stipendijų datos"
+  ]
  }
 ]

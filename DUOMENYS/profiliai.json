@@ -74,7 +74,8 @@
      "uzt-pameistryste",
      "erasmus-verslininkams",
      "eic-accelerator",
-     "eurostars-12"
+     "eurostars-12",
+     "skaitmeniniu-inovaciju-centrai"
     ],
     "ruoskis": [
      "sme-fund-2027"
@@ -157,7 +158,9 @@
      "kaimo-bendruomenes"
     ],
     "patikslink": [],
-    "laukti": []
+    "laukti": [
+     "bendruomenine-veikla"
+    ]
    }
   },
   {
@@ -223,11 +226,13 @@
      "svv-vilniaus-r",
      "uzt-pameistryste",
      "eic-accelerator",
-     "eurostars-12"
+     "eurostars-12",
+     "skaitmeniniu-inovaciju-centrai"
     ],
     "ruoskis": [
      "sme-fund-2027",
-     "tautinis-paveldas"
+     "tautinis-paveldas",
+     "step-defence"
     ],
     "patikslink": [],
     "laukti": []
@@ -303,11 +308,13 @@
      "uzt-pameistryste",
      "eic-accelerator",
      "eurostars-12",
-     "erasmus-verslininkams"
+     "erasmus-verslininkams",
+     "skaitmeniniu-inovaciju-centrai"
     ],
     "ruoskis": [
      "svv-kauno-r",
-     "sme-fund-2027"
+     "sme-fund-2027",
+     "step-defence"
     ],
     "patikslink": [],
     "laukti": []
@@ -349,7 +356,9 @@
      "tautinis-paveldas"
     ],
     "patikslink": [],
-    "laukti": []
+    "laukti": [
+     "kulturos-stipendija"
+    ]
    }
   },
   {
@@ -381,11 +390,13 @@
      "ilte-portfelines3",
      "uzt-pameistryste",
      "eic-accelerator",
-     "eurostars-12"
+     "eurostars-12",
+     "skaitmeniniu-inovaciju-centrai"
     ],
     "ruoskis": [
      "sme-fund-2027",
-     "tautinis-paveldas"
+     "tautinis-paveldas",
+     "step-defence"
     ],
     "patikslink": [
      "svv-siauliu-r",
