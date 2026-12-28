@@ -35,3 +35,6 @@ export function skaiciusPradzioje(t: string): number | null {
   const n = Number(beTukstanciu(m[2]!));
   return Number.isFinite(n) ? (m[1] ? -n : n) : null;
 }
+
+/** Pirma raidė maža, bet santrumpos („UAB“, „ES“) lieka. */
+export const mazoji = (t: string) => (/^[A-ZĄČĘĖĮŠŲŪŽ][a-ząčęėįšųūž]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t);

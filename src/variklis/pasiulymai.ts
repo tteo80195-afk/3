@@ -2,7 +2,7 @@ import type { Laukas } from '../tipai';
 import { eilutes, nebespes, pakopa, PRIEMONES, type Eilute } from '../duomenys';
 import { TUSCIA } from '../saugykla';
 import { dataZodziais, pridetiDienu } from './datos';
-import { beTasko, didzioji, eurai } from './formatai';
+import { beTasko, didzioji, eurai, mazoji } from './formatai';
 import { klausimas } from './klausimai';
 import type { Klientas } from './klientai';
 import { dienuSkirtumas } from './vertink';
@@ -66,11 +66,13 @@ export const pasitikslinti = (p: Pasiulymas) => tikJei(p) || p.truksta.length > 
 export const suTasku = (t: string) => (/ d$/.test(t) ? `${t}.` : t.replace(/\u00a0d$/, '\u00a0d.'));
 export const kadaTekstas = (p: Pasiulymas): string => { const d = p.data && beTasko(dataZodziais(p.data, false)); return p.e.turejoPrasideti ? 'Turėjo prasidėti, pasitikrinkite skelbimą' : p.kada === 'prasideda' ? `Prasideda ${d}` : p.kada === 'baigiasi' ? `Baigiasi ${d}` : d ? `Atvira iki ${d}` : 'Atvira, be termino'; };
 export const kiekDuotu = (e: Eilute): string => (e.parama ? `iki ${eurai(e.parama.parama)}` : e.dalis.riba !== null ? `iki ${eurai(e.dalis.riba)}` : didzioji(e.p.suma.tekstas ?? 'suma nenurodyta'));
+/** Didesnė suma, kurios dar nežadame: priklauso nuo daikto kainos ar kito nežinomo atsakymo. */
+export const galiButi = (e: Eilute): string | null => (e.gali ?? e.dalis.gali ? `Gali būti iki ${eurai((e.gali ?? e.dalis.gali)!.suma)}, jei: ${mazoji(beTasko((e.gali ?? e.dalis.gali)!.tekstas))}` : null);
 
 /** Paruoštas laiškas klientui: ką siūlome, kada ir ko dar reikia paklausti. */
 export function laiskasKlientui(s: KlientoSarasas, klausimas1: string | null = null): string {
   const p = s.siulyti.filter((x) => !x.e.p.tik_jei || x.e.tiketina).slice(0, 3); const klausti = [...new Set([...p.flatMap((x) => x.truksta), ...(s.k.atsakymai.tikslai?.length ? [] : ['tikslai' as Laukas])])];
-  const eil = p.map((x, i) => `${i + 1}. ${x.e.p.pavadinimas} (${x.e.p.skelbia}). ${didzioji(kiekDuotu(x.e))}. ${beTasko(kadaTekstas(x))}.${x.e.p.pirma_diena[0] ? ` Pirmas žingsnis: ${beTasko(x.e.p.pirma_diena[0])}.` : ''}`);
+  const eil = p.map((x, i) => `${i + 1}. ${x.e.p.pavadinimas} (${x.e.p.skelbia}). ${didzioji(kiekDuotu(x.e))}. ${galiButi(x.e) ? `${galiButi(x.e)}. ` : ''}${beTasko(kadaTekstas(x))}.${x.e.p.pirma_diena[0] ? ` Pirmas žingsnis: ${beTasko(x.e.p.pirma_diena[0])}.` : ''}`);
   return [
     'Laba diena,',
     p.length ? `peržiūrėjau, kokia parama jums galėtų tikti. Verta pasidomėti ${p.length === 1 ? 'šia' : 'šiomis'}:\n${eil.join('\n')}` : 'peržiūrėjau, kokia parama jums galėtų tikti. Šį mėnesį negrąžinamos paramos neradau, bet jūsų atsakymai gali tai pakeisti.',
