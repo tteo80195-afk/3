@@ -72,8 +72,8 @@ export interface Skaiciavimas { procentai: number | null; riba: number | null; s
 /** Vienas skaičiavimas visiems ekranams: šaltinio ir anketos reikšmės su žmogaus pataisymais iš skaičiuoklės. */
 export function skaiciuokPriemone(p: Priemone, projektas: number, anketosSavi: number | undefined, mano: Record<string, number> = {}): Skaiciavimas {
   const procentai = mano.procentai ?? p.intensyvumas.max; const riba = mano.riba ?? p.suma.max;
-  const savi = mano.savi ?? anketosSavi; const avansas = mano.avansas ?? (ismokamaIskart(p) ? 100 : 0);
-  const laikas = { sprendimasMen: mano.sprendimasMen ?? SRAUTO_PRIELAIDOS.sprendimasMen, darbaiMen: mano.darbaiMen ?? SRAUTO_PRIELAIDOS.darbaiMen, ismokaMen: mano.ismokaMen ?? SRAUTO_PRIELAIDOS.ismokaMen };
+  const savi = mano.savi ?? anketosSavi; const avansas = mano.avansas ?? p.avansas ?? (ismokamaIskart(p) ? 100 : 0);
+  const laikas = { sprendimasMen: mano.sprendimasMen ?? p.trukmes?.sprendimas_men ?? SRAUTO_PRIELAIDOS.sprendimasMen, darbaiMen: mano.darbaiMen ?? SRAUTO_PRIELAIDOS.darbaiMen, ismokaMen: mano.ismokaMen ?? p.trukmes?.ismokejimas_men ?? SRAUTO_PRIELAIDOS.ismokaMen };
   const parama = skaiciuokParama(projektas, procentai, riba);
   return { procentai, riba, savi, avansas, laikas, parama, srautas: parama && piniguSrautas({ projektas, parama: parama.parama, savi: savi ?? 0, avansas, ...laikas }) };
 }

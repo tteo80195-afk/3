@@ -3,14 +3,14 @@ import { defineConfig } from 'vitest/config';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
 /**
- * Programos duomenys: tikri įrašai iš data/priemones.json. Kol jų nėra – bandomieji iš data/demo.json.
- * Atsiradus bent vienam tikram, DEMO į surinktą programą nebepatenka.
+ * Programos duomenys: tikri įrašai iš data/priemones.json.
+ * Bandomieji (data/demo.json) patenka tik paleidus su DEMO=1 – juos naudoja e2e testai, į surinktą programą jų nededame niekada.
  */
 const skaityti = (f: string) => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8')) as unknown[];
 const duomenys = () => {
-  const tikri = skaityti('./data/priemones.json');
+  const tikri = skaityti(process.env.DEMO ? './data/demo.json' : './data/priemones.json');
   return { name: 'priemones', resolveId: (id: string) => (id === 'virtual:priemones' ? '\0priemones' : null),
-    load: (id: string) => (id === '\0priemones' ? `export default ${JSON.stringify(process.env.DEMO || !tikri.length ? skaityti('./data/demo.json') : tikri)}` : null) };
+    load: (id: string) => (id === '\0priemones' ? `export default ${JSON.stringify(tikri)}` : null) };
 };
 
 // `VIENAS=1` surenka vieną .html failą, kurį galima atidaryti be serverio.

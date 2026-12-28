@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useMemo } from 'preact/hooks';
 import { keisk, perjunk, useBukle, useSiandien } from '../saugykla';
 import { eilute, PRIEMONES, type Eilute } from '../duomenys';
-import { Antspaudas, atsisiusti, DemoZyma, failoVardas, Saltinis, SukciuIspejimas, terminoTekstas, TipoZyma } from '../ui/bendri';
+import { Antspaudas, atsisiusti, DemoZyma, failoVardas, Irodymai, Saltinis, SukciuIspejimas, terminoTekstas, TipoZyma } from '../ui/bendri';
 import { atsakymoTekstas, klausimas, papildyk } from '../variklis/klausimai';
 import { dataZodziais, valandu } from '../variklis/datos';
 import { grafikas, ics, priemonesIvykiai } from '../variklis/kalendorius';
@@ -41,7 +41,7 @@ export function PriemonesPuslapis({ id }: { id: string }) {
       {duodaPinigu(p) && <section><h2>Pinigai: kiek duotų ir kada grįš</h2><Skaiciuokle p={p} /></section>}
       <Darbai e={e} siandien={siandien} />
       <Ivertis e={e} />
-      <section><h2>Šaltinis</h2><Saltinis p={p} siandien={siandien} /></section>
+      <section><h2>Šaltinis</h2>{!!p.irodymai?.length && <p>Taip parašyta oficialiame puslapyje:</p>}<Irodymai p={p} /><Saltinis p={p} siandien={siandien} /></section>
       <SukciuIspejimas />
     </article>
   );
@@ -58,6 +58,7 @@ function Salygos({ e }: { e: Eilute }) {
           <li key={i.salyga.tekstas} class={`s-${i.rezultatas}${minksta ? ' minksta' : ''}`}>
             <b>{i.salyga.tekstas}{minksta && <small> (pageidavimas, ne reikalavimas)</small>}</b>
             <span>{klausimas(kl).trumpai}: {atsakymoTekstas(kl, a, b.nezinau)} <a href={kl === 'formos' ? '#/' : `#/anketa/${kl}`}>{i.rezultatas === 'NEZINOMA' ? 'Atsakyti' : 'Keisti'}</a></span>
+            {i.pastaba && <small>{i.pastaba}</small>}
           </li>
         );
       })}
@@ -97,6 +98,8 @@ function Darbai({ e, siandien }: { e: Eilute; siandien: string }) {
             <li key={d.id}><label class="zymimas"><input type="checkbox" checked={b.turimiDokumentai.includes(d.id)} onChange={() => perjunk('turimiDokumentai', d.id)} /><span><b>{d.pavadinimas}</b><small>{d.kur}</small></span></label></li>
           ))}
         </ul>
+        {!!p.dokumentai?.length && <><h3>Šis kvietimas prašo</h3><ul class="zymimi">{p.dokumentai.map((d) => <DarboEilute key={d} r={`${p.id}:dok:${d}`}>{d}</DarboEilute>)}</ul></>}
+        {p.kontaktai && <p>Pasiteirauti: {p.kontaktai}</p>}
       </section>
     </>
   );

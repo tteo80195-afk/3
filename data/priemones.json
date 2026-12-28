@@ -1,1 +1,5228 @@
-[]
+[
+  {
+    "id": "svv-siauliu-r",
+    "pavadinimas": "Smulkiojo ir vidutinio verslo plėtros rėmimo programa",
+    "skelbia": "Šiaulių rajono savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 3000,
+      "tekstas": "iki 3 000 € per metus vienam verslui"
+    },
+    "intensyvumas": {
+      "max": 80,
+      "tekstas": "30–100 % pagal priemonę; įrangai 30–80 %, reklamai 80 %, svetainei 50 %"
+    },
+    "terminas": {
+      "nuo": "2027-02-01",
+      "iki": "2027-09-30",
+      "tekstas": "Prašymai kasmet vasario 1 – rugsėjo 30 d., 2026 m. pratęsta iki spalio 31 d. Gali baigtis anksčiau, jei baigiasi pinigai"
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "rinkodara",
+      "skaitmeninimas",
+      "mokymai",
+      "patalpos",
+      "eksportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Šiaulių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Šiaulių r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Mažai ar vidutinei įmonei arba žmogui su individualia veikla ar verslo liudijimu"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 60,
+        "jei_ne": "netinka",
+        "tekstas": "Veikla ne ilgesnė kaip 5 metai"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Negalima turėti skolų VMI ar „Sodrai“"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Žemės ūkio veikla neremiama"
+      }
+    ],
+    "rankines_salygos": [
+      "Dirbantys pagal individualią veiklą turi būti deklaravę gyvenamąją vietą rajone ir dirbti bent 180 dienų per metus",
+      "Neremiama alkoholio, tabako, degalų prekyba, finansai, draudimas, nekilnojamasis turtas, teisinės paslaugos, vaistinės",
+      "Naudota įranga ir transporto priemonės netinka; įrangą reikia išlaikyti 2 metus",
+      "Reikia profesinės kvalifikacijos pagrindinei veiklai įrodymo"
+    ],
+    "pirma_diena": [
+      "Paskambink ekonominės plėtros ir verslo skyriui +370 41 596 668 ir paklausk, kiek pinigų numatyta 2027 m.",
+      "Susirašyk, ką pirksi 2027 m., ir pasižymėk kainas be PVM: iki 2 metų verslui 80 % duodama tik daiktui nuo 3 000 €, kitiems daiktams nuo 250 € duodama 50 %",
+      "Atsisiųsk prašymo formą ir „vienos įmonės“ deklaraciją"
+    ],
+    "atmetimo_rizika": "Pinigai grąžinami tik už tais pačiais metais jau sumokėtas išlaidas, todėl be sąskaitos ir banko išrašo prašymas krenta.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Šiaulių rajono savivaldybė",
+        "url": "https://www.siauliuraj.lt/verslui/smulkiojo-ir-vidutinio-verslo-remimas/2969",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [
+      "2027 m. programos biudžetas"
+    ],
+    "kontaktai": "prim@siauliuraj.lt, +370 41 596 668",
+    "avansas": 0,
+    "dokumentai": [
+      "Prašymo forma",
+      "Verslo liudijimo ar individualios veiklos pažyma arba registro išrašas",
+      "Metinė pajamų arba pelno mokesčio deklaracija",
+      "Sutartys, sąskaitos, banko išrašai",
+      "„Vienos įmonės“ deklaracija",
+      "Kvalifikacijos dokumentas"
+    ]
+  },
+  {
+    "id": "svv-vilniaus-r",
+    "pavadinimas": "Smulkiojo ir vidutinio verslo rėmimo fondas",
+    "skelbia": "Vilniaus rajono savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 3000,
+      "tekstas": "įrangai iki 3 000 €, svetainei iki 2 000 €, reklamai ir programoms iki 1 500 €; iš viso iki 6 000 € per 3 metus"
+    },
+    "intensyvumas": {
+      "max": 100,
+      "tekstas": "iki 100 %, parodoms ir nuomai iki 50 %"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Termino nėra, komisija posėdžiauja bent kas 3 mėnesius"
+    },
+    "tikslai": [
+      "iranga",
+      "rinkodara",
+      "skaitmeninimas",
+      "mokymai",
+      "patalpos",
+      "eksportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Vilniaus r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Vilniaus r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Mažai ar vidutinei įmonei arba verslu besiverčiančiam žmogui"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Negalima turėti skolų VMI ar „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Reikia surinkti bent 45 balus iš 100",
+      "Per metus galima gauti ne daugiau kaip dvi paramos formas",
+      "Neremiama alkoholis ir tabakas, nekilnojamasis turtas, teisinė veikla, lošimai, lombardai, didmeninė prekyba (išskyrus savo gaminius)"
+    ],
+    "pirma_diena": [
+      "Pasiskaičiuok balus: pirmenybė gamybai, paslaugoms, tradiciniams amatams, darbo vietoms kaime ir veikiantiems ilgiau nei 4 metus",
+      "Paskambink Ekonomikos ir turto valdymo skyriui +370 5 275 5064 ir paklausk artimiausio komisijos posėdžio datos",
+      "Surink sąskaitas ir apmokėjimo įrodymus"
+    ],
+    "atmetimo_rizika": "Surinkta mažiau nei 45 balai: paraiškoje neparodyta, kokiam prioritetui ji tinka.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Vilniaus rajono savivaldybė",
+        "url": "https://vrsa.lt/verslui/vilniaus-rajono-savivaldybes-smulkiojo-ir-vidutinio-verslo-remimo-fondas/50",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [
+      "Puslapyje tiesiogiai neparašyta, ar tinka individuali veikla; prieš pildydamas paklausk",
+      "Kiek fonde liko pinigų 2027 m."
+    ],
+    "kontaktai": "+370 5 275 5064",
+    "avansas": 0,
+    "dokumentai": [
+      "Prašymo forma",
+      "„Vienos įmonės“ deklaracija",
+      "Išlaidų dokumentai"
+    ]
+  },
+  {
+    "id": "svv-kauno-r",
+    "pavadinimas": "SVV skatinimo fondas",
+    "skelbia": "Kauno rajono savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "Sumos nurodytos fondo nuostatuose, puslapyje jų nėra"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "2026 m. I etapas buvo iki gegužės 15 d. 12:00, II – iki spalio 15 d. 12:00, jei liko pinigų. 2027 m. datos nepaskelbtos"
+    },
+    "tikslai": [
+      "steigimas",
+      "mokymai",
+      "rinkodara",
+      "eksportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kauno r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kauno r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Mažai įmonei arba žmogui su verslo liudijimu ar individualios veiklos pažyma"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 6,
+        "jei_ne": "netinka",
+        "tekstas": "Kauno rajone turi veikti bent 6 mėnesius"
+      }
+    ],
+    "rankines_salygos": [
+      "Darbo įrangai paraiškos nepriimamos",
+      "Pirmenybė jaunimo verslui, netradiciniams verslams ir įmonėms, kuriose bent pusė darbuotojų iš rajono"
+    ],
+    "pirma_diena": [
+      "Atsisiųsk fondo nuostatus ir susirask savo išlaidų ribą",
+      "Paskambink +370 614 07865 ir paklausk 2027 m. pradžios datos",
+      "Atsidėk mokymų, reklamos ir parodų sąskaitas"
+    ],
+    "atmetimo_rizika": "Prašoma pinigų darbo įrangai, o jai šis fondas neduoda.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kauno rajono verslo ir turizmo informacijos centras",
+        "url": "https://kaunorajonas.lt/investuok/parama-verslui/kauno-rajono-svv-skatinimo-fondas/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kas gali kreiptis",
+        "url": "https://kaunorajonas.lt/kauno-rajono-savivaldybe-teikia-parama-smulkiesiems-verslininkams/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Sumos ir procentai (tik nuostatų faile)",
+      "2027 m. datos"
+    ],
+    "kontaktai": "+370 614 07865",
+    "avansas": 0
+  },
+  {
+    "id": "svv-radviliskio-r",
+    "pavadinimas": "Smulkiojo ir vidutinio verslo rėmimo programa",
+    "skelbia": "Radviliškio rajono savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 4000,
+      "tekstas": "iki 4 000 € per metus: steigimui iki 300 €, turtui iki 2 000 €, jaunimui iki 29 m. iki 3 000 €, svetainei iki 500 €, darbo vietai 400 €"
+    },
+    "intensyvumas": {
+      "max": 50,
+      "tekstas": "turtui 10–20 %, jaunimui ir svetainei 50 %, projektavimui 30 %"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Bendro termino puslapyje nėra"
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "idarbinimas",
+      "patalpos",
+      "skaitmeninimas",
+      "eksportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Radviliškio r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Radviliškio r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Mažai ar vidutinei įmonei arba verslu besiverčiančiam žmogui"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Negalima turėti skolų VMI ar „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Turto išlaidos ne senesnės kaip 1 metai",
+      "Transportas, nekilnojamasis turtas ir telefonai netinka",
+      "Steigimo išlaidos: verslas įkurtas ne anksčiau kaip prieš metus"
+    ],
+    "pirma_diena": [
+      "Pasiimk pažymas iš VMI ir „Sodros“, kad neturi skolų: jos galioja 1 mėnesį",
+      "Parašyk agne.grabauskiene@radviliskis.lt, kokią išlaidą nori susigrąžinti ir ar tinka tavo veiklos forma",
+      "Užpildyk prašymą (1 priedas) ir pridėk patvirtintas sąskaitų kopijas"
+    ],
+    "atmetimo_rizika": "Pasenusios pažymos arba išlaidos, patirtos seniau nei prieš metus.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Radviliškio rajono savivaldybė",
+        "url": "https://www.radviliskis.lt/parama-verslui/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [
+      "Savivaldybės puslapyje neparašyta apie individualią veiklą; vietos spauda, remdamasi savivaldybės pranešimu, rašo, kad tinka"
+    ],
+    "kontaktai": "+370 422 69 042",
+    "avansas": 0,
+    "dokumentai": [
+      "Prašymas (1 priedas)",
+      "Įstatų ar nuostatų kopija",
+      "Išlaidų dokumentai",
+      "VMI ir „Sodros“ pažymos"
+    ]
+  },
+  {
+    "id": "svv-silutes-r",
+    "pavadinimas": "Finansinė parama smulkiajam verslui",
+    "skelbia": "Šilutės rajono savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "uzdarytas",
+    "suma": {
+      "min": null,
+      "max": 2000,
+      "tekstas": "iki 2 000 € per metus ir iki 4 000 € per 3 metus"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": "2026-10-01",
+      "iki": "2026-10-30",
+      "tekstas": "2026 m. priėmimas vyko spalį, 2027 m. datos nepaskelbtos"
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "rinkodara"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Šilutės r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Šilutės r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Rajone įregistruotam verslui"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 60,
+        "jei_ne": "netinka",
+        "tekstas": "Veikla ne ilgesnė kaip 5 metai"
+      }
+    ],
+    "rankines_salygos": [
+      "Kompensuojamos per 12 mėnesių iki kvietimo patirtos išlaidos",
+      "Pateiktos paraiškos taisyti ar papildyti negalima"
+    ],
+    "pirma_diena": [
+      "Kaupk visų 2027 m. pirkinių sąskaitas: jei tvarka nesikeis, spalį galėsi prašyti už 12 mėnesių atgal",
+      "Paskambink +370 656 84 899 ir paklausk, ar priėmimas bus ir 2027 m.",
+      "Atsisiųsk 2026 m. paraišką ir pasitikrink išlaidų sąrašą"
+    ],
+    "atmetimo_rizika": "Paraiška su klaida: taisyti po pateikimo neleidžiama.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Šilutės rajono savivaldybė",
+        "url": "https://www.silute.lt/verslininkams/smulkus-ir-vidutinis-verslas/9838",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Tinkamų išlaidų sąrašas ir procentai (tik tvarkos apraše)",
+      "Ar tinka individuali veikla",
+      "Ar kvietimas bus kartojamas 2027 m."
+    ],
+    "kontaktai": "administracija@silute.lt, +370 656 84 899",
+    "avansas": 0
+  },
+  {
+    "id": "uzt-subsidija",
+    "pavadinimas": "Įdarbinimas subsidijuojant",
+    "skelbia": "Užimtumo tarnyba",
+    "tipas": "subsidija",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "50, 60 arba 75 % darbuotojo atlyginimo, bet ne daugiau kaip 1,5 minimalios algos per mėnesį"
+    },
+    "intensyvumas": {
+      "max": 75,
+      "tekstas": "50 % daugumai grupių, 60–75 % žmonėms su didesne negalia"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Priimama nuolat, kol yra lėšų"
+    },
+    "tikslai": [
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "ukininkas",
+          "kooperatyvas",
+          "vsi",
+          "asociacija",
+          "bendruomene"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Reikia būti darbdaviu"
+      }
+    ],
+    "rankines_salygos": [
+      "Darbuotojas turi būti Užimtumo tarnybos siūlytas ir priklausyti remiamai grupei: be kvalifikacijos, ilgai nedirbęs, vyresnis nei 50 m., 16–24 m., su negalia ir kt.",
+      "Mokama iki 6 mėnesių, esant didesnei negaliai iki 36 mėnesių ar neterminuotai",
+      "Tai de minimis pagalba: ribą viršijęs verslas negauna"
+    ],
+    "pirma_diena": [
+      "Užregistruok laisvą darbo vietą Užimtumo tarnyboje ir parašyk, kad domina įdarbinimas subsidijuojant",
+      "Paprašyk konsultanto kandidatų iš remiamų grupių sąrašo",
+      "Paruošk „vienos įmonės“ deklaraciją ir de minimis klausimyną"
+    ],
+    "atmetimo_rizika": "Žmogus įdarbintas prieš kreipiantis į tarnybą, todėl nebėra „siūlytas“.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Pasvalio rajono savivaldybė pagal Užimtumo tarnybos informaciją",
+        "url": "https://www.pasvalys.lt/naujienos/1/darbdaviams-galimybe-gauti-subsidija-darbo-uzmokesciui:11386",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Užimtumo tarnyba",
+        "url": "https://uzt.lt/darbdaviui/subsidijos-darbo-uzmokesciui/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [
+      "2027 m. lėšų likutis tavo skyriuje"
+    ],
+    "dokumentai": [
+      "Paraiška",
+      "„Vienos įmonės“ deklaracija",
+      "De minimis klausimynas"
+    ],
+    "avansas": 0
+  },
+  {
+    "id": "ilte-startuok",
+    "pavadinimas": "Paskola „Startuok“ (dalis gali būti nurašyta)",
+    "skelbia": "ILTE",
+    "tipas": "paskola",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 3000000,
+      "tekstas": "investicijoms iki 3 mln. €, apyvartai iki 500 000 €"
+    },
+    "intensyvumas": {
+      "max": 80,
+      "tekstas": "paskola iki 80 % projekto; labai mažoms ir mažoms iki 30 % investicinės paskolos gali būti nurašyta"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Priimama nuolat, sprendimas per 30 darbo dienų"
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "patalpos",
+      "apyvartines",
+      "skaitmeninimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Mažai ar vidutinei įmonei arba verslu besiverčiančiam žmogui"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 60,
+        "jei_ne": "netinka",
+        "tekstas": "Daugiausia 5 metai veiklos"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 36,
+        "jei_ne": "ispeja",
+        "tekstas": "Ilgiau nei 3 metus veikiantiems tinka tik išimtys: socialinis verslas, savininkas virš 55 m. arba iš Ukrainos"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Negalima turėti skolų VMI ar „Sodrai“"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Žemės ūkio veikla neremiama"
+      }
+    ],
+    "rankines_salygos": [
+      "Bent 20 % turi įdėti privatus finansuotojas, iš jų bent 10 % – tavo paties pinigai",
+      "Nuosavybės rodiklis ne mažesnis kaip 0,1, pelnas nebuvo išmokėtas",
+      "Sutarties mokestis 0,4 %, bet ne mažiau kaip 500 €",
+      "Investicijos paraiškos dieną dar neturi būti baigtos",
+      "Oficialiame puslapyje dar reikalaujama: Mažiau nei 250 darbuotojų."
+    ],
+    "pirma_diena": [
+      "Suskaičiuok, ar turi bent 10 % projekto sumos savų pinigų",
+      "Paskambink ILTE +370 5 210 7510 ir paklausk, ar tavo veikla tinka nurašymui",
+      "Pradėk verslo planą: be jo paraiškos nepriims"
+    ],
+    "atmetimo_rizika": "Neparodyta, iš ko bus grąžinama paskola, arba trūksta nuosavų lėšų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/paslaugos/25/paskolos-startuok-90",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-startuok-90",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [
+      "Tiksli palūkanų norma: skaičiuojama individualiai, veikiantiems iki 3 metų taikoma 50 % nuolaida"
+    ],
+    "kontaktai": "uzklausos@ilte.lt, +370 5 210 7510",
+    "trukmes": {
+      "sprendimas_men": 1.5,
+      "ismokejimas_men": null
+    },
+    "dokumentai": [
+      "Paraiška savitarnoje",
+      "SVV statuso deklaracija",
+      "Verslo planas",
+      "Finansinių duomenų forma",
+      "Privataus finansuotojo ketinimo dokumentai"
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Investicijų finansavimo atveju - iki 3 mln. EUR",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-startuok-90"
+      },
+      {
+        "laukas": "suma",
+        "citata": "iki 500 tūkst. EUR (paskolos trukmė – 3 m.)",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-startuok-90"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Nuo 2026 m. lapkričio 6 d. naujas paraiškas kviečiame teikti",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-startuok-90"
+      }
+    ]
+  },
+  {
+    "id": "ilte-verslumas3",
+    "pavadinimas": "Paskola „Verslumo skatinimas 3“",
+    "skelbia": "ILTE per finansavimo partnerius",
+    "tipas": "paskola",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 25000,
+      "tekstas": "iki 25 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": "2027-12-31",
+      "tekstas": "Sutartys iki 2027 m. gruodžio 31 d."
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "apyvartines"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "gyventojas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Labai mažai ar mažai įmonei arba verslininkui; įmonę galima įsteigti iki sutarties"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 12,
+        "jei_ne": "netinka",
+        "tekstas": "Veikla ne ilgesnė kaip 1 metai"
+      }
+    ],
+    "rankines_salygos": [
+      "Paskolą duoda kredito unija ar bankas, ne pati ILTE",
+      "Oficialiame puslapyje dar reikalaujama: Labai maža arba maža įmonė (iki 49 darbuotojų).",
+      "Oficialiame puslapyje dar reikalaujama: Pirminei žemės ūkio gamybai paskola neteikiama."
+    ],
+    "pirma_diena": [
+      "Susirask artimiausią kredito uniją iš ILTE partnerių sąrašo ir paklausk, ar jau išduoda „Verslumo skatinimas 3“ paskolas",
+      "Paruošk vieno puslapio planą: ką pirksi, kiek uždirbsi per mėnesį, iš ko grąžinsi"
+    ],
+    "atmetimo_rizika": "Neaiškios pajamos, iš kurių paskola bus grąžinama.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE: paskolos verslo pradžiai",
+        "url": "https://ilte.lt/finansavimas/verslo-pradziai/615/paskolos",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Sąlygų santrauka (konsultantai)",
+        "url": "https://probaltic.lt/lt/paskolos-verslumo-skatinimas-3/",
+        "oficialus": false
+      },
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-verslumo-skatinimas-3-199",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Oficialus priemonės puslapis tikrinimo dieną neatsidarė: suma, terminas ir tinkamumas individualiai veiklai paimti iš konsultantų puslapio",
+      "Palūkanos: konsultantai nurodo iki 3,5 % ir 3 mėn. EURIBOR"
+    ],
+    "kontaktai": "uzklausos@ilte.lt, +370 5 210 7510",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Maksimali paskolos suma – 25 000 EUR.",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-verslumo-skatinimas-3-199"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "gali pasirašyti iki 2027 m. gruodžio 31 d.",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-verslumo-skatinimas-3-199"
+      }
+    ]
+  },
+  {
+    "id": "ilte-garantija-ind",
+    "pavadinimas": "Individuali garantija verslo paskolai",
+    "skelbia": "ILTE per bankus ir kredito unijas",
+    "tipas": "garantija",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 5000000,
+      "tekstas": "garantija iki 5 mln. €"
+    },
+    "intensyvumas": {
+      "max": 80,
+      "tekstas": "iki 80 % paskolos, nekilnojamajam turtui iki 50 %"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Priimama nuolat"
+    },
+    "tikslai": [
+      "iranga",
+      "patalpos",
+      "apyvartines",
+      "steigimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Pradedančiam verslininkui, mažai ar vidutinei įmonei"
+      }
+    ],
+    "rankines_salygos": [
+      "Tai ne pinigai: ILTE garantuoja bankui, kai tau trūksta užstato",
+      "Vienkartinis mokestis: nuo 1–1,5 % ir po 0,2–0,4 % už kiekvienus kitus metus",
+      "Oficialiame puslapyje dar reikalaujama: Mažiau nei 250 darbuotojų."
+    ],
+    "pirma_diena": [
+      "Nueik į banką ar kredito uniją dėl paskolos ir pasakyk, kad užstato neužtenka ir nori ILTE garantijos",
+      "Į ILTE pačiam kreiptis nereikia, prašymą teikia bankas"
+    ],
+    "atmetimo_rizika": "Bankas atsisako dėl silpnų pajamų: garantija pakeičia užstatą, bet ne mokumą.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/paslaugos/25/individualios-garantijos-verslo-paskoloms-84",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/individualios-garantijos-verslo-paskoloms-84",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [],
+    "kontaktai": "uzklausos@ilte.lt, +370 5 210 7510",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "ne daugiau nei 5 mln. EUR",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/individualios-garantijos-verslo-paskoloms-84"
+      }
+    ]
+  },
+  {
+    "id": "ilte-portfelines3",
+    "pavadinimas": "Portfelinės garantijos 3",
+    "skelbia": "ILTE per finansavimo partnerius",
+    "tipas": "garantija",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 2812500,
+      "tekstas": "sandoriui iki 2 812 500 €, pirminei žemės ūkio gamybai iki 468 750 €"
+    },
+    "intensyvumas": {
+      "max": 80,
+      "tekstas": "80 % finansavimo sumos"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Priimama, kol yra lėšų; tikrinimo dieną laisva 3,2 mln. € iš 130 mln. €"
+    },
+    "tikslai": [
+      "iranga",
+      "patalpos",
+      "apyvartines",
+      "transportas",
+      "ukio_modernizavimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "ukininkas",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Mažam ar vidutiniam verslui, taip pat ūkiams"
+      }
+    ],
+    "rankines_salygos": [
+      "Pinigai beveik baigėsi: liko apie 2,5 % sumos",
+      "Investicinė paskola ar lizingas iki 10 metų, apyvartinė iki 5 metų",
+      "Oficialiame puslapyje dar reikalaujama: Mažiau nei 250 darbuotojų."
+    ],
+    "pirma_diena": [
+      "Paklausk banko ar lizingo bendrovės, ar dar turi „Portfelinių garantijų 3“ likutį"
+    ],
+    "atmetimo_rizika": "Lėšos baigiasi greičiau, nei sutvarkomi paskolos dokumentai.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/paslaugos/25/portfelines-garantijos-3-117",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/portfelines-garantijos-3-117",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "sandorio suma yra ne daugiau nei 2 812 500 EUR",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/portfelines-garantijos-3-117"
+      },
+      {
+        "laukas": "suma",
+        "citata": "garantuoja 80% finansavimo sumos grąžinimą",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/portfelines-garantijos-3-117"
+      }
+    ]
+  },
+  {
+    "id": "di-vystymas-2",
+    "pavadinimas": "Dirbtinio intelekto sprendimų vystymas, II kvietimas",
+    "skelbia": "Inovacijų agentūra",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": 138000,
+      "tekstas": "iki 138 000 € projektui"
+    },
+    "intensyvumas": {
+      "max": 80,
+      "tekstas": "iki 80 %"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": "2027-04-23",
+      "tekstas": "iki 2027 m. balandžio 23 d."
+    },
+    "tikslai": [
+      "di",
+      "mtep"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "mb",
+          "uab",
+          "ii"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Tik įmonėms"
+      },
+      {
+        "laukas": "regionas",
+        "op": "lygu",
+        "reiksme": "vvl",
+        "jei_ne": "netinka",
+        "tekstas": "Tik Vidurio ir vakarų Lietuvos regionui (ne Vilniaus apskričiai)"
+      }
+    ],
+    "rankines_salygos": [
+      "Kuriamas produktas turi būti skirtas rinkai, o ne vien savo reikmėms",
+      "Biudžetas visiems 5 mln. €",
+      "Oficialiame puslapyje dar reikalaujama: Labai maža, maža arba vidutinė įmonė.",
+      "Oficialiame puslapyje dar reikalaujama: Informacinių ir ryšių technologijų įmonė."
+    ],
+    "pirma_diena": [
+      "Vienu sakiniu parašyk, kokį DI produktą parduosi ir kam",
+      "Kvietimo puslapyje pasitikrink pajamų, veiklos trukmės ir srities reikalavimus",
+      "Pasiimk dviejų galimų pirkėjų laiškus, kad produkto reikia"
+    ],
+    "atmetimo_rizika": "Projektas, kuris tik įsidiegia svetimą DI įrankį: čia finansuojamas nuosavo produkto kūrimas.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Ekonomikos ir inovacijų ministerija",
+        "url": "https://eimin.lrv.lt/lt/ziniasklaidai/naujienos/regionu-verslui-5-mln-euru-dirbtinio-intelekto-sprendimams-kurti-mwMH/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Inovacijų agentūros kvietimų sąrašas",
+        "url": "https://inovacijuagentura.lt/finansavimo-kvietimai?lang=lt",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "esinvesticijos.lt",
+        "url": "https://esinvesticijos.lt/kvietimai/dirbtinio-intelekto-sprendimu-vystymas-1",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Inovacijų agentūra",
+        "url": "https://www.inovacijuagentura.lt/finansavimo-kvietimas/dirbtinio-intelekto-sprendimu-vystymas-2/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Mažiausia suma ir pajamų ar veiklos trukmės reikalavimai (aprašo dar neperskaičiau)",
+      "Ar tinka ne IT ir ne pramonės įmonės"
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "138 000,00 €",
+        "url": "https://esinvesticijos.lt/kvietimai/dirbtinio-intelekto-sprendimu-vystymas-1"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "2027-04-23",
+        "url": "https://esinvesticijos.lt/kvietimai/dirbtinio-intelekto-sprendimu-vystymas-1"
+      }
+    ]
+  },
+  {
+    "id": "zaliasis-eksperimentas",
+    "pavadinimas": "Žaliasis eksperimentas 2026",
+    "skelbia": "Inovacijų agentūra",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": 500000,
+      "tekstas": "iki 500 000 €"
+    },
+    "intensyvumas": {
+      "max": 80,
+      "tekstas": "moksliniams tyrimams iki 80 %"
+    },
+    "terminas": {
+      "nuo": "2026-10-05",
+      "iki": "2027-01-29",
+      "tekstas": "iki 2027 m. sausio 29 d. 16:00"
+    },
+    "tikslai": [
+      "mtep"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "mb",
+          "uab",
+          "ii"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Tik įmonėms"
+      },
+      {
+        "laukas": "regionas",
+        "op": "lygu",
+        "reiksme": "vvl",
+        "jei_ne": "netinka",
+        "tekstas": "Tik Vidurio ir vakarų Lietuvos regionui (ne Vilniaus apskričiai)"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "gamyba",
+          "maistas",
+          "gynyba"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Tik pramonės (gamybos) įmonėms"
+      }
+    ],
+    "rankines_salygos": [
+      "Atranka konkursinė, biudžetas 10 mln. €",
+      "Oficialiame puslapyje dar reikalaujama: Labai maža, maža arba vidutinė įmonė.",
+      "Oficialiame puslapyje dar reikalaujama: Veikiate bent 3 metus.",
+      "Oficialiame puslapyje dar reikalaujama: Vidutinės metų pajamos ne mažesnės kaip 145 000 €."
+    ],
+    "pirma_diena": [
+      "Atsidaryk aprašą ir pasitikrink pajamų ribą",
+      "Jei paraiškos dar nepradėjai, ruoškis kitam kvietimui: liko mėnuo"
+    ],
+    "atmetimo_rizika": "Paraiška rengiama per vėlai: tokiam projektui reikia bent 6–8 savaičių.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Inovacijų agentūra",
+        "url": "https://www.inovacijuagentura.lt/verslumas/finansavimo-kvietimai/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Sąlygų santrauka (konsultantai)",
+        "url": "https://probaltic.lt/lt/zaliasis-eksperimentas-kvietimas-paskelbtas-2026/",
+        "oficialus": false
+      },
+      {
+        "pavadinimas": "esinvesticijos.lt",
+        "url": "https://esinvesticijos.lt/kvietimai/zaliasis-eksperimentas",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Inovacijų agentūra",
+        "url": "https://www.inovacijuagentura.lt/finansavimo-kvietimas/zaliasis-eksperimentas-2/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Suma, intensyvumas ir pramonės reikalavimas iš konsultantų puslapio; oficialiame sąraše tik terminas, regionas ir biudžetas"
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "500 000,00 €",
+        "url": "https://esinvesticijos.lt/kvietimai/zaliasis-eksperimentas"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "2027-01-29",
+        "url": "https://esinvesticijos.lt/kvietimai/zaliasis-eksperimentas"
+      }
+    ]
+  },
+  {
+    "id": "trumpos-grandines-2026",
+    "pavadinimas": "Trumpos tiekimo grandinės (2026 m. II kvietimas)",
+    "skelbia": "Nacionalinė mokėjimo agentūra",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": 150000,
+      "tekstas": "1 modelis iki 150 000 €, 2 modelis iki 250 000 €, 3 modelis iki 1,5 mln. €"
+    },
+    "intensyvumas": {
+      "max": 60,
+      "tekstas": "verslo plano išlaidoms 60 %, kai kuriais atvejais 80–85 %; bendradarbiavimo ir reklamos išlaidoms 100 %"
+    },
+    "terminas": {
+      "nuo": "2026-11-02",
+      "iki": "2026-12-30",
+      "tekstas": "iki 2026 m. gruodžio 30 d."
+    },
+    "tikslai": [
+      "ukio_modernizavimas",
+      "rinkodara",
+      "iranga"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "ukininkas",
+          "kooperatyvas",
+          "mb",
+          "uab",
+          "ii",
+          "asociacija",
+          "vsi",
+          "bendruomene"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Ūkininkams, kooperatyvams, mažoms įmonėms, asociacijoms ir viešosioms įstaigoms"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "zemes_ukis",
+          "maistas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Žemės ūkio ir maisto produktams"
+      }
+    ],
+    "rankines_salygos": [
+      "1 modeliui reikia bent 2 ūkio subjektų, 3 modeliui bent 5; pripažintas kooperatyvas gali vienas",
+      "Kontrolės laikotarpis 3 arba 5 metai"
+    ],
+    "pirma_diena": [
+      "Jei partnerių neturi, šito kvietimo nebespėsi: taikyk į 2027 m. balandžio kvietimą",
+      "Surask antrą ūkį, su kuriuo parduotum kartu, ir pasirašykite ketinimą"
+    ],
+    "atmetimo_rizika": "Nėra partnerio arba investicijos per didelės ūkio gamybai.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Nacionalinė mokėjimo agentūra",
+        "url": "https://nma.lrv.lt/lt/naujienos/nuo-lapkricio-2-d-kvieciame-kreiptis-trumpu-tiekimo-grandiniu-vystytojus-wM6/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "trumpos-grandines-2027",
+    "pavadinimas": "Trumpos tiekimo grandinės (2027 m. balandis)",
+    "skelbia": "Nacionalinė mokėjimo agentūra",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 150000,
+      "tekstas": "pagal 2026 m. sąlygas: 1 modelis iki 150 000 €, 2 modelis iki 250 000 €"
+    },
+    "intensyvumas": {
+      "max": 60,
+      "tekstas": "pagal 2026 m. sąlygas 60 %, kai kuriais atvejais daugiau"
+    },
+    "terminas": {
+      "nuo": "2027-04-05",
+      "iki": "2027-04-30",
+      "tekstas": "balandžio 5–30 d., antras kvietimas rugsėjo 6 – spalio 4 d."
+    },
+    "tikslai": [
+      "ukio_modernizavimas",
+      "rinkodara",
+      "iranga"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "ukininkas",
+          "kooperatyvas",
+          "mb",
+          "uab",
+          "ii",
+          "asociacija",
+          "vsi",
+          "bendruomene"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Ūkininkams, kooperatyvams, mažoms įmonėms, asociacijoms ir viešosioms įstaigoms"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "zemes_ukis",
+          "maistas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Žemės ūkio ir maisto produktams"
+      }
+    ],
+    "rankines_salygos": [
+      "1 modeliui reikia bent 2 ūkio subjektų; pripažintas kooperatyvas gali vienas"
+    ],
+    "pirma_diena": [
+      "Iki sausio pabaigos surask antrą ūkį",
+      "Susiskaičiuokite, ką ir kur parduosite kartu: per kiemą, turgų, mokyklas",
+      "Perskaityk 2026 m. įgyvendinimo taisykles"
+    ],
+    "atmetimo_rizika": "Partneris surandamas paskutinę savaitę ir nespėjama suderinti verslo plano.",
+    "saltiniai": [
+      {
+        "pavadinimas": "NMA, 2026 m. sąlygos",
+        "url": "https://nma.lrv.lt/lt/naujienos/nuo-lapkricio-2-d-kvieciame-kreiptis-trumpu-tiekimo-grandiniu-vystytojus-wM6/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Žemės ūkio ministerija: 2027 m. tvarkaraštis patvirtintas",
+        "url": "https://zum.lrv.lt/lt/naujienos/patvirtintas-paramos-paraisku-priemimo-2027-metais-tvarkarastis-j48E/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Tvarkaraščio datos (pienoukis.lt pagal NMA)",
+        "url": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/",
+        "oficialus": false
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. datos paimtos iš naujienų portalo, kuris remiasi NMA; pats įsakymas (e-tar.lt) dar neperskaitytas",
+      "2027 m. sumos ir procentai gali keistis"
+    ]
+  },
+  {
+    "id": "jaunuju-ukininku-paskola",
+    "pavadinimas": "Jaunųjų ūkininkų įsikūrimas: lengvatinė paskola",
+    "skelbia": "Nacionalinė mokėjimo agentūra",
+    "tipas": "paskola",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 100000,
+      "tekstas": "iki 100 000 €"
+    },
+    "intensyvumas": {
+      "max": 100,
+      "tekstas": "iki 100 % tinkamų išlaidų"
+    },
+    "terminas": {
+      "nuo": "2027-01-04",
+      "iki": "2027-05-28",
+      "tekstas": "nuo sausio 4 d. iki gegužės 28 d. arba kol baigsis pinigai"
+    },
+    "tikslai": [
+      "ukio_modernizavimas",
+      "steigimas",
+      "iranga",
+      "apyvartines"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "ukininkas",
+          "gyventojas",
+          "mb",
+          "uab"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Pirmą kartą ūkį steigiančiam žmogui ar įmonei"
+      },
+      {
+        "laukas": "amzius",
+        "op": "ne_maziau",
+        "reiksme": 18,
+        "jei_ne": "netinka",
+        "tekstas": "Bent 18 metų"
+      },
+      {
+        "laukas": "amzius",
+        "op": "ne_daugiau",
+        "reiksme": 40,
+        "jei_ne": "netinka",
+        "tekstas": "Paraiškos dieną dar nesukakę 41 metai"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "lygu",
+        "reiksme": "zemes_ukis",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti žemės ūkis"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 24,
+        "jei_ne": "netinka",
+        "tekstas": "Ūkis ir valda įregistruoti ne anksčiau kaip prieš 24 mėnesius"
+      }
+    ],
+    "rankines_salygos": [
+      "Reikia žemės ūkio išsilavinimo, kursų arba bent 1 metų praktikos",
+      "Paraiškos tik per ŽŪMIS darbo dienomis 8–17 val."
+    ],
+    "pirma_diena": [
+      "Pasitikrink ŽŪMIS, ar veikia prisijungimas: nuo sausio 1 d. jis keičiasi",
+      "Paruošk 5 metų verslo planą",
+      "Sausio 4 d. ryte pasitikrink skirtą sumą NMA puslapyje"
+    ],
+    "atmetimo_rizika": "Ūkis įregistruotas anksčiau nei prieš 24 mėnesius.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ŽŪMIS pranešimas apie 2027 m. sausio 4 d.",
+        "url": "https://zumis.lt/ext/eservicenews/101",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "NMA, dotacijos sąlygos (2025 m. kvietimas)",
+        "url": "https://nma.lrv.lt/lt/naujienos/jaunieji-ukininkai-paraiskas-kvieciami-teikti-jau-nuo-birzelio-2-d/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Paskolos sąlygos (pienoukis.lt pagal NMA)",
+        "url": "https://pienoukis.lt/jaunuju-ukininku-lengvatines-paskolos-2027/",
+        "oficialus": false
+      },
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-jaunuju-ukininku-isikurimui-177",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Pabaigos data ir 24 mėnesių taisyklė iš naujienų portalų",
+      "Kvietimo biudžetą NMA skelbs sausio 4 d."
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "viena paskola iki 100 tūkst. EUR",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-jaunuju-ukininku-isikurimui-177"
+      }
+    ]
+  },
+  {
+    "id": "jaunuju-ukininku-dotacija",
+    "pavadinimas": "Jaunųjų ūkininkų įsikūrimas: dotacija",
+    "skelbia": "Nacionalinė mokėjimo agentūra",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 60000,
+      "tekstas": "iki 60 000 €; kartu su paskola iki 100 000 €"
+    },
+    "intensyvumas": {
+      "max": 100,
+      "tekstas": "fiksuota išmoka: 80 % po sprendimo, 20 % įvykdžius planą"
+    },
+    "terminas": {
+      "nuo": "2027-06-01",
+      "iki": "2027-06-30",
+      "tekstas": "birželio 1–30 d."
+    },
+    "tikslai": [
+      "ukio_modernizavimas",
+      "steigimas",
+      "iranga"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "ukininkas",
+          "gyventojas",
+          "mb",
+          "uab"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Pirmą kartą ūkį steigiančiam žmogui ar įmonei"
+      },
+      {
+        "laukas": "amzius",
+        "op": "ne_maziau",
+        "reiksme": 18,
+        "jei_ne": "netinka",
+        "tekstas": "Bent 18 metų"
+      },
+      {
+        "laukas": "amzius",
+        "op": "ne_daugiau",
+        "reiksme": 40,
+        "jei_ne": "netinka",
+        "tekstas": "Paraiškos dieną dar nesukakę 41 metai"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "lygu",
+        "reiksme": "zemes_ukis",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti žemės ūkis"
+      }
+    ],
+    "rankines_salygos": [
+      "Turi būti įregistruota žemės ūkio valda ir ūkininko ūkis",
+      "Reikia žemės ūkio išsilavinimo, kursų arba bent 1 metų praktikos",
+      "Neįvykdžius verslo plano pinigus reikia grąžinti",
+      "Pirkti iš artimųjų negalima"
+    ],
+    "pirma_diena": [
+      "Jei ūkio dar neregistravai, prieš registruodamas pasitikrink registracijos termino taisyklę NMA",
+      "Užsirašyk į žemės ūkio kursus, jei neturi išsilavinimo",
+      "Pradėk verslo planą dabar: 2026 m. norinčiųjų buvo daugiau nei pinigų"
+    ],
+    "atmetimo_rizika": "Konkurencija: 2026 m. prašyta daugiau, nei skirta, todėl lemia balai.",
+    "saltiniai": [
+      {
+        "pavadinimas": "NMA, dotacijos sąlygos (2025 m. kvietimas)",
+        "url": "https://nma.lrv.lt/lt/naujienos/jaunieji-ukininkai-paraiskas-kvieciami-teikti-jau-nuo-birzelio-2-d/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Žemės ūkio ministerija: 2027 m. tvarkaraštis patvirtintas",
+        "url": "https://zum.lrv.lt/lt/naujienos/patvirtintas-paramos-paraisku-priemimo-2027-metais-tvarkarastis-j48E/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Tvarkaraščio datos (pienoukis.lt pagal NMA)",
+        "url": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/",
+        "oficialus": false
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. datos paimtos iš naujienų portalo, kuris remiasi NMA; pats įsakymas (e-tar.lt) dar neperskaitytas",
+      "Sumos iš 2025 m. kvietimo; 2027 m. taisyklės gali keistis"
+    ],
+    "avansas": 80
+  },
+  {
+    "id": "labai-smulkiu-ukiu",
+    "pavadinimas": "Labai smulkių ūkių plėtra",
+    "skelbia": "Nacionalinė mokėjimo agentūra",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 25000,
+      "tekstas": "iki 25 000 € vienam ūkiui, iki 100 000 € keturiems kartu"
+    },
+    "intensyvumas": {
+      "max": 85,
+      "tekstas": "iki 85 % be PVM"
+    },
+    "terminas": {
+      "nuo": "2027-09-01",
+      "iki": "2027-09-30",
+      "tekstas": "rugsėjo 1–30 d."
+    },
+    "tikslai": [
+      "ukio_modernizavimas",
+      "iranga",
+      "energetika"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "ukininkas",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Įregistravusiems žemės ūkio valdą ar ūkininko ūkį"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "netinka",
+        "tekstas": "Žemės ūkio veikla bent 1 metus"
+      }
+    ],
+    "rankines_salygos": [
+      "Ūkio ekonominis dydis 8 000–16 000 € (su partneriu nuo 4 000 €)",
+      "Reikia bent 30 atrankos balų: partneris duoda 10, ekologinis ūkis 20, mišrus ūkis 20, perdirbimas 10, skaitmeninimas 15"
+    ],
+    "pirma_diena": [
+      "Pasitikrink savo ūkio ekonominį dydį (VED) ŽŪMIS",
+      "Suskaičiuok balus: vienam be partnerio ir be ekologijos 30 surinkti sunku",
+      "Pasikalbėk su kaimynu dėl bendros paraiškos"
+    ],
+    "atmetimo_rizika": "Nesurinkta 30 balų arba ekonominis dydis už ribų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "NMA, 2024 m. kvietimo sąlygos",
+        "url": "https://nma.lrv.lt/lt/naujienos/labai-smulkus-ukininkai-kvieciami-teikti-paraiskas/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Žemės ūkio ministerija: 2027 m. tvarkaraštis patvirtintas",
+        "url": "https://zum.lrv.lt/lt/naujienos/patvirtintas-paramos-paraisku-priemimo-2027-metais-tvarkarastis-j48E/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Tvarkaraščio datos (pienoukis.lt pagal NMA)",
+        "url": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/",
+        "oficialus": false
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. datos paimtos iš naujienų portalo, kuris remiasi NMA; pats įsakymas (e-tar.lt) dar neperskaitytas",
+      "Sumos ir balai iš 2024 m. kvietimo"
+    ],
+    "avansas": 0
+  },
+  {
+    "id": "kam-nvo-2027",
+    "pavadinimas": "Nevyriausybinių organizacijų veiklos programos 2027 m.",
+    "skelbia": "Krašto apsaugos ministerija",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "suma puslapyje nenurodyta"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "dalinis finansavimas"
+    },
+    "terminas": {
+      "nuo": "2026-12-08",
+      "iki": "2027-01-15",
+      "tekstas": "iki 2027 m. sausio 15 d. imtinai"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "asociacija",
+          "bendruomene",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Nevyriausybinėms organizacijoms"
+      }
+    ],
+    "rankines_salygos": [
+      "Temos: visuomenės pasirengimas gynybai, pilietinė valia ir istorija, atsparumas dezinformacijai, rezervo karių organizacijos, bendradarbiavimas su Vokietijos brigada",
+      "Programą reikia įvykdyti iki 2027 m. lapkričio 23 d."
+    ],
+    "pirma_diena": [
+      "Išsirink vieną temą ir vieną renginį ar mokymus, kuriuos jau esate darę",
+      "Užsisakyk Registrų centro išrašą: jis privalomas",
+      "Paskambink +370 680 65 213 ir paklausk įprastos projekto sumos"
+    ],
+    "atmetimo_rizika": "Programa neatitinka nė vienos iš penkių temų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Krašto apsaugos ministerija",
+        "url": "https://kam.lt/veiklos-programu-finansavimas/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Projekto suma ir reikalaujamas savas indėlis (nuostatuose)"
+    ],
+    "kontaktai": "NVOprogramos@kam.lt",
+    "dokumentai": [
+      "Paraiškos forma",
+      "Registrų centro išrašas"
+    ]
+  },
+  {
+    "id": "sme-fund-2027",
+    "pavadinimas": "ES fondas prekių ženklams, dizainui ir patentams (SME Fund)",
+    "skelbia": "EUIPO",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 700,
+      "tekstas": "2026 m.: ženklui ar dizainui iki 700 €, patentui iki 1 000 €"
+    },
+    "intensyvumas": {
+      "max": 75,
+      "tekstas": "2026 m.: 75 % mokesčių, konsultacijai 90 %"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "2027 m. kvietimas ruošiamas, data nepaskelbta. 2026 m. prasidėjo vasario 2 d."
+    },
+    "tikslai": [
+      "intelektine_nuosavybe"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "mb",
+          "uab",
+          "ii",
+          "individuali_veikla"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "ES mažoms ir vidutinėms įmonėms"
+      }
+    ],
+    "rankines_salygos": [
+      "Pirma gauni čekį, tik tada moki mokestį: sumokėjus anksčiau negrąžina"
+    ],
+    "pirma_diena": [
+      "Nemokamai pasitikrink TMview, ar tavo pavadinimas laisvas",
+      "Vasario pradžioje kasdien tikrink EUIPO puslapį: 2026 m. ženklų čekiai baigėsi anksčiau laiko"
+    ],
+    "atmetimo_rizika": "Prekių ženklas pateiktas ir apmokėtas dar negavus čekio.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Švedijos patentų tarnyba apie EUIPO fondą",
+        "url": "https://www.prv.se/en/entrepreneurs/sme-fund/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. data, sumos ir taisyklės nepaskelbtos",
+      "Ar individualios veiklos pakanka: pasitikrink prieš teikdamas"
+    ],
+    "avansas": 0
+  },
+  {
+    "id": "ilte-akf3",
+    "pavadinimas": "Paskolos „Atviras kreditų fondas 3“",
+    "skelbia": "ILTE",
+    "tipas": "paskola",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 750000,
+      "tekstas": "Fondo dalis vienoje paskoloje – iki 750 000 €"
+    },
+    "intensyvumas": {
+      "max": 75,
+      "tekstas": "Fondo dalis iki 75 % paskolos, likusi – partnerio lėšos"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Puslapyje terminas nenurodytas; skirtos lėšos dar nepanaudotos"
+    },
+    "tikslai": [
+      "iranga",
+      "patalpos",
+      "apyvartines",
+      "skaitmeninimas",
+      "energetika",
+      "transportas",
+      "eksportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Įvairaus dydžio įmonėms ir verslininkams"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Pirminė žemės ūkio gamyba negali kreiptis"
+      }
+    ],
+    "rankines_salygos": [
+      "Turimų paskolų refinansuoti negalima.",
+      "Automobilis ar patalpos turi būti skirti jūsų veiklai, ne perparduoti ar nuomoti.",
+      "Per trejus metus gauta smulki (de minimis) valstybės pagalba neviršija ribos."
+    ],
+    "pirma_diena": [
+      "ILTE puslapio dalyje „Kur kreiptis?“ pasirinkite kredito uniją ar kitą partnerį.",
+      "Pasiruoškite paskutinių metų pajamų ir išlaidų suvestinę.",
+      "Paprašykite tiekėjo kainos pasiūlymo raštu."
+    ],
+    "atmetimo_rizika": "Sprendžia partneris: svarbiausia, ar iš dabartinių pajamų padengsite įmokas.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-atviras-kreditu-fondas-3-123",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "negali viršyti 750 tūkst. EUR"
+      },
+      {
+        "laukas": "suma",
+        "citata": "AKF3 lėšų dalis vienoje paskoloje negali būti didesnė kaip 75 %"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [
+      "Iki kada partneriai pasirašo sutartis – puslapyje nenurodyta."
+    ]
+  },
+  {
+    "id": "ilte-aviete",
+    "pavadinimas": "Sutelktinės paskolos „Avietė“",
+    "skelbia": "ILTE",
+    "tipas": "paskola",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 50000,
+      "tekstas": "Valstybės dalis iki 50 000 €, likusi – platformos investuotojų"
+    },
+    "intensyvumas": {
+      "max": 40,
+      "tekstas": "Valstybės dalis iki 40 % paskolos"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Kol bus paskolintos visos lėšos"
+    },
+    "tikslai": [
+      "iranga",
+      "apyvartines",
+      "patalpos",
+      "skaitmeninimas",
+      "rinkodara",
+      "transportas",
+      "eksportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Smulkiam ir vidutiniam verslui"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 249,
+        "jei_ne": "netinka",
+        "tekstas": "Mažiau nei 250 darbuotojų"
+      }
+    ],
+    "rankines_salygos": [
+      "Likusius 60 % ar daugiau turi paskolinti platformos investuotojai, todėl projektas skelbiamas viešai.",
+      "Palūkanas nustato platforma."
+    ],
+    "pirma_diena": [
+      "ILTE puslapio dalyje „Kur kreiptis?“ pasirinkite sutelktinio finansavimo platformą.",
+      "Palyginkite bent dviejų platformų palūkanas ir mokesčius.",
+      "Užpildykite SVV deklaraciją."
+    ],
+    "atmetimo_rizika": "Paskola neįvyksta, jei platformoje per nustatytą laiką nesurenkama likusi suma.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/sutelktines-paskolos-aviete-12",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 40 % paskolos lėšų, bet ne daugiau nei 50 tūkst. EUR"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "arba kol bus paskolintos visos paskoloms skirtos lėšos"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "ilte-apyvartines-verslui",
+    "pavadinimas": "Apyvartinės paskolos verslui",
+    "skelbia": "ILTE",
+    "tipas": "paskola",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": 50000,
+      "max": null,
+      "tekstas": "Nuo 50 000 €; didžiausia suma puslapyje nenurodyta"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Puslapyje pabaigos data nenurodyta"
+    },
+    "tikslai": [
+      "apyvartines"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Smulkioms, vidutinėms ir vidutinės kapitalizacijos įmonėms bei verslininkams"
+      }
+    ],
+    "rankines_salygos": [
+      "Reikia bent vieno finansų įstaigos atsisakymo finansuoti pažymos.",
+      "Paskola skirta veiklos pradžiai arba plėtrai, ne senoms skoloms.",
+      "Palūkanos – rinkos dydžio, be nuolaidos."
+    ],
+    "pirma_diena": [
+      "Paprašykite savo banko raštiško atsisakymo finansuoti.",
+      "Apskaičiuokite, kiek apyvartinių lėšų trūksta per 12 mėnesių.",
+      "Užpildykite SVV deklaraciją."
+    ],
+    "atmetimo_rizika": "Atmetama, jei nėra atsisakymo pažymos arba pinigai prašomi senoms skoloms dengti.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/apyvartines-paskolos-verslui-249",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Minimali paskolos suma - 50 000 EUR"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "ilte-investicines-verslui",
+    "pavadinimas": "Investicinės paskolos verslui",
+    "skelbia": "ILTE",
+    "tipas": "paskola",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": 50000,
+      "max": null,
+      "tekstas": "Nuo 50 000 €; didžiausia suma puslapyje nenurodyta"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Puslapyje pabaigos data nenurodyta"
+    },
+    "tikslai": [
+      "iranga",
+      "patalpos",
+      "energetika",
+      "skaitmeninimas",
+      "transportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Įvairaus dydžio įmonėms ir verslininkams"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Pirminei žemės ūkio gamybai netinka"
+      }
+    ],
+    "rankines_salygos": [
+      "Palūkanos – rinkos dydžio, be nuolaidos.",
+      "Grąžinimo laikas – iki 180 mėnesių."
+    ],
+    "pirma_diena": [
+      "Gaukite įrangos ar statybos darbų kainos pasiūlymus.",
+      "Pasiruoškite dvejų metų finansines ataskaitas.",
+      "Parašykite ILTE per paraiškų savitarną."
+    ],
+    "atmetimo_rizika": "Atmetama, jei iš prognozės nematyti, kaip projektas atsipirks.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/investicines-paskolos-verslui-238",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Minimali paskolos suma - 50 000 EUR"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "ilte-likvidumui",
+    "pavadinimas": "Paskolos verslo likvidumui užtikrinti",
+    "skelbia": "ILTE",
+    "tipas": "paskola",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": 50000,
+      "max": 1000000,
+      "tekstas": "Nuo 50 000 iki 1 000 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "Ne daugiau kaip 40 % dvejų metų pardavimo pajamų vidurkio"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Kol yra skirtų lėšų (skirta 100 mln. €)"
+    },
+    "tikslai": [
+      "apyvartines"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Smulkiam, vidutiniam ir dideliam verslui bei žemės ūkio kooperatyvams"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 24,
+        "jei_ne": "netinka",
+        "tekstas": "Veikiate bent 2 metus"
+      },
+      {
+        "laukas": "apyvarta",
+        "op": "ne_maziau",
+        "reiksme": 125000,
+        "jei_ne": "ispeja",
+        "tekstas": "Pajamų reikia bent apie 125 000 € per metus, nes 50 000 € turi sudaryti ne daugiau kaip 40 % pajamų"
+      }
+    ],
+    "rankines_salygos": [
+      "Likvidumo rodiklis turi būti šaltinyje nurodytose ribose – paklauskite buhalterio.",
+      "Lengvatinėms paskoloms iki 250 000 € užstato nereikia.",
+      "Turimų paskolų refinansuoti negalima."
+    ],
+    "pirma_diena": [
+      "Paprašykite buhalterio paskutinio ketvirčio balanso ir likvidumo rodiklio.",
+      "Pasitikrinkite, kiek de minimis pagalbos jau gavote.",
+      "Paraišką teikite ILTE savitarnoje."
+    ],
+    "atmetimo_rizika": "Dažniausia kliūtis – likvidumo rodiklis už leistinų ribų: ir per blogas, ir per geras.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-verslo-likvidumui-uztikrinti-246",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Nuo 50 000 iki 1 000 000 EUR"
+      },
+      {
+        "laukas": "suma",
+        "citata": "negali viršyti 40 % kliento paskutinių dvejų finansinių metų pardavimo pajamų vidurkio"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "ilte-pokytis",
+    "pavadinimas": "Paskolos „Pokytis“ pramonei",
+    "skelbia": "ILTE",
+    "tipas": "paskola",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 10000000,
+      "tekstas": "Iki 10 mln. €"
+    },
+    "intensyvumas": {
+      "max": 75,
+      "tekstas": "Iki 75 % tinkamų išlaidų"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": "2029-03-31",
+      "tekstas": "Paraiškos – iki 2029-03-31, sutartys pasirašomos iki 2029-06-30"
+    },
+    "tikslai": [
+      "skaitmeninimas",
+      "iranga",
+      "energetika",
+      "di"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Pramonės įmonėms"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "gamyba",
+          "maistas",
+          "gynyba"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Pramonės (gamybos) veikla"
+      }
+    ],
+    "rankines_salygos": [
+      "Dotacijos dalis – iki 30 % paskolos sumos.",
+      "Gamybos skaitmeninimas remiamas visoje Lietuvoje, pramonės pertvarka – tik Vidurio ir vakarų Lietuvoje.",
+      "Bent 25 % išlaidų – ne iš šios paskolos."
+    ],
+    "pirma_diena": [
+      "Atsiverskite sąlygas ir pasirinkite kryptį: skaitmeninimas ar pertvarka.",
+      "Gaukite įrangos ir programų pasiūlymus.",
+      "Aptarkite projektą su ILTE specialistu prieš pildydami paraišką."
+    ],
+    "atmetimo_rizika": "Atmetama, kai perkama paprasta įranga be skaitmeninimo ar pertvarkos dalies.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-pokytis-201",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Maksimali paskolos suma - 10 mln. EUR"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "sutartys pasirašomos iki 2029 m. birželio 30 d"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "ilte-tvarus-ukininkavimas",
+    "pavadinimas": "Paskolos tvariam ūkininkavimui",
+    "skelbia": "ILTE",
+    "tipas": "paskola",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 2000000,
+      "tekstas": "Iki 2 mln. €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": "2028-12-31",
+      "tekstas": "Sutartys pasirašomos iki 2028-12-31"
+    },
+    "tikslai": [
+      "ukio_modernizavimas",
+      "iranga",
+      "skaitmeninimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "ukininkas",
+          "uab",
+          "mb",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Ūkininkams ir juridiniams asmenims, turintiems žemės ūkio valdą"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "zemes_ukis"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Pirminė žemės ūkio gamyba"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "ispeja",
+        "tekstas": "Ūkininkaujate bent 1 metus (kooperatyvams netaikoma)"
+      }
+    ],
+    "rankines_salygos": [
+      "Bent 50 % pajamų – iš pirminės žemės ūkio gamybos ir savo produktų perdirbimo.",
+      "70 % paskolos – be palūkanų, už likusius 30 % moka partneriui.",
+      "Tinka tiksliojo ūkininkavimo ir dirvožemį tausojanti technika, ne bet koks traktorius."
+    ],
+    "pirma_diena": [
+      "ILTE puslapyje pasitikrinkite tinkamos technikos sąrašą.",
+      "Paprašykite pardavėjo raštiško kainos pasiūlymo su techniniais duomenimis.",
+      "Pasirinkite finansavimo partnerį ILTE puslapyje."
+    ],
+    "atmetimo_rizika": "Atmetama, kai technika neatitinka tiksliojo ar dirvožemį tausojančio ūkininkavimo sąrašo.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-tvariam-ukininkavimui-per-finansavimo-partnerius-247",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "negali viršyti 2 mln. Eur"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "pasirašomos iki 2028 m. gruodžio 31 d."
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "ilte-tikslines-apyvartines-ukiui",
+    "pavadinimas": "Tikslinės apyvartinės paskolos žemės ūkiui",
+    "skelbia": "ILTE",
+    "tipas": "paskola",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 500000,
+      "tekstas": "Iki 500 000 €; nukentėjusiems nuo stichijos ar kainų – iki 250 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "Ne daugiau kaip 50 % metinių pajamų"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Puslapyje bendros pabaigos datos nėra"
+    },
+    "tikslai": [
+      "apyvartines"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "ukininkas",
+          "uab",
+          "mb",
+          "ii"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Pirminės žemės ūkio ar žuvininkystės gamybos subjektams, ne kooperatyvams"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "zemes_ukis"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Pirminė žemės ūkio ar žuvininkystės gamyba"
+      }
+    ],
+    "rankines_salygos": [
+      "Reikia finansų įstaigos atsisakymo pažymos arba įrodymo, kad nukentėjote nuo stichijos ar rinkos kainų.",
+      "Finansiniai rodikliai turi atitikti nurodytas ribas.",
+      "Paskola – iki 36 mėnesių."
+    ],
+    "pirma_diena": [
+      "Paprašykite banko raštiško atsisakymo finansuoti.",
+      "Jei nukentėjote nuo stichijos – savivaldybėje paimkite žalos pažymą.",
+      "Pasiruoškite dvejų metų ataskaitas."
+    ],
+    "atmetimo_rizika": "Atmetama be atsisakymo pažymos arba kai skolos per didelės, palyginti su pajamomis.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/tikslines-apyvartines-paskolos-zemes-ukiui-235",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "paskolos suma negali būti didesnė kaip 500 000 EUR"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "ilte-perdirbimas",
+    "pavadinimas": "Paskolos žemės ūkio produktų perdirbimui",
+    "skelbia": "ILTE",
+    "tipas": "paskola",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 1000000,
+      "tekstas": "Iki 1 mln. €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": "2029-12-31",
+      "tekstas": "Sutartys pasirašomos iki 2029-12-31"
+    },
+    "tikslai": [
+      "iranga",
+      "patalpos",
+      "ukio_modernizavimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "ukininkas",
+          "uab",
+          "mb",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Žemės ūkio produktų perdirbėjams"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "zemes_ukis",
+          "maistas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Žemės ūkio produktų perdirbimas"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "netinka",
+        "tekstas": "Perdirbate bent 1 metus"
+      }
+    ],
+    "rankines_salygos": [
+      "Bent 50 % pajamų – iš perdirbimo ir prekybos.",
+      "80 % paskolos dalis – be palūkanų.",
+      "Dotacija iki 35 % galima įmonėms iki 3 metų arba iki 10 darbuotojų."
+    ],
+    "pirma_diena": [
+      "Pasitikrinkite, ar jūsų produktas yra perdirbimo sąraše.",
+      "Gaukite įrangos pasiūlymus.",
+      "Kreipkitės į ILTE atrinktą partnerį."
+    ],
+    "atmetimo_rizika": "Atmetama, kai perdirbimas sudaro mažiau nei pusę pajamų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-investicijoms-i-zemes-ukio-produktu-perdirbima-203",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "viena paskola iki 1 mln. EUR"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "iki 2029 m. gruodžio 31 d"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "ilte-palukanu-kompensavimas-ukiui",
+    "pavadinimas": "Palūkanų kompensavimas žemės ūkio investicijoms",
+    "skelbia": "ILTE",
+    "tipas": "subsidija",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 30000,
+      "tekstas": "Iki 30 000 €; gyvulininkystei iki 50 000 €, kooperatyvams iki 300 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "40 % arba 80 % sumokėtų palūkanų, priklauso nuo garantijos"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Skelbiama metinė lėšų suma; pabaigos data nenurodyta"
+    },
+    "tikslai": [
+      "ukio_modernizavimas",
+      "iranga",
+      "patalpos"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "ukininkas",
+          "uab",
+          "mb",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Žemės ūkio subjektams ir kooperatyvams"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "zemes_ukis",
+          "maistas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Žemės ūkio gamyba, perdirbimas ar prekyba savo produktais"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Veikla vyksta kaimo vietovėje"
+      }
+    ],
+    "rankines_salygos": [
+      "Prieš paraišką negalima pasirašyti pirkimo ar paskolos sutarčių.",
+      "Kompensuojamos tik jau sumokėtos palūkanos, daugiausia nuo 4 % metinės normos.",
+      "Kartu su paskola tvariam ūkininkavimui nesiderina."
+    ],
+    "pirma_diena": [
+      "Dar nieko nepirkite ir nepasirašykite.",
+      "Paklauskite ILTE, ar yra 2027 metų lėšų.",
+      "Susitarkite su banku dėl paskolos sąlygų."
+    ],
+    "atmetimo_rizika": "Dažniausia klaida – sutartis pasirašyta anksčiau, nei pateikta paraiška.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/palukanu-kompensavimas-uz-paskolas-ir-lizingo-paslaugas-investicijoms-finansuoti-135",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "30 000 Eur subjektams, investuojantiems į pirminę žemės ūkio gamybą"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Kiek lėšų skirta 2027 metams – puslapyje nurodyta tik 2026 metų suma."
+    ]
+  },
+  {
+    "id": "ilte-garantijos-ukiui",
+    "pavadinimas": "Paskolų garantijos žemės ūkiui ir žuvininkystei",
+    "skelbia": "ILTE",
+    "tipas": "garantija",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": 5000,
+      "max": 3000000,
+      "tekstas": "Nuo 5 000 € iki 3 mln. €"
+    },
+    "intensyvumas": {
+      "max": 80,
+      "tekstas": "Garantuojama iki 80 % paskolos"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Puslapyje pabaigos data nenurodyta"
+    },
+    "tikslai": [
+      "ukio_modernizavimas",
+      "iranga",
+      "apyvartines",
+      "patalpos",
+      "transportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "ukininkas",
+          "uab",
+          "mb",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Žemės ūkio ir žuvininkystės subjektams"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "zemes_ukis",
+          "maistas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Žemės ūkio ar žuvininkystės veikla"
+      }
+    ],
+    "rankines_salygos": [
+      "Bent 10 % investicijų vertės – savo lėšos.",
+      "Už garantiją mokamas atlyginimas, dalį jo galima susigrąžinti."
+    ],
+    "pirma_diena": [
+      "Susitarkite su banku dėl paskolos ir paprašykite ILTE garantijos.",
+      "Gaukite perkamo turto kainos pasiūlymą.",
+      "Pasiruoškite praėjusių metų ataskaitas."
+    ],
+    "atmetimo_rizika": "Negaunama, kai nėra 10 % savų lėšų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolu-garantijos-zemes-ukio-ir-zuvininkystes-sektoriui-128",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Mažiausia suteikiamos garantijos suma – 5 tūkst. Eur."
+      },
+      {
+        "laukas": "suma",
+        "citata": "3 mln. Eur už teikiamas investicines paskolas"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "ilte-nma-investicijoms",
+    "pavadinimas": "Paskolos investicijoms į žemės ūkio valdas",
+    "skelbia": "ILTE",
+    "tipas": "paskola",
+    "statusas": "uzdarytas",
+    "suma": {
+      "min": null,
+      "max": 200000,
+      "tekstas": "Iki 200 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Tik turintiems NMA pažymą iš kvietimų iki 2025-12-31"
+    },
+    "tikslai": [
+      "ukio_modernizavimas",
+      "iranga"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "ukininkas",
+          "uab",
+          "mb",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Žemės ūkio valdų valdytojams"
+      }
+    ],
+    "rankines_salygos": [
+      "Tinka tik tiems, kas jau turi NMA pažymą."
+    ],
+    "pirma_diena": [
+      "Jei turite NMA pažymą – kreipkitės į ILTE partnerį."
+    ],
+    "atmetimo_rizika": "Naujų NMA kvietimų pagal šią priemonę neplanuojama.",
+    "saltiniai": [
+      {
+        "pavadinimas": "ILTE",
+        "url": "https://ilte.lt/visi-finansavimo-sprendimai/paskolos-investicijoms-iskaitant-tvarias-i-zemes-ukio-valdas-191",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "Nauji NMA kvietimai pagal šią priemonę neplanuojami"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "esfa-darbo-uzmokestis",
+    "pavadinimas": "Darbo užmokesčio kompensavimas „Verslumo skatinimas 3“ gavėjams",
+    "skelbia": "Europos socialinio fondo agentūra",
+    "tipas": "subsidija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": 25000,
+      "tekstas": "Iki 25 000 € projektui"
+    },
+    "intensyvumas": {
+      "max": 100,
+      "tekstas": "Iki 100 % tinkamų išlaidų"
+    },
+    "terminas": {
+      "nuo": "2026-06-22",
+      "iki": "2028-12-31",
+      "tekstas": null
+    },
+    "tikslai": [
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gavusiems „Verslumo skatinimas 3“ paskolą"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 49,
+        "jei_ne": "netinka",
+        "tekstas": "Labai maža arba maža įmonė"
+      }
+    ],
+    "rankines_salygos": [
+      "Būtina jau būti gavus ir panaudojus „Verslumo skatinimas 3“ paskolą.",
+      "Mokama už naujai įdarbintus žmones pagal nustatytą mėnesio įkainį.",
+      "Per trejus metus gauta smulki (de minimis) valstybės pagalba neviršija ribos."
+    ],
+    "pirma_diena": [
+      "Pirmiausia pasitikrinkite, ar jūsų paskola yra „Verslumo skatinimas 3“.",
+      "Susirinkite darbo sutartis ir paskolos panaudojimo dokumentus.",
+      "Pasikonsultuokite su Europos socialinio fondo agentūra."
+    ],
+    "atmetimo_rizika": "Be panaudotos „Verslumo skatinimas 3“ paskolos paraiška atmetama iš karto.",
+    "saltiniai": [
+      {
+        "pavadinimas": "esinvesticijos.lt",
+        "url": "https://esinvesticijos.lt/kvietimai/darbo-uzmokescio-kompensavimas",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "25 000,00 €"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "2028-12-31"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "invest-mtep",
+    "pavadinimas": "Invest MTEP: naujų produktų kūrimas",
+    "skelbia": "Inovacijų agentūra",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": 1800000,
+      "tekstas": "Iki 1 800 000 €; užsienio investuotojams iki 1 500 000 €"
+    },
+    "intensyvumas": {
+      "max": 80,
+      "tekstas": "Iki 80 % tyrimams ir kūrimui, iki 85 % patentavimui"
+    },
+    "terminas": {
+      "nuo": "2026-10-07",
+      "iki": "2027-02-08",
+      "tekstas": null
+    },
+    "tikslai": [
+      "mtep",
+      "intelektine_nuosavybe"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Juridiniams asmenims – įmonėms"
+      },
+      {
+        "laukas": "regionas",
+        "op": "lygu",
+        "reiksme": "vvl",
+        "jei_ne": "netinka",
+        "tekstas": "Projektas vykdomas Vidurio ir vakarų Lietuvos regione (ne Vilniaus apskrityje)"
+      }
+    ],
+    "rankines_salygos": [
+      "Konkursas: lyginami visi projektai.",
+      "Vertinamos ankstesnės pajamos ir tyrimų išlaidos – žiūrėkite specialiuosius kriterijus.",
+      "Bent 20 % išlaidų – savo lėšos."
+    ],
+    "pirma_diena": [
+      "Perskaitykite projektų finansavimo sąlygų aprašą.",
+      "Peržiūrėkite 2026-11-04 mokymų įrašą.",
+      "Aprašykite, kuo jūsų produktas naujas rinkoje."
+    ],
+    "atmetimo_rizika": "Atmetama, kai nėra tikro tyrimo ar naujumo, tik įrangos pirkimas.",
+    "saltiniai": [
+      {
+        "pavadinimas": "esinvesticijos.lt",
+        "url": "https://esinvesticijos.lt/kvietimai/invest-mtep",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Inovacijų agentūra",
+        "url": "https://www.inovacijuagentura.lt/finansavimo-kvietimas/invest-mtep/",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "1 800 000,00 €"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "2027-02-08"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Ar jūsų įmonės pajamos ir tyrimų išlaidos atitinka specialiuosius kriterijus – tikrinkite apraše."
+    ]
+  },
+  {
+    "id": "jav-rinka",
+    "pavadinimas": "Lietuvos įmonių augimas ir plėtra JAV rinkoje",
+    "skelbia": "Inovacijų agentūra",
+    "tipas": "dotacija",
+    "statusas": "sustabdytas",
+    "suma": {
+      "min": null,
+      "max": 15000,
+      "tekstas": "Iki 15 000 €; konsultacijoms iki 6 000 €"
+    },
+    "intensyvumas": {
+      "max": 70,
+      "tekstas": "Iki 70 % išlaidų"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Sustabdyta 2026-07-03, nes pritrūko lėšų"
+    },
+    "tikslai": [
+      "eksportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Įmonėms"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 249,
+        "jei_ne": "netinka",
+        "tekstas": "Labai maža, maža arba vidutinė įmonė"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_maziau",
+        "reiksme": 12,
+        "jei_ne": "netinka",
+        "tekstas": "Veikiate bent 1 metus"
+      },
+      {
+        "laukas": "apyvarta",
+        "op": "ne_maziau",
+        "reiksme": 50000,
+        "jei_ne": "netinka",
+        "tekstas": "Metų pajamos bent 50 000 €"
+      }
+    ],
+    "rankines_salygos": [
+      "Jau eksportuojate."
+    ],
+    "pirma_diena": [
+      "Įsirašykite priminimą kas mėnesį patikrinti, ar kvietimas atnaujintas."
+    ],
+    "atmetimo_rizika": "Kvietimas sustabdytas: paraiškų suma viršijo skirtas lėšas.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Inovacijų agentūra",
+        "url": "https://www.inovacijuagentura.lt/finansavimo-kvietimas/lietuvos-imoniu-augimas-ir-pletra-jav-rinkoje/",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "Kvietimas sustabdytas 2026 m. liepos 3 d."
+      },
+      {
+        "laukas": "suma",
+        "citata": "skirti finansavimo lėšų suma: 15000 Eur"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "sildymo-irenginiai",
+    "pavadinimas": "Seno katilo keitimas: kompensacija gyventojams",
+    "skelbia": "Lietuvos energetikos agentūra",
+    "tipas": "ismoka",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "Dydis – pagal nustatytą įrenginio įkainį, vienos sumos nėra"
+    },
+    "intensyvumas": {
+      "max": 50,
+      "tekstas": "Iki 50 % nustatyto įkainio"
+    },
+    "terminas": {
+      "nuo": "2027-01-04",
+      "iki": null,
+      "tekstas": "Priėmimas prasideda 2027-01-04 14 val."
+    },
+    "tikslai": [
+      "energetika"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gyventojui savo būstui"
+      }
+    ],
+    "rankines_salygos": [
+      "Naujas katilas ar šilumos siurblys jau įrengtas – pinigai skiriami po darbų.",
+      "Būstas registruotas jūsų vardu.",
+      "Jei name vykdote veiklą – pildykite „Viena įmonė“ deklaraciją."
+    ],
+    "pirma_diena": [
+      "Pasitikrinkite atmintinę Lietuvos energetikos agentūros svetainėje.",
+      "Susiraskite sąskaitas ir darbų priėmimo aktą.",
+      "Nuspręskite, kuriam kvietimui teiksite: biomasės ar iškastinio kuro."
+    ],
+    "atmetimo_rizika": "Atmetama, kai paraišką pildo ne savininkas arba pasirinktas ne tas kvietimas.",
+    "saltiniai": [
+      {
+        "pavadinimas": "esinvesticijos.lt",
+        "url": "https://esinvesticijos.lt/naujienos/finansavimas-tarsiu-katilu-keitimui-tesiamas-gyventojams-bus-paskirstyta-dar-9-mln-euru-dotaciju",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 50 proc. nuo pagal rinkos kainas nustatyto fiksuoto šildymo įrenginio įkainio"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Nuo 2027 m. sausio 4 d. 14 val."
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Konkrečiai jūsų įrenginio kompensacijos suma ir priėmimo pabaiga naujienoje nenurodyta."
+    ]
+  },
+  {
+    "id": "inomokymai",
+    "pavadinimas": "InoMokymai: nemokami mokymai įmonėms",
+    "skelbia": "Inovacijų agentūra",
+    "tipas": "paslauga",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "Nemokama"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": "2029-08-08",
+      "tekstas": null
+    },
+    "tikslai": [
+      "mokymai",
+      "skaitmeninimas",
+      "di"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Labai mažoms, mažoms ir vidutinėms įmonėms"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 249,
+        "jei_ne": "netinka",
+        "tekstas": "Labai maža, maža arba vidutinė įmonė"
+      },
+      {
+        "laukas": "regionas",
+        "op": "lygu",
+        "reiksme": "sostines",
+        "jei_ne": "ispeja",
+        "tekstas": "Pirmenybė Sostinės regiono įmonėms"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_maziau",
+        "reiksme": 8,
+        "jei_ne": "ispeja",
+        "tekstas": "Pirmenybė, jei susidaro 8–12 žmonių grupė"
+      }
+    ],
+    "rankines_salygos": [
+      "Mažesnės įmonės mokosi bendrose grupėse."
+    ],
+    "pirma_diena": [
+      "Užsiregistruokite puslapyje.",
+      "Pasirinkite vieną sritį, kurią norite sutvarkyti pirmą: procesai, skaitmenizavimas ar strategija."
+    ],
+    "atmetimo_rizika": null,
+    "saltiniai": [
+      {
+        "pavadinimas": "Inovacijų agentūra",
+        "url": "https://www.inovacijuagentura.lt/paslauga/inomokymai-2/",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "Iki 2029-08-08"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "tarptautines-parodos",
+    "pavadinimas": "Nacionaliniai stendai tarptautinėse parodose",
+    "skelbia": "Inovacijų agentūra",
+    "tipas": "paslauga",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "Dalyvavimas organizuojamas nemokamai"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Neterminuota"
+    },
+    "tikslai": [
+      "eksportas",
+      "rinkodara"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Įmonėms, kurios pristato savo produkciją užsienyje"
+      }
+    ],
+    "rankines_salygos": [
+      "Kelionės ir gyvenimo išlaidas dažniausiai dengiate patys – pasitikslinkite."
+    ],
+    "pirma_diena": [
+      "Peržiūrėkite parodų sąrašą.",
+      "Pasiruoškite vieno puslapio pristatymą anglų kalba."
+    ],
+    "atmetimo_rizika": null,
+    "saltiniai": [
+      {
+        "pavadinimas": "Inovacijų agentūra",
+        "url": "https://www.inovacijuagentura.lt/paslauga/tarptautines-verslo-parodos/",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "Neterminuota"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 metų parodų sąrašas puslapyje dar nepaskelbtas."
+    ]
+  },
+  {
+    "id": "verslo-diagnostika",
+    "pavadinimas": "Nemokama verslo diagnostika per 20 minučių",
+    "skelbia": "Inovacijų agentūra",
+    "tipas": "paslauga",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "Nemokama"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Bet kada internetu"
+    },
+    "tikslai": [
+      "rinkodara",
+      "skaitmeninimas",
+      "mokymai",
+      "steigimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Smulkaus ir vidutinio verslo savininkams"
+      }
+    ],
+    "rankines_salygos": [
+      "Pateiksite savo finansinius duomenis – pasitikrinkite privatumo sąlygas."
+    ],
+    "pirma_diena": [
+      "Turėkite po ranka praėjusių metų pajamas ir išlaidas.",
+      "Atlikite testą ir išsisaugokite ataskaitą – ji pravers verslo planui."
+    ],
+    "atmetimo_rizika": null,
+    "saltiniai": [
+      {
+        "pavadinimas": "Inovacijų agentūra",
+        "url": "https://verslodiagnostika.inovacijuagentura.lt/",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "Patikrink savo verslo sveikatą vos per 20 min.!"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "spiecius",
+    "pavadinimas": "„Spiečius“: nemokama darbo vieta, konsultacijos ir mentorius",
+    "skelbia": "Inovacijų agentūra",
+    "tipas": "paslauga",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "Nemokama"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Bet kada; narystė 12 arba 24 mėnesiams"
+    },
+    "tikslai": [
+      "steigimas",
+      "mokymai",
+      "rinkodara",
+      "skaitmeninimas",
+      "eksportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Turintiems verslo idėją ir jau veikiantiems"
+      }
+    ],
+    "rankines_salygos": [
+      "„Spiečiai“ veikia 20 miestų – pasitikrinkite, ar yra netoli jūsų."
+    ],
+    "pirma_diena": [
+      "Susiraskite artimiausią „Spiečių“ žemėlapyje.",
+      "Užpildykite narystės formą.",
+      "Pirmam susitikimui pasiruoškite idėją trimis sakiniais."
+    ],
+    "atmetimo_rizika": null,
+    "saltiniai": [
+      {
+        "pavadinimas": "Inovacijų agentūra",
+        "url": "https://spiecius.inovacijuagentura.lt/",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "nariai gali visiškai nemokamai naudotis"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "pasirašomos 12 mėn. narystės sutartys"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "mentoriai",
+    "pavadinimas": "Verslo mentorių tinklas",
+    "skelbia": "Inovacijų agentūra",
+    "tipas": "paslauga",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "Konsultacijų skaičius neribojamas"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Bet kada internetu"
+    },
+    "tikslai": [
+      "steigimas",
+      "rinkodara",
+      "eksportas",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "vsi",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Pradedantiems ir augantiems verslininkams"
+      }
+    ],
+    "rankines_salygos": [],
+    "pirma_diena": [
+      "Užsiregistruokite platformoje.",
+      "Pasirinkite mentorių ir užduokite vieną konkretų klausimą."
+    ],
+    "atmetimo_rizika": null,
+    "saltiniai": [
+      {
+        "pavadinimas": "Inovacijų agentūra",
+        "url": "https://mentoriai.inovacijuagentura.lt/apie/",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Konsultacijų laikas, dažnumas ar konsultuojančių mentorių skaičius nėra ribojami"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "socialinis-verslas",
+    "pavadinimas": "Socialinio verslo mokymų platforma",
+    "skelbia": "Inovacijų agentūra",
+    "tipas": "paslauga",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "Kaina puslapyje nenurodyta"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Bet kada, užsiregistravus"
+    },
+    "tikslai": [
+      "mokymai",
+      "steigimas",
+      "bendruomenes_veikla"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi",
+          "gyventojas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Socialiniam verslui arba jo idėjai"
+      }
+    ],
+    "rankines_salygos": [
+      "Veikla turi spręsti visuomenės problemą, ne tik uždirbti."
+    ],
+    "pirma_diena": [
+      "Užregistruokite socialinį verslą arba jo idėją.",
+      "Pradėkite nuo mokymų apie tikslinę auditoriją."
+    ],
+    "atmetimo_rizika": null,
+    "saltiniai": [
+      {
+        "pavadinimas": "Inovacijų agentūra",
+        "url": "https://socialinisverslas.inovacijuagentura.lt/",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "Platforma pasiekiama visiems, užregistravusiems socialinį verslą arba tokio verslo idėją"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "kurybines-konsultacijos",
+    "pavadinimas": "Nemokamos konsultacijos kūrybiniams verslams",
+    "skelbia": "Inovacijų agentūra",
+    "tipas": "paslauga",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "Nemokama"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Neterminuota"
+    },
+    "tikslai": [
+      "eksportas",
+      "rinkodara",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "vsi",
+          "asociacija"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Kultūros ir kūrybinių industrijų atstovams"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "kultura"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Kultūra ir kūrybinės industrijos"
+      }
+    ],
+    "rankines_salygos": [],
+    "pirma_diena": [
+      "Užsiregistruokite konsultacijai.",
+      "Užsirašykite, kokioje šalyje norėtumėte parduoti."
+    ],
+    "atmetimo_rizika": null,
+    "saltiniai": [
+      {
+        "pavadinimas": "Inovacijų agentūra",
+        "url": "https://www.inovacijuagentura.lt/paslauga/konsultacijos-kurybiniams-verslams/",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "teikia nemokamas individualias konsultacijas"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Neterminuota"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "svv-siauliu-m-iranga",
+    "pavadinimas": "Šiauliai: įrangos ir įrankių išlaidų dalinis padengimas",
+    "skelbia": "Šiaulių miesto savivaldybė",
+    "tipas": "subsidija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": 3000,
+      "tekstas": "Iki 3 000 €"
+    },
+    "intensyvumas": {
+      "max": 50,
+      "tekstas": "Kompensuojama 50 % išlaidų"
+    },
+    "terminas": {
+      "nuo": "2027-01-02",
+      "iki": null,
+      "tekstas": "Paraiškos priimamos nuo 2027-01-02; pabaiga nenurodyta"
+    },
+    "tikslai": [
+      "iranga"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Smulkiam ir vidutiniam verslui"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Šiaulių m.",
+        "jei_ne": "netinka",
+        "tekstas": "Registruota ir veikia Šiaulių mieste"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 60,
+        "jei_ne": "netinka",
+        "tekstas": "Veikiate ne ilgiau kaip 3 metus (socialinio poveikio projektas – 5 metus)"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 36,
+        "jei_ne": "ispeja",
+        "tekstas": "3–5 metus veikiantiems tik su socialinio poveikio projektu"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "gamyba",
+          "paslaugos",
+          "statyba",
+          "maistas",
+          "it",
+          "turizmas",
+          "sveikata",
+          "transportas",
+          "kultura",
+          "socialine",
+          "gynyba"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gamyba arba paslaugos, ne prekyba"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Nėra skolų valstybės ar savivaldybės biudžetui ir „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Prašymą pateikite ne vėliau kaip per 9 mėnesius nuo išlaidų.",
+      "Per trejus metus gauta smulki (de minimis) valstybės pagalba neviršija ribos."
+    ],
+    "pirma_diena": [
+      "Susiraskite įrankių ir įrangos sąskaitas už paskutinius 9 mėnesius.",
+      "Atsisiųskite paraiškos formą iš savivaldybės puslapio.",
+      "Užpildykite „Viena įmonė“ ir SVV statuso deklaracijas."
+    ],
+    "atmetimo_rizika": "Atmetama, kai yra skolų mokesčiams arba prašymas pateiktas vėliau nei per 9 mėnesius nuo išlaidų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Šiaulių m. savivaldybė",
+        "url": "https://www.siauliai.lt/list/view/verslo-remimas#list182",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Kompensuojama 50 proc. tinkamų išlaidų, bet ne daugiau kaip 3000 Eur."
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Paraiškos priimamos nuo 2027 m. sausio 2 d."
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "svv-siauliu-m-rinkodara",
+    "pavadinimas": "Šiauliai: reklamos ir svetainės išlaidų kompensavimas",
+    "skelbia": "Šiaulių miesto savivaldybė",
+    "tipas": "subsidija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": 1000,
+      "tekstas": "Iki 1 000 €"
+    },
+    "intensyvumas": {
+      "max": 50,
+      "tekstas": "Kompensuojama 50 % išlaidų"
+    },
+    "terminas": {
+      "nuo": "2027-01-02",
+      "iki": null,
+      "tekstas": "Paraiškos priimamos nuo 2027-01-02; pabaiga nenurodyta"
+    },
+    "tikslai": [
+      "rinkodara"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Smulkiam ir vidutiniam verslui"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Šiaulių m.",
+        "jei_ne": "netinka",
+        "tekstas": "Registruota ir veikia Šiaulių mieste"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 60,
+        "jei_ne": "netinka",
+        "tekstas": "Veikiate ne ilgiau kaip 3 metus (socialinio poveikio projektas – 5 metus)"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 36,
+        "jei_ne": "ispeja",
+        "tekstas": "3–5 metus veikiantiems tik su socialinio poveikio projektu"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "gamyba",
+          "paslaugos",
+          "statyba",
+          "maistas",
+          "it",
+          "turizmas",
+          "sveikata",
+          "transportas",
+          "kultura",
+          "socialine",
+          "gynyba"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gamyba arba paslaugos, ne prekyba"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Nėra skolų valstybės ar savivaldybės biudžetui ir „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Prašymą pateikite ne vėliau kaip per 9 mėnesius nuo išlaidų.",
+      "Per trejus metus gauta smulki (de minimis) valstybės pagalba neviršija ribos."
+    ],
+    "pirma_diena": [
+      "Susirinkite reklamos, iškabos ar svetainės sąskaitas.",
+      "Atsisiųskite paraiškos formą iš savivaldybės puslapio."
+    ],
+    "atmetimo_rizika": "Atmetama, kai yra skolų mokesčiams arba prašymas pateiktas vėliau nei per 9 mėnesius nuo išlaidų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Šiaulių m. savivaldybė",
+        "url": "https://www.siauliai.lt/list/view/verslo-remimas#list1808",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Kompensuojama 50 proc. tinkamų išlaidų, bet ne daugiau kaip 1000 Eur."
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Paraiškos priimamos nuo 2027 m. sausio 2 d."
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "svv-siauliu-m-nuoma",
+    "pavadinimas": "Šiauliai: patalpų nuomos centre išlaidų dalinis padengimas",
+    "skelbia": "Šiaulių miesto savivaldybė",
+    "tipas": "subsidija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": 3000,
+      "tekstas": "Iki 3 000 €"
+    },
+    "intensyvumas": {
+      "max": 50,
+      "tekstas": "Kompensuojama 50 % išlaidų"
+    },
+    "terminas": {
+      "nuo": "2027-01-02",
+      "iki": null,
+      "tekstas": "Paraiškos priimamos nuo 2027-01-02; pabaiga nenurodyta"
+    },
+    "tikslai": [
+      "patalpos"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Smulkiam ir vidutiniam verslui"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Šiaulių m.",
+        "jei_ne": "netinka",
+        "tekstas": "Registruota ir veikia Šiaulių mieste"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 60,
+        "jei_ne": "netinka",
+        "tekstas": "Veikiate ne ilgiau kaip 5 metus"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gamyba, paslaugos ar prekyba"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Nėra skolų valstybės ar savivaldybės biudžetui ir „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Prašymą pateikite ne vėliau kaip per 9 mėnesius nuo išlaidų.",
+      "Patalpos turi būti Šiaulių centrinėje dalyje prie Vilniaus gatvės, nurodytoje aprašyme.",
+      "Nuomos sutartis įregistruota Registrų centre.",
+      "Komunaliniai mokesčiai nekompensuojami.",
+      "Per trejus metus gauta smulki (de minimis) valstybės pagalba neviršija ribos."
+    ],
+    "pirma_diena": [
+      "Pasitikrinkite, ar jūsų adresas patenka į nurodytą centro dalį.",
+      "Įregistruokite nuomos sutartį Registrų centre."
+    ],
+    "atmetimo_rizika": "Atmetama, kai yra skolų mokesčiams arba prašymas pateiktas vėliau nei per 9 mėnesius nuo išlaidų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Šiaulių m. savivaldybė",
+        "url": "https://www.siauliai.lt/list/view/verslo-remimas#list2107",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Kompensuojama 50 proc. tinkamų išlaidų, bet ne daugiau kaip 3000 Eur."
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Paraiškos priimamos nuo 2027 m. sausio 2 d."
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "svv-siauliu-m-45-plius",
+    "pavadinimas": "Šiauliai: verslo projektų konkursas vyresniems nei 45 m.",
+    "skelbia": "Šiaulių miesto savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 4000,
+      "tekstas": "Iki 4 000 €"
+    },
+    "intensyvumas": {
+      "max": 50,
+      "tekstas": "Kompensuojama 50 % išlaidų"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Priėmimo laikas bus paskelbtas 2027 m. kovo–balandžio mėn."
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "rinkodara",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "gyventojas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Smulkiam ir vidutiniam verslui"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Šiaulių m.",
+        "jei_ne": "netinka",
+        "tekstas": "Registruota ir veikia Šiaulių mieste"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 60,
+        "jei_ne": "netinka",
+        "tekstas": "Veikiate ne ilgiau kaip 3 metus (socialinio poveikio projektas – 5 metus)"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 36,
+        "jei_ne": "ispeja",
+        "tekstas": "3–5 metus veikiantiems tik su socialinio poveikio projektu"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "gamyba",
+          "paslaugos",
+          "statyba",
+          "maistas",
+          "it",
+          "turizmas",
+          "sveikata",
+          "transportas",
+          "kultura",
+          "socialine",
+          "gynyba"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gamyba arba paslaugos, ne prekyba"
+      },
+      {
+        "laukas": "amzius",
+        "op": "ne_maziau",
+        "reiksme": 46,
+        "jei_ne": "netinka",
+        "tekstas": "Vyresnis nei 45 metų savininkas (bent 50 % akcijų)"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Nėra skolų valstybės ar savivaldybės biudžetui ir „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Laimėjus dar neveikiančiam žmogui, prieš sutartį reikia įregistruoti veiklą.",
+      "Tinka konkurso metais iki lapkričio 1 d. patirtos išlaidos.",
+      "Per trejus metus gauta smulki (de minimis) valstybės pagalba neviršija ribos."
+    ],
+    "pirma_diena": [
+      "Parašykite verslo projektą: ką, kam ir už kiek parduosite.",
+      "Kovo pradžioje patikrinkite, ar paskelbtas priėmimo laikas."
+    ],
+    "atmetimo_rizika": "Tai konkursas: silpniau aprašytas verslo projektas lieka be paramos.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Šiaulių m. savivaldybė",
+        "url": "https://www.siauliai.lt/list/view/verslo-remimas#list180",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Kompensuojama 50 proc. tinkamų išlaidų, bet ne daugiau kaip 4000 Eur."
+      },
+      {
+        "laukas": "terminas",
+        "citata": "bus paskelbta 2027 m. kovo - balandžio mėnesiais"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "svv-siauliu-m-inovatyvus",
+    "pavadinimas": "Šiauliai: verslo projektų konkursas „Parama inovatyviam verslui“",
+    "skelbia": "Šiaulių miesto savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 7000,
+      "tekstas": "Iki 7 000 €"
+    },
+    "intensyvumas": {
+      "max": 80,
+      "tekstas": "Kompensuojama 80 % išlaidų"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Priėmimo laikas bus paskelbtas 2027 m. kovo–balandžio mėn."
+    },
+    "tikslai": [
+      "skaitmeninimas",
+      "iranga",
+      "di",
+      "intelektine_nuosavybe",
+      "rinkodara",
+      "mtep"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "gyventojas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Smulkiam ir vidutiniam verslui"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Šiaulių m.",
+        "jei_ne": "netinka",
+        "tekstas": "Registruota ir veikia Šiaulių mieste"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 60,
+        "jei_ne": "netinka",
+        "tekstas": "Veikiate ne ilgiau kaip 3 metus (socialinio poveikio projektas – 5 metus)"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 36,
+        "jei_ne": "ispeja",
+        "tekstas": "3–5 metus veikiantiems tik su socialinio poveikio projektu"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "gamyba",
+          "paslaugos",
+          "statyba",
+          "maistas",
+          "it",
+          "turizmas",
+          "sveikata",
+          "transportas",
+          "kultura",
+          "socialine",
+          "gynyba"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gamyba arba paslaugos, ne prekyba"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Nėra skolų valstybės ar savivaldybės biudžetui ir „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Projektas – robotika, automatizavimas, naujas produktas, skaitmeninimas arba klimatui draugiška technologija.",
+      "Tinka konkurso metais iki lapkričio 1 d. patirtos išlaidos.",
+      "Per trejus metus gauta smulki (de minimis) valstybės pagalba neviršija ribos."
+    ],
+    "pirma_diena": [
+      "Aprašykite, kas jūsų sprendime nauja.",
+      "Kovo pradžioje patikrinkite, ar paskelbtas priėmimo laikas."
+    ],
+    "atmetimo_rizika": "Tai konkursas: silpniau aprašytas verslo projektas lieka be paramos.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Šiaulių m. savivaldybė",
+        "url": "https://www.siauliai.lt/list/view/verslo-remimas#list1285",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Kompensuojama 80 proc. tinkamų išlaidų, bet ne daugiau kaip 7000 Eur."
+      },
+      {
+        "laukas": "terminas",
+        "citata": "bus paskelbta 2027 m. kovo - balandžio mėnesiais"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "svv-kaisiadoriu-r-ideja",
+    "pavadinimas": "Kaišiadorys: subsidija verslo idėjai",
+    "skelbia": "Kaišiadorių rajono savivaldybė",
+    "tipas": "subsidija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 3000,
+      "tekstas": "Iki 3 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": "2027-02-01",
+      "iki": "2027-03-31",
+      "tekstas": "Kasmet nuo vasario 1 d. iki kovo 31 d."
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "rinkodara"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Smulkiojo verslo subjektams"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kaišiadorių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Registruota ir veikia Kaišiadorių rajone"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 60,
+        "jei_ne": "netinka",
+        "tekstas": "Veikiate ne ilgiau kaip 5 metus"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 49,
+        "jei_ne": "netinka",
+        "tekstas": "Smulkusis verslas (iki 49 darbuotojų)"
+      }
+    ],
+    "rankines_salygos": [],
+    "pirma_diena": [
+      "Parsisiųskite paraiškos formą iš savivaldybės puslapio.",
+      "Aprašykite verslo idėją ir ką pirksite.",
+      "Vasario 1 d. pasitikrinkite, ar priėmimas prasidėjo."
+    ],
+    "atmetimo_rizika": "Pavėlavus po kovo 31 d. – laukti kitų metų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kaišiadorių r. savivaldybė",
+        "url": "https://kaisiadorys.lt/verslininkams/parama-verslui/75",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Subsidija verslo idėjos įgyvendinimui, iki 3000 Eur"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "paraiškos teikiamos nuo vasario 1 d. iki kovo 31 d."
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Kokią išlaidų dalį dengia subsidija – puslapyje nenurodyta.",
+      "Datos kartojasi kasmet; 2027 m. kvietimas dar nepaskelbtas."
+    ]
+  },
+  {
+    "id": "svv-kaisiadoriu-r-islaidos",
+    "pavadinimas": "Kaišiadorys: steigimo, mokymų ir parodų išlaidų kompensavimas",
+    "skelbia": "Kaišiadorių rajono savivaldybė",
+    "tipas": "subsidija",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 200,
+      "tekstas": "Steigimui iki 150 €, mokymams iki 200 €, parodoms iki 200 €"
+    },
+    "intensyvumas": {
+      "max": 100,
+      "tekstas": "Steigimui ir mokymams 100 %, parodoms 50 %"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Visus metus"
+    },
+    "tikslai": [
+      "steigimas",
+      "mokymai",
+      "eksportas",
+      "rinkodara"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Smulkiojo verslo subjektams"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kaišiadorių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Registruota ir veikia Kaišiadorių rajone"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 60,
+        "jei_ne": "netinka",
+        "tekstas": "Veikiate ne ilgiau kaip 5 metus"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 49,
+        "jei_ne": "netinka",
+        "tekstas": "Smulkusis verslas (iki 49 darbuotojų)"
+      }
+    ],
+    "rankines_salygos": [
+      "Mokymai – darbų saugos, priešgaisrinės saugos arba apskaitos."
+    ],
+    "pirma_diena": [
+      "Susiraskite steigimo ar mokymų sąskaitas.",
+      "Parsisiųskite prašymo formą iš savivaldybės puslapio."
+    ],
+    "atmetimo_rizika": "Atmetama be apmokėjimo dokumentų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kaišiadorių r. savivaldybė",
+        "url": "https://kaisiadorys.lt/verslininkams/parama-verslui/75",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Įmonės steigimo išlaidų kompensavimas, 100% iki 150 Eur"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "paraiškos teikiamos visus metus"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "svv-pasvalio-r",
+    "pavadinimas": "Pasvalys: smulkaus verslo rėmimo programa",
+    "skelbia": "Pasvalio rajono savivaldybė",
+    "tipas": "subsidija",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 3000,
+      "tekstas": "Iki 3 000 € vienam pareiškėjui; riba priklauso nuo išlaidų rūšies"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Visus metus"
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "rinkodara",
+      "patalpos",
+      "idarbinimas",
+      "eksportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Labai mažoms ir mažoms įmonėms, dirbantiems savarankiškai ir ūkininkams"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Pasvalio r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikia Pasvalio rajone"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 49,
+        "jei_ne": "netinka",
+        "tekstas": "Labai maža arba maža įmonė"
+      }
+    ],
+    "rankines_salygos": [
+      "Steigimui iki 100 €, nuomai iki 500 €, svetainei ir rinkodarai iki 500 €, parodoms iki 1 000 € (užsienyje 3 000 €), naujos darbo vietos įrangai iki 3 000 €.",
+      "Parama – vieną kartą per 2 metus."
+    ],
+    "pirma_diena": [
+      "Pasirinkite vieną išlaidų rūšį, kuri jums naudingiausia: kitą kartą prašyti galėsite po 2 metų.",
+      "Susirinkite sąskaitas ir mokėjimo dokumentus.",
+      "Paskambinkite savivaldybei ir paklauskite, ar šiais metais dar yra lėšų."
+    ],
+    "atmetimo_rizika": "Dažniausia priežastis – metų lėšos jau panaudotos.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Pasvalio r. savivaldybė",
+        "url": "https://www.pasvalys.lt/nvo/savivaldybes-biudzeto-lesomis-finansuojamos-programos-projektai/smulkaus-verslo-remimo-programa/3105",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "negali viršyti 3 000 eurų vienam pareiškėjui"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "gali teikti visus metus"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "svv-birzu-r",
+    "pavadinimas": "Biržai: smulkiojo verslo plėtros programa",
+    "skelbia": "Biržų rajono savivaldybė",
+    "tipas": "subsidija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 1500,
+      "tekstas": "Iki 1 500 € technologijoms ir reklamai, iki 1 000 € įrangai"
+    },
+    "intensyvumas": {
+      "max": 80,
+      "tekstas": "Technologijoms ir reklamai 80 %, įrangai 50 %"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Kvietimas skelbiamas kasmet pirmąjį ketvirtį"
+    },
+    "tikslai": [
+      "iranga",
+      "skaitmeninimas",
+      "rinkodara",
+      "steigimas",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Smulkiajam verslui"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Biržų r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikia Biržų rajone"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 49,
+        "jei_ne": "netinka",
+        "tekstas": "Smulkusis verslas (iki 49 darbuotojų)"
+      }
+    ],
+    "rankines_salygos": [
+      "Įranga remiama pradedantiems, neturintiems samdomų darbuotojų.",
+      "Steigimui iki 100 €, mokymams iki 300 €, parodoms iki 500 €."
+    ],
+    "pirma_diena": [
+      "Sausio pabaigoje patikrinkite savivaldybės skelbimus.",
+      "Susirinkite pirkinių sąskaitas."
+    ],
+    "atmetimo_rizika": "Pavėlavus į metinį kvietimą – laukti kitų metų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Biržų r. savivaldybė",
+        "url": "https://www.birzai.lt/verslui/parama-verslui/smulkiojo-verslo-pletros-programa/266",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "bet ne daugiau kaip 1500 Eur vienam paramos gavėjui"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "kalendorinių metų pradžioje (I ketv.)"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Tiksli 2027 metų kvietimo data dar nepaskelbta."
+    ]
+  },
+  {
+    "id": "svv-plunges-r",
+    "pavadinimas": "Plungė: smulkaus ir vidutinio verslo rėmimas",
+    "skelbia": "Plungės rajono savivaldybė",
+    "tipas": "subsidija",
+    "statusas": "uzdarytas",
+    "suma": {
+      "min": null,
+      "max": 2000,
+      "tekstas": "Iki 2 000 € per metus"
+    },
+    "intensyvumas": {
+      "max": 70,
+      "tekstas": "Įrangai 50 %, reklamai ir parodoms 70 %"
+    },
+    "terminas": {
+      "nuo": "2026-05-12",
+      "iki": "2026-06-30",
+      "tekstas": null
+    },
+    "tikslai": [
+      "iranga",
+      "rinkodara",
+      "steigimas",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Smulkiam ir vidutiniam verslui bei individualiai veiklai"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Plungės r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikia Plungės rajone"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 60,
+        "jei_ne": "netinka",
+        "tekstas": "Veikiate ne ilgiau kaip 5 metus"
+      }
+    ],
+    "rankines_salygos": [
+      "Individualiai veiklai taikoma mažiausių pajamų riba – 12 minimalių mėnesio algų."
+    ],
+    "pirma_diena": [
+      "Rinkite metų sąskaitas: kvietimas paprastai skelbiamas pavasarį.",
+      "Įsirašykite priminimą gegužės pradžiai."
+    ],
+    "atmetimo_rizika": "Pavėlavus į kvietimą – laukti kitų metų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Plungės r. savivaldybė",
+        "url": "https://www.plunge.lt/veiklos-sritys/verslas/smulkiojo-ir-vidutinio-verslo-remimo-sritys/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas",
+        "url": "https://www.plunge.lt/skelbimai/kvietimas-verslo-atstovams-teikti-prasymus-remimo-lesoms-gauti-is-savivaldybes-biudzeto-galioja-nuo-geguzes-12-d-iki-birzelio-30-d/",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 50 proc., bet ne daugiau kaip 2 000 Eur"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "iki birželio 30 d",
+        "url": "https://www.plunge.lt/skelbimai/kvietimas-verslo-atstovams-teikti-prasymus-remimo-lesoms-gauti-is-savivaldybes-biudzeto-galioja-nuo-geguzes-12-d-iki-birzelio-30-d/"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "svv-klaipedos-m",
+    "pavadinimas": "Klaipėda: verslo išlaidų kompensavimas",
+    "skelbia": "Klaipėdos miesto savivaldybė",
+    "tipas": "subsidija",
+    "statusas": "uzdarytas",
+    "suma": {
+      "min": null,
+      "max": 1500,
+      "tekstas": "Iki 1 500 €; riba priklauso nuo išlaidų rūšies"
+    },
+    "intensyvumas": {
+      "max": 80,
+      "tekstas": "Iki 80 % išlaidų"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Šiuo metu paraiškos nepriimamos"
+    },
+    "tikslai": [
+      "steigimas",
+      "rinkodara",
+      "idarbinimas",
+      "intelektine_nuosavybe"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Smulkiam ir vidutiniam verslui"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Klaipėdos m.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikia Klaipėdos mieste"
+      }
+    ],
+    "rankines_salygos": [
+      "Steigimui iki 200 €, svetainei iki 1 000 €, verslo planui iki 1 500 €."
+    ],
+    "pirma_diena": [
+      "Kas mėnesį pasitikrinkite savivaldybės puslapį.",
+      "Saugokite steigimo ir svetainės sąskaitas."
+    ],
+    "atmetimo_rizika": null,
+    "saltiniai": [
+      {
+        "pavadinimas": "Klaipėdos m. savivaldybė",
+        "url": "https://www.klaipeda.lt/lt/aktuali-informacija/kmsa-priemones/islaidu-kompensavimas/7155",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 80 proc., bet ne daugiau kaip 1500,00 Eur"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "PARAIŠKOS ŠIUO METU NĖRA PRIIMAMOS"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "svv-kazlu-rudos",
+    "pavadinimas": "Kazlų Rūda: verslo rėmimo programa",
+    "skelbia": "Kazlų Rūdos savivaldybė",
+    "tipas": "subsidija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 4000,
+      "tekstas": "Iki 4 000 € per metus; už dvi ar daugiau naujų darbo vietų iki 8 000 €"
+    },
+    "intensyvumas": {
+      "max": 100,
+      "tekstas": "Iki 100 % išlaidų, kiekvienai rūšiai sava riba"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Pagal kvietimą, ne vėliau kaip iki einamųjų metų spalio 31 d."
+    },
+    "tikslai": [
+      "iranga",
+      "steigimas",
+      "rinkodara",
+      "patalpos",
+      "mokymai",
+      "eksportas",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Smulkiam ir vidutiniam verslui bei ūkininkams"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kazlų Rūdos",
+        "jei_ne": "netinka",
+        "tekstas": "Veikia Kazlų Rūdos savivaldybėje"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 249,
+        "jei_ne": "netinka",
+        "tekstas": "Mažiau nei 250 darbuotojų"
+      }
+    ],
+    "rankines_salygos": [
+      "Įranga kompensuojama tik sukūrus naują darbo vietą.",
+      "Steigimui iki 200 €, nuomai iki 1 000 €, svetainei iki 500 €, mokymams iki 1 000 €."
+    ],
+    "pirma_diena": [
+      "Perskaitykite programos aprašą (PDF) nuo 7 punkto.",
+      "Sausį pasiteiraukite savivaldybėje, kada bus kvietimas.",
+      "Susirinkite sąskaitas."
+    ],
+    "atmetimo_rizika": "Atmetama, kai įranga nesusijusi su nauja darbo vieta.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Programos aprašas (PDF)",
+        "url": "https://www.kazluruda.lt/lt/doclib/adi6g0xwd0xt5ddnxeexmgp1zke6kjt5",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kazlų Rūdos savivaldybė",
+        "url": "https://www.kazluruda.lt/verslui/smulkiojo-ir-vidutinio-verslo-subjektu-remimo-programa/231",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "bendrai gali būti skiriama ne daugiau kaip 4 000 Eur"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "ne vėliau kaip iki einamųjų metų spalio 31 d."
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Tiksli 2027 metų kvietimo data dar nepaskelbta."
+    ]
+  },
+  {
+    "id": "nvo-kauno-m-paslaugos",
+    "pavadinimas": "Kaunas: socialinių ir bendruomeninių paslaugų projektai",
+    "skelbia": "Kauno miesto savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "Didžiausia suma kvietime nenurodyta"
+    },
+    "intensyvumas": {
+      "max": 80,
+      "tekstas": "Iki 80 % išlaidų, likę 20 % – savo ar rėmėjų"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": "2027-01-11",
+      "tekstas": null
+    },
+    "tikslai": [
+      "bendruomenes_veikla"
+    ],
+    "salygos": [
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "socialine",
+          "sveikata"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Socialinės ar sveikatinimo paslaugos"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Pelno nesiekiantiems juridiniams asmenims"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kauno m.",
+        "jei_ne": "netinka",
+        "tekstas": "Veiklos vyksta Kauno mieste"
+      }
+    ],
+    "rankines_salygos": [
+      "Paslaugos teikiamos Kauno mieste gyvenantiems žmonėms ir derinamos su savivaldybės Socialinių paslaugų skyriumi.",
+      "Projektas vykdomas 2027 metais.",
+      "Pagal šį prioritetą – tik viena paraiška."
+    ],
+    "pirma_diena": [
+      "Atsidarykite kvietimo sąlygas ir pasirinkite vieną prioritetą.",
+      "Užsiregistruokite paraiškų sistemoje paraiskos.kaunas.lt.",
+      "Raskite partnerį ar rėmėją 20 % daliai."
+    ],
+    "atmetimo_rizika": "Po termino paraiškos taisyti nebegalima, trūkstamas dokumentas – atmetimas.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kauno m. savivaldybė",
+        "url": "https://paraiskos.kaunas.lt/vykstantys-konkursai/konkursas/386",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kvietimo sąlygos (Word failas)",
+        "url": "https://paraiskos.kaunas.lt/upload/files/2026/11/25/kvietimas_3.docx",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "padengtų iki 80 proc. tinkamų finansuoti projekto išlaidų",
+        "url": "https://paraiskos.kaunas.lt/upload/files/2026/11/25/kvietimas_3.docx"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Galutinis paraiškos pateikimo terminas – 2027 m. sausio 11 diena",
+        "url": "https://paraiskos.kaunas.lt/upload/files/2026/11/25/kvietimas_3.docx"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Didžiausia suma vienam projektui kvietime nenurodyta."
+    ]
+  },
+  {
+    "id": "nvo-kauno-m-kultura",
+    "pavadinimas": "Iniciatyvos Kaunui: kultūros projektai",
+    "skelbia": "Kauno miesto savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "Didžiausia suma kvietime nenurodyta"
+    },
+    "intensyvumas": {
+      "max": 90,
+      "tekstas": "Iki 90 % išlaidų, likę 10 % – savo ar rėmėjų"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": "2027-01-11",
+      "tekstas": null
+    },
+    "tikslai": [
+      "bendruomenes_veikla"
+    ],
+    "salygos": [
+      {
+        "laukas": "sektorius",
+        "op": "bent_viena",
+        "reiksme": [
+          "kultura"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Kultūros projektas"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Pelno nesiekiantiems juridiniams asmenims"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kauno m.",
+        "jei_ne": "netinka",
+        "tekstas": "Veiklos vyksta Kauno mieste"
+      }
+    ],
+    "rankines_salygos": [
+      "Esate užsiregistravę platformoje kultura.kaunas.lt.",
+      "Projektas vykdomas 2027 metais."
+    ],
+    "pirma_diena": [
+      "Atsidarykite kvietimo sąlygas.",
+      "Užsiregistruokite paraiškų sistemoje paraiskos.kaunas.lt.",
+      "Suplanuokite 10 % savo ar rėmėjų dalį."
+    ],
+    "atmetimo_rizika": "Po termino paraiškos taisyti nebegalima.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kauno m. savivaldybė",
+        "url": "https://paraiskos.kaunas.lt/vykstantys-konkursai/konkursas/385",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kvietimo sąlygos (Word failas)",
+        "url": "https://paraiskos.kaunas.lt/upload/files/2026/11/25/kvietimas_2.docx",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "padengtų iki 90 proc. tinkamų finansuoti projekto išlaidų",
+        "url": "https://paraiskos.kaunas.lt/upload/files/2026/11/25/kvietimas_2.docx"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Galutinis paraiškos pateikimo terminas – 2027 m. sausio 11 diena",
+        "url": "https://paraiskos.kaunas.lt/upload/files/2026/11/25/kvietimas_2.docx"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Didžiausia suma vienam projektui kvietime nenurodyta."
+    ]
+  },
+  {
+    "id": "nvo-pasvalio-r",
+    "pavadinimas": "Pasvalys: nevyriausybinių organizacijų projektai",
+    "skelbia": "Pasvalio rajono savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 1000,
+      "tekstas": "Iki 1 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "30 dienų nuo konkurso paskelbimo; 2027 m. data dar nepaskelbta"
+    },
+    "tikslai": [
+      "bendruomenes_veikla"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Nevyriausybinėms organizacijoms"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Pasvalio r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikia Pasvalio rajone"
+      }
+    ],
+    "rankines_salygos": [
+      "Turite nevyriausybinės organizacijos žymą Registrų centre."
+    ],
+    "pirma_diena": [
+      "Pasitikrinkite, ar turite NVO žymą.",
+      "Paruoškite projekto idėją ir sąmatą iš anksto – priėmimas trunka tik 30 dienų."
+    ],
+    "atmetimo_rizika": "Pavėlavus į 30 dienų langą – laukti kitų metų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Pasvalio r. savivaldybė",
+        "url": "https://www.pasvalys.lt/savivaldybes-biudzeto-lesomis-finansuojamos-programos-projektai/nevyriausybiniu-organizaciju-projektu-finansavimas/2430",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 1000 Eur"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "30 kalendorinių dienų nuo konkurso paskelbimo"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 metų konkurso data."
+    ]
+  },
+  {
+    "id": "nvo-kaisiadoriu-r",
+    "pavadinimas": "Kaišiadorys: bendruomenių projektai",
+    "skelbia": "Kaišiadorių rajono savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "uzdarytas",
+    "suma": {
+      "min": null,
+      "max": 900,
+      "tekstas": "Iki 700, 800 arba 900 € pagal surinktus balus"
+    },
+    "intensyvumas": {
+      "max": 90,
+      "tekstas": "70–90 % pagal balus"
+    },
+    "terminas": {
+      "nuo": "2026-03-03",
+      "iki": "2026-03-31",
+      "tekstas": null
+    },
+    "tikslai": [
+      "bendruomenes_veikla"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Bendruomenėms, turinčioms NVO žymą"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kaišiadorių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikia Kaišiadorių rajone"
+      }
+    ],
+    "rankines_salygos": [
+      "Turite nevyriausybinės organizacijos žymą."
+    ],
+    "pirma_diena": [
+      "Vasario pabaigoje pasitikrinkite savivaldybės naujienas: 2026 m. kvietimas buvo kovą."
+    ],
+    "atmetimo_rizika": null,
+    "saltiniai": [
+      {
+        "pavadinimas": "Kaišiadorių r. savivaldybė",
+        "url": "https://kaisiadorys.lt/naujienos/21/kvieciamekaisiadoriu-rajono-savivaldybes-bendruomenes-teikti-paraiskasprojektams:18357",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "90 proc. , bet ne daugiau kaip 900,00 Eur"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "iki 2026 m. kovo 31 d."
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "nvo-skuodo-r",
+    "pavadinimas": "Skuodas: bendruomeninių organizacijų parama",
+    "skelbia": "Skuodo rajono savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "uzdarytas",
+    "suma": {
+      "min": 800,
+      "max": 2337.47,
+      "tekstas": "Nuo 800 iki 2 337,47 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": "2026-08-10",
+      "iki": "2026-08-23",
+      "tekstas": null
+    },
+    "tikslai": [
+      "bendruomenes_veikla"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Bendruomeninėms organizacijoms, turinčioms NVO žymą"
+      },
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Skuodo r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikia Skuodo rajone"
+      }
+    ],
+    "rankines_salygos": [
+      "Turite nevyriausybinės organizacijos žymą."
+    ],
+    "pirma_diena": [
+      "Pasiteiraukite savivaldybėje, kada bus 2027 metų kvietimas."
+    ],
+    "atmetimo_rizika": null,
+    "saltiniai": [
+      {
+        "pavadinimas": "Skuodo r. savivaldybė",
+        "url": "https://skuodas.lt/skelbiamas-papildomas-kvietimas-teikti-paraiskas-paramai-gauti-pagal-nevyriausybiniu-organizaciju-veiklos-stiprinimo-veiksmu-plano-priemone/",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "2 337,47 Eur"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "iki 2026 m. rugpjūčio 23 d. imtinai"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": []
+  },
+  {
+    "id": "uzt-savarankiskas",
+    "pavadinimas": "Parama savarankiškam užimtumui",
+    "skelbia": "Užimtumo tarnyba",
+    "tipas": "subsidija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": null
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": null
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga"
+    ],
+    "salygos": [
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Pradedančiam savo veiklą"
+      },
+      {
+        "laukas": "uzt_registruotas",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Registruotas Užimtumo tarnyboje"
+      }
+    ],
+    "rankines_salygos": [],
+    "pirma_diena": [
+      "Atsiverskite oficialų puslapį ir pasitikrinkite, ar paraiškos priimamos."
+    ],
+    "atmetimo_rizika": null,
+    "saltiniai": [
+      {
+        "pavadinimas": "Užimtumo tarnyba",
+        "url": "https://uzt.lt/",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [],
+    "patikrinta": null,
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Puslapio atverti nepavyko, todėl sumos, termino ir sąlygų nerodome."
+    ]
+  }
+]

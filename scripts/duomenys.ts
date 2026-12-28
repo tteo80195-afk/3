@@ -1,38 +1,49 @@
 /**
- * Parsiunčia DUOMENYS/priemones.json iš šakos `uzduotys`, patikrina pagal schemą ir įrašo į data/priemones.json.
- *   npm run duomenys                 – parsisiųsti ir patikrinti
+ * Sudeda data/priemones.json iš dviejų šaltinių ir patikrina pagal schemą:
+ *   1) DUOMENYS/priemones.json šakoje `uzduotys` – projekto vadovo patikrinti įrašai, jie visada laimi;
+ *   2) data/surinkta.json – šioje šakoje surinkti įrašai, papildo tai, ko vadovo faile nėra.
+ *   npm run duomenys                 – parsisiųsti, sulieti, patikrinti ir įrašyti
  *   npm run duomenys -- kelias.json  – tik patikrinti nurodytą failą
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { nepatikrinta, sarasas, tikrinkPriemones } from '../src/variklis/schema';
+import { suliek } from '../src/variklis/suliejimas';
 import { laikoVerdiktas } from '../src/variklis/vertink';
 import { vilniausData } from '../src/variklis/datos';
 import type { Priemone } from '../src/tipai';
 
 const VIETA = 'data/priemones.json';
+const SURINKTA = 'data/surinkta.json';
 const failas = process.argv[2];
 const stabdyk = (t: string): never => { console.error(t); process.exit(1); };
 const git = (...a: string[]) => execFileSync('git', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64e6 });
 
-let turinys = '';
-if (failas) turinys = readFileSync(failas, 'utf8');
-else {
-  try { git('fetch', '--quiet', 'origin', 'uzduotys'); } catch { stabdyk('Nepavyko pasiekti šakos „uzduotys“ (git fetch).'); }
-  if (!git('ls-tree', '--name-only', 'FETCH_HEAD', 'DUOMENYS/priemones.json').trim()) {
-    console.log('Šakoje „uzduotys“ dar nėra DUOMENYS/priemones.json. Tikrinu dabartinį failą.');
-    turinys = readFileSync(VIETA, 'utf8');
-  } else turinys = git('show', 'FETCH_HEAD:DUOMENYS/priemones.json');
+function skaityk(turinys: string, kas: string): Priemone[] {
+  let d: unknown;
+  try { d = JSON.parse(turinys); } catch (e) { stabdyk(`${kas}: ne tvarkingas JSON – ${(e as Error).message}`); }
+  const { klaidos, perspejimai } = tikrinkPriemones(d);
+  for (const p of perspejimai) console.log(`! ${p}`);
+  if (klaidos.length) stabdyk(`${klaidos.map((k) => `✗ ${k}`).join('\n')}\n${kas}: klaidų ${klaidos.length}. Niekas neįrašyta.`);
+  return sarasas(d) as Priemone[];
 }
 
-let duomenys: unknown;
-try { duomenys = JSON.parse(turinys); } catch (e) { stabdyk(`Failas nėra tvarkingas JSON: ${(e as Error).message}`); }
-const { klaidos, perspejimai } = tikrinkPriemones(duomenys);
-for (const p of perspejimai) console.log(`! ${p}`);
-if (klaidos.length) stabdyk(`${klaidos.map((k) => `✗ ${k}`).join('\n')}\nKlaidų: ${klaidos.length}. Failas neįrašytas.`);
-
-const s = sarasas(duomenys) as Priemone[];
+let s: Priemone[];
+if (failas) s = skaityk(readFileSync(failas, 'utf8'), failas);
+else {
+  let vadovo: Priemone[] = [];
+  try { git('fetch', '--quiet', 'origin', 'uzduotys'); } catch { stabdyk('Nepavyko pasiekti šakos „uzduotys“ (git fetch).'); }
+  if (git('ls-tree', '--name-only', 'FETCH_HEAD', 'DUOMENYS/priemones.json').trim()) vadovo = skaityk(git('show', 'FETCH_HEAD:DUOMENYS/priemones.json'), 'Vadovo failas');
+  else console.log('Šakoje „uzduotys“ dar nėra DUOMENYS/priemones.json – naudoju tik surinktus įrašus.');
+  const r = suliek(vadovo, skaityk(readFileSync(SURINKTA, 'utf8'), SURINKTA));
+  for (const p of r.pakeisti) console.log(`= ${p.mano} pakeistas vadovo įrašu „${p.vadovo}“ (${p.del})`);
+  for (const p of r.skiriasi) console.log(`! ${p.id}: ${p.laukas} skiriasi – vadovo ${p.vadovo}, surinkta ${p.surinkta}. Palieku vadovo.`);
+  for (const p of r.panasus) console.log(`? ${p.mano} ir vadovo „${p.vadovo}“ remiasi tuo pačiu puslapiu – patikrinkite, ar tai ne tas pats`);
+  s = r.priemones;
+  writeFileSync(VIETA, `${JSON.stringify(s, null, 2)}\n`);
+}
+// Vadovo profiliai su rankiniu atsakymu – testams (testai/tikri.test.ts).
+if (!failas && git('ls-tree', '--name-only', 'FETCH_HEAD', 'DUOMENYS/profiliai.json').trim()) writeFileSync('testai/vadovo-profiliai.json', git('show', 'FETCH_HEAD:DUOMENYS/profiliai.json'));
 const siandien = vilniausData(new Date());
 for (const p of s) console.log(`✓ ${p.id.padEnd(36)} ${p.statusas.padEnd(12)} → ${nepatikrinta(p) ? 'nepatikrinta' : laikoVerdiktas(p, siandien).verdiktas}`);
-if (!failas) writeFileSync(VIETA, `${JSON.stringify(s, null, 2)}\n`);
-console.log(s.length ? `Įrašų: ${s.length}.` : 'Tikrų įrašų dar nėra – programa rodys bandomuosius (DEMO).');
+console.log(`Įrašų: ${s.length}, iš jų patikrintų: ${s.filter((p) => !nepatikrinta(p)).length}.`);

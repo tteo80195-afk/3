@@ -63,6 +63,20 @@ export function Saltinis({ p, siandien }: { p: Priemone; siandien: string }) {
   );
 }
 
+/** Tikslūs šaltinio žodžiai prie sumos ir termino – kad kiekvienas galėtų pasitikrinti pats. */
+export function Irodymai({ p }: { p: Priemone }) {
+  if (!p.irodymai?.length) return null;
+  const bendras = p.saltiniai[0]?.url;
+  return (
+    <dl class="irodymai">
+      {p.irodymai.map((x) => <div key={x.laukas + x.citata}>
+        <dt>{x.laukas === 'suma' ? 'Suma' : 'Terminas'}</dt>
+        <dd><q>{x.citata}</q> <a href={x.url ?? bendras} target="_blank" rel="noreferrer noopener" aria-label={`Atverti šaltinį: ${x.citata}`}>atverti</a></dd>
+      </div>)}
+    </dl>
+  );
+}
+
 export const rasytiSkaiciu = (n: number) => n.toLocaleString('lt-LT', { maximumFractionDigits: 2 });
 
 export function SkaiciausLaukas(props: {

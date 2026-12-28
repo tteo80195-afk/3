@@ -10,6 +10,7 @@
     "test": "vitest run",
     "tipai": "tsc --noEmit",
     "duomenys": "tsx scripts/duomenys.ts",
+    "saltiniai": "tsx scripts/saltiniai.ts",
     "e2e": "playwright test",
     "foto": "node scripts/foto.mjs",
     "viskas": "npm run duomenys && npm test && npm run build"

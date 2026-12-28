@@ -60,6 +60,14 @@ export interface Priemone {
   pirma_diena: string[];
   atmetimo_rizika: string | string[] | null;
   saltiniai: { pavadinimas: string; url: string; oficialus: boolean }[];
+  /** Nebūtina: tikslūs žodžiai iš šaltinio, kuriais remiasi suma ir terminas. */
+  irodymai?: { laukas: 'suma' | 'terminas'; citata: string; url?: string }[];
+  /** Nebūtini laukai, kuriuos prideda projekto vadovas. */
+  dokumentai?: string[];
+  kontaktai?: string;
+  /** Kiek procentų paramos išmokama iš anksto. */
+  avansas?: number;
+  trukmes?: { sprendimas_men: number | null; ismokejimas_men: number | null };
   patikrinta: string | null;
   patikimumas: 'patvirtinta' | 'dalinai';
   ko_nezinom: string[];

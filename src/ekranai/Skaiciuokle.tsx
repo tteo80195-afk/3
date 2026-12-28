@@ -28,7 +28,7 @@ export function Skaiciuokle({ p }: { p: Priemone }) {
           pagalba={p.intensyvumas.max === null ? 'Šaltinyje nenurodyta. Įrašykite tik jei sužinojote iš skelbėjo.' : mano.procentai !== undefined && mano.procentai !== p.intensyvumas.max ? `Šaltinyje: ${p.intensyvumas.max} %` : p.intensyvumas.tekstas ?? undefined} />
         <details>
           <summary>Laikas ir avansas (mūsų prielaidos)</summary>
-          <p>Šių skaičių šaltinyje neturime. Tikslius raskite kvietimo apraše arba paklauskite skelbėjo.</p>
+          <p>{p.avansas !== undefined ? `Pagal šaltinį iš karto išmokama ${p.avansas} %. Laikas – mūsų prielaida.` : 'Šių skaičių šaltinyje neturime.'} Tikslius raskite kvietimo apraše arba paklauskite skelbėjo.</p>
           <SkaiciausLaukas etikete="Laukiate sprendimo" vienetas="mėn." max={36} reiksme={laikas.sprendimasMen} keisti={set('sprendimasMen')} />
           <SkaiciausLaukas etikete="Perkate ir atliekate darbus" vienetas="mėn." max={36} reiksme={laikas.darbaiMen} keisti={set('darbaiMen')} />
           <SkaiciausLaukas etikete="Laukiate išmokos po ataskaitos" vienetas="mėn." max={36} reiksme={laikas.ismokaMen} keisti={set('ismokaMen')} />

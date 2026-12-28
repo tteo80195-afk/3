@@ -36,6 +36,13 @@ Tikslas: per 3 minutes žmogus sužino, kokius pinigus realiai gali gauti, kiek 
 - [x] `npm audit`, vieno failo versija išbandyti be serverio
 - [x] Trumpas verslo modelio skaičiavimas `VERSLAS.md`
 
+## 7. Tikri duomenys (vadovo užduotis 13:50)
+- [x] A. Bent 20 tikrų priemonių su citata, nuoroda ir data; sulieta su vadovo failu (jo įrašai laimi)
+- [x] B. 10 profilių su rankiniu atsakymu ir svarbiausia priemone
+- [ ] C. Kai niekas netinka – ko trūksta iki artimiausios ir ką daryti
+- [ ] D. Vieno puslapio santrauka buhalterei
+- [ ] Nuotraukos ir e2e su tikrais duomenimis
+
 ## Nuolat
 - [ ] Po kiekvieno gabalo: testai, nuotraukos 390x844 ir 1440x900, commit, push, `git fetch` (šaka `uzduotys`)
-- [ ] Tikrų duomenų įkėlimas iš `DUOMENYS/`, kai atsiras
+- [x] Tikrų duomenų įkėlimas iš `DUOMENYS/`: `npm run duomenys` sulieja, `npm run saltiniai` patikrina citatas

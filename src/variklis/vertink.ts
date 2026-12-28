@@ -7,7 +7,7 @@ import type { Laukas, Priemone, Profilis, Salyga, Skaicius } from '../tipai';
 export type Trireiksme = 'TAIP' | 'NE' | 'NEZINOMA';
 export type Verdiktas = 'gali_dabar' | 'ruoskis' | 'patikslink' | 'laukti' | 'netinka';
 
-export interface SalygosIsvada { salyga: Salyga; rezultatas: Trireiksme }
+export interface SalygosIsvada { salyga: Salyga; rezultatas: Trireiksme; /** Kai vertinta būsimai priėmimo dienai, o ne šiandienai. */ pastaba?: string }
 
 export interface Vertinimas {
   verdiktas: Verdiktas;
@@ -88,9 +88,31 @@ export function laikoVerdiktas(p: Priemone, siandien: string): { verdiktas: 'gal
   return { verdiktas: 'gali_dabar', laikas: null };
 }
 
+/** Pilni mėnesiai tarp dviejų datų. */
+export function menesiuSkirtumas(nuo: string, iki: string): number {
+  const [m1, n1, d1] = nuo.split('-').map(Number) as [number, number, number]; const [m2, n2, d2] = iki.split('-').map(Number) as [number, number, number];
+  return Math.max(0, (m2 - m1) * 12 + n2 - n1 - (d2 < d1 ? 1 : 0));
+}
+
+/**
+ * Kol priėmimas prasidės, veikla „pasens“: šiandien 10 mėnesių veikiantis ūkis rugsėjį atitiks 12 mėnesių reikalavimą.
+ * Dar nepradėtai veiklai (lygiai 0) mėnesių nepridedame.
+ */
+function busimasProfilis(p: Profilis, priemone: Priemone, siandien: string): { profilis: Profilis; prideta: number } {
+  const { nuo } = priemone.terminas; const v = p.veiklos_men;
+  const prideta = nuo && nuo > siandien && v !== null && v !== undefined && v !== 0 ? menesiuSkirtumas(siandien, nuo) : 0;
+  if (!prideta) return { profilis: p, prideta: 0 };
+  return { prideta, profilis: { ...p, veiklos_men: typeof v === 'number' ? v + prideta : { nuo: v!.nuo + prideta, iki: v!.iki === null ? null : v!.iki + prideta } } };
+}
+
 /** `siandien` – kalendorinė data YYYY-MM-DD (Vilniaus laiku). */
 export function vertink(profilis: Profilis, priemone: Priemone, siandien: string): Vertinimas {
-  const isvados = priemone.salygos.map((salyga) => ({ salyga, rezultatas: tikrinkSalyga(salyga, profilis) }));
+  const { profilis: tada, prideta } = busimasProfilis(profilis, priemone, siandien);
+  const isvados = priemone.salygos.map((salyga): SalygosIsvada => {
+    const rezultatas = tikrinkSalyga(salyga, tada);
+    const kitaip = prideta > 0 && salyga.laukas === 'veiklos_men' && rezultatas !== tikrinkSalyga(salyga, profilis);
+    return { salyga, rezultatas, ...(kitaip ? { pastaba: `Skaičiuojame priėmimo pradžiai: iki jos praeis dar ${prideta} mėn.` } : {}) };
+  });
   const kietos = isvados.filter((i) => i.salyga.jei_ne === 'netinka');
   const netinkaDel = kietos.filter((i) => i.rezultatas === 'NE');
   const neaisku = kietos.filter((i) => i.rezultatas === 'NEZINOMA');

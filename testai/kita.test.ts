@@ -1,3 +1,4 @@
+import { ikelk } from '../src/variklis/schema';
 import { describe, expect, it } from 'vitest';
 import type { Laukas, Priemone, Profilis } from '../src/tipai';
 import demo from '../data/demo.json';
@@ -148,7 +149,7 @@ describe('saugykla ir nuoroda', () => {
 
 describe('rezultatų eilutės', () => {
   it('paskola nėra realiausia, kai yra lygiavertė dotacija; nepatikrinta neatsiduria tarp galimų', () => {
-    const e = eilutes({ ...TUSCIA, atsakymai: { ...mb, tikslai: ['iranga', 'mokymai'], sektorius: 'gamyba', kaimo_vietove: true } }, SIANDIEN).filter((x) => x.grupe === 'gali_dabar');
+    const e = eilutes({ ...TUSCIA, atsakymai: { ...mb, tikslai: ['iranga', 'mokymai'], sektorius: 'gamyba', kaimo_vietove: true } }, SIANDIEN, ikelk(demo)).filter((x) => x.grupe === 'gali_dabar');
     expect(e.length).toBeGreaterThan(1);
     expect(e[0]!.p.tipas).not.toBe('paskola');
   });
