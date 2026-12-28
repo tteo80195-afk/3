@@ -65,7 +65,7 @@ describe('ką kam siūlyti', () => {
     for (const x of s) expect(laiskasKlientui(x)).not.toMatch(/undefined|null|NaN/);
   });
   it('kalendorius: viena data – vienas įvykis su klientų sąrašu', () => {
-    const iv = klientuIvykiai(s, D); expect(new Set(iv.map((i) => i.uid)).size).toBe(iv.length); expect(iv.every((i) => i.data >= D)).toBe(true); expect(iv.find((i) => i.uid === 'klientai-svv-siauliu-r-nuo')).toMatchObject({ data: '2027-02-01', aprasymas: expect.stringContaining('Klientai (1): Pvz. 01 elektrikas') });
+    const iv = klientuIvykiai(s, D); expect(new Set(iv.map((i) => i.uid)).size).toBe(iv.length); expect(iv.every((i) => i.data >= D)).toBe(true); expect(iv.find((i) => i.uid === 'klientai-svv-siauliu-r-nuo')).toMatchObject({ data: '2027-02-01', aprasymas: expect.stringContaining('Siūlyti (1): Pvz. 01 elektrikas') });
   });
   it('200 klientų – greičiau nei per 5 s', () => {
     const k = importuok(PVZ, D).klientai; const daug = Array.from({ length: 200 }, (_, i) => ({ ...k[i % 30]!, id: `k${i}` })); const t = performance.now(); visiKlientai(daug, D, P); expect(performance.now() - t).toBeLessThan(5000);

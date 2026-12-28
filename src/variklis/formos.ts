@@ -74,7 +74,7 @@ export const VILNIAUS_R: Forma = {
   rusys: [
     { id: 'kvalifikacija', pav: 'Mokymai ir kvalifikacija', procentai: 100, riba: 1000, tikslai: ['mokymai'], v: c(18, 1) }, { id: 'parodos', pav: 'Parodos Lietuvoje ar užsienyje', procentai: 50, riba: 1500, tikslai: ['eksportas'], v: c(18, 2) },
     { id: 'reklama', pav: 'Reklama', procentai: 100, riba: 1500, tikslai: ['rinkodara'], v: c(18, 3) }, { id: 'svetaine', pav: 'Svetainė ar el. parduotuvė', procentai: 100, riba: 2000, tikslai: ['skaitmeninimas'], v: c(18, 4) },
-    { id: 'iranga', pav: 'Įranga ir įrankiai', procentai: 100, riba: 3000, tikslai: ['iranga'], v: c(18, 5) }, { id: 'programos', pav: 'Speciali programinė įranga', procentai: 100, riba: 1500, tikslai: [], v: c(18, 6) },
+    { id: 'iranga', pav: 'Įranga ir įrankiai', procentai: 100, riba: 3000, tikslai: ['iranga'], v: c(18, 5) }, { id: 'programos', pav: 'Speciali programinė įranga', procentai: 100, riba: 1500, tikslai: ['skaitmeninimas'], v: c(18, 6) },
     { id: 'nuoma', pav: 'Patalpų nuoma', procentai: 50, riba: 1500, pastaba: 'Valstybės ir savivaldybės patalpos netinka.', tikslai: ['patalpos'], v: c(18, 7) }, { id: 'knygos', pav: 'Knygų leidyba', procentai: 100, riba: 2000, tikslai: [], v: c(18, 8) },
     { id: 'sertifikatai', pav: 'Gaminių ar paslaugų sertifikavimas', procentai: 100, riba: 1000, tikslai: [], v: c(18, 9) },
   ],
@@ -117,7 +117,7 @@ export const PASVALIO_R: Forma = {
   kurSiusti: 'Pasirašytą siųskite el. paštu dokumentai@pasvalys.lt, paštu Vytauto Didžiojo a. 1, LT-39143 Pasvalys, arba atneškite į savivaldybę.', didziausia: 3000, ribaPer: 'vienam pareiškėjui', 
   rusys: [
     { id: 'steigimas', pav: 'Įmonės įregistravimas', procentai: null, riba: 100, tikslai: ['steigimas'], v: c(21, 0, 0) }, { id: 'palukanos', pav: 'Banko paskolos palūkanos', procentai: null, riba: 500, tikslai: [], v: c(21, 1, 0) }, { id: 'parodos', pav: 'Parodos ir mugės', procentai: null, riba: 3000, pastaba: 'Lietuvoje iki 1 000 €, užsienyje iki 3 000 €.', tikslai: ['eksportas'], v: c(21, 2, 0) },
-    { id: 'nuoma', pav: 'Patalpų nuoma', procentai: null, riba: 500, tikslai: ['patalpos'], v: c(21, 3, 0) }, { id: 'reklama', pav: 'Svetainė ir reklama', procentai: null, riba: 500, tikslai: ['skaitmeninimas', 'rinkodara'], v: c(21, 4, 0) }, { id: 'planas', pav: 'Verslo planas ar investicinis projektas', procentai: null, riba: 1000, tikslai: [], v: c(21, 5, 0) },
+    { id: 'nuoma', pav: 'Patalpų nuoma', procentai: null, riba: 500, tikslai: ['patalpos'], v: c(21, 3, 0) }, { id: 'reklama', pav: 'Svetainė ir reklama', procentai: null, riba: 500, tikslai: ['rinkodara'], v: c(21, 4, 0) }, { id: 'planas', pav: 'Verslo planas ar investicinis projektas', procentai: null, riba: 1000, tikslai: [], v: c(21, 5, 0) },
     { id: 'vietos', pav: 'Nauja darbo vieta: įrankiai ir įranga', procentai: null, riba: 3000, tikslai: ['iranga', 'idarbinimas'], v: c(21, 6, 0) }, { id: 'aplinka', pav: 'Projektas, gerinantis rajono verslo aplinką', procentai: null, riba: 2000, tikslai: [], v: c(21, 7, 0) },
   ],
   klausimai: [
@@ -304,7 +304,9 @@ export function pradinesReiksmes(f: Forma, pr: Profilis, projektas: number | nul
   n('darbuotojai', tikslus('darbuotojai')); n('pajamos', tikslus('apyvarta')); n('amzius', tikslus('amzius'));
   if (klientas) t('vardas', tikrasVardas(klientas)); if (pr.skolos === false) { b('vmi', true); b('sodra', true); b('skolingas', false); }
   b('nauja', nuo === undefined || (typeof pr.veiklos_men === 'object' && pr.veiklos_men && nuo < 24 && (pr.veiklos_men.iki ?? 99) >= 24) ? undefined : nuo < 24); b('jaunas', r.n.amzius === undefined ? undefined : r.n.amzius >= 18 && r.n.amzius <= 29); b('paslaugos', pr.sektorius ? ['paslaugos', 'gamyba', 'statyba', 'it'].includes(pr.sektorius) || undefined : undefined);
-  const tinka = f.rusys.filter((x) => x.tikslai.some((y) => (pr.tikslai as string[] | undefined)?.includes(y))).slice(0, f.daugiausiaRusiu?.n ?? 9); for (const x of tinka) r.rusys[x.id] = !f.samatosEiluciu && tinka.length === 1 && projektas ? projektas : 0;
+  // Tikslas, kuriam formoje yra kelios rūšys („programos“ – svetainė ar programinė įranga?), nieko nepažymi: pasirenka žmogus. Tada ir visos sumos vienai rūšiai nepriskiriame.
+  const pagal = (pr.tikslai ?? []).map((y) => f.rusys.filter((x) => x.tikslai.includes(y))); const aiskios = new Set(pagal.filter((x) => x.length === 1).map((x) => x[0]!)); const visosAiskios = pagal.every((x) => x.length === 1);
+  const tinka = f.rusys.filter((x) => aiskios.has(x)).slice(0, f.daugiausiaRusiu?.n ?? 9); for (const x of tinka) r.rusys[x.id] = !f.samatosEiluciu && tinka.length === 1 && visosAiskios && projektas ? projektas : 0;
   if (j) {
     t('vardas', j.vardas); t('problema', [j.problema, j.zala].filter((x) => x.trim()).join(' ')); const atskiraNauda = f.klausimai.some((x) => x.id === 'nauda'); t('veikla', j.veikla); t('nauda', j.nauda); t('sprendimas', [j.sprendimas, atskiraNauda ? '' : j.nauda].filter((x) => x.trim()).join(' ')); t('aprasymas', [j.veikla, j.problema, j.sprendimas].filter((x) => x.trim()).join(' '));
     if (f.samatosEiluciu) r.samata = j.pirkiniai.filter((x) => x.pav.trim()).slice(0, f.samatosEiluciu).map((x) => ({ pav: x.pav, suma: Math.round(x.kiekis * x.kaina * 100) / 100 }));

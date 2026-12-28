@@ -22,6 +22,7 @@ export function Skaiciuokle({ p, atskiras }: { p: Priemone; atskiras: boolean })
   const tikslai = b.atsakymai.tikslai ?? []; const profilis = busimasProfilis(papildyk(b.atsakymai), p, siandien).profilis; const dalis = tiksloDalis(p, tikslai, { profilis, projektas, mano });
   const { procentai, riba, savi, avansas, maziausiai: m, gali, laikas, parama: r, srautas: s } = skaiciuokPriemone(p, projektas, atsargiai(b.atsakymai.nuosavos_lesos), mano, tikslai, profilis, priemonesPlanas(p, siandien, mano).laukiaMen);
   const reikia = reikiaProjekto(p, projektas, procentai);
+  if (p.pagrindas) return <p>Parama skaičiuojama nuo darbuotojo atlyginimo, ne nuo projekto kainos{p.suma.tekstas && `: ${beTasko(p.suma.tekstas)}`}.</p>;
   const paskola = p.tipas === 'paskola'; const pirk = p.tvarka === 'pirma_pirkti'; const zodis = paskola ? 'paskola' : 'parama';
 
   return (

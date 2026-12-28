@@ -1,9 +1,10 @@
-import type { Laukas } from '../tipai';
+import type { Laukas, Priemone } from '../tipai';
 import { eilutes, nebespes, pakopa, PRIEMONES, type Eilute } from '../duomenys';
 import { TUSCIA } from '../saugykla';
 import { dataZodziais, pridetiDienu } from './datos';
 import { NEDUODA, perMenesi } from './pinigai';
 import { beTasko, didzioji, eurai, mazoji } from './formatai';
+import { vietine } from './ivertis';
 import { klausimas } from './klausimai';
 import type { Klientas } from './klientai';
 import { dienuSkirtumas } from './vertink';
@@ -64,6 +65,15 @@ export function pirmaPasitikslinti(s: KlientoSarasas): Laukas | null {
 export const tikJei = (p: Pasiulymas) => !!p.e.p.tik_jei && !p.e.tiketina;
 /** Prieš siūlant reikia ko nors paklausti: trūksta atsakymų arba paskirtis siaura. */
 export const pasitikslinti = (p: Pasiulymas) => tikJei(p) || p.truksta.length > 0;
+/** Savivaldybės nežinome, o programa – tik vienos iš jų: greičiausiai svetimo rajono, todėl klientui jos nerašome. */
+export const galSvetima = (p: Pasiulymas) => p.truksta.includes('savivaldybe') && vietine(p.e.p);
+/** Dėl skolos paraišką dažnai atmeta, net kai pačiame skelbime mes tokios sąlygos neturime. */
+export const skolosPastaba = (k: Klientas): string | null => (k.atsakymai.skolos === true ? 'Turi skolų: tegul pirma sumoka arba paklauskite skelbėjo, ar priims.' : null);
+const NE_ZINGSNIS = /kita proga|praleiskite|nebespėsite|ruoškitės kitam/i;
+/** Pirmas tikras veiksmas; „šiandien“ ir „liko mėnuo“ išimame, nes laiškas gali būti išsiųstas po savaitės. */
+export function pirmasZingsnis(p: Priemone): string | null {
+  const z = p.pirma_diena.find((t) => !NE_ZINGSNIS.test(t)); return z ? didzioji(beTasko(beTasko(z).replace(/^Šiandien /, '').replace(/[:,]\s*(iki termino )?liko [^:,.]*$/, ''))) : null;
+}
 export const suTasku = (t: string) => (/ d$/.test(t) ? `${t}.` : t.replace(/\u00a0d$/, '\u00a0d.'));
 export const kadaTekstas = (p: Pasiulymas): string => { const d = p.data && beTasko(dataZodziais(p.data, false)); return p.e.turejoPrasideti ? 'Turėjo prasidėti, pasitikrinkite skelbimą' : p.kada === 'prasideda' ? `Prasideda ${d}` : p.kada === 'baigiasi' ? `Baigiasi ${d}` : d ? `Atvira iki ${d}` : 'Atvira, be termino'; };
 export const kiekDuotu = (e: Eilute): string => (e.parama ? `iki ${eurai(e.parama.parama)}` : e.dalis.neduoda ? didzioji(NEDUODA) : e.dalis.riba !== null ? `iki ${eurai(e.dalis.riba)}${perMenesi(e.p)}` : didzioji(e.p.suma.tekstas ?? 'suma nenurodyta'));
@@ -72,20 +82,32 @@ export const galiButi = (e: Eilute): string | null => (e.gali ?? e.dalis.gali ? 
 
 /** Paruoštas laiškas klientui: ką siūlome, kada ir ko dar reikia paklausti. */
 export function laiskasKlientui(s: KlientoSarasas, klausimas1: string | null = null): string {
-  const p = s.siulyti.filter((x) => !x.e.p.tik_jei || x.e.tiketina).slice(0, 3); const klausti = [...new Set([...p.flatMap((x) => x.truksta), ...(s.k.atsakymai.tikslai?.length ? [] : ['tikslai' as Laukas])])];
-  const eil = p.map((x, i) => `${i + 1}. ${x.e.p.pavadinimas} (${x.e.p.skelbia}). ${didzioji(kiekDuotu(x.e))}. ${galiButi(x.e) ? `${galiButi(x.e)}. ` : ''}${beTasko(kadaTekstas(x))}.${x.e.p.pirma_diena[0] ? ` Pirmas žingsnis: ${beTasko(x.e.p.pirma_diena[0])}.` : ''}`);
+  const p = s.siulyti.filter((x) => (!x.e.p.tik_jei || x.e.tiketina) && !galSvetima(x)).slice(0, 3); const nes = s.k.nesuprasta ?? {};
+  // Ko nesupratome lentelėje, tą buhalterė žino: skaičių ir datų kliento neklausiame iš naujo.
+  const klausti = [...new Set([...(s.siulyti.some(galSvetima) ? ['savivaldybe' as Laukas] : []), ...p.flatMap((x) => x.truksta), ...(s.k.atsakymai.tikslai?.length ? [] : ['tikslai' as Laukas])])].filter((l) => !nes[l] || ['formos', 'savivaldybe', 'tikslai'].includes(l));
+  const eil = p.map((x, i) => { const z = pirmasZingsnis(x.e.p); return `${i + 1}. ${x.e.p.pavadinimas} (${x.e.p.skelbia}). ${beTasko(didzioji(kiekDuotu(x.e)))}. ${galiButi(x.e) ? `${galiButi(x.e)}. ` : ''}${beTasko(kadaTekstas(x))}.${z ? ` Pirmas žingsnis: ${z}.` : ''}`; });
+  const klausia = !!klausimas1 || klausti.length > 0;
   return [
     'Laba diena,',
-    p.length ? `peržiūrėjau, kokia parama jums galėtų tikti. Verta pasidomėti ${p.length === 1 ? 'šia' : 'šiomis'}:\n${eil.join('\n')}` : 'peržiūrėjau, kokia parama jums galėtų tikti. Šį mėnesį negrąžinamos paramos neradau, bet jūsų atsakymai gali tai pakeisti.',
+    p.length ? `peržiūrėjau, kokia parama jums galėtų tikti. Verta pasidomėti ${p.length === 1 ? 'šia' : 'šiomis'}:\n${eil.join('\n')}`
+      : `peržiūrėjau, kokia parama jums galėtų tikti. ${klausti.length ? 'Kad galėčiau atsakyti, trūksta jūsų atsakymo.' : klausimas1 ? 'Šį mėnesį negrąžinamos paramos neradau, bet jūsų atsakymas gali tai pakeisti.' : 'Šį mėnesį jums tinkamos negrąžinamos paramos neradau.'}`,
+    ...(skolosPastaba(s.k) && (p.length || klausia) ? ['Turimais duomenimis, turite skolų. Su skola paraišką gali atmesti, todėl pirma ją sumokėkite arba paklauskite skelbėjo, ar priims.'] : []),
     ...(klausimas1 && !klausti.length ? [`Kad surasčiau daugiau, parašykite: ${klausimas1.charAt(0).toLowerCase()}${klausimas1.slice(1)}`] : []),
-    ...(klausti.length ? [`Kad patikrinčiau tiksliau, parašykite:\n${klausti.map((l) => `– ${klausimas(l).klausimas}`).join('\n')}`] : []),
-    'Sprendimą priima skelbėjas, todėl paramos pažadėti negaliu. Jei domina, atsakykite – parengsime dokumentų sąrašą.',
+    ...(klausti.length ? [`Kad patikrinčiau tiksliau, parašykite:\n${klausti.map((l) => `– ${klausimasKlientui(s.k, l)}`).join('\n')}`] : []),
+    p.length ? 'Sprendimą priima skelbėjas, todėl paramos pažadėti negaliu. Jei domina, atsakykite – parengsime dokumentų sąrašą.'
+      : klausia ? 'Kai atsakysite, patikrinsiu iš naujo. Sprendimą priima skelbėjas, todėl paramos pažadėti negaliu.' : 'Dabar nieko daryti nereikia. Jei planuojate pirkinių ar kitų pokyčių, parašykite – patikrinsiu iš naujo.',
   ].join('\n\n');
 }
+/** Nesupratę pirkinio, jo pavadinimą vis tiek turime: klausiame ne iš naujo, o ar teisingai suprantame. */
+export const klausimasKlientui = (k: Klientas, l: Laukas) => (l === 'tikslai' && k.nesuprasta?.tikslai ? `Ar teisingai suprantu, kad jums reikia: ${k.nesuprasta.tikslai}?` : klausimas(l).klausimas);
 
-/** Vienas įvykis kiekvienai datai, aprašyme – kuriems klientams ji svarbi. */
+/** Vienas įvykis kiekvienai datai, aprašyme – kuriems klientams siūlyti, o kurių pirma pasiklausti. */
 export function klientuIvykiai(s: KlientoSarasas[], siandien: string): Ivykis[] {
-  const m = new Map<string, { p: Eilute['p']; kam: string[] }>();
-  for (const x of s) for (const { e } of x.siulyti) { const y = m.get(e.p.id) ?? { p: e.p, kam: [] }; y.kam.push(x.k.vardas); m.set(e.p.id, y); }
-  return [...m.values()].flatMap(({ p, kam }) => priemonesIvykiai(p, siandien, false).map((i) => ({ ...i, uid: `klientai-${i.uid}`, aprasymas: `Klientai (${kam.length}): ${kam.join(', ')}\n${i.aprasymas ?? ''}` }))).sort((a, b) => a.data.localeCompare(b.data));
+  const m = new Map<string, { p: Eilute['p']; siulyti: string[]; klausti: string[] }>();
+  for (const x of s) for (const q of x.siulyti) {
+    if (galSvetima(q)) continue; const y = m.get(q.e.p.id) ?? { p: q.e.p, siulyti: [], klausti: [] }; const ko = q.truksta.map((l) => klausimas(l).trumpai.toLowerCase()).join(', ');
+    if (pasitikslinti(q)) y.klausti.push(`${x.k.vardas}${ko && ` (${ko})`}`); else y.siulyti.push(x.k.vardas); m.set(q.e.p.id, y);
+  }
+  const eil = (kas: string, kam: string[]) => (kam.length ? `${kas} (${kam.length}): ${kam.join(', ')}\n` : '');
+  return [...m.values()].flatMap(({ p, siulyti, klausti }) => priemonesIvykiai(p, siandien, false).map((i) => ({ ...i, uid: `klientai-${i.uid}`, aprasymas: `${eil('Siūlyti', siulyti)}${eil('Pasitikslinti', klausti)}${p.tik_jei ? `Tinka tik jei ${beTasko(p.tik_jei)}.\n` : ''}${i.aprasymas ?? ''}` }))).sort((a, b) => a.data.localeCompare(b.data));
 }

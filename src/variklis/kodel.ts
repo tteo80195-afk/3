@@ -1,12 +1,13 @@
 import savivaldybes from '../../data/savivaldybes.json';
 import { pakopa, type Eilute } from '../duomenys';
 import { artimiausios } from './artimiausia';
-import { dataZodziais } from './datos';
+import { dataZodziais, kiek } from './datos';
 import { atsargiai, beTasko, didzioji, eurai } from './formatai';
 import { vietine } from './ivertis';
 import { klausimas, papildyk } from './klausimai';
 import type { Savivaldybe } from './savivaldybe';
-import { kada, kiekDuotu, pasitikslinti, pirmaPasitikslinti, suma, tikJei, type KlientoSarasas } from './pasiulymai';
+import { nuoAtlyginimo } from './pinigai';
+import { galSvetima, kada, kiekDuotu, klausimasKlientui, pasitikslinti, pirmaPasitikslinti, suma, tikJei, type KlientoSarasas } from './pasiulymai';
 
 /** Kodėl klientui nieko nesiūlome ir ką vieną dalyką sužinoti, kad pasiūlymas atsirastų. */
 export type KodelRusis = 'truksta' | 'siaura' | 'tikslas' | 'veliau' | 'uzdaryta' | 'savivaldybe' | 'netinka';
@@ -22,6 +23,9 @@ const TIKSLO: Partial<Record<string, string>> = {
   energetika: 'mažinti energijos sąnaudas', patalpos: 'nuomotis ar tvarkyti patalpas', apyvartines: 'gauti pinigų kasdienėms išlaidoms', intelektine_nuosavybe: 'registruoti prekės ženklą', rinkodara: 'užsakyti reklamą', transportas: 'pirkti transporto priemonę', ukio_modernizavimas: 'atnaujinti ūkio techniką', bendruomene: 'rengti bendruomenės veiklas',
 };
 
+/** Kaip parašyti, kad suprastume. Skaičiams užtenka vieno skaičiaus. */
+const PAPRASCIAU: Partial<Record<string, string>> = { tikslai: 'įranga', sektorius: 'gamyba', formos: 'UAB', savivaldybe: 'Kauno r.', skolos: 'ne', kaimo_vietove: 'taip', uzt_registruotas: 'ne', veiklos_men: '2024-05-17' };
+
 /** `null` – klientui jau yra ką siūlyti be papildomų klausimų. */
 export function kodelNieko(s: KlientoSarasas, siandien: string): Kodel | null {
   const pirmas = s.siulyti[0]; if (pirmas && !pasitikslinti(pirmas)) return null;
@@ -30,7 +34,9 @@ export function kodelNieko(s: KlientoSarasas, siandien: string): Kodel | null {
   const su = s.siulyti.filter((p) => p.truksta.length && !tikJei(p));
   if (su.length) {
     const l = pirmaPasitikslinti(s)!; const e = su.find((p) => p.truksta.length === 1 && p.truksta[0] === l) ?? su.find((p) => p.truksta.includes(l))!; const kitu = new Set(su.flatMap((p) => p.truksta)).size - 1;
-    return { rusis: 'truksta', kodel: `Lentelėje nėra: ${klausimas(l).trumpai.toLowerCase()}${kitu > 0 ? ` (ir dar ${kitu})` : ''}.`, suzinok: klausimas(l).klausimas, klientui: klausimas(l).klausimas, atsirastu: e.e };
+    const atsirastu = galSvetima(e) ? null : e.e; const ko = klausimas(l).trumpai.toLowerCase(); const nes = s.k.nesuprasta?.[l];
+    if (nes) return { rusis: 'truksta', kodel: `Nesupratome „${nes}“ (${ko})${kitu > 0 ? `, trūksta ir dar ${kitu}` : ''}.`, suzinok: `Parašykite lentelėje paprasčiau, pvz., „${PAPRASCIAU[l] ?? '12'}“, ir įkelkite iš naujo.`, klientui: ['formos', 'savivaldybe', 'tikslai'].includes(l) ? klausimasKlientui(s.k, l) : null, atsirastu };
+    return { rusis: 'truksta', kodel: `Lentelėje nėra: ${ko}${kitu > 0 ? ` (ir dar ${kitu})` : ''}.`, suzinok: klausimas(l).klausimas, klientui: klausimas(l).klausimas, atsirastu };
   }
   const vietoje = s.eil.filter((e) => vietine(e.p) && e.p.skelbia !== 'Užimtumo tarnyba' && pakopa(e.p) === 0 && e.v.isvados.every((i) => i.salyga.laukas !== 'savivaldybe' || i.rezultatas === 'TAIP'));
   // 2. Viskas tinka, tik klientas nori ne to: užtenka paklausti, ar reikia ir šito. Pirma – savo savivaldybės pinigai.
@@ -39,7 +45,7 @@ export function kodelNieko(s: KlientoSarasas, siandien: string): Kodel | null {
   if (kitam[0] && vietine(kitam[0].p)) return tikslo(kitam[0]);
   // 3. Tinka, bet priims vėliau.
   const veliau = [...s.veliau].sort((x, y) => Number(vietine(y.p)) - Number(vietine(x.p)) || (x.p.terminas.nuo ?? '9').localeCompare(y.p.terminas.nuo ?? '9')).find((e) => !e.p.tik_jei || e.tiketina);
-  if (veliau) return { rusis: 'veliau', kodel: `Tinka ${pav(veliau)}, bet ${veliau.p.terminas.nuo ? `priims nuo ${dataZodziais(veliau.p.terminas.nuo)}` : 'priėmimo data dar nepaskelbta.'}`, suzinok: veliau.p.terminas.nuo ? 'Paklauskite kliento, ar pirkinys gali palaukti: nupirkus anksčiau, parama dažnai prarandama.' : 'Paskambinkite skelbėjui ir paklauskite, kada kvies kitą kartą.', klientui: veliau.p.terminas.nuo ? `Ar pirkinys gali palaukti iki ${dataZodziais(veliau.p.terminas.nuo)}?` : null, atsirastu: veliau };
+  if (veliau) return { rusis: 'veliau', kodel: `Tinka ${pav(veliau)}, bet ${veliau.p.terminas.nuo ? `priims nuo ${dataZodziais(veliau.p.terminas.nuo)}` : 'priėmimo data dar nepaskelbta.'}`, suzinok: veliau.p.terminas.nuo ? 'Paklauskite kliento, ar pirkinys gali palaukti: nupirkus anksčiau, parama dažnai prarandama.' : 'Paskambinkite skelbėjui ir paklauskite, kada kvies kitą kartą.', klientui: veliau.p.terminas.nuo ? `Ar pirkinys gali palaukti iki ${dataZodziais(veliau.p.terminas.nuo)}, kai paraiškas pradės priimti ${pav(veliau)}?` : null, atsirastu: veliau };
   // 4. Savivaldybės programa yra: uždaryta arba klientas jos neatitinka.
   const uzdaryta = vietoje.find((e) => !e.v.netinkaDel.length && (['uzdarytas', 'sustabdytas'].includes(e.p.statusas) || (!!e.p.terminas.iki && e.p.terminas.iki < siandien)));
   if (uzdaryta) return { rusis: 'uzdaryta', kodel: `${didzioji(pav(uzdaryta))}: ${uzdaryta.p.statusas === 'sustabdytas' ? 'priėmimas sustabdytas.' : uzdaryta.p.terminas.iki ? `priėmimas baigėsi ${dataZodziais(uzdaryta.p.terminas.iki)}` : 'šių metų priėmimas baigtas.'}`, suzinok: `Paskambinkite skelbėjui${uzdaryta.p.kontaktai ? `, tel. ${telefonas(uzdaryta.p.kontaktai)},` : ''} ir paklauskite, kada vėl priims paraiškas.`, klientui: null, atsirastu: uzdaryta };
@@ -63,14 +69,18 @@ const netikMastas = (e: Eilute, s: KlientoSarasas) => { const m = s.k.projektoSu
 const mazoji = (t: string) => { const x = beTasko(t); return /^\p{Lu}\p{Ll}/u.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x; };
 const telefonas = (t: string) => /(?:\+|\()?\d[\d\s()]{6,}\d/.exec(t)?.[0].trim() ?? t;
 
-/** Viršutinė eilutė: kiek daugiausia leidžia skelbimai. Vieno kliento suma ne didesnė už jo projektą – to paties pirkinio dukart neapmoka. */
-export function isViso(s: KlientoSarasas[]): { suma: number; klientu: number; beSumos: number } {
-  let viso = 0; let klientu = 0; let beSumos = 0;
-  for (const x of s) {
-    const p = x.siulyti.filter((y) => !pasitikslinti(y)); if (!p.length) continue;
-    const sumos = p.map((y) => suma(y.e)).filter((n): n is number => n !== null); if (!sumos.length) { beSumos++; continue; }
-    klientu++; viso += Math.min(sumos.reduce((n, y) => n + y, 0), x.k.projektoSuma ?? Infinity);
+/** Viršutinė eilutė – lygiai tų sumų, kurios matomos sąraše (po vieną, pirmą, iš kliento), suma: buhalterė gali ją pati sudėti. */
+export function isViso(s: KlientoSarasas[]): { suma: number; klientu: number; /** Siūlome, bet sumos pridėti negalime. */ beSumos: number; /** Iš jų – parama skaičiuojama nuo atlyginimo. */ atlyginimo: number } {
+  const r = { suma: 0, klientu: 0, beSumos: 0, atlyginimo: 0 };
+  for (const { siulyti: [p] } of s) {
+    if (!p || pasitikslinti(p)) continue; const n = suma(p.e);
+    if (n !== null) { r.suma += Math.round(n); r.klientu++; } else { r.beSumos++; if (nuoAtlyginimo(p.e.p)) r.atlyginimo++; }
   }
-  return { suma: viso, klientu, beSumos };
+  return r;
+}
+/** Kas į bendrą sumą neįtraukta ir kodėl. Tuščia, kai įtraukta viskas. */
+export function neitraukta({ beSumos, atlyginimo }: ReturnType<typeof isViso>): string {
+  const kl = (n: number) => kiek(n, 'klientui', 'klientams', 'klientų'); const be = beSumos - atlyginimo;
+  const t = [atlyginimo && `${kl(atlyginimo)} siūloma atlyginimo dalis, ji nuo projekto kainos nepriklauso`, be && `${kl(be)} suma skelbime nenurodyta`].filter(Boolean); return t.length ? `Neįtraukta: ${t.join('; ')}.` : '';
 }
 export const isVisoTekstas = (v: ReturnType<typeof isViso>) => `Iš viso galima kreiptis dėl iki ${eurai(v.suma)}`;

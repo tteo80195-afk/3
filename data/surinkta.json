@@ -3427,5 +3427,4799 @@
       "Kiek paraiškų jau pateikta",
       "Ar iki paraiškos reikia turėti socialinio verslo statusą"
     ]
+  },
+  {
+    "id": "vvg-alytaus-paslaugos-21",
+    "pavadinimas": "Viešųjų paslaugų infrastruktūra su sumaniais sprendimais (LEADER, Nr. 21)",
+    "skelbia": "Alytaus rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": 100804,
+      "tekstas": "iki 100 804 €"
+    },
+    "intensyvumas": {
+      "max": 40,
+      "tekstas": "iki 40 %"
+    },
+    "terminas": {
+      "nuo": "2026-10-29",
+      "iki": "2026-12-29",
+      "tekstas": "2026 m. spalio 29 – gruodžio 29 d."
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "patalpos"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "yra",
+        "reiksme": [
+          "Alytaus r.",
+          "Birštono"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Alytaus r. arba Birštono savivaldybės kaimo vietovėse"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Viešiesiems juridiniams asmenims: NVO, bendruomenėms, viešosioms ir biudžetinėms įstaigoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Organizacija turi veikti grupės teritorijoje ne mažiau kaip 1 metus",
+      "Projektas ne pelno: socialinės, sveikatos, švietimo, kultūros ar sporto paslaugos",
+      "Viename projekte reikia bent 748 naudos gavėjų, iš jų bent 187 mažiau galimybių turinčių žmonių",
+      "Projektas turi būti inovatyvus",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Teikiama tik per ŽŪMIS, pranešimų skiltyje",
+      "Projektas privalo atitikti temą: gamta ir kultūra gyventojų sveikatai ir turizmui"
+    ],
+    "pirma_diena": [
+      "Terminas – gruodžio 29 d. 23.59: teikite tik jei paraiška jau beveik paruošta",
+      "Paskambinkite grupei +370 609 98317 dėl paskutinių klausimų"
+    ],
+    "atmetimo_rizika": "Paraiška nespėjama pateikti iki gruodžio 29 d. arba projektas neturi tiek naudos gavėjų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kvietimas Nr. 21 (DOCX)",
+        "url": "https://alytausrvvg.lt/wp-content/uploads/2026/11/K21-Kvietimas-skelbimas-pratestas-iki-20261229.docx",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Alytaus r. VVG: kvietimas Nr. 21 pratęstas",
+        "url": "https://alytausrvvg.lt/pratestas-kvietimas-teikti-vietos-projektus-nr-21-alyt-leader-08-08/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Alytaus r. VVG: kvietimai ir 2027 m. grafikas",
+        "url": "https://alytausrvvg.lt/strategijos/kvietimai/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [],
+    "konkurencija": "Kvietimui skirta 201 608 €: užteks dviejų didžiausių projektų",
+    "kontaktai": "+370 609 98317",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 100 804,00 Eur",
+        "url": "https://alytausrvvg.lt/wp-content/uploads/2026/11/K21-Kvietimas-skelbimas-pratestas-iki-20261229.docx"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Kvietimas Nr.21 pratęstas iki 2026 m. gruodžio 29 d.",
+        "url": "https://alytausrvvg.lt/pratestas-kvietimas-teikti-vietos-projektus-nr-21-alyt-leader-08-08/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-alytaus-sveikatinimas-22",
+    "pavadinimas": "Sveikatinimo paslaugų verslas kaime (LEADER, Nr. 22)",
+    "skelbia": "Alytaus rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": 104439,
+      "tekstas": "iki 104 439,15 €"
+    },
+    "intensyvumas": {
+      "max": 65,
+      "tekstas": "iki 65 %"
+    },
+    "terminas": {
+      "nuo": "2026-11-30",
+      "iki": "2027-01-29",
+      "tekstas": "2026 m. lapkričio 30 – 2027 m. sausio 29 d."
+    },
+    "tikslai": [
+      "steigimas",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "yra",
+        "reiksme": [
+          "Alytaus r.",
+          "Birštono"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Alytaus r. arba Birštono savivaldybės kaimo vietovėse"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gyventojams, ūkininkams ir labai mažoms ar mažoms įmonėms grupės teritorijoje"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 49,
+        "jei_ne": "ispeja",
+        "tekstas": "Įmonei – mažiau nei 50 darbuotojų; gyventojams ir ūkininkams ši riba netaikoma"
+      }
+    ],
+    "rankines_salygos": [
+      "Už visą sumą reikia sukurti bent 1,5 etato, už 69 626 € – 1 etatą, už 34 813 € – pusę etato",
+      "Darbo vietas reikia išlaikyti 3 metus",
+      "Remiamos tik kvietime išvardytos veiklos: pvz., kineziterapija, sporto mokymas, pirtys ir SPA, veterinarija, mobilus maitinimas",
+      "Reikia verslo plano; partnerių būti negali",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Teikiama tik per ŽŪMIS, pranešimų skiltyje",
+      "Projektas privalo atitikti temą: gamta ir kultūra gyventojų sveikatai ir turizmui",
+      "Su paraiška reikia garantinio rašto dėl gyvūnų gerovės"
+    ],
+    "pirma_diena": [
+      "Patikrinkite, ar jūsų EVRK kodas yra kvietimo sąraše",
+      "Paskambinkite +370 609 98317 ir pasitikslinkite dėl etatų"
+    ],
+    "atmetimo_rizika": "Veikla nėra kvietimo sąraše arba nesukuriama reikiama etato dalis.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kvietimas Nr. 22 (PDF)",
+        "url": "https://alytausrvvg.lt/wp-content/uploads/2026/12/K22-Kvietimas_sveikatinimas.pdf",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Alytaus r. VVG: kvietimai ir 2027 m. grafikas",
+        "url": "https://alytausrvvg.lt/strategijos/kvietimai/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [],
+    "konkurencija": "Kvietimui skirta 104 439,15 €: užteks vienam didžiausiam projektui",
+    "kontaktai": "+370 609 98317",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 104 439,15 Eur",
+        "url": "https://alytausrvvg.lt/wp-content/uploads/2026/12/K22-Kvietimas_sveikatinimas.pdf"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "2026 11 30 iki 2027 01 29 (pratęstas)",
+        "url": "https://alytausrvvg.lt/strategijos/kvietimai/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-alytaus-teminiai-kaimai-23",
+    "pavadinimas": "Teminiai kaimai ir vietos produktai: bendruomeninis verslas (LEADER, Nr. 23)",
+    "skelbia": "Alytaus rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": 65000,
+      "tekstas": "iki 65 000 €"
+    },
+    "intensyvumas": {
+      "max": 95,
+      "tekstas": "iki 95 %"
+    },
+    "terminas": {
+      "nuo": "2026-12-23",
+      "iki": "2027-01-23",
+      "tekstas": "2026 m. gruodžio 23 – 2027 m. sausio 23 d."
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "steigimas",
+      "iranga",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "yra",
+        "reiksme": [
+          "Alytaus r.",
+          "Birštono"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Alytaus r. arba Birštono savivaldybės kaimo vietovėse"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo bendruomeninėms organizacijoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Organizacija turi veikti bent 1 metus, turėti NVO žymą ir socialinio verslo subjekto statusą",
+      "Už 65 000 € reikia sukurti bent 1 darbo vietą ir išlaikyti 3 metus",
+      "Projektas turi būti inovatyvus ir atitikti temą: gamta ir kultūra sveikatai ir turizmui",
+      "Reikia verslo plano",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Teikiama tik per ŽŪMIS, pranešimų skiltyje",
+      "Viename projekte reikia bent 250 naudos gavėjų, iš jų bent 72 mažiau galimybių turinčių žmonių",
+      "Su paraiška reikia garantinio rašto dėl gyvūnų gerovės"
+    ],
+    "pirma_diena": [
+      "Patikrinkite Registrų centre NVO žymą ir socialinio verslo statusą",
+      "Paskambinkite +370 609 98317 dėl konsultacijos"
+    ],
+    "atmetimo_rizika": "Organizacija neturi NVO žymos ar socialinio verslo statuso.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kvietimas Nr. 23 (PDF)",
+        "url": "https://alytausrvvg.lt/wp-content/uploads/2026/12/K23-Kvietimas-bendruomeninio-verslo.pdf",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Alytaus r. VVG: kvietimai ir 2027 m. grafikas",
+        "url": "https://alytausrvvg.lt/strategijos/kvietimai/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [],
+    "konkurencija": "Kvietimui skirta 325 000 €: užteks penkiems didžiausiems projektams",
+    "kontaktai": "+370 609 98317",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 65 000,00 Eur",
+        "url": "https://alytausrvvg.lt/wp-content/uploads/2026/12/K23-Kvietimas-bendruomeninio-verslo.pdf"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Nuo 2026-12-23 Iki 2027-01-23",
+        "url": "https://alytausrvvg.lt/wp-content/uploads/2026/12/K23-Kvietimas-bendruomeninio-verslo.pdf"
+      }
+    ]
+  },
+  {
+    "id": "vvg-alytaus-teminiai-kaimai-2027",
+    "pavadinimas": "Teminiai kaimai ir vietos produktai: kitas kvietimas (LEADER)",
+    "skelbia": "Alytaus rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. riba dar nepaskelbta; kvietime Nr. 23 – iki 65 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "kvietime Nr. 23 – iki 95 %"
+    },
+    "terminas": {
+      "nuo": "2027-04-05",
+      "iki": "2027-05-10",
+      "tekstas": "2027 m. balandžio 5 – gegužės 10 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "steigimas",
+      "iranga",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "yra",
+        "reiksme": [
+          "Alytaus r.",
+          "Birštono"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Alytaus r. arba Birštono savivaldybės kaimo vietovėse"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo bendruomeninėms organizacijoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Kvietime Nr. 23 reikėjo NVO žymos, socialinio verslo subjekto statuso ir bent 1 veiklos metų",
+      "Kvietime Nr. 23 už 65 000 € reikėjo sukurti bent 1 darbo vietą",
+      "Reikia verslo plano",
+      "Atrankoje reikia surinkti bent 40 balų iš 100 (Nr. 23 sąlyga)",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Jei esate pasiruošę, teikite dabar pagal atvirą kvietimą Nr. 23",
+      "Jei ne – iki balandžio susitvarkykite socialinio verslo statusą"
+    ],
+    "atmetimo_rizika": "Pinigai gali būti panaudoti jau pagal kvietimą Nr. 23.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Alytaus r. VVG: kvietimai ir 2027 m. grafikas",
+        "url": "https://alytausrvvg.lt/strategijos/kvietimai/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kvietimas Nr. 23 (PDF)",
+        "url": "https://alytausrvvg.lt/wp-content/uploads/2026/12/K23-Kvietimas-bendruomeninio-verslo.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma, procentas ir reikalavimai paimti iš kvietimo Nr. 23",
+      "Grafike ta pati 325 000 € suma kaip Nr. 23: neaišku, kiek liks balandžiui"
+    ],
+    "konkurencija": "Kvietimui numatyta 325 000 €",
+    "kontaktai": "+370 609 98317",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027 – 04 – 05 iki 2027- 05-10",
+        "url": "https://alytausrvvg.lt/strategijos/kvietimai/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-alytaus-jaunimas-2027",
+    "pavadinimas": "Jaunimo verslumas ir įtrauktis (LEADER)",
+    "skelbia": "Alytaus rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. riba dar nepaskelbta; 2026 m. kvietime buvo iki 21 500 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-04-06",
+      "iki": "2027-05-11",
+      "tekstas": "2027 m. balandžio 6 – gegužės 11 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "yra",
+        "reiksme": [
+          "Alytaus r.",
+          "Birštono"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Alytaus r. arba Birštono savivaldybės kaimo vietovėse"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "NVO, asociacijoms ir biudžetinėms įstaigoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Organizacija turi veikti grupės teritorijoje bent 1 metus (2026 m. sąlyga)",
+      "Viename projekte turi dalyvauti bent 25 socialinę atskirtį patiriantys jauni žmonės iki 29 m. (2026 m. sąlyga)",
+      "Remtas neformalus ugdymas, sportas, ekologinis švietimas, verslumo ir kultūros veiklos",
+      "Verslo plano 2026 m. nereikėjo",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 19: sąlygos dažniausiai panašios",
+      "Iš anksto suraskite bent 25 dalyvius"
+    ],
+    "atmetimo_rizika": "Projekte per mažai atskirtį patiriančių jaunuolių.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Alytaus r. VVG: kvietimai ir 2027 m. grafikas",
+        "url": "https://alytausrvvg.lt/strategijos/kvietimai/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 19 (DOCX)",
+        "url": "https://alytausrvvg.lt/wp-content/uploads/2026/09/K19-Kvietimas-jaunimo.docx",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma, procentas ir reikalavimai paimti iš 2026 m. kvietimo Nr. 19"
+    ],
+    "konkurencija": "Kvietimui numatyta 86 000 €",
+    "kontaktai": "+370 609 98317",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027 – 04 – 06 iki 2027- 05 – 11",
+        "url": "https://alytausrvvg.lt/strategijos/kvietimai/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-akmenes-verslas-12",
+    "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra kaime (LEADER, Nr. 12)",
+    "skelbia": "Akmenės rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": 97500,
+      "tekstas": "iki 97 500 €"
+    },
+    "intensyvumas": {
+      "max": 65,
+      "tekstas": "iki 65 %"
+    },
+    "terminas": {
+      "nuo": "2026-11-30",
+      "iki": "2026-12-30",
+      "tekstas": "2026 m. lapkričio 30 – gruodžio 30 d."
+    },
+    "tikslai": [
+      "steigimas",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Akmenės r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Akmenės r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gyventojui, ūkininkui arba labai mažai ar mažai įmonei, registruotai grupės teritorijoje"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 49,
+        "jei_ne": "ispeja",
+        "tekstas": "Įmonei – mažiau nei 50 darbuotojų; gyventojams ir ūkininkams ši riba netaikoma"
+      }
+    ],
+    "rankines_salygos": [
+      "Kiekviename projekte reikia sukurti ir išlaikyti bent 1,5 etato",
+      "Bent 80 % naujų darbuotojų turi būti grupės teritorijos kaimo gyventojai",
+      "Remiamos ir neremiamos veiklos surašytos kvietimo 5 priede",
+      "Reikia verslo plano; partnerių būti negali",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Avansas iki 20 % – tik verslo pradžios projektams"
+    ],
+    "pirma_diena": [
+      "Liko dvi dienos: teikite tik jei verslo planas jau paruoštas",
+      "Naudokite patikslintą paraiškos formą (2026-11-27)",
+      "Paskambinkite +370 681 88330"
+    ],
+    "atmetimo_rizika": "Nesukuriama 1,5 etato arba pateikiama sena paraiškos forma.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kvietimas Nr. 12 (DOCX)",
+        "url": "https://www.akmenesvvg.lt/wp-content/uploads/2026/11/12-Kvietimas.docx",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Akmenės r. VVG: kvietimas Nr. 12",
+        "url": "https://www.akmenesvvg.lt/kvietimas-nr-12-galioja-nuo-2026-11-30-iki-2026-12-30/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [],
+    "konkurencija": "Kvietimui skirta 195 000 €: užteks dviem didžiausiems projektams",
+    "kontaktai": "info@akmenesvvg.lt, +370 681 88330",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 97 500,00 Eur",
+        "url": "https://www.akmenesvvg.lt/wp-content/uploads/2026/11/12-Kvietimas.docx"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Nuo 2026-11-30 0:00 val. Iki 2026-12-30 23:59 val.",
+        "url": "https://www.akmenesvvg.lt/wp-content/uploads/2026/11/12-Kvietimas.docx"
+      }
+    ]
+  },
+  {
+    "id": "vvg-akmenes-tradicijos-2027",
+    "pavadinimas": "Krašto tradicijos ir savanorystė (LEADER)",
+    "skelbia": "Akmenės rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. suma dar nepaskelbta; 2026 m. kvietime buvo iki 14 967,60 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-02-05",
+      "iki": "2027-03-08",
+      "tekstas": "2027 m. vasario 5 – kovo 8 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Akmenės r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Akmenės r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "NVO, bendruomenėms ir savivaldybės įstaigoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Projekte turi dalyvauti bent 10 socialiai pažeidžiamų žmonių (2026 m. sąlyga)",
+      "Remti renginiai, išvykos, kūrybinės dirbtuvės, edukacijos",
+      "Projektas turi atitikti temą: turizmas, poilsis, socialinės paslaugos",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 8",
+      "Paklauskite grupės, kiek pinigų numatyta 2027 m."
+    ],
+    "atmetimo_rizika": "Projektas neatitinka strategijos temos arba per mažai pažeidžiamų dalyvių.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Akmenės r. VVG: 2027 m. grafikas",
+        "url": "https://www.akmenesvvg.lt/9074-2/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 8 (DOCX)",
+        "url": "https://www.akmenesvvg.lt/wp-content/uploads/2026/03/Kvietimo-skelbimas-8.docx",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma, procentas ir reikalavimai paimti iš 2026 m. kvietimo Nr. 8"
+    ],
+    "kontaktai": "info@akmenesvvg.lt, +370 681 88330",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027-02-05 2027-03-08",
+        "url": "https://www.akmenesvvg.lt/9074-2/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-akmenes-turizmas-2027",
+    "pavadinimas": "Viešoji poilsio ir turizmo infrastruktūra (LEADER)",
+    "skelbia": "Akmenės rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. suma dar nepaskelbta; 2026 m. kvietime buvo iki 150 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 40 %"
+    },
+    "terminas": {
+      "nuo": "2027-04-12",
+      "iki": "2027-05-24",
+      "tekstas": "2027 m. balandžio 12 – gegužės 24 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "patalpos",
+      "iranga"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Akmenės r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Akmenės r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "NVO, bendruomenėms, savivaldybei ir jos įstaigoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Remtas viešųjų erdvių, takų, aikštelių ir pastatų tvarkymas, statyba, įranga, turizmo ženklai",
+      "Projektas turi būti inovatyvus ir atitikti turizmo ir poilsio temą (2026 m. sąlyga)",
+      "Verslo plano 2026 m. nereikėjo",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 10",
+      "Pasitarkite su seniūnija dėl žemės ar pastato teisių"
+    ],
+    "atmetimo_rizika": "Projektas neinovatyvus arba neatitinka strategijos temos.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Akmenės r. VVG: 2027 m. grafikas",
+        "url": "https://www.akmenesvvg.lt/9074-2/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 10 (DOCX)",
+        "url": "https://www.akmenesvvg.lt/wp-content/uploads/2026/05/Kvietimo-skelbimas-Nr.-10.docx",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma, procentas ir reikalavimai paimti iš 2026 m. kvietimo Nr. 10"
+    ],
+    "kontaktai": "info@akmenesvvg.lt, +370 681 88330",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027-04-12 2027-05-24",
+        "url": "https://www.akmenesvvg.lt/9074-2/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-anyksciu-socialinis-verslas-10",
+    "pavadinimas": "Socialinio verslo kūrimas ir plėtra (LEADER, Nr. 10)",
+    "skelbia": "Anykščių rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": 80000,
+      "tekstas": "iki 80 000 €"
+    },
+    "intensyvumas": {
+      "max": 95,
+      "tekstas": "iki 95 %"
+    },
+    "terminas": {
+      "nuo": "2026-11-30",
+      "iki": "2026-12-30",
+      "tekstas": "2026 m. lapkričio 30 – gruodžio 30 d."
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "patalpos",
+      "transportas",
+      "energetika",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Anykščių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Anykščių r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Nevyriausybinėms organizacijoms grupės teritorijoje"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Reikia sukurti bent 0,8 etato",
+      "Paslaugomis turi naudotis bent 20 kaimo gyventojų ir 10 socialinę atskirtį patiriančių žmonių",
+      "Projektas turi būti inovatyvus",
+      "Reikia verslo plano",
+      "Atrankoje reikia surinkti bent 40 balų iš 100"
+    ],
+    "pirma_diena": [
+      "Liko dvi dienos: teikite tik jei verslo planas jau paruoštas",
+      "Parašykite anyksciuvvg@gmail.com"
+    ],
+    "atmetimo_rizika": "Organizacija nėra NVO arba nesukuriama 0,8 etato.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kvietimas Nr. 10 (PDF)",
+        "url": "https://drive.google.com/file/d/1pfu6l7k-c5kxoip5WogHjmMUJk0fuvVL/view",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Anykščių VVG: kvietimo Nr. 10 dokumentai",
+        "url": "https://anyksciuvvg.lt/?page=7&amount=9&current=1&id=447",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [],
+    "konkurencija": "Kvietimui skirta 80 000 €: užteks vienam didžiausiam projektui",
+    "kontaktai": "anyksciuvvg@gmail.com",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Iki 80 000 Eur",
+        "url": "https://drive.google.com/file/d/1pfu6l7k-c5kxoip5WogHjmMUJk0fuvVL/view"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "2026-11-30 2026-12-30",
+        "url": "https://drive.google.com/file/d/1pfu6l7k-c5kxoip5WogHjmMUJk0fuvVL/view"
+      }
+    ]
+  },
+  {
+    "id": "vvg-anyksciu-aktyvinimas-2027-sausis",
+    "pavadinimas": "Kaimo gyventojų aktyvinimas ir iniciatyvos: sausio kvietimas (LEADER)",
+    "skelbia": "Anykščių rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. riba nepaskelbta; numatyti 4 projektai po apie 13 000 €"
+    },
+    "intensyvumas": {
+      "max": 90,
+      "tekstas": "iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-01-04",
+      "iki": "2027-02-05",
+      "tekstas": "2027 m. sausio 4 – vasario 5 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Anykščių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Anykščių r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "NVO, bendruomenėms ir kitiems viešiesiems juridiniams asmenims"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Projekte turi dalyvauti bent 4 mažiau galimybių turintys žmonės (2026 m. sąlyga)",
+      "Remti renginiai, vizitai, stovyklos, plenerai ir jiems būtinos priemonės",
+      "Papildomi balai už ryšį su turizmu (2026 m. sąlyga)",
+      "Verslo plano 2026 m. nereikėjo",
+      "Atrankoje reikia surinkti bent 40 balų iš 100"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 9",
+      "Sausio 4 d. pasitikrinkite, ar grupės puslapyje jau yra kvietimo dokumentai"
+    ],
+    "atmetimo_rizika": "Organizacija neregistruota Anykščių r. kaimo vietovėje.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Anykščių VVG: 2027 m. grafikas",
+        "url": "https://docs.google.com/document/d/1y3ms-6_fpmSIHzgPnmi40b3PtVhE2QzI/edit",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Anykščių VVG: 2027 m. kvietimai",
+        "url": "https://anyksciuvvg.lt/?page=7&amount=9&current=1&id=449",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 9",
+        "url": "https://docs.google.com/document/d/1lTJdyD3t1Pn_tSvWZgI3w_HonV9lTlu4/edit",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: pareiškėjai ir reikalavimai paimti iš 2026 m. kvietimo Nr. 9"
+    ],
+    "konkurencija": "Kvietimui numatyta 52 000 €, planuojami 4 projektai",
+    "kontaktai": "anyksciuvvg@gmail.com",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "Nuo 2027-01-04 iki 2027-02-05",
+        "url": "https://docs.google.com/document/d/1y3ms-6_fpmSIHzgPnmi40b3PtVhE2QzI/edit"
+      }
+    ]
+  },
+  {
+    "id": "vvg-anyksciu-aktyvinimas-2027-birzelis",
+    "pavadinimas": "Kaimo gyventojų aktyvinimas ir iniciatyvos: birželio kvietimas (LEADER)",
+    "skelbia": "Anykščių rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. riba nepaskelbta; numatyti 4 projektai po apie 13 000 €"
+    },
+    "intensyvumas": {
+      "max": 90,
+      "tekstas": "iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-06-01",
+      "iki": "2027-07-01",
+      "tekstas": "2027 m. birželio 1 – liepos 1 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Anykščių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Anykščių r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "NVO, bendruomenėms ir kitiems viešiesiems juridiniams asmenims"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Projekte turi dalyvauti bent 4 mažiau galimybių turintys žmonės (2026 m. sąlyga)",
+      "Remti renginiai, vizitai, stovyklos, plenerai ir jiems būtinos priemonės",
+      "Papildomi balai už ryšį su turizmu (2026 m. sąlyga)",
+      "Verslo plano 2026 m. nereikėjo",
+      "Atrankoje reikia surinkti bent 40 balų iš 100"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 9",
+      "Jei spėjate, žiūrėkite ir į sausio 4 d. kvietimą"
+    ],
+    "atmetimo_rizika": "Organizacija neregistruota Anykščių r. kaimo vietovėje.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Anykščių VVG: 2027 m. grafikas",
+        "url": "https://docs.google.com/document/d/1y3ms-6_fpmSIHzgPnmi40b3PtVhE2QzI/edit",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Anykščių VVG: 2027 m. kvietimai",
+        "url": "https://anyksciuvvg.lt/?page=7&amount=9&current=1&id=449",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 9",
+        "url": "https://docs.google.com/document/d/1lTJdyD3t1Pn_tSvWZgI3w_HonV9lTlu4/edit",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: pareiškėjai ir reikalavimai paimti iš 2026 m. kvietimo Nr. 9"
+    ],
+    "konkurencija": "Kvietimui numatyta 52 000 €, planuojami 4 projektai",
+    "kontaktai": "anyksciuvvg@gmail.com",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "Nuo 2027-.06-01 iki 2027 - 07-01",
+        "url": "https://docs.google.com/document/d/1y3ms-6_fpmSIHzgPnmi40b3PtVhE2QzI/edit"
+      }
+    ]
+  },
+  {
+    "id": "vvg-anyksciu-verslas-2027",
+    "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra kaime (LEADER)",
+    "skelbia": "Anykščių rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. riba nepaskelbta; 2026 m. kvietime buvo iki 56 000 €"
+    },
+    "intensyvumas": {
+      "max": 65,
+      "tekstas": "iki 65 %"
+    },
+    "terminas": {
+      "nuo": "2027-01-04",
+      "iki": "2027-02-05",
+      "tekstas": "2027 m. sausio 4 – vasario 5 d. (planuojama)"
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Anykščių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Anykščių r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gyventojui arba labai mažai ar mažai įmonei, registruotai grupės teritorijoje"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 49,
+        "jei_ne": "netinka",
+        "tekstas": "Labai maža ar maža įmonė – mažiau nei 50 darbuotojų"
+      }
+    ],
+    "rankines_salygos": [
+      "Reikia sukurti bent 1 darbo vietą (2026 m. sąlyga)",
+      "Projektas turi būti inovatyvus (2026 m. sąlyga)",
+      "Reikia verslo plano; partnerių būti negali",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Teikiama tik per ŽŪMIS, pranešimų skiltyje"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 8 ir pradėkite verslo planą",
+      "Sausio 4 d. pasitikrinkite, ar jau paskelbti kvietimo dokumentai"
+    ],
+    "atmetimo_rizika": "Nesukuriama darbo vieta arba sprendimas neinovatyvus.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Anykščių VVG: 2027 m. grafikas",
+        "url": "https://docs.google.com/document/d/1y3ms-6_fpmSIHzgPnmi40b3PtVhE2QzI/edit",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Anykščių VVG: 2027 m. kvietimai",
+        "url": "https://anyksciuvvg.lt/?page=7&amount=9&current=1&id=449",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 8 (PDF)",
+        "url": "https://drive.google.com/file/d/1146TWFl1mKr-G3aCDB9Obkc6t5pFwwBu/view",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: pareiškėjai ir reikalavimai paimti iš 2026 m. kvietimo Nr. 8"
+    ],
+    "konkurencija": "Kvietimui numatyta 168 000 €, planuojami 3 projektai",
+    "kontaktai": "anyksciuvvg@gmail.com",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "Nuo 2027-01-04 iki 2027-02-05",
+        "url": "https://docs.google.com/document/d/1y3ms-6_fpmSIHzgPnmi40b3PtVhE2QzI/edit"
+      }
+    ]
+  },
+  {
+    "id": "vvg-anyksciu-nvo-stiprinimas-2027",
+    "pavadinimas": "Bendruomenių ir NVO stiprinimas (LEADER)",
+    "skelbia": "Anykščių rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "riba nepaskelbta; visam kvietimui 20 000 €"
+    },
+    "intensyvumas": {
+      "max": 90,
+      "tekstas": "iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-01-22",
+      "iki": "2027-02-22",
+      "tekstas": "2027 m. sausio 22 – vasario 22 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Anykščių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Anykščių r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Bendruomenėms ir nevyriausybinėms organizacijoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Organizacija turi būti registruota ir veikti grupės teritorijoje",
+      "Remiamos organizacijos stiprinimo veiklos, joms būtinos priemonės ir paslaugos",
+      "Papildomi balai už ryšį su turizmu",
+      "Grafike numatytas tik 1 projektas"
+    ],
+    "pirma_diena": [
+      "Parašykite anyksciuvvg@gmail.com ir paklauskite dėl sąlygų: tokio kvietimo pagal šią strategiją dar neradome",
+      "Pasitikrinkite NVO žymą registre"
+    ],
+    "atmetimo_rizika": "Numatytas tik vienas projektas, todėl laimės tik daugiausia balų surinkęs.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Anykščių VVG: 2027 m. grafikas",
+        "url": "https://docs.google.com/document/d/1y3ms-6_fpmSIHzgPnmi40b3PtVhE2QzI/edit",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Anykščių VVG: 2027 m. kvietimai",
+        "url": "https://anyksciuvvg.lt/?page=7&amount=9&current=1&id=449",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Anykščių r. vietos plėtros strategija (PDF)",
+        "url": "https://drive.google.com/file/d/1kAVayVf1V-A6M34STQbcMbWZe9-3Ffpm/view",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Kvietimo dokumentas dar nepaskelbtas; pareiškėjai paimti iš strategijos"
+    ],
+    "konkurencija": "Kvietimui numatyta 20 000 € – vienam projektui",
+    "kontaktai": "anyksciuvvg@gmail.com",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "Nuo 2027-01-22 iki 2027-02-22",
+        "url": "https://docs.google.com/document/d/1y3ms-6_fpmSIHzgPnmi40b3PtVhE2QzI/edit"
+      }
+    ]
+  },
+  {
+    "id": "vvg-anyksciu-viesosios-paslaugos-2027",
+    "pavadinimas": "Viešųjų paslaugų prieinamumas kaime (LEADER)",
+    "skelbia": "Anykščių rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "riba nepaskelbta; numatyti 2 projektai iš 40 000 €"
+    },
+    "intensyvumas": {
+      "max": 40,
+      "tekstas": "iki 40 %"
+    },
+    "terminas": {
+      "nuo": "2027-01-22",
+      "iki": "2027-02-22",
+      "tekstas": "2027 m. sausio 22 – vasario 22 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "patalpos"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Anykščių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Anykščių r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Viešiesiems juridiniams asmenims: asociacijoms, viešosioms ir biudžetinėms įstaigoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Remiamas viešosios infrastruktūros pritaikymas socialinėms, sveikatos, švietimo, kultūros paslaugoms",
+      "Projektas ne pelno",
+      "Papildomi balai už ryšį su turizmu ir aplinkos tausojimą",
+      "Numatyti 2 projektai"
+    ],
+    "pirma_diena": [
+      "Parašykite anyksciuvvg@gmail.com ir paklauskite dėl sąlygų: tokio kvietimo pagal šią strategiją dar neradome"
+    ],
+    "atmetimo_rizika": "Organizacija neregistruota grupės teritorijoje.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Anykščių VVG: 2027 m. grafikas",
+        "url": "https://docs.google.com/document/d/1y3ms-6_fpmSIHzgPnmi40b3PtVhE2QzI/edit",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Anykščių VVG: 2027 m. kvietimai",
+        "url": "https://anyksciuvvg.lt/?page=7&amount=9&current=1&id=449",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Anykščių r. vietos plėtros strategija (PDF)",
+        "url": "https://drive.google.com/file/d/1kAVayVf1V-A6M34STQbcMbWZe9-3Ffpm/view",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Kvietimo dokumentas dar nepaskelbtas; pareiškėjai („viešieji juridiniai asmenys“) paimti iš strategijos"
+    ],
+    "konkurencija": "Kvietimui numatyta 40 000 €, planuojami 2 projektai",
+    "kontaktai": "anyksciuvvg@gmail.com",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "Nuo 2027-01-22 iki 2027-02-22",
+        "url": "https://docs.google.com/document/d/1y3ms-6_fpmSIHzgPnmi40b3PtVhE2QzI/edit"
+      }
+    ]
+  },
+  {
+    "id": "vvg-birzu-veiklos-2027",
+    "pavadinimas": "Turiningos veiklos kaimo gyventojams (LEADER)",
+    "skelbia": "Biržų rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "riba nepaskelbta; visam kvietimui 16 500 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2024 m. kvietime buvo iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-02-15",
+      "iki": "2027-03-26",
+      "tekstas": "2027 m. vasario 15 – kovo 26 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Biržų r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Biržų r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Viešiesiems juridiniams asmenims: bendruomenėms, asociacijoms, įstaigoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Organizacija turi būti registruota Biržų r. bent 1 metus (2024 m. sąlyga)",
+      "Netinka, jei vienintelis steigėjas ar dalyvis yra vienas žmogus (2024 m. sąlyga)",
+      "Projektas turi atitikti temą: socialinę įtrauktį didinančios iniciatyvos",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2024 m. kvietimą Nr. 3",
+      "Parašykite info@birzuvvg.lt dėl didžiausios sumos vienam projektui"
+    ],
+    "atmetimo_rizika": "Liko nedaug pinigų: visam kvietimui 16 500 €.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Biržų VVG: 2027 m. grafikas (PDF)",
+        "url": "https://www.birzuvvg.lt/uploads/KVIETIMAI%202025-2029%20M/Kvietimu%20grafikas%202026_12.pdf",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2024 m. kvietimas Nr. 3 (PDF)",
+        "url": "https://www.birzuvvg.lt/uploads/KVIETIMAI%202025-2029%20M/Kvietimas%20Nr.%203/Kvietimas%20Nr_3_2.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: procentas, pareiškėjai ir reikalavimai paimti iš 2024 m. kvietimo Nr. 3"
+    ],
+    "konkurencija": "Kvietimui numatyta 16 500 €",
+    "kontaktai": "info@birzuvvg.lt, +370 450 31551",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027-02-15 2027-03-26",
+        "url": "https://www.birzuvvg.lt/uploads/KVIETIMAI%202025-2029%20M/Kvietimu%20grafikas%202026_12.pdf"
+      }
+    ]
+  },
+  {
+    "id": "vvg-birzu-verslas-2027",
+    "pavadinimas": "Ne žemės ūkio veiklų kūrimas ir plėtra kaime (LEADER)",
+    "skelbia": "Biržų rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "riba nepaskelbta; visam kvietimui 50 016 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2025 m. kvietime buvo iki 65 %"
+    },
+    "terminas": {
+      "nuo": "2027-03-15",
+      "iki": "2027-04-30",
+      "tekstas": "2027 m. kovo 15 – balandžio 30 d. (planuojama)"
+    },
+    "tikslai": [
+      "steigimas",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Biržų r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Biržų r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gyventojui, ūkininkui arba labai mažai, mažai ar vidutinei įmonei"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 249,
+        "jei_ne": "ispeja",
+        "tekstas": "Įmonei – mažiau nei 250 darbuotojų; gyventojams ir ūkininkams ši riba netaikoma"
+      }
+    ],
+    "rankines_salygos": [
+      "Reikia kurti darbo vietą: 100 000 € atitiko 1 etatą, mažesnė suma – mažesnę etato dalį (2025 m. sąlyga)",
+      "Remiamos ir neremiamos veiklos surašytos kvietimo 2 priede",
+      "Projektas turi atitikti temą: socialinę įtrauktį didinančios iniciatyvos",
+      "Reikia verslo plano; partnerių būti negali",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2025 m. kvietimą Nr. 5 ir jo veiklų sąrašą",
+      "Paklauskite info@birzuvvg.lt, kokia bus riba vienam projektui"
+    ],
+    "atmetimo_rizika": "Veikla nėra remiamų sąraše arba projektas nesusietas su tema.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Biržų VVG: 2027 m. grafikas (PDF)",
+        "url": "https://www.birzuvvg.lt/uploads/KVIETIMAI%202025-2029%20M/Kvietimu%20grafikas%202026_12.pdf",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2025 m. kvietimas Nr. 5 (PDF)",
+        "url": "https://www.birzuvvg.lt/uploads/KVIETIMAI%202025-2029%20M/Kvietimas%20Nr.5/Kvietimas%20Nr_5%20(Ne%20zemes%20ukio%20verslas).pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: procentas, pareiškėjai ir reikalavimai paimti iš 2025 m. kvietimo Nr. 5"
+    ],
+    "konkurencija": "Kvietimui numatyta 50 016 €: greičiausiai užteks tik vienam projektui",
+    "kontaktai": "info@birzuvvg.lt, +370 450 31551",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027-03-15 2027-04-30",
+        "url": "https://www.birzuvvg.lt/uploads/KVIETIMAI%202025-2029%20M/Kvietimu%20grafikas%202026_12.pdf"
+      }
+    ]
+  },
+  {
+    "id": "vvg-ignalinos-paslaugos-2027",
+    "pavadinimas": "Viešosios paslaugos kaime: modernizavimas ir prieinamumas (LEADER)",
+    "skelbia": "Ignalinos rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "patvirtintas",
+    "suma": {
+      "min": null,
+      "max": 40000,
+      "tekstas": "iki 40 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime – iki 40 %, perduodamoms viešosioms paslaugoms iki 95 %"
+    },
+    "terminas": {
+      "nuo": "2027-02-10",
+      "iki": "2027-03-24",
+      "tekstas": "2027 m. vasario 10 – kovo 24 d."
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "iranga",
+      "transportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Ignalinos r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Ignalinos r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Viešosioms įstaigoms, asociacijoms ir biudžetinėms įstaigoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Už 30 001–40 000 € reikėjo bent 50 naudos gavėjų, už mažesnę sumą – mažiau (2026 m. sąlyga)",
+      "Projekte turi dalyvauti bent 10 socialinę atskirtį patiriančių žmonių (2026 m. sąlyga)",
+      "Remiamos tik kvietime išvardytos veiklos",
+      "Prašant daugiau nei 40 %, reikia verslo plano (2026 m. sąlyga)",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Teikiama tik per ŽŪMIS, pranešimų skiltyje"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 14",
+      "Paskambinkite +370 620 81580 ir pasitikslinkite, koks procentas tiktų jums"
+    ],
+    "atmetimo_rizika": "Veikla nėra kvietimo sąraše arba per mažai naudos gavėjų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Ignalinos r. VVG: 2027 m. grafikas",
+        "url": "http://www.irvvg.lt/Ignalinos-rajono-vietos-pl-tros-strategija-2023-2029-m/Kvietim-grafikai/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 14 (PDF)",
+        "url": "http://www.irvvg.lt/.cm4all/uproc.php/0/Kaimo%20VPS/14_kvietimas/Kvietimas_Nr_14_Viesosios_paslaugos.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: procentas, pareiškėjai ir reikalavimai paimti iš 2026 m. kvietimo Nr. 14"
+    ],
+    "konkurencija": "Kvietimui numatyta 80 000 €: užteks dviejų didžiausių projektų",
+    "kontaktai": "vvg@ignalina.lt, +370 620 81580",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027 m. vasario 10 d. – 2027 m. kovo 24 d.",
+        "url": "http://www.irvvg.lt/Ignalinos-rajono-vietos-pl-tros-strategija-2023-2029-m/Kvietim-grafikai/"
+      },
+      {
+        "laukas": "suma",
+        "citata": "40 000",
+        "url": "http://www.irvvg.lt/Ignalinos-rajono-vietos-pl-tros-strategija-2023-2029-m/Kvietim-grafikai/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-ignalinos-socialinis-verslas-2027",
+    "pavadinimas": "NVO socialinio verslo kūrimas ir plėtra (LEADER)",
+    "skelbia": "Ignalinos rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "patvirtintas",
+    "suma": {
+      "min": null,
+      "max": 50000,
+      "tekstas": "iki 50 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-02-10",
+      "iki": "2027-03-24",
+      "tekstas": "2027 m. vasario 10 – kovo 24 d."
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "transportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Ignalinos r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Ignalinos r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "NVO žymą turinčioms viešosioms įstaigoms, asociacijoms, fondams ir religinėms bendruomenėms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Organizacija turi turėti NVO žymą (2026 m. sąlyga)",
+      "Paslaugomis turi naudotis bent 50 gyventojų ir 20 socialinę atskirtį patiriančių žmonių (2026 m. sąlyga)",
+      "Remiamos tik kvietime išvardytos veiklos",
+      "Reikia verslo plano",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Teikiama tik per ŽŪMIS, pranešimų skiltyje"
+    ],
+    "pirma_diena": [
+      "Pasitikrinkite NVO žymą Registrų centre",
+      "Perskaitykite 2026 m. kvietimą Nr. 17 ir pradėkite verslo planą"
+    ],
+    "atmetimo_rizika": "Organizacija neturi NVO žymos.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Ignalinos r. VVG: 2027 m. grafikas",
+        "url": "http://www.irvvg.lt/Ignalinos-rajono-vietos-pl-tros-strategija-2023-2029-m/Kvietim-grafikai/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 17 (PDF)",
+        "url": "http://www.irvvg.lt/.cm4all/uproc.php/0/Kaimo%20VPS/17_Kvietimas_Soc_verslas/Kvietimas_Nr_SP_IGNA_LEADER_06_17.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: procentas, pareiškėjai ir reikalavimai paimti iš 2026 m. kvietimo Nr. 17"
+    ],
+    "konkurencija": "Kvietimui numatyta 145 189 €: užteks beveik trims didžiausiems projektams",
+    "kontaktai": "vvg@ignalina.lt, +370 620 81580",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027 m. vasario 10 d. – 2027 m. kovo 24 d.",
+        "url": "http://www.irvvg.lt/Ignalinos-rajono-vietos-pl-tros-strategija-2023-2029-m/Kvietim-grafikai/"
+      },
+      {
+        "laukas": "suma",
+        "citata": "50 000",
+        "url": "http://www.irvvg.lt/Ignalinos-rajono-vietos-pl-tros-strategija-2023-2029-m/Kvietim-grafikai/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-ignalinos-verslas-2027",
+    "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra kaime (LEADER)",
+    "skelbia": "Ignalinos rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "patvirtintas",
+    "suma": {
+      "min": null,
+      "max": 61082,
+      "tekstas": "iki 61 082 € (likutis, gali didėti)"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 65 %"
+    },
+    "terminas": {
+      "nuo": "2027-06-07",
+      "iki": "2027-07-16",
+      "tekstas": "2027 m. birželio 7 – liepos 16 d."
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "transportas",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Ignalinos r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Ignalinos r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gyventojui arba labai mažai, mažai ar vidutinei įmonei"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 249,
+        "jei_ne": "netinka",
+        "tekstas": "Labai maža, maža ar vidutinė įmonė – mažiau nei 250 darbuotojų"
+      }
+    ],
+    "rankines_salygos": [
+      "Už 62 500 € reikėjo sukurti bent 1 etatą (2026 m. sąlyga)",
+      "Remiamos tik kvietime išvardytos veiklos",
+      "Reikia verslo plano",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Teikiama tik per ŽŪMIS, pranešimų skiltyje"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 15 ir patikrinkite savo EVRK kodą",
+      "Pavasarį paklauskite, ar suma padidėjo"
+    ],
+    "atmetimo_rizika": "Veikla nėra kvietimo sąraše arba nesukuriama darbo vieta.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Ignalinos r. VVG: 2027 m. grafikas",
+        "url": "http://www.irvvg.lt/Ignalinos-rajono-vietos-pl-tros-strategija-2023-2029-m/Kvietim-grafikai/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 15 (PDF)",
+        "url": "http://www.irvvg.lt/.cm4all/uproc.php/0/Kaimo%20VPS/15_kvietimas_Verslas/Kvietimas_Nr_SP_IGNA_LEADER_03_15.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: procentas, pareiškėjai ir reikalavimai paimti iš 2026 m. kvietimo Nr. 15"
+    ],
+    "konkurencija": "Kvietimui numatyta 61 082 €: kol kas užteks vienam projektui",
+    "kontaktai": "vvg@ignalina.lt, +370 620 81580",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027 m. birželio 7 d. – 2027 m. liepos 16 d.",
+        "url": "http://www.irvvg.lt/Ignalinos-rajono-vietos-pl-tros-strategija-2023-2029-m/Kvietim-grafikai/"
+      },
+      {
+        "laukas": "suma",
+        "citata": "61 082*",
+        "url": "http://www.irvvg.lt/Ignalinos-rajono-vietos-pl-tros-strategija-2023-2029-m/Kvietim-grafikai/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-ignalinos-identitetas-2027",
+    "pavadinimas": "Krašto tradicijos ir etninė kultūra: renginiai (LEADER)",
+    "skelbia": "Ignalinos rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "patvirtintas",
+    "suma": {
+      "min": null,
+      "max": 10000,
+      "tekstas": "iki 10 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-06-07",
+      "iki": "2027-07-16",
+      "tekstas": "2027 m. birželio 7 – liepos 16 d."
+    },
+    "tikslai": [
+      "bendruomenes_veikla"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Ignalinos r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Ignalinos r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Asociacijoms, viešosioms įstaigoms, labdaros fondams ir biudžetinėms įstaigoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Projekte turi dalyvauti bent 7 socialinę atskirtį patiriantys žmonės (2026 m. sąlyga)",
+      "Remiami tik renginiai; ilgalaikiam turtui pinigų neduoda (2026 m. sąlyga)",
+      "Verslo plano 2026 m. nereikėjo",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Teikiama tik per ŽŪMIS, pranešimų skiltyje"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 13",
+      "Paskambinkite +370 620 81580 ir aptarkite renginio idėją"
+    ],
+    "atmetimo_rizika": "Prašoma pinigų daiktams, kurie nesunaudojami projekto metu.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Ignalinos r. VVG: 2027 m. grafikas",
+        "url": "http://www.irvvg.lt/Ignalinos-rajono-vietos-pl-tros-strategija-2023-2029-m/Kvietim-grafikai/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 13 (PDF)",
+        "url": "http://www.irvvg.lt/.cm4all/uproc.php/0/Kaimo%20VPS/13_kvietimas/Kvietimas_Nr_13_Krasto_identitetas.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: procentas, pareiškėjai ir reikalavimai paimti iš 2026 m. kvietimo Nr. 13"
+    ],
+    "konkurencija": "Kvietimui numatyta 30 000 €: užteks trims didžiausiems projektams",
+    "kontaktai": "vvg@ignalina.lt, +370 620 81580",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027 m. birželio 7 d. – 2027 m. liepos 16 d.",
+        "url": "http://www.irvvg.lt/Ignalinos-rajono-vietos-pl-tros-strategija-2023-2029-m/Kvietim-grafikai/"
+      },
+      {
+        "laukas": "suma",
+        "citata": "10 000",
+        "url": "http://www.irvvg.lt/Ignalinos-rajono-vietos-pl-tros-strategija-2023-2029-m/Kvietim-grafikai/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-ignalinos-zuvininkyste-9",
+    "pavadinimas": "Žuvininkystės paveldas ir pakrančių bendruomenės (žuvininkystės grupė, Nr. 9)",
+    "skelbia": "Ignalinos rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "patvirtintas",
+    "suma": {
+      "min": null,
+      "max": 14771,
+      "tekstas": "iki 14 771,66 €"
+    },
+    "intensyvumas": {
+      "max": 100,
+      "tekstas": "iki 100 %"
+    },
+    "terminas": {
+      "nuo": "2027-01-06",
+      "iki": "2027-02-10",
+      "tekstas": "2027 m. sausio 6 – vasario 10 d."
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Ignalinos r.",
+        "jei_ne": "netinka",
+        "tekstas": "Organizacija turi būti registruota ir veikti Ignalinos r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Pelno nesiekiantiems juridiniams asmenims ir biudžetinėms įstaigoms"
+      }
+    ],
+    "rankines_salygos": [
+      "Remiami renginiai, leidiniai, mokymai, ekspozicijos ir edukacijos apie žvejybos tradicijas ir paveldą",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Teikiama tik per ŽŪMIS, pranešimų skiltyje"
+    ],
+    "pirma_diena": [
+      "Perskaitykite kvietimo finansavimo sąlygas",
+      "Paskambinkite +370 620 81580 ir užsirašykite konsultacijos"
+    ],
+    "atmetimo_rizika": "Projektas nesusijęs su žuvininkystės paveldu.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Žuvininkystės kvietimas Nr. 9 (PDF)",
+        "url": "http://www.irvvg.lt/.cm4all/uproc.php/0/%C5%BDVPS/9_kvietimas/Kvietimas_Nr_IGNA_ZVPS_9.pdf",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kvietimo Nr. 9 finansavimo sąlygos (PDF)",
+        "url": "http://www.irvvg.lt/.cm4all/uproc.php/0/%C5%BDVPS/9_kvietimas/VP_FSA_Kvietimas_Nr_IGNA_ZVPS_9.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [],
+    "konkurencija": "Kvietimui skirta 59 271,80 €: užteks keturiems didžiausiems projektams",
+    "kontaktai": "vvg@ignalina.lt, +370 620 81580",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "14 771,66 Eur",
+        "url": "http://www.irvvg.lt/.cm4all/uproc.php/0/%C5%BDVPS/9_kvietimas/Kvietimas_Nr_IGNA_ZVPS_9.pdf"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Nuo 2027-01-06 0 val. iki 2027-02-10 24 val.",
+        "url": "http://www.irvvg.lt/.cm4all/uproc.php/0/%C5%BDVPS/9_kvietimas/Kvietimas_Nr_IGNA_ZVPS_9.pdf"
+      }
+    ]
+  },
+  {
+    "id": "vvg-jonavos-verslas-25",
+    "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra (LEADER, Nr. 25)",
+    "skelbia": "Jonavos rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "patvirtintas",
+    "suma": {
+      "min": null,
+      "max": 38766,
+      "tekstas": "iki 38 766 €"
+    },
+    "intensyvumas": {
+      "max": 65,
+      "tekstas": "iki 65 %"
+    },
+    "terminas": {
+      "nuo": "2027-01-11",
+      "iki": "2027-02-12",
+      "tekstas": "2027 m. sausio 11 – vasario 12 d."
+    },
+    "tikslai": [
+      "steigimas",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Jonavos r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Jonavos r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gyventojui arba labai mažai ar mažai įmonei, registruotai Jonavos r."
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 49,
+        "jei_ne": "netinka",
+        "tekstas": "Labai maža ar maža įmonė – mažiau nei 50 darbuotojų"
+      }
+    ],
+    "rankines_salygos": [
+      "Reikia kurti darbo vietą; kvietimo pavyzdyje 1 etatas atitinka 40 000 € paramos, pusė etato – pusę sumos",
+      "Projektas turi atitikti temą „Žaliosios ekonomikos augimas“",
+      "Reikia verslo plano; partnerių būti negali",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Teikiama tik per ŽŪMIS, pranešimų skiltyje"
+    ],
+    "pirma_diena": [
+      "Atsisiųskite kvietimą ir verslo plano formą",
+      "Paskambinkite +370 683 86575 dėl etato dydžio"
+    ],
+    "atmetimo_rizika": "Projektas nesusietas su žaliąja ekonomika arba nesukuriama etato dalis.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kvietimas 03-25 (DOCX)",
+        "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/12/2-priedas-kvietimo-forma-Nr.-SP-JONA-LEADER-03-25.docx",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Jonavos r. VVG: kvietimas 03-25",
+        "url": "https://www.jonavosvvg.lt/2026/12/17/kvietimas-teikti-viprojektus-nr-sp-jona-leader-03-25-ne-zemes-ukio-verslo-kurimas-ir-pletra/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Jonavos r. VVG: 2027 m. grafikas (PDF)",
+        "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/12/2027-m-planuojamu-kvietimu-grafikas-datos2026-12-17.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [],
+    "konkurencija": "Kvietimui skirta 38 766 €: užteks vienam didžiausiam projektui",
+    "kontaktai": "jonava.vvg@gmail.com, +370 683 86575",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Iki 38 766,00",
+        "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/12/2027-m-planuojamu-kvietimu-grafikas-datos2026-12-17.pdf"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Nuo 2027-01-11 Iki 2027-02-12",
+        "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/12/2-priedas-kvietimo-forma-Nr.-SP-JONA-LEADER-03-25.docx"
+      }
+    ]
+  },
+  {
+    "id": "vvg-jonavos-aktyvumas-26",
+    "pavadinimas": "Gyventojų aktyvumas ir bendruomenių tapatumas (LEADER, Nr. 26)",
+    "skelbia": "Jonavos rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "patvirtintas",
+    "suma": {
+      "min": null,
+      "max": 14500,
+      "tekstas": "iki 14 500 €"
+    },
+    "intensyvumas": {
+      "max": 90,
+      "tekstas": "iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-01-11",
+      "iki": "2027-02-12",
+      "tekstas": "2027 m. sausio 11 – vasario 12 d."
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Jonavos r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Jonavos r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Asociacijoms, NVO, tradicinėms religinėms bendruomenėms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Projekte turi dalyvauti bent 30 socialinę atskirtį patiriančių žmonių",
+      "Remiamas neformalus ugdymas, sportas, kultūra, ekologinis švietimas, renginiai",
+      "Verslo plano nereikia; partneris galimas",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Teikiama tik per ŽŪMIS, pranešimų skiltyje",
+      "Bent dalis veiklų turi būti apie ekologiją, sveikatingumą arba gyvūnų gerovę"
+    ],
+    "pirma_diena": [
+      "Atsisiųskite kvietimą ir paraiškos formą",
+      "Suplanuokite, kaip pritrauksite 30 dalyvių",
+      "Paskambinkite +370 683 86575"
+    ],
+    "atmetimo_rizika": "Per mažai socialinę atskirtį patiriančių dalyvių.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kvietimas 09-26 (DOCX)",
+        "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/12/2-priedas-kvietimo-forma-Nr.-SP-JONA-LEADER-09-26.docx",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Jonavos r. VVG: kvietimas 09-26",
+        "url": "https://www.jonavosvvg.lt/2026/12/17/kvietimas-teikti-vietos-projektus-nr-sp-jona-leader-09-26/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Jonavos r. VVG: 2027 m. grafikas (PDF)",
+        "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/12/2027-m-planuojamu-kvietimu-grafikas-datos2026-12-17.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [],
+    "konkurencija": "Kvietimui skirta 31 941 €: užteks maždaug dviem didžiausiems projektams",
+    "kontaktai": "jonava.vvg@gmail.com, +370 683 86575",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 14 500,00",
+        "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/12/2027-m-planuojamu-kvietimu-grafikas-datos2026-12-17.pdf"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Nuo 2027-01-11 Iki 2027-02-12",
+        "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/12/2-priedas-kvietimo-forma-Nr.-SP-JONA-LEADER-09-26.docx"
+      }
+    ]
+  },
+  {
+    "id": "vvg-jonavos-socialinis-verslas-2027",
+    "pavadinimas": "Socialinis verslas kaime (LEADER)",
+    "skelbia": "Jonavos rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 45000,
+      "tekstas": "iki 45 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 95 %"
+    },
+    "terminas": {
+      "nuo": "2027-01-25",
+      "iki": "2027-02-26",
+      "tekstas": "2027 m. sausio 25 – vasario 26 d. (planuojama)"
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Jonavos r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Jonavos r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Socialinį verslą vykdančioms organizacijoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Tinka juridiniai asmenys, nurodyti socialinio verslo gairėse (2026 m. sąlyga)",
+      "Paslaugomis turi naudotis bent 15 gyventojų ir 15 socialinę atskirtį patiriančių žmonių (2026 m. sąlyga)",
+      "Reikia verslo plano",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą 06-23",
+      "Paskambinkite +370 683 86575 ir paklauskite, ar jūsų organizacija tinka"
+    ],
+    "atmetimo_rizika": "Organizacija neatitinka socialinio verslo gairių.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Jonavos r. VVG: 2027 m. grafikas (PDF)",
+        "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/12/2027-m-planuojamu-kvietimu-grafikas-datos2026-12-17.pdf",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas 06-23 (DOCX)",
+        "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/08/2-priedas-kvietimo-forma-Nr.-SP-JONA-LEADER-06-23.docx",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: procentas, pareiškėjai ir reikalavimai paimti iš 2026 m. kvietimo 06-23",
+      "Kvietimas neišvardija teisinių formų, tik nukreipia į gaires: ar tinka ir įmonės, klauskite grupės"
+    ],
+    "konkurencija": "Kvietimui numatyta 45 000 €: užteks vienam didžiausiam projektui",
+    "kontaktai": "jonava.vvg@gmail.com, +370 683 86575",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 45 000,00",
+        "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/12/2027-m-planuojamu-kvietimu-grafikas-datos2026-12-17.pdf"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "2027-01-25 iki 2027-02-26",
+        "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/12/2027-m-planuojamu-kvietimu-grafikas-datos2026-12-17.pdf"
+      }
+    ]
+  },
+  {
+    "id": "vvg-jonavos-nvo-stiprinimas-2027",
+    "pavadinimas": "Bendruomenių ir NVO stiprinimas (LEADER)",
+    "skelbia": "Jonavos rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 30000,
+      "tekstas": "iki 30 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "dar nepaskelbta"
+    },
+    "terminas": {
+      "nuo": "2027-03-01",
+      "iki": "2027-04-01",
+      "tekstas": "2027 m. kovo 1 – balandžio 1 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Jonavos r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Jonavos r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Bendruomenėms ir nevyriausybinėms organizacijoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Remiami veiklos projektai, ne statybos",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Paskambinkite +370 683 86575 ir paklauskite dėl sąlygų: jų dar neradome"
+    ],
+    "atmetimo_rizika": "Kvietimo sąlygos dar nežinomos.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Jonavos r. VVG: 2027 m. grafikas (PDF)",
+        "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/12/2027-m-planuojamu-kvietimu-grafikas-datos2026-12-17.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Procentas, tikslus pareiškėjų sąrašas ir reikalavimai dar nepaskelbti; kam skirta, matyti tik iš priemonės pavadinimo"
+    ],
+    "konkurencija": "Kvietimui numatyta 30 000 €: užteks vienam didžiausiam projektui",
+    "kontaktai": "jonava.vvg@gmail.com, +370 683 86575",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 30 000,00",
+        "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/12/2027-m-planuojamu-kvietimu-grafikas-datos2026-12-17.pdf"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "2027-03-01 iki 2027-04-01",
+        "url": "https://www.jonavosvvg.lt/wp-content/uploads/2026/12/2027-m-planuojamu-kvietimu-grafikas-datos2026-12-17.pdf"
+      }
+    ]
+  },
+  {
+    "id": "vvg-joniskio-iniciatyvos-19",
+    "pavadinimas": "Vietos iniciatyvos: renginiai, stovyklos, švietimas (LEADER, Nr. 19)",
+    "skelbia": "Joniškio rajono partnerystės vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "patvirtintas",
+    "suma": {
+      "min": null,
+      "max": 18500,
+      "tekstas": "iki 18 500 €"
+    },
+    "intensyvumas": {
+      "max": 90,
+      "tekstas": "iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-01-08",
+      "iki": "2027-02-08",
+      "tekstas": "2027 m. sausio 8 – vasario 8 d."
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Joniškio r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Joniškio r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Nevyriausybinėms organizacijoms grupės teritorijoje"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Remiamos tik vienkartinės ar trumpalaikės veiklos",
+      "Bent 10 dalyvių turi būti socialiai pažeidžiami; prašant mažiau pinigų – proporcingai mažiau",
+      "Projektas turi atitikti temą: verslumas ir socialinė įtrauktis",
+      "Verslo plano nereikia; partneriu gali būti tik kita grupės teritorijos NVO",
+      "Atrankoje reikia surinkti bent 40 balų iš 100"
+    ],
+    "pirma_diena": [
+      "Atsisiųskite kvietimą ir paraiškos formą",
+      "Paskambinkite +370 679 06373 dėl idėjos"
+    ],
+    "atmetimo_rizika": "Projektas neatitinka strategijos temos.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kvietimas Nr. 19 (DOCX)",
+        "url": "http://www.joniskiovvg.lt/images/Kvietimas%20nr_%2019.docx",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Joniškio r. VVG: kvietimas Nr. 19",
+        "url": "http://www.joniskiovvg.lt/lt/kvietimas-teikti-vietos-projektus-nr-19",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [],
+    "konkurencija": "Kvietimui skirta 67 255 €: užteks maždaug trims didžiausiems projektams",
+    "kontaktai": "info@joniskiovvg.lt, +370 679 06373",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 18 500 Eur",
+        "url": "http://www.joniskiovvg.lt/images/Kvietimas%20nr_%2019.docx"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Nuo 2027 – 01 – 08 9:00 val. Iki 2027 – 02 -08",
+        "url": "http://www.joniskiovvg.lt/images/Kvietimas%20nr_%2019.docx"
+      }
+    ]
+  },
+  {
+    "id": "vvg-jurbarko-trumpos-grandines-2027",
+    "pavadinimas": "Trumpos tiekimo grandinės ir vietos rinkos (LEADER)",
+    "skelbia": "Vietos veiklos grupė „Nemunas“",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. suma dar nepaskelbta; 2026 m. kvietime buvo iki 20 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 65 %"
+    },
+    "terminas": {
+      "nuo": "2027-03-01",
+      "iki": "2027-04-07",
+      "tekstas": "2027 m. kovo 1 – balandžio 7 d. (planuojama)"
+    },
+    "tikslai": [
+      "iranga",
+      "rinkodara",
+      "skaitmeninimas",
+      "ukio_modernizavimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Jurbarko r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Jurbarko r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "ukininkas",
+          "asociacija",
+          "vsi",
+          "bendruomene"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Ūkininkams, gyventojams, įmonėms (iki vidutinės), asociacijoms ir viešosioms įstaigoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 249,
+        "jei_ne": "ispeja",
+        "tekstas": "Įmonei – mažiau nei 250 darbuotojų; asociacijoms ir viešosioms įstaigoms ši riba netaikoma"
+      }
+    ],
+    "rankines_salygos": [
+      "Remtos priemonės ūkio produkcijai parduoti tiesiai vartotojui, pardavimo skatinimas ir rinkodara (2026 m. sąlyga)",
+      "Dalis projekto turi būti skirta skaitmeninėms technologijoms (2026 m. sąlyga)",
+      "Projektas skirtas grupės teritorijos ūkininkams",
+      "Reikia verslo plano; partnerių būti negali",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 12",
+      "Parašykite vvgnemunas@gmail.com ir paklauskite, kiek pinigų liko"
+    ],
+    "atmetimo_rizika": "Projekte nėra skaitmeninės dalies arba jis nesusijęs su tiesioginiu pardavimu.",
+    "saltiniai": [
+      {
+        "pavadinimas": "VVG „Nemunas“: kvietimų grafikas",
+        "url": "https://docs.google.com/spreadsheets/d/1qgRZD_YJ7MF_GRwGPALUzM41rX0NX1Qm7tfctHfddJk/edit",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "VVG „Nemunas“: kvietimai",
+        "url": "https://vvgnemunas.lt/kvietimai",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 12 (PDF)",
+        "url": "https://drive.google.com/file/d/1Yl_Qq-3n6s6tPwP3BGaxuzenUrn7P0aB/view",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma, procentas ir reikalavimai paimti iš 2026 m. kvietimo Nr. 12"
+    ],
+    "kontaktai": "vvgnemunas@gmail.com",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027-03-01 – 2027-04-07",
+        "url": "https://docs.google.com/spreadsheets/d/1qgRZD_YJ7MF_GRwGPALUzM41rX0NX1Qm7tfctHfddJk/edit"
+      }
+    ]
+  },
+  {
+    "id": "vvg-kauno-paslaugos-9",
+    "pavadinimas": "Viešųjų paslaugų kūrimas ir plėtra (LEADER, Nr. 9)",
+    "skelbia": "Kauno rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "patvirtintas",
+    "suma": {
+      "min": null,
+      "max": 160000,
+      "tekstas": "iki 160 000 €"
+    },
+    "intensyvumas": {
+      "max": 40,
+      "tekstas": "iki 40 %"
+    },
+    "terminas": {
+      "nuo": "2027-01-11",
+      "iki": "2027-03-01",
+      "tekstas": "2027 m. sausio 11 – kovo 1 d."
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "iranga",
+      "patalpos",
+      "energetika"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kauno r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kauno r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "NVO, savivaldybės administracijai ir biudžetinėms įstaigoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Paslaugomis turi naudotis bent 1600 žmonių, iš jų bent 100 socialinę atskirtį patiriančių",
+      "Remiamas remontas, įranga, paslaugos ir atsinaujinanti energija",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Teikiama tik per ŽŪMIS, pranešimų skiltyje"
+    ],
+    "pirma_diena": [
+      "Atsisiųskite kvietimą ir paskaičiuokite naudotojus",
+      "Paskambinkite +370 686 71468 dėl konsultacijos"
+    ],
+    "atmetimo_rizika": "Projektas neturi 1600 naudotojų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kvietimas Nr. 9 (PDF)",
+        "url": "https://kaunorvvg.lt/wp-content/uploads/2026/12/9_kvietimo-forma_PATVIRTINTA-VALDYBOSok.pdf",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kauno r. VVG: netrukus nauji kvietimai",
+        "url": "https://kaunorvvg.lt/netrukus-nauji-kvietimai/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [],
+    "konkurencija": "Kvietimui skirta 160 000 €: užteks vienam didžiausiam projektui",
+    "kontaktai": "informacija.krvvg@gmail.com, +370 686 71468",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "Didžiausia paramos suma vienam projektui – 160 000 Eur.",
+        "url": "https://kaunorvvg.lt/netrukus-nauji-kvietimai/"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "2027-01-11 Iki 2027-03-01",
+        "url": "https://kaunorvvg.lt/wp-content/uploads/2026/12/9_kvietimo-forma_PATVIRTINTA-VALDYBOSok.pdf"
+      }
+    ]
+  },
+  {
+    "id": "vvg-kauno-nvo-veikla-10",
+    "pavadinimas": "NVO veiklos klimatui neutraliame kaime (LEADER, Nr. 10)",
+    "skelbia": "Kauno rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "patvirtintas",
+    "suma": {
+      "min": null,
+      "max": 16590,
+      "tekstas": "iki 16 590 €"
+    },
+    "intensyvumas": {
+      "max": 90,
+      "tekstas": "iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-01-11",
+      "iki": "2027-03-01",
+      "tekstas": "2027 m. sausio 11 – kovo 1 d."
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kauno r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kauno r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Kauno r. grupės teritorijos nevyriausybinėms organizacijoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Projekte turi dalyvauti bent 100 žmonių, iš jų bent 10 patiriančių socialinę atskirtį",
+      "Projektas turi prisidėti prie klimatui neutralaus kaimo",
+      "Remiamas neformalus ugdymas, ekologinis švietimas, sportas, kultūra",
+      "Verslo plano nereikia",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Teikiama tik per ŽŪMIS, pranešimų skiltyje"
+    ],
+    "pirma_diena": [
+      "Atsisiųskite kvietimą ir paraiškos formą",
+      "Sugalvokite, kaip veikla mažins poveikį klimatui",
+      "Paskambinkite +370 686 71468"
+    ],
+    "atmetimo_rizika": "Projektas nesusietas su klimato tema arba per mažai dalyvių.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kvietimas Nr. 10 (PDF)",
+        "url": "https://kaunorvvg.lt/wp-content/uploads/2026/12/10-KVIETIMAS-veiklos-projektai-PATVIRTINTA-VALDYBOS.pdf",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kauno r. VVG: netrukus nauji kvietimai",
+        "url": "https://kaunorvvg.lt/netrukus-nauji-kvietimai/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [],
+    "konkurencija": "Kvietimui skirta 61 800 €: užteks maždaug trims didžiausiems projektams",
+    "kontaktai": "informacija.krvvg@gmail.com, +370 686 71468",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 16 590,00",
+        "url": "https://kaunorvvg.lt/wp-content/uploads/2026/12/10-KVIETIMAS-veiklos-projektai-PATVIRTINTA-VALDYBOS.pdf"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "Nuo 2027-01-11 Iki 2027-03-01",
+        "url": "https://kaunorvvg.lt/wp-content/uploads/2026/12/10-KVIETIMAS-veiklos-projektai-PATVIRTINTA-VALDYBOS.pdf"
+      }
+    ]
+  },
+  {
+    "id": "vvg-kedainiu-ukis-2027",
+    "pavadinimas": "Žemės ūkio verslo kūrimas ir plėtra (LEADER)",
+    "skelbia": "Kėdainių rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. riba dar nepaskelbta; 2026 m. kvietime buvo iki 59 482 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 65 %"
+    },
+    "terminas": {
+      "nuo": "2027-01-04",
+      "iki": "2027-02-26",
+      "tekstas": "2027 m. sausio 4 – vasario 26 d. (planuojama; grafike yra ir balandžio 1 – gegužės 31 d.)"
+    },
+    "tikslai": [
+      "ukio_modernizavimas",
+      "iranga",
+      "skaitmeninimas",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kėdainių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kėdainių r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "ukininkas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Ūkininkams ir privatiems juridiniams asmenims"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Ūkininkas turi gyventi ir būti įregistravęs ūkį grupės teritorijoje (2026 m. sąlyga)",
+      "Projektas turi diegti skaitmenines technologijas – tai privaloma (2026 m. sąlyga)",
+      "Reikia verslo plano; partnerių būti negali",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 10",
+      "Sausio 4 d. pasitikrinkite grupės puslapyje, ar jau paskelbtas kvietimas"
+    ],
+    "atmetimo_rizika": "Projekte nėra skaitmeninio sprendimo.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kėdainių r. VVG: 2027 m. grafikas",
+        "url": "https://kedainiurvvg.lt/2022m-kvietimu-grafikas/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kėdainių r. VVG: apie 2027 m. grafiką",
+        "url": "https://kedainiurvvg.lt/2026/11/11/paskelbtas-2027-metu-vietos-projektu-kvietimu-grafikas/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 10 (DOCX)",
+        "url": "https://kedainiurvvg.lt/wp-content/uploads/2026/04/ZUVKvietimo-forma-suderinta.docx",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma vienam projektui, procentas ir reikalavimai paimti iš 2026 m. kvietimo Nr. 10",
+      "Grafike ta pati 178 446 € suma įrašyta ir balandžio 1 – gegužės 31 d.: neaišku, ar bus du kvietimai"
+    ],
+    "konkurencija": "Kvietimui numatyta 178 446 €, planuojami 3 projektai",
+    "kontaktai": "info@kedainiurvvg.lt",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "01 04 – 02 26",
+        "url": "https://kedainiurvvg.lt/2022m-kvietimu-grafikas/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-kedainiu-kultura-2027-sausis",
+    "pavadinimas": "Krašto kultūros savitumo išsaugojimas: sausio kvietimas (LEADER)",
+    "skelbia": "Kėdainių rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. riba dar nepaskelbta; 2026 m. kvietime buvo iki 10 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-01-04",
+      "iki": "2027-02-26",
+      "tekstas": "2027 m. sausio 4 – vasario 26 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kėdainių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kėdainių r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "NVO ir bendruomeninėms organizacijoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Projekte turi dalyvauti bent 10 socialinę atskirtį patiriančių žmonių (2026 m. sąlyga)",
+      "Remtos užimtumo, kultūros ir tradicijų išsaugojimo veiklos (2026 m. sąlyga)",
+      "Verslo plano 2026 m. nereikėjo",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 14",
+      "Parašykite info@kedainiurvvg.lt ir pasitikslinkite datas"
+    ],
+    "atmetimo_rizika": "Organizacija neregistruota arba neveikia Kėdainių r. grupės teritorijoje.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kėdainių r. VVG: 2027 m. grafikas",
+        "url": "https://kedainiurvvg.lt/2022m-kvietimu-grafikas/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kėdainių r. VVG: apie 2027 m. grafiką",
+        "url": "https://kedainiurvvg.lt/2026/11/11/paskelbtas-2027-metu-vietos-projektu-kvietimu-grafikas/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 14 (DOCX)",
+        "url": "https://kedainiurvvg.lt/wp-content/uploads/2026/08/1.-KEDRVVG-Nr.14-KVIETIMAS-Kultura.docx",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma vienam projektui, procentas ir reikalavimai paimti iš 2026 m. kvietimo Nr. 14"
+    ],
+    "konkurencija": "Kvietimui numatyta 40 000 €: užtektų keturiems projektams po 10 000 €",
+    "kontaktai": "info@kedainiurvvg.lt",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "01 04 – 02 26",
+        "url": "https://kedainiurvvg.lt/2022m-kvietimu-grafikas/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-kedainiu-kultura-2027-balandis",
+    "pavadinimas": "Krašto kultūros savitumo išsaugojimas: balandžio kvietimas (LEADER)",
+    "skelbia": "Kėdainių rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. riba dar nepaskelbta; 2026 m. kvietime buvo iki 10 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-04-01",
+      "iki": "2027-05-31",
+      "tekstas": "2027 m. balandžio 1 – gegužės 31 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kėdainių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kėdainių r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "NVO ir bendruomeninėms organizacijoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Projekte turi dalyvauti bent 10 socialinę atskirtį patiriančių žmonių (2026 m. sąlyga)",
+      "Remtos užimtumo, kultūros ir tradicijų išsaugojimo veiklos (2026 m. sąlyga)",
+      "Verslo plano 2026 m. nereikėjo",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 14",
+      "Parašykite info@kedainiurvvg.lt ir pasitikslinkite datas"
+    ],
+    "atmetimo_rizika": "Organizacija neregistruota arba neveikia Kėdainių r. grupės teritorijoje.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kėdainių r. VVG: 2027 m. grafikas",
+        "url": "https://kedainiurvvg.lt/2022m-kvietimu-grafikas/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kėdainių r. VVG: apie 2027 m. grafiką",
+        "url": "https://kedainiurvvg.lt/2026/11/11/paskelbtas-2027-metu-vietos-projektu-kvietimu-grafikas/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 14 (DOCX)",
+        "url": "https://kedainiurvvg.lt/wp-content/uploads/2026/08/1.-KEDRVVG-Nr.14-KVIETIMAS-Kultura.docx",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma vienam projektui, procentas ir reikalavimai paimti iš 2026 m. kvietimo Nr. 14"
+    ],
+    "konkurencija": "Kvietimui numatyta 63 254 €: užtektų šešiems projektams po 10 000 €",
+    "kontaktai": "info@kedainiurvvg.lt",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "04 01 – 05 31",
+        "url": "https://kedainiurvvg.lt/2022m-kvietimu-grafikas/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-kedainiu-turizmas-2027",
+    "pavadinimas": "Viešoji turizmo ir poilsio infrastruktūra (LEADER)",
+    "skelbia": "Kėdainių rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. riba dar nepaskelbta; 2026 m. kvietime buvo iki 30 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 40 %"
+    },
+    "terminas": {
+      "nuo": "2027-02-01",
+      "iki": "2027-03-31",
+      "tekstas": "2027 m. vasario 1 – kovo 31 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "patalpos",
+      "iranga"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kėdainių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kėdainių r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "NVO, bendruomenėms, savivaldybei ir jos įstaigoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Viešosios įstaigos tinka tik jei jų savininkas ar dalininkas yra savivaldybė (2026 m. sąlyga)",
+      "Naudotis turi bent 300 kaimo gyventojų (2026 m. sąlyga)",
+      "Remtas viešųjų erdvių tvarkymas, statyba, remontas, turizmo ženklai, įranga",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 12",
+      "Pasitikrinkite teises į žemę ar pastatą"
+    ],
+    "atmetimo_rizika": "Per mažai naudotojų arba projektas neviešas ar pelno siekiantis.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kėdainių r. VVG: 2027 m. grafikas",
+        "url": "https://kedainiurvvg.lt/2022m-kvietimu-grafikas/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kėdainių r. VVG: apie 2027 m. grafiką",
+        "url": "https://kedainiurvvg.lt/2026/11/11/paskelbtas-2027-metu-vietos-projektu-kvietimu-grafikas/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 12 (DOCX)",
+        "url": "https://kedainiurvvg.lt/wp-content/uploads/2026/06/0.-Kvietimo-Nr.12-skelbimas.docx",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma vienam projektui, procentas ir reikalavimai paimti iš 2026 m. kvietimo Nr. 12"
+    ],
+    "konkurencija": "Kvietimui numatyta 60 161 €: užtektų dviem projektams po 30 000 €",
+    "kontaktai": "info@kedainiurvvg.lt",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "02 01 – 03 31",
+        "url": "https://kedainiurvvg.lt/2022m-kvietimu-grafikas/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-kedainiu-verslas-2027",
+    "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra kaime (LEADER)",
+    "skelbia": "Kėdainių rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. riba dar nepaskelbta; 2026 m. kvietime buvo iki 64 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 65 %"
+    },
+    "terminas": {
+      "nuo": "2027-02-01",
+      "iki": "2027-03-31",
+      "tekstas": "2027 m. vasario 1 – kovo 31 d. (planuojama)"
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "patalpos",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kėdainių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kėdainių r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gyventojams ir privatiems juridiniams asmenims grupės teritorijoje"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Viena darbo vieta gali kainuoti ne daugiau kaip 64 000 € paramos (2026 m. sąlyga)",
+      "Remiamos tik kvietimo 1 priede išvardytos veiklos",
+      "Reikia verslo plano; partnerių būti negali",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 11 ir veiklų sąrašą",
+      "Pradėkite verslo planą jau sausį"
+    ],
+    "atmetimo_rizika": "Veikla nėra remiamų sąraše arba nesukuriama darbo vieta.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kėdainių r. VVG: 2027 m. grafikas",
+        "url": "https://kedainiurvvg.lt/2022m-kvietimu-grafikas/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kėdainių r. VVG: apie 2027 m. grafiką",
+        "url": "https://kedainiurvvg.lt/2026/11/11/paskelbtas-2027-metu-vietos-projektu-kvietimu-grafikas/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 11 (DOCX)",
+        "url": "https://kedainiurvvg.lt/wp-content/uploads/2026/05/00-KEDRVVG-NEZU-KVIETIMAS-NR.-11.docx",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma vienam projektui, procentas ir reikalavimai paimti iš 2026 m. kvietimo Nr. 11"
+    ],
+    "konkurencija": "Kvietimui numatyta 328 494 €: užtektų maždaug penkiems projektams po 64 000 €",
+    "kontaktai": "info@kedainiurvvg.lt",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "02 01 – 03 31",
+        "url": "https://kedainiurvvg.lt/2022m-kvietimu-grafikas/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-kedainiu-bendruomeninis-verslas-2027",
+    "pavadinimas": "Bendruomeninio verslumo iniciatyvos (LEADER)",
+    "skelbia": "Kėdainių rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. riba dar nepaskelbta; 2026 m. kvietime buvo iki 40 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 95 %"
+    },
+    "terminas": {
+      "nuo": "2027-03-01",
+      "iki": "2027-04-30",
+      "tekstas": "2027 m. kovo 1 – balandžio 30 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "steigimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kėdainių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kėdainių r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo bendruomeninėms organizacijoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Organizacija turi veikti grupės teritorijoje bent 1 metus (2026 m. sąlyga)",
+      "Paslaugomis turi naudotis bent 100 gyventojų ir 20 socialinę atskirtį patiriančių žmonių (2026 m. sąlyga)",
+      "Remtos paslaugos gyventojams, laisvalaikis, turizmas, edukacijos, kulinarinis paveldas",
+      "Reikia verslo plano",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 13",
+      "Pradėkite verslo planą"
+    ],
+    "atmetimo_rizika": "Organizacija nėra bendruomeninė arba veikia trumpiau nei metus.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kėdainių r. VVG: 2027 m. grafikas",
+        "url": "https://kedainiurvvg.lt/2022m-kvietimu-grafikas/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kėdainių r. VVG: apie 2027 m. grafiką",
+        "url": "https://kedainiurvvg.lt/2026/11/11/paskelbtas-2027-metu-vietos-projektu-kvietimu-grafikas/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 13 (DOCX)",
+        "url": "https://kedainiurvvg.lt/wp-content/uploads/2026/07/13.-KEDRVVG-KVIETIMAS-NR.-13-BENDR.-VERSL.-2.docx",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma vienam projektui, procentas ir reikalavimai paimti iš 2026 m. kvietimo Nr. 13"
+    ],
+    "konkurencija": "Kvietimui numatyta 120 003 €: užtektų trims projektams po 40 000 €",
+    "kontaktai": "info@kedainiurvvg.lt",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "03 01 – 04 30",
+        "url": "https://kedainiurvvg.lt/2022m-kvietimu-grafikas/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-kelmes-nvo-2027",
+    "pavadinimas": "Kaimo NVO renginiai ir seminarai (LEADER)",
+    "skelbia": "Kelmės krašto partnerystės vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "patvirtintas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "riba nepaskelbta; visam kvietimui 3 246 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-03-01",
+      "iki": "2027-04-05",
+      "tekstas": "2027 m. kovo 1 – balandžio 5 d."
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kelmės r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kelmės r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Bendruomenėms ir kitoms nevyriausybinėms organizacijoms su NVO žyma"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Organizacija turi turėti NVO žymą (2026 m. sąlyga)",
+      "Projekte turi dalyvauti bent 5 mažiau galimybių turintys žmonės (2026 m. sąlyga)",
+      "Remti tik renginiai ir seminarai",
+      "Projektas turi atitikti temą: žmogaus ekonominis ir socialinis aktyvumas kaime",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Teikiama tik per ŽŪMIS, pranešimų skiltyje"
+    ],
+    "pirma_diena": [
+      "Pasitikrinkite NVO žymą Registrų centre",
+      "Perskaitykite 2026 m. kvietimą 09-13"
+    ],
+    "atmetimo_rizika": "Pinigų užteks tik vienam nedideliam projektui.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kelmės krašto VVG: 2027 m. grafikas",
+        "url": "https://www.kelmevvg.lt/kvietimu-teikti-vietos-projektus-grafikas-2027-m/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas 09-13 (PDF)",
+        "url": "https://www.kelmevvg.lt/wp-content/uploads/2026/04/Kvietimas-teikti-vietos-projektus-KELM-LEADER-09-13.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: procentas, pareiškėjai ir reikalavimai paimti iš 2026 m. kvietimo 09-13"
+    ],
+    "konkurencija": "Kvietimui numatyta tik 3 246 €",
+    "kontaktai": "+370 427 51719",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027.03.01 2027.04.05",
+        "url": "https://www.kelmevvg.lt/kvietimu-teikti-vietos-projektus-grafikas-2027-m/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-kelmes-kultura-2027",
+    "pavadinimas": "Kultūros ir bendruomenių veiklos: šventės, stovyklos, edukacijos (LEADER)",
+    "skelbia": "Kelmės krašto partnerystės vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "patvirtintas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. riba dar nepaskelbta; 2026 m. kvietime buvo iki 20 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-04-01",
+      "iki": "2027-05-31",
+      "tekstas": "2027 m. balandžio 1 – gegužės 31 d."
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kelmės r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kelmės r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Bendruomenėms ir kitoms nevyriausybinėms organizacijoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Projekte turi dalyvauti bent 5 mažiau galimybių turintys žmonės (2026 m. sąlyga)",
+      "Remti renginiai, šventės, stovyklos, mugės, edukacijos, parodos",
+      "Projektas turi atitikti temą: žmogaus ekonominis ir socialinis aktyvumas kaime",
+      "Verslo plano 2026 m. nereikėjo",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Teikiama tik per ŽŪMIS, pranešimų skiltyje"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą 09-16",
+      "Paskambinkite +370 427 51719 dėl konsultacijos"
+    ],
+    "atmetimo_rizika": "Projektas neatitinka strategijos temos.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kelmės krašto VVG: 2027 m. grafikas",
+        "url": "https://www.kelmevvg.lt/kvietimu-teikti-vietos-projektus-grafikas-2027-m/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas 09-16 (PDF)",
+        "url": "https://www.kelmevvg.lt/wp-content/uploads/2026/09/Kvietimas-teikti-vietos-projektus-KELM-LEADER-09-16.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma vienam projektui, procentas ir reikalavimai paimti iš 2026 m. kvietimo 09-16"
+    ],
+    "konkurencija": "Kvietimui numatyta 47 538 €: užtektų maždaug dviem projektams po 20 000 €",
+    "kontaktai": "+370 427 51719",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027.04.01 2027.05.31",
+        "url": "https://www.kelmevvg.lt/kvietimu-teikti-vietos-projektus-grafikas-2027-m/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-lazdiju-aktyvumas-24",
+    "pavadinimas": "Kaimo gyventojų aktyvumas ir gebėjimai (LEADER, Nr. 24)",
+    "skelbia": "Dzūkijos kaimo plėtros partnerių asociacija (Dzūkijos VVG)",
+    "tipas": "dotacija",
+    "statusas": "patvirtintas",
+    "suma": {
+      "min": null,
+      "max": 15000,
+      "tekstas": "iki 15 000 €"
+    },
+    "intensyvumas": {
+      "max": 90,
+      "tekstas": "iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-01-19",
+      "iki": "2027-02-22",
+      "tekstas": "2027 m. sausio 19 – vasario 22 d."
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Lazdijų r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Lazdijų r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Nevyriausybinėms organizacijoms grupės teritorijoje"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Organizacija turi būti registruota ir veikti grupės teritorijoje bent 1 metus",
+      "Remiami renginiai, sveika gyvensena, ekologija, turizmo traukos vietos, jaunimo ir pažeidžiamų žmonių įtrauktis",
+      "Paraiška teikiama tiesiai Nacionalinei mokėjimo agentūrai per ŽŪMIS",
+      "Projekte turi dalyvauti bent 20 žmonių, iš jų bent 6 patiriantys socialinę atskirtį arba jaunimas iki 29 m.",
+      "Reikia sukurti ar atnaujinti bent 1 turizmo traukos objektą: renginį, paslaugą ar lankomą vietą",
+      "Verslo plano nereikia; partneriu gali būti tik juridinis asmuo",
+      "Atrankoje reikia surinkti bent 40 balų iš 100"
+    ],
+    "pirma_diena": [
+      "Atsisiųskite kvietimo Nr. 24 dokumentus",
+      "Paskambinkite +370 607 93668 ir aptarkite idėją"
+    ],
+    "atmetimo_rizika": "Organizacija grupės teritorijoje veikia trumpiau nei metus.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kvietimas Nr. 24 (DOCX)",
+        "url": "https://www.dzukijosvvg.lt/sites/default/files/inline-files/kvietimas_Nr.24_Veiklu-projektai.docx",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Dzūkijos VVG: kvietimas Nr. 24",
+        "url": "https://dzukijosvvg.lt/node/1486",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Dzūkijos VVG: visi kvietimai",
+        "url": "https://dzukijosvvg.lt/node/1248",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [],
+    "konkurencija": "Kvietimui skirta 125 589 €: užteks aštuoniems didžiausiems projektams",
+    "kontaktai": "+370 607 93668",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 15 000,00 Eur",
+        "url": "https://dzukijosvvg.lt/node/1486"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "nuo 2027 m. sausio mėn. 19 d. 00.00 val. iki 2027 m. vasario",
+        "url": "https://dzukijosvvg.lt/node/1486"
+      }
+    ]
+  },
+  {
+    "id": "vvg-marijampoles-verslas-15",
+    "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra kaime (LEADER, Nr. 15)",
+    "skelbia": "Marijampolės vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. suma dar nepaskelbta; 2026 m. kvietime buvo iki 65 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 65 %"
+    },
+    "terminas": {
+      "nuo": "2027-04-01",
+      "iki": "2027-04-30",
+      "tekstas": "2027 m. balandžio 1–30 d. (planuojama; grafike pabaiga klaidingai įrašyta „04 31“)"
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "patalpos",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Marijampolės",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Marijampolės savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gyventojams ir įmonėms (iki vidutinės)"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 249,
+        "jei_ne": "netinka",
+        "tekstas": "Labai maža, maža ar vidutinė įmonė – mažiau nei 250 darbuotojų"
+      }
+    ],
+    "rankines_salygos": [
+      "Reikia sukurti bent 1 etatą (2026 m. sąlyga)",
+      "Remtos paslaugos kaimo gyventojams ir turistams, gamyba, patalpų pritaikymas, įranga",
+      "Projektas turi atitikti temą: turizmą skatinanti infrastruktūra ir paslaugos",
+      "Reikia verslo plano; partnerių būti negali",
+      "Atrankoje reikia surinkti bent 40 balų iš 100"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 12",
+      "Pradėkite verslo planą dar žiemą"
+    ],
+    "atmetimo_rizika": "Nesukuriama darbo vieta arba projektas neatitinka temos.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Marijampolės VVG: 2027 m. grafikas (DOCX)",
+        "url": "https://marijampolesvvg.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-grafikas-3.docx",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 12 (DOCX)",
+        "url": "https://marijampolesvvg.lt/wp-content/uploads/2026/09/Kvietimo-forma-Nr.-12.docx",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Grafike pabaiga įrašyta „2027 04 31“ – tokios dienos nėra, laikome balandžio 30 d.",
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma, procentas ir reikalavimai paimti iš 2026 m. kvietimo Nr. 12"
+    ],
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027 04 01-2027 04 31",
+        "url": "https://marijampolesvvg.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-grafikas-3.docx"
+      }
+    ]
+  },
+  {
+    "id": "vvg-marijampoles-bendruomeninis-16",
+    "pavadinimas": "Bendruomeninio verslo kūrimas ir plėtra (LEADER, Nr. 16)",
+    "skelbia": "Marijampolės vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. suma dar nepaskelbta; 2026 m. kvietime buvo iki 50 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 95 %"
+    },
+    "terminas": {
+      "nuo": "2027-04-01",
+      "iki": "2027-04-30",
+      "tekstas": "2027 m. balandžio 1–30 d. (planuojama; grafike pabaiga klaidingai įrašyta „04 31“)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "steigimas",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Marijampolės",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Marijampolės savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo bendruomeninėms organizacijoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Organizacija turi veikti grupės teritorijoje bent 1 metus (2026 m. sąlyga)",
+      "Reikia sukurti bent 1 darbo vietą (2026 m. sąlyga)",
+      "Projektas turi atitikti temą: turizmą skatinanti infrastruktūra ir paslaugos",
+      "Reikia verslo plano; partnerių būti negali",
+      "Atrankoje reikia surinkti bent 40 balų iš 100"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 13",
+      "Pradėkite verslo planą dar žiemą"
+    ],
+    "atmetimo_rizika": "Nesukuriama darbo vieta arba organizacija veikia trumpiau nei metus.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Marijampolės VVG: 2027 m. grafikas (DOCX)",
+        "url": "https://marijampolesvvg.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-grafikas-3.docx",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 13 (DOCX)",
+        "url": "https://marijampolesvvg.lt/wp-content/uploads/2026/09/Kvietimo-forma-Nr.-13.docx",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Grafike pabaiga įrašyta „2027 04 31“ – tokios dienos nėra, laikome balandžio 30 d.",
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma, procentas ir reikalavimai paimti iš 2026 m. kvietimo Nr. 13"
+    ],
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027 04 01-2027 04 31",
+        "url": "https://marijampolesvvg.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-grafikas-3.docx"
+      }
+    ]
+  },
+  {
+    "id": "vvg-marijampoles-socialinis-17",
+    "pavadinimas": "Socialinio verslo kūrimas ir plėtra (LEADER, Nr. 17)",
+    "skelbia": "Marijampolės vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. suma dar nepaskelbta; 2026 m. kvietime buvo iki 65 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 95 %"
+    },
+    "terminas": {
+      "nuo": "2027-04-01",
+      "iki": "2027-04-30",
+      "tekstas": "2027 m. balandžio 1–30 d. (planuojama; grafike pabaiga klaidingai įrašyta „04 31“)"
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "patalpos",
+      "transportas",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Marijampolės",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Marijampolės savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "NVO, bendruomenėms ir privatiems juridiniams asmenims"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Reikia sukurti bent 1 etatą (2026 m. sąlyga)",
+      "Remtos socialinės paslaugos, turizmas, statyba, įranga, transportas",
+      "Reikia verslo plano; partnerių būti negali",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Paslaugomis turi naudotis bent 152 gyventojai, dalyvauti bent 20 socialinę atskirtį patiriančių žmonių (2026 m. sąlyga)"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 14",
+      "Pradėkite verslo planą dar žiemą"
+    ],
+    "atmetimo_rizika": "Nesukuriama darbo vieta.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Marijampolės VVG: 2027 m. grafikas (DOCX)",
+        "url": "https://marijampolesvvg.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-grafikas-3.docx",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 14 (DOCX)",
+        "url": "https://marijampolesvvg.lt/wp-content/uploads/2026/09/Kvietimo-forma-Nr.-14.docx",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Grafike pabaiga įrašyta „2027 04 31“ – tokios dienos nėra, laikome balandžio 30 d.",
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma, procentas ir reikalavimai paimti iš 2026 m. kvietimo Nr. 14"
+    ],
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027 04 01-2027 04 31",
+        "url": "https://marijampolesvvg.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-grafikas-3.docx"
+      }
+    ]
+  },
+  {
+    "id": "vvg-suduvos-socialinis-verslas-17",
+    "pavadinimas": "NVO socialinis verslas (LEADER, Nr. 17)",
+    "skelbia": "Sūduvos vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": 132000,
+      "tekstas": "iki 132 000 €"
+    },
+    "intensyvumas": {
+      "max": 95,
+      "tekstas": "iki 95 %"
+    },
+    "terminas": {
+      "nuo": "2026-12-21",
+      "iki": "2027-01-29",
+      "tekstas": "2026 m. gruodžio 21 – 2027 m. sausio 29 d."
+    },
+    "tikslai": [
+      "steigimas",
+      "idarbinimas",
+      "energetika"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "yra",
+        "reiksme": [
+          "Kazlų Rūdos",
+          "Marijampolės"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Kazlų Rūdos savivaldybėje arba Marijampolės sav. Sasnavos seniūnijoje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "NVO ir bendruomeninėms organizacijoms su socialinio verslo statusu"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi veikti kaime, ne Kazlų Rūdos mieste"
+      }
+    ],
+    "rankines_salygos": [
+      "Reikia NVO žymos ir socialinio verslo subjekto statuso",
+      "Už visą sumą reikia sukurti bent 1 darbo vietą; prašant mažiau – proporcingai mažiau",
+      "Projektas turi atitikti temą „Turizmo plėtros skatinimas“",
+      "Neremiama: žemės ūkis, kasyba, statyba, kraštovaizdžio tvarkymas",
+      "Reikia verslo plano",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Paslaugomis turi galėti naudotis bent 200 gyventojų, o projekte dalyvauti bent 20 pažeidžiamų žmonių"
+    ],
+    "pirma_diena": [
+      "Patikrinkite NVO žymą ir socialinio verslo statusą",
+      "Atsisiųskite kvietimą ir verslo plano formą",
+      "Jei paraišką teiks ne vadovas, įgaliojimą agentūrai išsiųskite prieš 3 darbo dienas"
+    ],
+    "atmetimo_rizika": "Organizacija neturi socialinio verslo statuso arba idėja nesusijusi su turizmu.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kvietimas Nr. 17 (DOCX)",
+        "url": "https://suduvosvvg.lt/wp-content/uploads/2026/12/17-kvietimas.docx",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Sūduvos VVG: kvietimas Nr. 17",
+        "url": "https://suduvosvvg.lt/skelbiamas-kvietimas-teikti-projektu-paraiskas-pagalpriemone-nvo-socialinis-verslas/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [],
+    "konkurencija": "Kvietimui skirta 132 000 €: užteks vienam didžiausiam projektui",
+    "kontaktai": "suduvavvg@gmail.com",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 132 000Eur",
+        "url": "https://suduvosvvg.lt/wp-content/uploads/2026/12/17-kvietimas.docx"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "nuo 2026-12-21 iki 2027-01-29 renkamos projektų paraiškos",
+        "url": "https://suduvosvvg.lt/skelbiamas-kvietimas-teikti-projektu-paraiskas-pagalpriemone-nvo-socialinis-verslas/"
+      }
+    ]
+  },
+  {
+    "id": "vvg-suduvos-verslas-2027",
+    "pavadinimas": "Verslo kūrimas ir plėtra kaime (LEADER)",
+    "skelbia": "Sūduvos vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 62222,
+      "tekstas": "iki 62 222,22 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 65 %"
+    },
+    "terminas": {
+      "nuo": "2027-02-01",
+      "iki": "2027-03-15",
+      "tekstas": "2027 m. vasario 1 – kovo 15 d. (planuojama)"
+    },
+    "tikslai": [
+      "steigimas",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "yra",
+        "reiksme": [
+          "Kazlų Rūdos",
+          "Marijampolės"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Kazlų Rūdos savivaldybėje arba Marijampolės sav. Sasnavos seniūnijoje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gyventojams nuo 18 m., ūkininkams ir įmonėms (iki vidutinės)"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Kaime, bet ne Kazlų Rūdos mieste"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 249,
+        "jei_ne": "ispeja",
+        "tekstas": "Įmonei – mažiau nei 250 darbuotojų; gyventojams ir ūkininkams ši riba netaikoma"
+      }
+    ],
+    "rankines_salygos": [
+      "Reikia sukurti bent 1,5 etato (2026 m. sąlyga)",
+      "Projektas turi būti inovatyvus ir atitikti temą „Turizmo plėtros skatinimas“ (2026 m. sąlyga)",
+      "Neremiama: žemės ūkis, kasyba, statyba, kraštovaizdžio tvarkymas (2026 m. sąlyga)",
+      "Reikia verslo plano; partnerių būti negali",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Avansas iki 20 % – tik verslo pradžiai (2026 m. sąlyga)"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 15",
+      "Pagalvokite, kaip jūsų verslas susijęs su turizmu"
+    ],
+    "atmetimo_rizika": "Nesukuriama 1,5 etato arba projektas nesusijęs su turizmu.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Sūduvos VVG: 2027 m. grafikas (XLSX)",
+        "url": "https://suduvosvvg.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-grafikas.xlsx",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 15 (DOCX)",
+        "url": "https://suduvosvvg.lt/wp-content/uploads/2026/10/15-kvietimas-tikslintas-2026-10-20.docx",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: procentas, pareiškėjai ir reikalavimai paimti iš 2026 m. kvietimo Nr. 15"
+    ],
+    "konkurencija": "Kvietimui numatyta 435 555,54 €: užteks septyniems didžiausiems projektams",
+    "kontaktai": "suduvavvg@gmail.com",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "62222.22",
+        "url": "https://suduvosvvg.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-grafikas.xlsx"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "2027-02-01 - 2027-03-15",
+        "url": "https://suduvosvvg.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-grafikas.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "vvg-suduvos-bendruomenes-2027",
+    "pavadinimas": "Bendruomeniškumą skatinančios veiklos (LEADER)",
+    "skelbia": "Sūduvos vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 20000,
+      "tekstas": "iki 20 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime buvo iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-03-01",
+      "iki": "2027-03-31",
+      "tekstas": "2027 m. kovo 1–31 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "yra",
+        "reiksme": [
+          "Kazlų Rūdos",
+          "Marijampolės"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Kazlų Rūdos savivaldybėje arba Marijampolės sav. Sasnavos seniūnijoje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "NVO, bendruomenėms ir biudžetinėms įstaigoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi veikti kaime, ne Kazlų Rūdos mieste"
+      }
+    ],
+    "rankines_salygos": [
+      "Projekte turi dalyvauti bent 50 skirtingų žmonių, iš jų 10 pažeidžiamų (2026 m. sąlyga)",
+      "Papildomi balai už ryšį su turizmu (2026 m. sąlyga)",
+      "Verslo plano 2026 m. nereikėjo",
+      "Atrankoje reikia surinkti bent 40 balų iš 100"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 16",
+      "Suplanuokite veiklas bent 50 dalyvių"
+    ],
+    "atmetimo_rizika": "Per mažai dalyvių.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Sūduvos VVG: 2027 m. grafikas (XLSX)",
+        "url": "https://suduvosvvg.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-grafikas.xlsx",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 16 (DOCX)",
+        "url": "https://suduvosvvg.lt/wp-content/uploads/2026/10/16-kvietimas-patikslintas-2026-10-19.docx",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: procentas, pareiškėjai ir reikalavimai paimti iš 2026 m. kvietimo Nr. 16"
+    ],
+    "konkurencija": "Kvietimui numatyta 40 000 €: užteks dviejų didžiausių projektų",
+    "kontaktai": "suduvavvg@gmail.com",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "20000",
+        "url": "https://suduvosvvg.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-grafikas.xlsx"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "2027-03-01 - 2027-03-31",
+        "url": "https://suduvosvvg.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-grafikas.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "vvg-kalvarijos-verslas-2027",
+    "pavadinimas": "Ne žemės ūkio verslo kūrimas ir plėtra kaime (LEADER)",
+    "skelbia": "Kalvarijos vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 75000,
+      "tekstas": "iki 75 000 €"
+    },
+    "intensyvumas": {
+      "max": 65,
+      "tekstas": "iki 65 %"
+    },
+    "terminas": {
+      "nuo": "2027-02-08",
+      "iki": "2027-03-12",
+      "tekstas": "2027 m. vasario 8 – kovo 12 d. (planuojama)"
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "patalpos",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kalvarijos",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kalvarijos savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "ukininkas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gyventojams ir įmonėms (iki vidutinės)"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "darbuotojai",
+        "op": "ne_daugiau",
+        "reiksme": 249,
+        "jei_ne": "netinka",
+        "tekstas": "Labai maža, maža ar vidutinė įmonė – mažiau nei 250 darbuotojų"
+      }
+    ],
+    "rankines_salygos": [
+      "Reikia sukurti ir išlaikyti bent 1 etatą (2026 m. sąlyga)",
+      "Remiamos paslaugos kaimo gyventojams, gamyba, turizmas, socialinės paslaugos",
+      "Partnerių būti negali (2026 m. sąlyga)",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 12",
+      "Pradėkite verslo planą jau sausį"
+    ],
+    "atmetimo_rizika": "Nesukuriama darbo vieta.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kalvarijos VVG: 2027 m. grafikas (paveikslas)",
+        "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/12/kvietimu_grafikas2027.jpeg",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kalvarijos VVG: 2027 m. priemonės ir pareiškėjai",
+        "url": "https://kalvarijosvvg.lt/2026/12/15/kvietimu-teikti-vietos-projektus-grafikas-2027-m/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 12 (PDF)",
+        "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/09/kvietimas12_verslas.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: darbo vietos, balai ir įmonės dydis paimti iš 2026 m. kvietimo Nr. 12"
+    ],
+    "konkurencija": "Kvietimui numatyta 525 000 €: užteks septyniems didžiausiems projektams",
+    "kontaktai": "info@kalvarijosvvg.lt, +370 614 84698",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "75 000,00",
+        "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/12/kvietimu_grafikas2027.jpeg"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "2027-02-08 2027-03-12",
+        "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/12/kvietimu_grafikas2027.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "vvg-kalvarijos-bendruomeniskumas-2027",
+    "pavadinimas": "Bendruomeniškumo stiprinimas (LEADER)",
+    "skelbia": "Kalvarijos vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 18539,
+      "tekstas": "iki 18 539,95 €"
+    },
+    "intensyvumas": {
+      "max": 95,
+      "tekstas": "2027 m. skelbime – iki 95 %; 2026 m. kvietime buvo iki 90 %"
+    },
+    "terminas": {
+      "nuo": "2027-02-08",
+      "iki": "2027-03-12",
+      "tekstas": "2027 m. vasario 8 – kovo 12 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "mokymai"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kalvarijos",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kalvarijos savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo bendruomeninėms organizacijoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Organizacija turi veikti grupės teritorijoje bent 1 metus",
+      "Projekte turi dalyvauti bent 50 žmonių, iš jų 10 socialiai pažeidžiamų (2026 m. sąlyga)",
+      "Remiami renginiai, talkos, kūrybinės dirbtuvės, edukacijos",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 13",
+      "Paskambinkite +370 614 84698 ir pasitikslinkite procentą"
+    ],
+    "atmetimo_rizika": "Pinigų užteks tik vienam didžiausiam projektui.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kalvarijos VVG: 2027 m. grafikas (paveikslas)",
+        "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/12/kvietimu_grafikas2027.jpeg",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kalvarijos VVG: 2027 m. priemonės ir pareiškėjai",
+        "url": "https://kalvarijosvvg.lt/2026/12/15/kvietimu-teikti-vietos-projektus-grafikas-2027-m/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 13 (PDF)",
+        "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/09/kvietimas13_bendruomeniskumo_stiprinimas.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: dalyvių skaičius ir balai paimti iš 2026 m. kvietimo Nr. 13",
+      "Ar tikrai bus 95 %, o ne 90 % kaip 2026 m."
+    ],
+    "konkurencija": "Kvietimui numatyta 18 539,95 €: užteks vienam didžiausiam projektui",
+    "kontaktai": "info@kalvarijosvvg.lt, +370 614 84698",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "18 539,95",
+        "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/12/kvietimu_grafikas2027.jpeg"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "2027-02-08 2027-03-12",
+        "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/12/kvietimu_grafikas2027.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "vvg-kalvarijos-bendruomeninis-verslas-2027",
+    "pavadinimas": "Bendruomeninio verslo kūrimas ir plėtra (LEADER)",
+    "skelbia": "Kalvarijos vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 100000,
+      "tekstas": "iki 100 000 €"
+    },
+    "intensyvumas": {
+      "max": 95,
+      "tekstas": "iki 95 %"
+    },
+    "terminas": {
+      "nuo": "2027-03-22",
+      "iki": "2027-04-30",
+      "tekstas": "2027 m. kovo 22 – balandžio 30 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "steigimas",
+      "idarbinimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kalvarijos",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kalvarijos savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Kaimo bendruomeninėms organizacijoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Organizacija turi veikti grupės teritorijoje bent 1 metus",
+      "Reikia NVO ir socialinio verslo subjekto statuso (2026 m. sąlyga)",
+      "Reikia sukurti bent 1 etatą (2026 m. sąlyga)",
+      "Remiamos tik kvietime išvardytos veiklos; partnerių būti negali (2026 m. sąlyga)",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Susitvarkykite socialinio verslo subjekto statusą",
+      "Perskaitykite 2026 m. kvietimą Nr. 11"
+    ],
+    "atmetimo_rizika": "Organizacija neturi socialinio verslo statuso.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kalvarijos VVG: 2027 m. grafikas (paveikslas)",
+        "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/12/kvietimu_grafikas2027.jpeg",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kalvarijos VVG: 2027 m. priemonės ir pareiškėjai",
+        "url": "https://kalvarijosvvg.lt/2026/12/15/kvietimu-teikti-vietos-projektus-grafikas-2027-m/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 11 (PDF)",
+        "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/09/kvietimas11_bendruomeninis_verslas_patikslintas.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: statusas, etatai ir balai paimti iš 2026 m. kvietimo Nr. 11"
+    ],
+    "konkurencija": "Kvietimui numatyta 100 000 €: užteks vienam didžiausiam projektui",
+    "kontaktai": "info@kalvarijosvvg.lt, +370 614 84698",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "100 000,00",
+        "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/12/kvietimu_grafikas2027.jpeg"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "2027-03-22 2027-04-30",
+        "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/12/kvietimu_grafikas2027.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "vvg-kalvarijos-turizmas-2027",
+    "pavadinimas": "Turizmo organizavimo gerinimas (LEADER)",
+    "skelbia": "Kalvarijos vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 100000,
+      "tekstas": "iki 100 000 €"
+    },
+    "intensyvumas": {
+      "max": 40,
+      "tekstas": "iki 40 %"
+    },
+    "terminas": {
+      "nuo": "2027-04-26",
+      "iki": "2027-06-04",
+      "tekstas": "2027 m. balandžio 26 – birželio 4 d. (planuojama)"
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "iranga"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kalvarijos",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kalvarijos savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "bendruomene",
+          "asociacija",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "NVO, bendruomenėms, savivaldybės biudžetinėms ir viešosioms įstaigoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Viešosios įstaigos tinka tik jei jų savininkas ar dalininkas yra savivaldybė",
+      "Remiamas viešųjų erdvių (parkų, takų, aikštelių) tvarkymas, turizmo ženklai, įranga",
+      "Grafikas gali keistis"
+    ],
+    "pirma_diena": [
+      "Paskambinkite +370 614 84698 ir paklauskite dėl reikalavimų",
+      "Pasitikrinkite teises į žemę, kurią norite tvarkyti"
+    ],
+    "atmetimo_rizika": "Projektas neskirtas viešajai turizmo infrastruktūrai.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Kalvarijos VVG: 2027 m. grafikas (paveikslas)",
+        "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/12/kvietimu_grafikas2027.jpeg",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kalvarijos VVG: 2027 m. priemonės ir pareiškėjai",
+        "url": "https://kalvarijosvvg.lt/2026/12/15/kvietimu-teikti-vietos-projektus-grafikas-2027-m/",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Kvietimo dokumentas dar nepaskelbtas: atrankos balai ir naudos gavėjų skaičius nežinomi"
+    ],
+    "konkurencija": "Kvietimui numatyta 100 000 €: užteks vienam didžiausiam projektui",
+    "kontaktai": "info@kalvarijosvvg.lt, +370 614 84698",
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "100 000,00",
+        "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/12/kvietimu_grafikas2027.jpeg"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "2027-04-26 2027-06-04",
+        "url": "https://kalvarijosvvg.lt/wp-content/uploads/2026/12/kvietimu_grafikas2027.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "vvg-klaipedos-sumanus-kaimas-2027",
+    "pavadinimas": "Sumanaus kaimo kūrimas ir plėtra (LEADER)",
+    "skelbia": "Vietos veiklos grupė „Pajūrio kraštas“",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": null,
+      "tekstas": "2027 m. riba dar nepaskelbta; 2026 m. kvietime buvo iki 200 000 €"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "2026 m. kvietime: verslui iki 65 %, socialiniam ar bendruomeniniam verslui iki 95 %, ne pelno projektams iki 40 %"
+    },
+    "terminas": {
+      "nuo": "2027-03-01",
+      "iki": "2027-04-16",
+      "tekstas": "2027 m. kovo 1 – balandžio 16 d. (planuojama)"
+    },
+    "tikslai": [
+      "iranga",
+      "patalpos",
+      "energetika",
+      "skaitmeninimas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Klaipėdos r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Klaipėdos r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "gyventojas",
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "ukininkas",
+          "asociacija",
+          "bendruomene",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Gyventojams, ūkininkams, įmonėms, asociacijoms ir viešosioms įstaigoms"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "ispeja",
+        "tekstas": "Organizacija turi būti registruota kaimo vietovėje, grupės teritorijoje"
+      }
+    ],
+    "rankines_salygos": [
+      "Partneris privalomas (2026 m. sąlyga)",
+      "Įmonė ar organizacija turi būti registruota bent 12 mėnesių (2026 m. sąlyga)",
+      "Iki 200 000 € – tik kai diegiami keli pažangaus kaimo principai ir kelios veiklos; kitaip iki 106 835 € (2026 m. sąlyga)",
+      "Remiamas pritaikymas, įranga, paslaugos, atsinaujinanti energija, skaitmeniniai sprendimai",
+      "Atrankoje reikia surinkti bent 40 balų iš 100",
+      "Kiekviename projekte reikia sukurti bent 1 etatą (2026 m. sąlyga)"
+    ],
+    "pirma_diena": [
+      "Perskaitykite 2026 m. kvietimą Nr. 01",
+      "Susiraskite partnerį",
+      "Paskambinkite +370 615 13814 ir aptarkite idėją"
+    ],
+    "atmetimo_rizika": "Nėra partnerio arba projektas neatitinka pažangaus kaimo principų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "VVG „Pajūrio kraštas“: 2027 m. planas (paveikslas)",
+        "url": "https://pajuriokrastas.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-planas.png",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2026 m. kvietimas Nr. 01 (PDF)",
+        "url": "https://drive.google.com/file/d/1rtrUc5mz_etrRB55KapaoD0bT3HFL94H/view",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "2027 m. kvietimo dokumentas dar nepaskelbtas: suma vienam projektui, procentas ir reikalavimai paimti iš 2026 m. kvietimo Nr. 01"
+    ],
+    "konkurencija": "Kvietimui numatyta 213 670 €: užtektų vos vienam 200 000 € projektui",
+    "kontaktai": "pajurio.krastas@gmail.com, +370 615 13814",
+    "irodymai": [
+      {
+        "laukas": "terminas",
+        "citata": "2027-03-01 2027-04-16",
+        "url": "https://pajuriokrastas.lt/wp-content/uploads/2026/12/2027-m.-kvietimu-planas.png"
+      }
+    ]
   }
 ]

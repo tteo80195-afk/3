@@ -49,15 +49,22 @@ export interface Eilute {
 
 const virsutine = (s: Profilis['apyvarta']): number | null => (s === null || s === undefined ? null : typeof s === 'number' ? s : s.iki);
 
-export function eilute(p: Priemone, b: Bukle, siandien: string): Eilute {
-  const profilis: Profilis = papildyk(b.atsakymai);
+/** Kiek mėnesių laukti, kol be paties pakeitimų: priklauso tik nuo priemonės ir dienos, o klientų sąrašui skaičiuotume tūkstančius kartų. */
+const laukimas = new WeakMap<Priemone, { diena: string; men: number }>();
+function laukiaMen(p: Priemone, siandien: string, mano?: Record<string, number>): number {
+  if (mano) return priemonesPlanas(p, siandien, mano).laukiaMen;
+  const x = laukimas.get(p); if (x?.diena === siandien) return x.men;
+  const men = priemonesPlanas(p, siandien).laukiaMen; laukimas.set(p, { diena: siandien, men }); return men;
+}
+
+export function eilute(p: Priemone, b: Bukle, siandien: string, profilis: Profilis = papildyk(b.atsakymai)): Eilute {
   const v = vertink(profilis, p, siandien);
   const projektas = b.skaiciuokles[p.id]?.projektas ?? (v.tikslasSutampa === false ? null : b.projektoSuma);
   const tada = busimasProfilis(profilis, p, siandien).profilis; // pakopos pagal veiklos trukmę – priėmimo pradžiai, kaip ir sąlygos
   const dalis = tiksloDalis(p, b.atsakymai.tikslai ?? [], { profilis: tada, projektas, mano: b.skaiciuokles[p.id] });
   const reikia = reikiaProjekto(p, projektas, b.skaiciuokles[p.id]?.procentai ?? dalis.iki);
   const grupe: Grupe = v.verdiktas === 'netinka' ? 'netinka' : nepatikrinta(p) ? 'nepatikrinta' : v.verdiktas === 'laukti' ? 'laukti' : p.reikia_pirma ? 'pirma_kita' : v.tikslasSutampa === false || dalis.neduoda ? 'kitam_tikslui' : reikia ? 'permaza' : v.verdiktas;
-  const { laikas, parama, srautas, savi, maziausiai, gali } = duodaPinigu(p) && !reikia ? skaiciuokPriemone(p, projektas ?? 0, atsargiai(profilis.nuosavos_lesos), b.skaiciuokles[p.id], b.atsakymai.tikslai ?? [], tada, priemonesPlanas(p, siandien, b.skaiciuokles[p.id]).laukiaMen) : { laikas: null, parama: null, srautas: null, savi: undefined, maziausiai: null, gali: null };
+  const { laikas, parama, srautas, savi, maziausiai, gali } = duodaPinigu(p) && !reikia ? skaiciuokPriemone(p, projektas ?? 0, atsargiai(profilis.nuosavos_lesos), b.skaiciuokles[p.id], b.atsakymai.tikslai ?? [], tada, laukiaMen(p, siandien, b.skaiciuokles[p.id])) : { laikas: null, parama: null, srautas: null, savi: undefined, maziausiai: null, gali: null };
   const aplinkybes: Aplinkybes = { patirtis: b.patirtis, turimi: new Set([...b.turimiDokumentai, ...b.atlikta]), trukstaPinigu: savi !== undefined && !!srautas && srautas.truksta > 0 };
   return { p, v, laikas, grupe, nepatikrinta: nepatikrinta(p), parama, srautas, maziausiai, dalis, gali, projektas, reikiaProjekto: reikia, turejoPrasideti: turejoPrasideti(p, siandien), aplinkybes, sansai: grupe === 'nepatikrinta' ? null : sansai(p, v, profilis, aplinkybes), valandos: darboValandos(p, profilis, aplinkybes), perDidele: perDidele(p, virsutine(profilis.apyvarta)), tiketina: !!p.tiketina?.includes(profilis.sektorius ?? '') };
 }
@@ -93,8 +100,8 @@ export const pakopa = (p: Priemone) => ({ dotacija: 0, subsidija: 0, ismoka: 0, 
  * Kiek priemonė verta būtent šiam žmogui – tik rikiavimui, ekrane nerodoma. Suma (ne didesnė nei dešimties metų pajamos),
  * padauginta iš to, kiek tikslų dengia, ar vietinė, kiek siaurai skirta, ar dydis ir laikas įveikiami, ar žinoma pradžios data, kiek yra įspėjimų.
  */
-function nauda(e: Eilute, b: Pick<Bukle, 'atsakymai' | 'projektoSuma'>): number {
-  const { p } = e; const tikslai = b.atsakymai.tikslai ?? []; const pajamos = virsutine(papildyk(b.atsakymai).apyvarta) || null;
+function nauda(e: Eilute, b: Pick<Bukle, 'atsakymai' | 'projektoSuma'>, profilis: Profilis): number {
+  const { p } = e; const tikslai = b.atsakymai.tikslai ?? []; const pajamos = virsutine(profilis.apyvarta) || null;
   const suma = Math.min(e.dalis.riba ?? 1000, e.parama?.parama ?? Infinity, b.projektoSuma ?? Infinity, pajamos === null ? 25000 : Math.max(5000, 10 * pajamos));
   const dalis = tikslai.length ? tikslai.filter((t) => p.tikslai.includes(t)).length / tikslai.length : 1;
   const mastas = b.projektoSuma ?? pajamos; const netinkamasMastas = mastas !== null && (p.suma.max ?? 0) > 20 * mastas;
@@ -118,7 +125,8 @@ export function eilutes(b: Bukle, siandien: string, priemones = PRIEMONES): Eilu
   const laiptas = ({ p }: Eilute) => (neTamTikslui(p, tikslai) ? 1.5 : pakopa(p)); // po paskolų
   // Siauros paskirties priemonė savo pakopoje eina po tų, kurios tinka be papildomo „tik jei“, nebent pagal sritį „tik jei“ greičiausiai tenkinamas.
   const siaura = (e: Eilute) => Number(salygine(e));
-  return priemones.map((p) => eilute(p, b, siandien)).map((e) => ({ e, n: nauda(e, b) }))
+  const profilis = papildyk(b.atsakymai);
+  return priemones.map((p) => eilute(p, b, siandien, profilis)).map((e) => ({ e, n: nauda(e, b, profilis) }))
     .sort((x, y) => Number(skubu(y.e)) - Number(skubu(x.e)) || laiptas(x.e) - laiptas(y.e) || siaura(x.e) - siaura(y.e) || y.n - x.n || x.e.p.pavadinimas.localeCompare(y.e.p.pavadinimas, 'lt')).map((x) => x.e);
 }
 
