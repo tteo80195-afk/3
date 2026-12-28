@@ -12,7 +12,7 @@ Vienas lapas pokalbiui. Niekam nesiųstas. Skaičiai – iš 30 išgalvotų klie
 2. Viršuje: **„Šį mėnesį siūlykite 15 iš 30 klientų“** ir „Iš viso galima kreiptis dėl iki 161 400 €“. Iškart pasakyti: tai didžiausios skelbimų sumos, ne laukiamos.
 3. Atverti „Pvz. 09 keramikė“: iki 9 750 €, baigiasi sausio 27 d. Parodyti, kodėl tinka, ir paruoštą laišką klientei.
 4. Nuslinkti žemyn: prie kitų 15 klientų parašyta, kodėl šį mėnesį nieko ir ką vieną dalyką sužinoti.
-5. „Pvz. 08 metalo gaminiai“: atverti Vilniaus r. programą, „Pildyti tikrą formą“ – atsisiunčiama savivaldybės .docx su įrašytais atsakymais. Kliento duomenys į formą patys dar nepersikelia, juos reikia įvesti. Tokių formų kol kas dvi: Vilniaus r. ir Pasvalio r.
+5. „Pvz. 08 metalo gaminiai“: „Pildyti savivaldybės formą“ – kliento duomenys iš lentelės jau įrašyti, atsisiunčiama tikra savivaldybės .docx. Tokių formų kol kas dvi: Vilniaus r. ir Pasvalio r.
 
 ## Ką gauna ir ko negauna
 

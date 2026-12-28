@@ -1,12 +1,14 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { keiskKlientus, useKlientai } from '../klientuSaugykla';
+import type { Klientas } from '../variklis/klientai';
 import { keisk, useBukle, useSiandien } from '../saugykla';
 import { beTasko, eurai, euraiCentais } from '../variklis/formatai';
 import { dataZodziais, kiek } from '../variklis/datos';
 import { papildyk } from '../variklis/klausimai';
 import { suderinkJuodrasti, type Juodrastis } from '../variklis/juodrastis';
 import { arImone, daugiausia, formaPagal, klausimaiKam, patikraForma, pradinesReiksmes, reikiaPriedo, rusiuSuma, suderinkReiksmes, ZINGSNIAI, type Forma, type Klausimas, type Reiksmes, type Truksta } from '../variklis/formos';
-import { atsisiusti, SkaiciausLaukas, SukciuIspejimas, TekstoLaukas } from '../ui/bendri';
+import { atsisiusti, failoVardas, SkaiciausLaukas, SukciuIspejimas, TekstoLaukas } from '../ui/bendri';
 
 /** Formos failai įdėti į programą: naršyklė jų iš niekur nesisiunčia, veikia ir be interneto. */
 const FAILAI: Record<string, () => Promise<{ default: string }>> = { 'vilniaus-r': () => import('../../data/formos/vilniaus-r.docx?inline'), 'pasvalio-r': () => import('../../data/formos/pasvalio-r.docx?inline') };
@@ -16,29 +18,31 @@ export async function uzpildyta(f: Forma, r: Reiksmes, siandien: string): Promis
 }
 const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
-export function FormosVedlys({ id, zingsnis }: { id: string; zingsnis?: string }) {
-  const f = formaPagal(id);
+/** `klientas` – buhalterė pildo už klientą: duomenys iš jos lentelės, atsakymai laikomi prie to kliento. */
+export function FormosVedlys({ id, zingsnis, klientas }: { id: string; zingsnis?: string; klientas?: string }) {
+  const f = formaPagal(id); const kl = useKlientai().klientai.find((x) => x.id === klientas);
+  if (klientas && !kl) return <section class="siauras"><h1 tabIndex={-1}>Tokio kliento nėra</h1><p><a class="mygtukas" href="#/klientai">Visi klientai</a></p></section>;
   if (!f) return <section class="siauras"><h1 tabIndex={-1}>Šios formos dar nemokame pildyti</h1><p>Paruoškite tekstą juodraštyje ir nukopijuokite į formą patys.</p><p><a class="mygtukas" href="#/paraiskos">Paraiškos juodraštis</a></p></section>;
-  return <Vedlys key={id} f={f} zingsnis={zingsnis} />;
+  return <Vedlys key={`${klientas ?? ''}|${id}`} f={f} zingsnis={zingsnis} kl={kl} />;
 }
 
-function Vedlys({ f, zingsnis }: { f: Forma; zingsnis?: string }) {
-  const b = useBukle(); const siandien = useSiandien(); const pr = papildyk(b.atsakymai); const juosta = useRef<HTMLElement>(null);
+function Vedlys({ f, zingsnis, kl }: { f: Forma; zingsnis?: string; kl?: Klientas }) {
+  const b = useBukle(); const kb = useKlientai(); const siandien = useSiandien(); const pr = papildyk(kl ? kl.atsakymai : b.atsakymai); const raktas = kl ? `${kl.id}|${f.priemone}` : f.priemone; const adresas = (z: string) => `#/forma/${f.priemone}/${z}${kl ? `/${encodeURIComponent(kl.id)}` : ''}`; const juosta = useRef<HTMLElement>(null);
   const [imoneRanka, setImone] = useState<boolean | null>(null); const [jautrus, setJautrus] = useState<Record<string, string>>({});
   const forma = pr.formos?.length ? arImone(pr) : null; const imone = imoneRanka ?? forma ?? false;
   useLayoutEffect(() => { const n = juosta.current; const a = n?.querySelector<HTMLElement>('[aria-current]'); if (n && a) n.scrollLeft = a.offsetLeft - 16; }, [zingsnis]);
-  const isSaugyklos = suderinkReiksmes(f, b.formos[f.priemone]);
+  const isSaugyklos = suderinkReiksmes(f, (kl ? kb : b).formos[raktas]);
   // Pradinis užpildymas – vieną kartą; vėliau galioja tik tai, ką žmogus čia pataisė.
-  const [pradines] = useState(() => { const j = Object.values(b.juodrasciai).map(suderinkJuodrasti).filter((x): x is Juodrastis => x?.priemone === f.priemone).sort((x, y) => y.keista.localeCompare(x.keista))[0]; return pradinesReiksmes(f, pr, b.projektoSuma, j ?? null); });
+  const [pradines] = useState(() => { if (kl) return pradinesReiksmes(f, pr, kl.projektoSuma, null); const j = Object.values(b.juodrasciai).map(suderinkJuodrasti).filter((x): x is Juodrastis => x?.priemone === f.priemone).sort((x, y) => y.keista.localeCompare(x.keista))[0]; return pradinesReiksmes(f, pr, b.projektoSuma, j ?? null); });
   const issaugota = isSaugyklos ?? pradines; const r: Reiksmes = { ...issaugota, t: { ...issaugota.t, ...jautrus } };
-  const set = (x: (s: Reiksmes) => Partial<Reiksmes>) => keisk((s) => { const d = suderinkReiksmes(f, s.formos[f.priemone]) ?? pradines; return { formos: { ...s.formos, [f.priemone]: { ...d, ...x(d) } } }; });
+  const set = (x: (s: Reiksmes) => Partial<Reiksmes>) => { const nauja = (s: { formos: Record<string, unknown> }) => { const d = suderinkReiksmes(f, s.formos[raktas]) ?? pradines; return { formos: { ...s.formos, [raktas]: { ...d, ...x(d) } } }; }; if (kl) keiskKlientus(nauja); else keisk(nauja); };
   const nr = Math.max(0, ZINGSNIAI.findIndex((z) => z.id === zingsnis)); const z = ZINGSNIAI[nr]!; const kitas = ZINGSNIAI[nr + 1];
   const truksta = patikraForma(f, r, imone); const klausimai = klausimaiKam(f, imone, r).filter((k) => k.z === z.id);
   return (
     <div class="paraiska">
-      <p><a href={`#/priemone/${f.priemone}`}>Apie šią paramą</a></p>
+      <p>{kl ? <>Pildote klientui <b>{kl.vardas}</b>. <a href={`#/klientai/${encodeURIComponent(kl.id)}`}>Atgal į klientą</a></> : <a href={`#/priemone/${f.priemone}`}>Apie šią paramą</a>}</p>
       <nav class="zingsniu-juosta" ref={juosta} aria-label="Formos dalys">
-        {ZINGSNIAI.map((x) => { const gerai = !truksta.some((t) => t.z === x.id && t.svarbu); return <a key={x.id} href={`#/forma/${f.priemone}/${x.id}`} aria-current={x.id === z.id ? 'step' : undefined} class={gerai ? 'baigta' : ''}>{x.pav}{gerai && <span class="tik-skaitytuvui"> – užpildyta</span>}</a>; })}
+        {ZINGSNIAI.map((x) => { const gerai = !truksta.some((t) => t.z === x.id && t.svarbu); return <a key={x.id} href={adresas(x.id)} aria-current={x.id === z.id ? 'step' : undefined} class={gerai ? 'baigta' : ''}>{x.pav}{gerai && <span class="tik-skaitytuvui"> – užpildyta</span>}</a>; })}
       </nav>
       <div class="par-dvi">
         <section key={z.id}>
@@ -49,8 +53,8 @@ function Vedlys({ f, zingsnis }: { f: Forma; zingsnis?: string }) {
           {klausimai.map((k) => <Laukas key={k.id} k={k} r={r} set={set} jautru={(t) => setJautrus((s) => ({ ...s, [k.id]: t }))} />)}
           {z.id !== 'failas' && truksta.filter((x) => x.klaida && x.z === z.id).map((x) => <p key={x.tekstas} class="klaida" role="status">{x.tekstas}</p>)}
           {z.id === 'failas' && <Priedai f={f} r={r} set={set} imone={imone} />}
-          {z.id === 'failas' && <Failas f={f} r={r} siandien={siandien} truksta={truksta} />}
-          <p class="mygtukai">{kitas && <a class="mygtukas" href={`#/forma/${f.priemone}/${kitas.id}`}>Toliau: {kitas.pav.toLowerCase()}</a>}{nr > 0 && <a href={`#/forma/${f.priemone}/${ZINGSNIAI[nr - 1]!.id}`}>Atgal</a>}</p>
+          {z.id === 'failas' && <Failas f={f} r={r} siandien={siandien} truksta={truksta} adresas={adresas} kam={kl ? failoVardas(kl.vardas) : ''} />}
+          <p class="mygtukai">{kitas && <a class="mygtukas" href={adresas(kitas.id)}>Toliau: {kitas.pav.toLowerCase()}</a>}{nr > 0 && <a href={adresas(ZINGSNIAI[nr - 1]!.id)}>Atgal</a>}</p>
         </section>
         <aside>
           <h2>Taip bus įrašyta formoje</h2>
@@ -111,11 +115,11 @@ function Priedai({ f, r, set, imone }: { f: Forma; r: Reiksmes; set: Set; imone:
   return <><h2>Ką pridedate</h2><p>{f.priedoLapai ? 'Įrašykite, kiek lapų. Ko nepridedate, palikite tuščią.' : 'Pažymėkite tik tai, ką tikrai pridėsite.'}</p><ul class={`priedai${f.priedoLapai ? ' lapai' : ''}`}>{reikia.map(eil)}</ul>{kiti.length > 0 && <details open={kiti.some((p) => r.priedai[p.id])}><summary>Kiti dokumentai, jei tinka</summary><ul class={`priedai${f.priedoLapai ? ' lapai' : ''}`}>{kiti.map(eil)}</ul></details>}</>;
 }
 
-function Failas({ f, r, siandien, truksta }: { f: Forma; r: Reiksmes; siandien: string; truksta: Truksta[] }) {
+function Failas({ f, r, siandien, truksta, adresas, kam }: { f: Forma; r: Reiksmes; siandien: string; truksta: Truksta[]; adresas: (z: string) => string; kam: string }) {
   const [b, setB] = useState<'' | 'dirba' | 'gerai' | 'klaida'>(''); const svarbu = truksta.filter((x) => x.svarbu); const kita = truksta.filter((x) => !x.svarbu);
   const raktas = JSON.stringify(r); useEffect(() => setB(''), [raktas]);
-  const gauti = async () => { setB('dirba'); try { atsisiusti(new Blob([await uzpildyta(f, r, siandien) as BlobPart], { type: DOCX }), `paraiska-${f.failas}.docx`); setB('gerai'); } catch { setB('klaida'); } };
-  const eil = (x: Truksta) => <li key={x.z + x.tekstas} class={x.svarbu ? 'svarbi' : ''}><b>{x.svarbu ? 'Trūksta' : 'Žinokite'}</b> {x.tekstas}{x.z !== 'failas' && <> <a href={`#/forma/${f.priemone}/${x.z}`}>Taisyti</a></>}</li>;
+  const gauti = async () => { setB('dirba'); try { atsisiusti(new Blob([await uzpildyta(f, r, siandien) as BlobPart], { type: DOCX }), `paraiska-${f.failas}${kam && `-${kam}`}.docx`); setB('gerai'); } catch { setB('klaida'); } };
+  const eil = (x: Truksta) => <li key={x.z + x.tekstas} class={x.svarbu ? 'svarbi' : ''}><b>{x.svarbu ? 'Trūksta' : 'Žinokite'}</b> {x.tekstas}{x.z !== 'failas' && <> <a href={adresas(x.z)}>Taisyti</a></>}</li>;
   return (
     <>
       <h2>Užpildyta forma</h2>

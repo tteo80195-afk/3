@@ -10,6 +10,7 @@ import { ATSAKYMO, isViso, isVisoTekstas, KODEL, kodelNieko, type Kodel } from '
 import { atsakymoTekstas, atsakyta, KLAUSIMAI, klausimas } from '../variklis/klausimai';
 import { dataZodziais, kiek } from '../variklis/datos';
 import { beTasko, didzioji, sujungti } from '../variklis/formatai';
+import { formaPagal } from '../variklis/formos';
 import { atsisiusti, pavadinimas, Skelbia, TekstoLaukas, TipoZyma } from '../ui/bendri';
 
 const klientu = (n: number) => kiek(n, 'klientas', 'klientai', 'klientų');
@@ -44,7 +45,8 @@ function Ikelimas({ baigta }: { baigta?: () => void }) {
   const imk = (lentele: string | string[][]) => { const x = typeof lentele === 'string' ? importuok(lentele) : importuokEilutes(lentele); setKlaida(x.klaida ?? ''); if (x.klaida) { setR(null); return; } if (x.bedos.length || x.nepanaudoti.length || b.klientai.length) setR(x); else irasyk(x, false); };
   const irasyk = (x: Importas, prideti: boolean) => {
     const nauji = new Set(x.klientai.map((k) => k.id));
-    const ok = keiskKlientus((s) => ({ klientai: prideti ? sujunkKlientus(s.klientai, x.klientai) : x.klientai, pasiulyta: prideti ? s.pasiulyta : Object.fromEntries(Object.entries(s.pasiulyta).filter(([k]) => nauji.has(k.split('|')[0]!))) }));
+    const like = <T,>(o: Record<string, T>): Record<string, T> => (prideti ? o : Object.fromEntries(Object.entries(o).filter(([k]) => nauji.has(k.slice(0, k.lastIndexOf('|'))))));
+    const ok = keiskKlientus((s) => ({ klientai: prideti ? sujunkKlientus(s.klientai, x.klientai) : x.klientai, pasiulyta: like(s.pasiulyta), formos: like(s.formos) }));
     setR(null); setT(''); if (!ok) { setKlaida('Naršyklė neleido išsaugoti sąrašo. Uždarius puslapį jis dings.'); return; } baigta?.();
   };
   return (
@@ -150,7 +152,7 @@ function Klientas({ s, siandien }: { s: KlientoSarasas; siandien: string }) {
       <div class="par-dvi"><div>
         {kodel && <div class="kl-paaiskinimas"><p><b>{KODEL[kodel.rusis]}.</b> {kodel.kodel}{kodel.atsirastu && <> <a href={`#/priemone/${kodel.atsirastu.p.id}`}>Žiūrėti priemonę</a></>}</p><p><b>Sužinokite:</b> {kodel.suzinok}</p></div>}
         {s.siulyti.length ? <ul class="trumpos">{s.siulyti.map((p) => <li key={p.e.p.id}><h2><a href={`#/priemone/${p.e.p.id}`}>{pavadinimas(p.e.p)}</a></h2><TipoZyma p={p.e.p} /><Skelbia p={p.e.p} />
-          <p><b>{beTasko(kadaTekstas(p))}.</b> {didzioji(beTasko(kiekDuotu(p.e)))}.</p>{p.e.p.tik_jei && <p class="pastaba">Tinka tik jei {p.e.p.tik_jei}.</p>}{p.truksta.length > 0 && <p class="pastaba">Kad žinotume tikrai, paklauskite: {truksta(p)}.</p>}
+          <p><b>{beTasko(kadaTekstas(p))}.</b> {didzioji(beTasko(kiekDuotu(p.e)))}.</p>{formaPagal(p.e.p.id) && <p><a class="mygtukas antras" href={`#/forma/${p.e.p.id}/jus/${encodeURIComponent(s.k.id)}`}>Pildyti savivaldybės formą</a></p>}{p.e.p.tik_jei && <p class="pastaba">Tinka tik jei {p.e.p.tik_jei}.</p>}{p.truksta.length > 0 && <p class="pastaba">Kad žinotume tikrai, paklauskite: {truksta(p)}.</p>}
           {p.e.v.isvados.some((i) => i.rezultatas === 'TAIP' && i.salyga.jei_ne === 'netinka') && <ul class="varneles">{p.e.v.isvados.filter((i) => i.rezultatas === 'TAIP' && i.salyga.jei_ne === 'netinka').map((i) => <li key={i.salyga.tekstas}>{i.salyga.tekstas}</li>)}</ul>}<Zyma k={s.k.id} p={p.e.p.id} kas={`${s.k.vardas}, ${p.e.p.pavadinimas}`} /></li>)}</ul>
           : <p class="ivadas">Šį mėnesį negrąžinamos paramos neradome.{s.paskolu > 0 && ` Tinka paskolų: ${s.paskolu}.`}</p>}
         {s.veliau.length > 0 && <><h2>Vėliau</h2><ul class="trumpos">{s.veliau.map((e) => <li key={e.p.id}><a href={`#/priemone/${e.p.id}`}>{pavadinimas(e.p)}</a><Skelbia p={e.p} /><p>{e.p.terminas.nuo ? `Prasideda ${dataZodziais(e.p.terminas.nuo)}` : 'Data dar nepaskelbta'}</p></li>)}</ul></>}

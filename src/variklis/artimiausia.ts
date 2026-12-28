@@ -29,7 +29,8 @@ export function kliutis(i: SalygosIsvada, pr: Profilis, siandien: string): { kai
     case 'uzt_registruotas': return { kaina: 1, zingsnis: r ? 'Užsiregistruokite Užimtumo tarnyboje – tai daroma internetu.' : 'Tinka tik neregistruotiems Užimtumo tarnyboje.' };
     case 'formos': {
       const galimos = sujungti(reiksmes(s).filter((x) => x !== 'gyventojas').map((x) => FORMU_KILM[x] ?? x), 'arba');
-      return naujokas ? { kaina: 1.5, zingsnis: `Įregistruokite veiklą. Tinka: ${galimos}.` } : { kaina: 5, zingsnis: `Paraišką turi teikti ${galimos}. Dėl paramos formos nekeiskite – pirma paklauskite buhalterio arba ieškokite partnerio.` };
+      // Vien dėl paramos įmonės niekas nekeičia, o ūkininko ūkio MB neįsteigs: tai ne „artima“.
+      return naujokas ? { kaina: 1.5, zingsnis: `Įregistruokite veiklą. Tinka: ${galimos}.` } : { kaina: 8, zingsnis: `Paraišką turi teikti ${galimos}. Dėl paramos formos nekeiskite – pirma paklauskite buhalterio arba ieškokite partnerio.` };
     }
     case 'veiklos_men': {
       if (s.op !== 'ne_maziau' || typeof r !== 'number') return { kaina: Infinity, zingsnis: 'Skirta tik naujesnei veiklai.' };

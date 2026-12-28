@@ -31,10 +31,10 @@ const MENIU = [
 export function App() {
   const kelias = useKelias();
   useBukle();
-  const [pirmas = '', antras, trecias] = kelias;
+  const [pirmas = '', antras, trecias, ketvirtas] = kelias;
 
   // Iškart, dar prieš piešiant: kitaip greitas Tab ar Enter nukryptų į seną vietą.
-  useLayoutEffect(() => { document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true }); }, [pirmas, antras, trecias]);
+  useLayoutEffect(() => { document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true }); }, [pirmas, antras, trecias, ketvirtas]);
 
   return (
     <>
@@ -49,7 +49,7 @@ export function App() {
       </header>
       <main id="turinys" tabIndex={-1}>
         {!saugojimasVeikia && <p class="ispejimas">Naršyklė neleidžia išsaugoti atsakymų. Uždarius puslapį jie dings.</p>}
-        <Ekranas pirmas={pirmas} antras={antras} trecias={trecias} />
+        <Ekranas pirmas={pirmas} antras={antras} trecias={trecias} ketvirtas={ketvirtas} />
       </main>
       <footer class="apacia">
         <p>Atsakymai lieka jūsų įrenginyje. Sprendimą dėl paramos priima tik skelbėjas.</p>
@@ -59,12 +59,12 @@ export function App() {
   );
 }
 
-function Ekranas({ pirmas, antras, trecias }: { pirmas: string; antras?: string; trecias?: string }) {
+function Ekranas({ pirmas, antras, trecias, ketvirtas }: { pirmas: string; antras?: string; trecias?: string; ketvirtas?: string }) {
   switch (pirmas) {
     case '': case 'kainos': case 'anketa': return <Anketa pradzia={pirmas !== 'anketa'} klausimoId={antras} />;
     case 'formos': return <KeliosFormos />;
     case 'paraiskos': return <Paraiskos />;
-    case 'forma': return <FormosVedlys id={antras ?? ''} zingsnis={trecias} />;
+    case 'forma': return <FormosVedlys id={antras ?? ''} zingsnis={trecias} klientas={ketvirtas} />;
     case 'paraiska': return <Paraiska id={antras ?? ''} zingsnis={trecias} />;
     case 'pirkimai': return <Pirkimai skiltis={antras} />;
     case 'pasiulymas': return <PasiulymoVedlys id={antras ?? ''} zingsnis={trecias} />;

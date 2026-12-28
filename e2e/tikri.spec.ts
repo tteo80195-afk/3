@@ -233,3 +233,12 @@ test('daikto kaina: neatsakius 1 500 €, „Taip“ – 3 000 €, „Ne“ –
   await k.getByRole('button', { name: 'Taip', exact: true }).click(); await expect(k.locator('mark')).toHaveText(/^3\s000\s€$/); await k.getByRole('button', { name: 'Keisti' }).click(); await k.getByRole('button', { name: 'Ne', exact: true }).click(); await expect(k.locator('mark')).toHaveText(/^1\s500\s€$/);
   await page.goto(`${T}#/planas`); await expect(page.locator('main')).toContainText('Nusipirkti ir apmokėti banko pavedimu'); await expect(page.locator('main')).toContainText('grąžinimas negarantuotas');
 });
+
+test('buhalterė pildo formą už klientą: duomenys iš lentelės, savi atsakymai nepaliesti, ištrynus klientus dingsta', async ({ page }) => {
+  await atverk(page, ZMONES.elektrikas, 'klientai'); await page.getByRole('button', { name: 'Išbandyti su 30 išgalvotų klientų' }).click(); await page.getByRole('link', { name: 'Pvz. 08 metalo gaminiai' }).click();
+  await page.getByRole('link', { name: 'Pildyti savivaldybės formą' }).click(); await expect(page.locator('main')).toContainText('Pildote klientui Pvz. 08 metalo gaminiai');
+  await page.getByLabel('Kas teikia prašymą?').fill('UAB Pavyzdys'); await page.getByRole('navigation', { name: 'Formos dalys' }).getByRole('link', { name: 'Priedai ir failas' }).click(); await expect(page.locator('main')).toContainText('Pvz. 08 metalo gaminiai');
+  const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Atsisiųsti nebaigtą formą/ }).click()]); expect(f.suggestedFilename()).toBe('paraiska-vilniaus-r-pvz-08-metalo-gaminiai.docx'); expect(readFileSync(await f.path()).toString('utf8')).toContain('UAB Pavyzdys');
+  const s = await page.evaluate(() => [localStorage.getItem('paramu-radaras'), localStorage.getItem('paramu-radaras-klientai')]); expect(s[0]).not.toContain('UAB Pavyzdys'); expect(s[1]).toContain('UAB Pavyzdys');
+  await page.reload(); await page.getByRole('navigation', { name: 'Formos dalys' }).getByRole('link').first().click(); await expect(page.getByLabel('Kas teikia prašymą?')).toHaveValue('UAB Pavyzdys');
+});
