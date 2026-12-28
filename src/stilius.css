@@ -350,3 +350,7 @@ td:last-child, th:last-child { text-align: right; padding-right: 0; white-space:
 .saskaitos-data .laukas { margin: 0; }
 .saskaitos-data input { min-height: 44px; font: inherit; padding: 6px 10px; border: 1px solid var(--rasalas); border-radius: 4px; background: #fff; }
 @media print { .saskaitos-data { display: none; } }
+
+/* Kas pasikeitė */
+.pokyciu-juosta { border-left: 6px solid var(--zymeklis); background: var(--lapas); padding: 10px 14px; }
+.pokyciai .tipas + .tipas { margin-left: 8px; }

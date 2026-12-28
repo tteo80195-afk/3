@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+
 /** Bandomasis elektrikas: visi atsakymai išgalvoti. */
 export const BUSENA = {
   v: 2, nezinau: {}, eile: ['formos', 'savivaldybe', 'tikslai', 'skolos', 'darbuotojai', 'sektorius', 'nuosavos_lesos'],
@@ -62,7 +64,12 @@ export const ZMONES = {
   jurbarkas: zmogus({ formos: ['individuali_veikla'], savivaldybe: 'Jurbarko r.', veiklos_men: 18, darbuotojai: 0, apyvarta: 22000, amzius: 34, sektorius: 'statyba', tikslai: ['iranga'] }, { projektoSuma: 3000 }),
   niekas: zmogus({ formos: ['gyventojas'], savivaldybe: 'Vilniaus m.', amzius: 40, sektorius: 'paslaugos', tikslai: ['patalpos'] }),
 };
+/** Prieš mėnesį matytas sąrašas: vienos priemonės dar nebuvo, kitos data ir suma buvo kitokios. */
+const VISOS = JSON.parse(readFileSync(new URL('../data/priemones.json', import.meta.url), 'utf8'));
+const MATYTA = { data: '2026-11-28', p: Object.fromEntries(VISOS.filter((p) => p.id !== 'svv-siauliu-r').map((p) => [p.id, { s: p.statusas, nuo: p.terminas.nuo, iki: p.id === 'uzt-subsidija' ? '2026-12-20' : p.terminas.iki, max: p.id === 'ilte-startuok' ? 50000 : p.suma.max, pav: p.pavadinimas }])) };
+MATYTA.p.isgalvota = { s: 'atviras', nuo: null, iki: '2027-03-01', max: 1000, pav: 'Išgalvota priemonė, kurios nebėra' };
 export const TIKRI = [
+  { vardas: 't-pokyciai', kelias: 'pokyciai', busena: { ...ZMONES.elektrikas, matyta: MATYTA, planas: ['isgalvota', 'uzt-subsidija'] } },
   { vardas: 't-elektrikas', kelias: 'rezultatai', busena: ZMONES.elektrikas },
   { vardas: 't-kirpeja', kelias: 'rezultatai', busena: ZMONES.kirpeja },
   { vardas: 't-mb', kelias: 'rezultatai', busena: ZMONES.mb },

@@ -1,3 +1,4 @@
+import { PokyciuJuosta, useMatyta } from './Pokyciai';
 import { savZinia } from './Savivaldybe';
 import { useMemo, useState } from 'preact/hooks';
 import { atsakyk, keisk, perjunk, useBukle, useSiandien } from '../saugykla';
@@ -18,6 +19,7 @@ export function Rezultatai() {
   const siandien = useSiandien();
   const eil = useMemo(() => eilutes(b, siandien), [b, siandien]);
   const yra = b.eile.some((l) => atsakyta(l, b.atsakymai, b.nezinau));
+  useMatyta(yra, siandien);
   if (!yra) {
     return (
       <section class="siauras">
@@ -48,6 +50,7 @@ export function Rezultatai() {
         {kolLaukiate && <p>Kol laukiate, jau dabar galite kreiptis: <a href={`#/priemone/${kolLaukiate.p.id}`}>{pavadinimas(kolLaukiate.p)}</a>{pakopa(kolLaukiate.p) === 1 && ' (paskola)'}.</p>}
         {ypatingos.map((e) => <p key={e.p.id}>Pinigų grąžinti nereikėtų, bet tinka tik jei {e.p.tik_jei}: <a href={`#/priemone/${e.p.id}`}>{pavadinimas(e.p)}</a>.</p>)}
         {tinka.length > 1 && <p>{sudetis(tinka)}</p>}
+        <PokyciuJuosta eil={eil} />
         {zinia && <p class="sav-zinia">{zinia.lygis === 'neradome' ? <>Ar {sav} savivaldybė remia smulkųjį verslą, neradome.</> : <><b>{sav} savivaldybė turi savo paramą verslui</b>, bet jos sąlygų dar nepatikrinome.</>} <a href="#/savivaldybe">{zinia.lygis === 'neradome' ? 'Laiškas savivaldybei' : 'Ką žinome ir ką daryti'}</a></p>}
         {niekas && <NiekasNetinka eil={eil} artimos={artimos} />}
         {pradeti && <p><a href={`#/santrauka/${pradeti.p.id}`}>Vieno puslapio santrauka buhalterei</a></p>}

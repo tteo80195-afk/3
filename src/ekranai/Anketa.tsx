@@ -5,6 +5,7 @@ import { anketosKlausimai, atsakymoTekstas, atsakyta, klausimas, KLAUSIMAI, type
 import type { Verdiktas } from '../variklis/vertink';
 import { eilutes, PRIEMONES, type Eilute } from '../duomenys';
 import { eiti, SukciuIspejimas } from '../ui/bendri';
+import { PokyciuJuosta } from './Pokyciai';
 import { Atsakymas } from '../ui/Atsakymas';
 
 export function Anketa({ pradzia, klausimoId }: { pradzia: boolean; klausimoId?: string }) {
@@ -44,6 +45,7 @@ export function Anketa({ pradzia, klausimoId }: { pradzia: boolean; klausimoId?:
           <>
             <h1 tabIndex={-1}>Kokią paramą <mark>realiai</mark> galite gauti?</h1>
             <p class="ivadas">Atsakykite į klausimus – užtruks iki 3 minučių. Pasakysime, kas jums tinka ir kodėl, kiek savų pinigų reikės ir ką daryti pirmą dieną.</p>
+            {pradeta && <PokyciuJuosta eil={eil} />}
             {pradeta && (
               <p class="testi">
                 {pirmasNeatsakytas ? <a class="mygtukas" href={`#/anketa/${pirmasNeatsakytas.id}`}>Tęsti anketą</a> : <a class="mygtukas" href="#/rezultatai">Mano rezultatai</a>}

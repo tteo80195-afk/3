@@ -109,3 +109,13 @@ test('neoficiali data pažymėta prie paties termino', async ({ page }) => {
   await atverk(page, ZMONES.elektrikas, 'priemone/labai-smulkiu-ukiu');
   await expect(page.locator('.zymos').first()).toContainText('(data iš pienoukis.lt, neoficialu)');
 });
+test('kas pasikeitė: po mėnesio – tik elektrikui tinkamos naujienos, peržiūrėjus dingsta', async ({ page, context }) => {
+  await atverk(page, ZMONES.elektrikas); await expect(page.locator('.pokyciu-juosta')).toHaveCount(0);
+  const busena = JSON.parse((await page.evaluate(() => localStorage.getItem('paramu-radaras')))!); expect(busena.matyta.data).toBe('2026-12-28');
+  const p2 = await context.newPage();
+  await p2.clock.setFixedTime(new Date('2027-02-03T12:00:00+02:00'));
+  await p2.goto(`${T}#/`); await expect(p2.locator('.pokyciu-juosta')).toContainText('Nuo gruodžio 28 d.'); await p2.locator('.pokyciu-juosta a').click();
+  await expect(p2.locator('.pokyciai')).toContainText('Šiaulių r.'); await expect(p2.locator('.pokyciai')).toContainText('Jau priima paraiškas'); await expect(p2.locator('.pokyciai')).not.toContainText('Marijampolės');
+  await expect(p2.locator('.pokyciai')).toContainText('sąrašo neatnaujinome');
+  await p2.getByRole('button', { name: /Peržiūrėjau/ }).click(); await expect(p2).toHaveURL(/rezultatai/); await expect(p2.locator('.pokyciu-juosta')).toHaveCount(0);
+});
