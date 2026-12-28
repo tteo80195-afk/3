@@ -1,17 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { expect, test as pagr, type Page } from '@playwright/test';
-
-/** Kiekvienas testas krenta, jei puslapis išmeta klaidą, negauna failo ar kreipiasi į svetimą serverį. */
-const test = pagr.extend<{ sargas: void }>({
-  sargas: [async ({ page }, use) => {
-    const bedos: string[] = [];
-    page.on('pageerror', (e) => bedos.push(e.message));
-    page.on('response', (r) => { if (r.status() >= 400) bedos.push(`${r.status()} ${r.url()}`); });
-    page.on('request', (r) => { if (!/^(http:\/\/localhost:4188|data:|blob:)/.test(r.url())) bedos.push(`išorinė užklausa: ${r.url()}`); });
-    await use();
-    expect(bedos).toEqual([]);
-  }, { auto: true }],
-});
+import type { Page } from '@playwright/test';
+import { expect, test } from './bendra';
 
 let spaudimai = 0;
 const spausk = async (p: Page, t: string | RegExp) => { spaudimai++; await p.getByRole('button', { name: t }).first().click(); };
@@ -53,7 +42,7 @@ test('elektrikas pasiekia rezultatą per ≤ 14 paspaudimų, atsakymai lieka per
 test('mygtukai ≥ 44 px ir nėra horizontalaus slinkimo ties 360 px', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await elektrikas(page);
-  for (const k of ['', 'anketa/savivaldybe', 'anketa/tikslai', 'anketa/skolos', 'rezultatai', 'priemone/demo-iranga-kaimo-meistrams', 'terminai', 'planas', 'apsauga', 'duomenys']) {
+  for (const k of ['', 'anketa/savivaldybe', 'anketa/tikslai', 'anketa/skolos', 'rezultatai', 'priemone/demo-iranga-kaimo-meistrams', 'terminai', 'planas', 'paraiskos', 'apsauga', 'duomenys']) {
     await page.goto(`./#/${k}`);
     await page.locator('main h1').waitFor();
     expect(await page.evaluate(() => document.documentElement.scrollWidth), k).toBeLessThanOrEqual(360);

@@ -6,22 +6,24 @@ import { Rezultatai } from './ekranai/Rezultatai';
 import { PriemonesPuslapis } from './ekranai/Priemone';
 import { Terminai } from './ekranai/Terminai';
 import { Atidaryti, ManoPlanas } from './ekranai/Planas';
+import { Paraiska, Paraiskos } from './ekranai/Paraiskos';
 import { Apsauga } from './ekranai/Apsauga';
 import { ManoDuomenys } from './ekranai/ManoDuomenys';
 
 const MENIU = [
   { kelias: '', tekstas: 'Patikra', aktyvus: ['', 'anketa', 'formos', 'rezultatai', 'priemone'] },
+  { kelias: 'paraiskos', tekstas: 'Paraiškos', aktyvus: ['paraiskos', 'paraiska'] },
   { kelias: 'terminai', tekstas: 'Terminai', aktyvus: ['terminai'] },
-  { kelias: 'planas', tekstas: 'Mano planas', aktyvus: ['planas'] },
+  { kelias: 'planas', tekstas: 'Planas', aktyvus: ['planas'] },
 ];
 
 export function App() {
   const kelias = useKelias();
   useBukle();
-  const [pirmas = '', antras] = kelias;
+  const [pirmas = '', antras, trecias] = kelias;
 
   // Iškart, dar prieš piešiant: kitaip greitas Tab ar Enter nukryptų į seną vietą.
-  useLayoutEffect(() => { document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true }); }, [pirmas, antras]);
+  useLayoutEffect(() => { document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true }); }, [pirmas, antras, trecias]);
 
   return (
     <>
@@ -36,7 +38,7 @@ export function App() {
       </header>
       <main id="turinys" tabIndex={-1}>
         {!saugojimasVeikia && <p class="ispejimas">Naršyklė neleidžia išsaugoti atsakymų. Uždarius puslapį jie dings.</p>}
-        <Ekranas pirmas={pirmas} antras={antras} />
+        <Ekranas pirmas={pirmas} antras={antras} trecias={trecias} />
       </main>
       <footer class="apacia">
         <p>Atsakymai lieka jūsų įrenginyje. Sprendimą dėl paramos priima tik skelbėjas.</p>
@@ -46,10 +48,12 @@ export function App() {
   );
 }
 
-function Ekranas({ pirmas, antras }: { pirmas: string; antras?: string }) {
+function Ekranas({ pirmas, antras, trecias }: { pirmas: string; antras?: string; trecias?: string }) {
   switch (pirmas) {
     case '': case 'anketa': return <Anketa pradzia={pirmas === ''} klausimoId={antras} />;
     case 'formos': return <KeliosFormos />;
+    case 'paraiskos': return <Paraiskos />;
+    case 'paraiska': return <Paraiska id={antras ?? ''} zingsnis={trecias} />;
     case 'terminai': return <Terminai />;
     case 'planas': return <ManoPlanas />;
     case 'atidaryti': return <Atidaryti key={antras} kodas={antras ?? ''} />;

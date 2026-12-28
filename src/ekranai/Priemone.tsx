@@ -8,6 +8,7 @@ import { grafikas, ics, priemonesIvykiai } from '../variklis/kalendorius';
 import { dokumentai } from '../variklis/dokumentai';
 import { duodaPinigu } from '../variklis/pinigai';
 import { Dalinai } from './Rezultatai';
+import { sukurkJuodrasti } from './Paraiskos';
 import { Skaiciuokle } from './Skaiciuokle';
 import type { Laukas } from '../tipai';
 
@@ -26,7 +27,7 @@ export function PriemonesPuslapis({ id }: { id: string }) {
         <p class="zymos">{p.demo && <DemoZyma />}<TipoZyma p={p} /><span>{terminoTekstas(p, v, siandien)}</span></p>
         <p>Skelbia: {p.skelbia}{p.suma.tekstas && `. ${p.suma.tekstas}`}</p>
         {v.laikas && <p class="pastaba">{v.laikas}</p>}
-        <p class="mygtukai"><button type="button" class="mygtukas" aria-pressed={itraukta} onClick={() => perjunk('planas', p.id)}>{itraukta ? 'Plane ✓' : 'Į mano planą'}</button>{itraukta && <a href="#/planas">Atidaryti planą</a>}</p>
+        <p class="mygtukai"><button type="button" class="mygtukas" aria-pressed={itraukta} onClick={() => perjunk('planas', p.id)}>{itraukta ? 'Plane ✓' : 'Į mano planą'}</button>{duodaPinigu(p) && v.verdiktas !== 'netinka' && <button type="button" class="mygtukas antras" onClick={() => sukurkJuodrasti(p.id)}>Rengti paraiškos juodraštį</button>}{itraukta && <a href="#/planas">Atidaryti planą</a>}</p>
       </header>
       <section>
         <h2>{v.verdiktas === 'netinka' ? 'Kodėl netinka' : v.verdiktas === 'patikslink' ? 'Ką jau žinome ir ko trūksta' : 'Kodėl tinka'}</h2>

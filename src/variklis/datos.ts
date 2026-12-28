@@ -55,7 +55,7 @@ export const MENESIAI = ['sausis', 'vasaris', 'kovas', 'balandis', 'gegužė', '
 export function dataZodziais(t: string, suMetais = true): string {
   const [m, men, d] = t.slice(0, 10).split('-').map(Number) as [number, number, number];
   const laikas = t.length > 10 ? `, ${t.slice(11)} val.` : '';
-  return `${suMetais ? `${m} m. ` : ''}${MENESIAI_KILM[men - 1]} ${d} d.${laikas}`;
+  return `${suMetais ? `${m} m. ` : ''}${MENESIAI_KILM[men - 1]} ${d}\u00a0d.${laikas}`;
 }
 
 /** Lietuviška daugiskaita: 1 diena, 2 dienos, 10 dienų. */

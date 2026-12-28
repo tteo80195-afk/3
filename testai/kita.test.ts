@@ -24,7 +24,7 @@ describe('datos', () => {
   });
   it('linksniuoja', () => {
     expect([1, 2, 10, 11, 21, 111].map(dienu)).toEqual(['1 diena', '2 dienos', '10 dienų', '11 dienų', '21 diena', '111 dienų']);
-    expect(dataZodziais('2027-02-26')).toBe('2027 m. vasario 26 d.');
+    expect(dataZodziais('2027-02-26')).toBe('2027 m. vasario 26\u00a0d.');
   });
 });
 

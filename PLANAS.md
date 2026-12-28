@@ -18,9 +18,9 @@ Tikslas: per 3 minutes žmogus sužino, kokius pinigus realiai gali gauti, kiek 
 - [x] Terminų kalendorius ir `.ics` eksportas
 
 ## 3. Paraiškos juodraščio vedlys (iki ~15:35)
-- [ ] Paprasti klausimai → tvarkingas tekstas
-- [ ] Trūkumų patikra (sumos, skaičiai, terminai)
-- [ ] Eksportas į `.docx` ir PDF su lietuviškomis raidėmis
+- [x] Paprasti klausimai → tvarkingas tekstas
+- [x] Trūkumų patikra (sumos, skaičiai, terminai)
+- [x] Eksportas į `.docx` ir PDF su lietuviškomis raidėmis
 
 ## 4. Viešieji pirkimai (iki ~16:30)
 - [ ] Kaip mažam meistrui dalyvauti – su oficialių šaltinių nuorodomis

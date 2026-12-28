@@ -50,7 +50,7 @@ export function Terminai() {
           ))}
         </>
       ) : <p class="ivadas">Artimiausių terminų nėra. <a href="#/">Patikrinkite, kas jums tinka</a></p>}
-      {nuolat.length > 0 && <section><h2>Be paskutinės dienos</h2><ul class="trumpos">{nuolat.map((e) => <li key={e.p.id}><a href={`#/priemone/${e.p.id}`}>{e.p.pavadinimas}</a><p>{e.p.terminas.tekstas ?? 'Terminas šaltinyje nenurodytas'}</p></li>)}</ul></section>}
+      {nuolat.length > 0 && <section class="menuo"><h2>Be paskutinės dienos</h2><ul class="trumpos">{nuolat.map((e) => <li key={e.p.id}><a href={`#/priemone/${e.p.id}`}>{e.p.pavadinimas}</a><p>{e.p.terminas.tekstas ?? 'Terminas šaltinyje nenurodytas'}</p></li>)}</ul></section>}
     </div>
   );
 }
