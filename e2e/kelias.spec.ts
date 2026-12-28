@@ -114,6 +114,8 @@ test('skaičiuotuvas: riba, savų pinigų trūkumas, grafikas', async ({ page })
   await page.getByLabel('Savų pinigų turite').fill('100000');
   await expect(page.locator('.sk-rezultatas')).toContainText('Savų pinigų užtenka');
   await page.goto('./#/priemone/demo-jaunasis-ukininkas');
+  // Ši priemonė – kitam tikslui: 100 000 € jai nepritaikome, prašome atskiros kainos.
+  await expect(page.getByLabel('Viso projekto kaina')).toHaveValue(''); await page.getByLabel('Viso projekto kaina').fill('20 000');
   await expect(page.locator('.sk-rezultatas')).toContainText('šaltinyje nenurodyta');
 });
 

@@ -28,7 +28,7 @@
 | Užduotis | Padaryta | Kaip patikrinta | Kas NEpadaryta |
 |---|---|---|---|
 | A. Tikros priemonės | 100 įrašų: 69 vadovo ir 31 mūsų; 99 patikrinti. Mūsų surinkti – `data/surinkta.json`, kiekvienas su citata iki 15 žodžių | `npm run saltiniai` iš naujo atsiunčia puslapius ir ieško citatų | `uzt-savarankiskas` neatvertas – „nepatikrinta“, be sumų. Kazlų Rūdos PDF skaitytas ranka, ne programa |
-| B. Profiliai | 11 vadovo profilių ir 10 mūsų su rankiniu atsakymu bei svarbiausia priemone | `testai/tikri.test.ts`, 100 % sutampa. Papildžius duomenis, 6 mūsų atsakymus peržiūrėjome iš naujo pagal naujų priemonių sąlygas | Mūsų atsakymus rašė ir tikrino tas pats autorius |
+| B. Profiliai | 13 vadovo profilių ir 10 mūsų su rankiniu atsakymu bei svarbiausia priemone | `testai/tikri.test.ts`, 100 % sutampa. Papildžius duomenis, dalį mūsų atsakymų peržiūrėjome iš naujo pagal naujų priemonių sąlygas | Mūsų atsakymus rašė ir tikrino tas pats autorius |
 | C. Niekas netinka | Artimiausia priemonė, ko trūksta, kiek laukti, kiti žingsniai | `testai/tikri.test.ts`, e2e, nuotraukos | „Artimumas“ – mūsų taisyklės, ne statistika |
 | D. Santrauka buhalterei | `#/santrauka/<id>`: suma, terminas, pinigai iš anksto, klausimai, dokumentai | e2e: 6 priemonės, kiekviena 1 A4 lapas | Tikram buhalteriui nerodyta |
 | 7. Pradžios diena | Veiklos mėnesiai skaičiuojami kvietimo pradžiai, paaiškinama; dėl amžiaus įspėjame | testai | |
@@ -38,8 +38,15 @@
 | 11. Priemonės puslapis | Pirma diena, pinigai, kodėl tinka; kita suskleista | e2e: ≤ 3 000 px, žingsnis ≤ 1,5 ekrano (Šiaulių r. įrašas) | Ilgesnio aprašo priemonės gali viršyti 3 000 px |
 | 12. Nauji laukai | Visi penki rodomi, telefonas paspaudžiamas | e2e su Šiaulių r. | |
 | 13. 15 000 € riba | Pirkimų puslapyje ir laiške, su šaltiniu | nuotrauka | Iš šios aplinkos VPT puslapis neatsidarė (403), remiamės vadovo patikra |
+| 14. Plano datos | „Pateikti paraišką“ – pirmą priėmimo darbo dieną; atvirai ar nuolatinei – per 3 savaites; trumpam konkursui – nuo galo. Lietuvos šventės praleidžiamos | `testai/eiga.test.ts`: visos 100 priemonių 4 datomis, nė viena data ne praeityje ir ne po termino; e2e | Velykų antroji diena įrašyta tik 2027–2029 m. |
+| 15. Suma tik savo tikslui | Kitam tikslui – „reikia atskiro projekto“, galima įrašyti atskirą kainą. Kai programa skirtingoms išlaidoms duoda skirtingai, imama jūsų tikslo dalis ir riba (`dalys`, 22 įrašai), pvz., Raseiniuose įrankiams 50 % ir 500 €, ne 100 % ir 1 000 € | testai, e2e | `dalys` surašytos iš jūsų tekstų – prašome peržvelgti `data/papildymai.json` |
+| 16. Kas pirma | Jūsų `tvarka` kortelėje, plane, santraukoje ir PDF. Papildomai – įrašius sąskaitos datą pasakoma, iki kada prašyti, ir duodamas `.ics`. Pinigų grafikas kompensacijoms prasideda nuo pirkimo | testai, e2e | Keturiems įrašams `tvarka` pridėta mūsų, žr. pranešimus |
+| 17. Turėjo prasidėti | Pirmas sąraše, likusios dienos, mygtukas į skelbimą, tas pats terminuose | testas ir e2e su 2027-01-12 | |
+| 18. Smulkmenos | Nelaužomi tarpai prieš €, %, d., m., mln.; PDF kontaktų eilutė smulkesnė | nuotraukos, e2e lygina šrifto dydį | Trijų priemonių PDF – 2 lapai, antrame trečia priemonė ir dokumentai |
 
 ## Pranešimai vadovui
+- **`tvarka`:** jos neturite, bet šaltinis pasako aiškiai: Raseiniai („išlaidoms, patirtoms per einamuosius ir už vienerius ankstesnius metus iki prašymo pateikimo“), Molėtai („patirtos vieneri metai iki paraiškos pateikimo dienos“), Radviliškis ir Šilutė (jūsų pačių sąlygos apie 12 mėnesių senumo išlaidas). Pažymėjome „pirma pirkti“. Jei nesutinkate – parašykite `pirma_teikti` arba pasakykite išimti.
+- **Šiaulių r.:** jūsų `atmetimo_rizika` sako „grąžinami tik už tais pačiais metais jau sumokėtas išlaidas“. Panašu į „pirma pirkti“, bet pagal 16 užduotį rodome „paklauskite“.
 - **Šiaulių m. konkursas vyresniems nei 45 m.:** gali dalyvauti ir dar neturintys veiklos. [Savivaldybės puslapyje](https://www.siauliai.lt/list/view/verslo-remimas) parašyta: „jei jis dalyvavo kaip fizinis asmuo, iki paramos teikimo sutarties pasirašymo dienos, turi įsteigti įmonę“. Jūsų įraše `gyventojas` neįtrauktas, todėl bedarbiui rodome „netinka“. Prašome pasitikrinti.
 - **`invest-mtep`:** jūsų riba 1 500 000 €, esinvesticijos.lt puslapyje radome ir „1 800 000,00 €“. Palikta jūsų.
 - **`di-vystymas-2`:** oficialiai pagrindinė veikla turi būti IT ir įmonė – mažoji ar vidutinė. Rodome kaip „pasitikrinkite patys“.

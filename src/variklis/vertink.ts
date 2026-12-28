@@ -1,4 +1,5 @@
 import type { Laukas, Priemone, Profilis, Salyga, Skaicius } from '../tipai';
+import { dataZodziais } from './datos';
 
 /**
  * Tinkamumo variklis pagal DUOMENYS/SCHEMA.md.
@@ -82,9 +83,9 @@ export function laikoVerdiktas(p: Priemone, siandien: string): { verdiktas: 'gal
   if (p.statusas === 'uzdarytas') return { verdiktas: 'laukti', laikas: 'Paraiškos nebepriimamos.' };
   if (iki && iki < siandien) return { verdiktas: 'laukti', laikas: 'Terminas pasibaigė.' };
   if (p.statusas === 'planuojamas') {
-    return { verdiktas: 'ruoskis', laikas: nuo && nuo <= siandien ? 'Planuota pradžia jau praėjo. Pasitikrinkite šaltinyje, ar kvietimas paskelbtas.' : 'Kvietimas planuojamas, bet dar nepaskelbtas.' };
+    return { verdiktas: 'ruoskis', laikas: nuo && nuo <= siandien ? `Turėjo prasidėti ${dataZodziais(nuo, false)} Pasitikrinkite šiandien.` : 'Kvietimas planuojamas, bet dar nepaskelbtas.' };
   }
-  if (nuo && nuo > siandien) return { verdiktas: 'ruoskis', laikas: 'Paraiškos dar nepradėtos priimti.' };
+  if (nuo && nuo > siandien) return { verdiktas: 'ruoskis', laikas: null }; // pradžios data ir taip rodoma prie termino
   return { verdiktas: 'gali_dabar', laikas: null };
 }
 

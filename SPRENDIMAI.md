@@ -24,6 +24,10 @@
 | 20 | Dotacija, kuriai liko mažiau nei 7 dienos, nesiūloma pirma | Paraiškos nuo nulio nebespėtų |
 | 21 | Priemonė, kuriai būtina jau turėti kitą (`reikia_pirma`), rodoma atskirai, ne kaip „Tinka“ | Kitaip atlyginimų kompensaciją žadėtume visiems darbdaviams |
 | 22 | Sąraše kortelėmis rodomos visos dotacijos, bet tik po vieną geriausią paskolą, garantiją ir paslaugą, kitos suskleistos | Telefone sąrašas buvo 7 400 px |
+| 23 | Siauros paskirties priemonė (`tik_jei`: gynyba, tautinis paveldas, ūkio perėmimas ir kt.) niekada nesiūloma pirma, bet sakinys apie ją rodomas viršuje | Anketa to patikrinti negali, o 4 mln. € gynybos dotacija kepyklai nėra atsakymas |
+| 24 | Dotacija „per didelė“, kai jos riba viršija dešimt metų pajamų; dar neprasidėjusiai veiklai nelyginame | Prie penkerių metų ribos jaunajam ūkininkui dingdavo jam skirta 60 000 € dotacija |
+| 25 | „Pirma pirkite“ rašome tik kai tai aiškiai sako vadovo laukas arba šaltinio sakinys; visur kitur – „prieš pirkdami paklauskite“ | Klaidingas patarimas pirkti kainuotų žmogui visą sumą |
+| 26 | Mūsų papildomi laukai laikomi atskirai, `data/papildymai.json`; vadovo reikšmė visada laimi | Atnaujinus vadovo duomenis jie nedingsta ir jo neperrašo |
 
 ## Abejonės
 - Ribos, nuo kurių pirkimą privaloma skelbti, nepatvirtintos (žr. `EIGA.md`), todėl programoje jų nėra.

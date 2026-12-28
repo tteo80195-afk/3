@@ -3,7 +3,8 @@ import { useBukle, useSiandien } from '../saugykla';
 import { eilute, PRIEMONES } from '../duomenys';
 import { atsakymoTekstas, klausimas, papildyk } from '../variklis/klausimai';
 import { dataZodziais, menesiu } from '../variklis/datos';
-import { beTasko, eurai } from '../variklis/formatai';
+import { beTasko, eurai, euruTarpas } from '../variklis/formatai';
+import { kasPirma } from '../variklis/eiga';
 import { dokumentai } from '../variklis/dokumentai';
 import { duodaPinigu, grazinama } from '../variklis/pinigai';
 import { pavadinimas, sumosTekstas, terminoTekstas, TIPU_PAV } from '../ui/bendri';
@@ -20,7 +21,7 @@ export function Santrauka({ id }: { id: string }) {
   const p = PRIEMONES.find((x) => x.id === id);
   const e = useMemo(() => p && eilute(p, b, siandien), [b, p, siandien]);
   if (!p || !e) return <section class="siauras"><h1 tabIndex={-1}>Tokios galimybės nėra</h1><p><a class="mygtukas" href="#/rezultatai">Į rezultatus</a></p></section>;
-  const a = papildyk(b.atsakymai); const { v, parama, srautas } = e; const s = p.saltiniai.find((x) => x.oficialus);
+  const a = papildyk(b.atsakymai); const { v, parama, srautas, maziausiai: m } = e; const pirma = kasPirma(p); const s = p.saltiniai.find((x) => x.oficialus);
   const dok = p.dokumentai?.length ? p.dokumentai.map((d) => ({ id: d, pavadinimas: d, turi: b.atlikta.includes(`${p.id}:dok:${d}`) }))
     : dokumentai(p, a).filter((d) => BUHALTERIJOS.includes(d.id)).map((d) => ({ ...d, turi: b.turimiDokumentai.includes(d.id) }));
   const tikrinti = iki([...v.neaisku.map((i) => i.salyga.tekstas), ...p.rankines_salygos], 6);
@@ -46,9 +47,10 @@ export function Santrauka({ id }: { id: string }) {
         <dl class="s-faktai">
           <div><dt>Suma</dt><dd>{sumosTekstas(p)}</dd></div>
           <div><dt>Terminas</dt><dd>{terminoTekstas(p, v, siandien)}</dd></div>
-          {parama && <div><dt>Mūsų projektas</dt><dd>{eurai(b.projektoSuma!)}</dd></div>}
-          {parama && <div><dt>{paskola ? 'Skolintume iki' : 'Duotų iki'}</dt><dd>{eurai(parama.parama)}</dd></div>}
-          {parama && <div><dt>Savo dalis</dt><dd>{eurai(parama.savi)}</dd></div>}
+          {pirma && <div><dt>Kas pirma</dt><dd>{pirma.antraste}{p.saskaita?.men && <small>sąskaita ne senesnė kaip {p.saskaita.men} mėn.</small>}</dd></div>}
+          {parama && <div><dt>Mūsų projektas</dt><dd>{eurai(e.projektas!)}</dd></div>}
+          {parama && <div><dt>{paskola ? 'Skolintume iki' : 'Duotų iki'}</dt><dd>{euruTarpas((m ?? parama).parama, parama.parama)}</dd></div>}
+          {parama && <div><dt>Savo dalis</dt><dd>{euruTarpas(parama.savi, (m ?? parama).savi)}</dd></div>}
           {srautas && !paskola && <div><dt>Sumokėti iš anksto</dt><dd>{eurai(srautas.isAnksto)}<small>pinigai grįžtų maždaug po {menesiu(srautas.grizimoMen).replace(/mėnesiai$/, 'mėnesių').replace(/mėnuo$/, 'mėnesio')}</small></dd></div>}
         </dl>
         <div class="s-stulpeliai">

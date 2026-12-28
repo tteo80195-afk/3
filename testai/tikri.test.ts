@@ -62,7 +62,7 @@ describe('kai niekas netinka', () => {
       { laukas: 'formos', op: 'bent_viena', reiksme: ['mb'], jei_ne: 'netinka', tekstas: 'Tik MB' }, { laukas: 'veiklos_men', op: 'ne_maziau', reiksme: 12, jei_ne: 'netinka', tekstas: 'Bent 1 metai' }] });
     const pr: Profilis = { formos: ['mb'], veiklos_men: 8, tikslai: ['iranga'] };
     const r = artimiausios([{ p, v: vertink(pr, p, DIENA) }], pr, DIENA);
-    expect(r[0]).toMatchObject({ atitinka: 1, isViso: 2 }); expect(r[0]!.truksta).toEqual([{ salyga: 'Bent 1 metai', zingsnis: 'Palaukite dar 4 mėnesius: atitiksite apie 2027 m. balandžio mėnesį.' }]);
+    expect(r[0]).toMatchObject({ atitinka: 1, isViso: 2 }); expect(r[0]!.truksta).toEqual([{ salyga: 'Bent 1 metai', zingsnis: 'Palaukite dar 4 mėnesius: atitiksite apie 2027\u00a0m. balandžio mėnesį.' }]);
   });
   it('bedarbiui Šiauliuose artimiausia negrąžinama – savo miesto, tereikia įregistruoti veiklą', () => {
     const r = a(PAVYZDZIAI.find((x) => x.id === 'bedarbis')!.profilis).filter((x) => x.p.tipas !== 'paskola')[0]!;

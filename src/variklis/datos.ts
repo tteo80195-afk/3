@@ -49,13 +49,20 @@ export function pridetiDienu(data: string, n: number): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** Po n mėnesių ta pati diena; jei tokios nėra (sausio 31 + 1 mėn.), paskutinė mėnesio diena. */
+export function pridetiMenesiu(data: string, n: number): string {
+  const [m, men, d] = data.split('-').map(Number) as [number, number, number];
+  const paskutine = new Date(Date.UTC(m, men - 1 + n + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(m, men - 1 + n, Math.min(d, paskutine))).toISOString().slice(0, 10);
+}
+
 export const MENESIAI_KILM = ['sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'birželio', 'liepos', 'rugpjūčio', 'rugsėjo', 'spalio', 'lapkričio', 'gruodžio'];
 export const MENESIAI = ['sausis', 'vasaris', 'kovas', 'balandis', 'gegužė', 'birželis', 'liepa', 'rugpjūtis', 'rugsėjis', 'spalis', 'lapkritis', 'gruodis'];
 
 export function dataZodziais(t: string, suMetais = true): string {
   const [m, men, d] = t.slice(0, 10).split('-').map(Number) as [number, number, number];
   const laikas = t.length > 10 ? `, ${t.slice(11)} val.` : '';
-  return `${suMetais ? `${m} m. ` : ''}${MENESIAI_KILM[men - 1]} ${d}\u00a0d.${laikas}`;
+  return `${suMetais ? `${m}\u00a0m. ` : ''}${MENESIAI_KILM[men - 1]} ${d}\u00a0d.${laikas}`;
 }
 
 /** Lietuviška daugiskaita: 1 diena, 2 dienos, 10 dienų. */

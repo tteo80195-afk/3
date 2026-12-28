@@ -1,16 +1,17 @@
 import type { ComponentChildren } from 'preact';
-import { useMemo } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import { keisk, perjunk, useBukle, useSiandien } from '../saugykla';
 import { eilute, PRIEMONES, type Eilute } from '../duomenys';
 import { Antspaudas, atsisiusti, DemoZyma, failoVardas, Irodymai, Kontaktai, pavadinimas, Saltinis, SukciuIspejimas, terminoTekstas, TipoZyma } from '../ui/bendri';
 import { atsakymoTekstas, klausimas, papildyk } from '../variklis/klausimai';
 import { dataZodziais } from '../variklis/datos';
 import { grafikas, ics, priemonesIvykiai } from '../variklis/kalendorius';
+import { kasPirma, pagalSaskaita } from '../variklis/eiga';
 import { darboTrukme } from '../variklis/ivertis';
 import { dokumentai } from '../variklis/dokumentai';
-import { didzioji } from '../variklis/formatai';
+import { beTasko, didzioji } from '../variklis/formatai';
 import { duodaPinigu } from '../variklis/pinigai';
-import { Dalinai } from './Rezultatai';
+import { Nezinom, Turejo } from './Rezultatai';
 import { sukurkJuodrasti } from './Paraiskos';
 import { Skaiciuokle } from './Skaiciuokle';
 import type { Laukas } from '../tipai';
@@ -33,15 +34,16 @@ export function PriemonesPuslapis({ id }: { id: string }) {
         {e.grupe === 'nepatikrinta' && <p class="ispejimas">Neturime patikrinto oficialaus šaltinio, todėl nežinome, ar šis kvietimas tikrai vyksta. Prieš ką nors darydami paklauskite skelbėjo.</p>}
         {p.reikia_pirma && v.verdiktas !== 'netinka' && <p class="ispejimas">Tinka tik tiems, kas jau gavo kitą paramą: <a href={`#/priemone/${p.reikia_pirma}`}>{PRIEMONES.find((x) => x.id === p.reikia_pirma)?.pavadinimas ?? p.reikia_pirma}</a>. Jei jos neturite, pradėkite nuo jos.</p>}
         {p.tik_jei && v.verdiktas !== 'netinka' && <p class="ispejimas">Tinka tik jei {p.tik_jei}.</p>}
-        {v.laikas && <p class="pastaba">{v.laikas}</p>}
+        {e.turejoPrasideti && v.verdiktas !== 'netinka' ? <Turejo e={e} /> : v.laikas && <p class="pastaba">{v.laikas}</p>}
         <p class="mygtukai"><button type="button" class="mygtukas" aria-pressed={itraukta} onClick={() => perjunk('planas', p.id)}>{itraukta ? 'Plane ✓' : 'Į mano planą'}</button>{duodaPinigu(p) && v.verdiktas !== 'netinka' && <button type="button" class="mygtukas antras" onClick={() => sukurkJuodrasti(p.id)}>Rengti paraišką</button>}{itraukta && <a href="#/planas">Atidaryti planą</a>}<a href={`#/santrauka/${p.id}`}>Santrauka buhalterei</a></p>
       </header>
+      {v.verdiktas !== 'netinka' && <KasPirma e={e} siandien={siandien} />}
       <PirmaDiena e={e} />
-      {duodaPinigu(p) && <section><h2>Pinigai: kiek duotų ir kada grįš</h2><Skaiciuokle p={p} /></section>}
+      {duodaPinigu(p) && <section><h2>Pinigai: kiek duotų ir kada grįš</h2><Skaiciuokle p={p} atskiras={v.tikslasSutampa === false} /></section>}
       <section>
         <h2>{v.verdiktas === 'netinka' ? 'Kodėl netinka' : v.verdiktas === 'patikslink' ? 'Ką jau žinome ir ko trūksta' : e.grupe === 'nepatikrinta' ? 'Kurias sąlygas atitiktumėte' : 'Kodėl tinka'}</h2>
         <Salygos e={e} />
-        <Dalinai p={p} />
+        <Nezinom p={p} />
       </section>
       <div class="skleidiniai">
         {p.rankines_salygos.length > 0 && <details><summary>Pasitikrinkite patys ({p.rankines_salygos.length})</summary><p>Šių sąlygų pagal jūsų atsakymus patikrinti negalime.</p><ul>{p.rankines_salygos.map((r) => <li key={r}>{r}</li>)}</ul></details>}
@@ -49,8 +51,9 @@ export function PriemonesPuslapis({ id }: { id: string }) {
         <Dokumentai e={e} />
         <TerminuPlanas e={e} siandien={siandien} />
         <Ivertis e={e} />
+        {!!p.irodymai?.length && <details><summary>Taip parašyta oficialiame puslapyje</summary><Irodymai p={p} /></details>}
       </div>
-      <section class="saltinio-dalis">{!!p.irodymai?.length && <h2>Taip parašyta oficialiame puslapyje</h2>}<Irodymai p={p} /><Saltinis p={p} siandien={siandien} /></section>
+      <section class="saltinio-dalis"><Saltinis p={p} siandien={siandien} /></section>
       <SukciuIspejimas trumpas />
     </article>
   );
@@ -86,6 +89,29 @@ function Salygos({ e }: { e: Eilute }) {
 function DarboEilute({ r, children }: { r: string; children: ComponentChildren }) {
   const b = useBukle();
   return <li><label class="zymimas"><input type="checkbox" checked={b.atlikta.includes(r)} onChange={() => perjunk('atlikta', r)} /><span>{children}</span></label></li>;
+}
+
+/** Vienur pirkti anksčiau draudžiama, kitur pinigai grąžinami tik už jau nupirktą daiktą. Suklydus parama prarandama. */
+function KasPirma({ e, siandien }: { e: Eilute; siandien: string }) {
+  const { p } = e; const k = kasPirma(p); const [data, setData] = useState('');
+  if (!k) return null;
+  const a = /^20\d{2}-\d{2}-\d{2}$/.test(data) ? data > siandien ? null : pagalSaskaita(p, data, siandien) : undefined;
+  return (
+    <section class={`kas-pirma kp-${k.kas}`}>
+      <h2>{k.antraste}</h2>
+      <p>{k.tekstas}</p>
+      {p.tvarka === 'pirma_pirkti' && p.saskaita?.men && (
+        <div class="saskaitos-data">
+          <div class="laukas"><label for="sask">Jau pirkote? Sąskaitos data</label><input id="sask" type="date" max={siandien} value={data} onInput={(x) => setData((x.target as HTMLInputElement).value)} /></div>
+          <div role="status">
+            {a === null && <p class="klaida">Ši data dar neatėjo.</p>}
+            {a && <p class={a.tinka ? 'gerai' : 'klaida'}>{beTasko(a.tekstas)}.</p>}
+            {a?.tinka && <p><button type="button" class="nuoroda" onClick={() => atsisiusti(ics([{ uid: `${p.id}-saskaita-${data}`, data: a.iki, pavadinimas: `Paskutinė diena prašyti pagal ${data} sąskaitą: ${p.pavadinimas}`, aprasymas: `Skelbia: ${p.skelbia}. Prieš teikdami pasitikrinkite terminą šaltinyje.`, url: p.saltiniai.find((s) => s.oficialus)?.url, priminimai: [30, 7, 1] }], new Date()), `${failoVardas(p.pavadinimas)}-saskaita.ics`, 'text/calendar;charset=utf-8')}>Įsidėti į kalendorių (.ics)</button></p>}
+          </div>
+        </div>
+      )}
+    </section>
+  );
 }
 
 function PirmaDiena({ e }: { e: Eilute }) {

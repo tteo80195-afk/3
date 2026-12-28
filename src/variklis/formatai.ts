@@ -2,6 +2,8 @@ import type { Skaicius } from '../tipai';
 
 const TARPAS = '\u00a0';
 export const skaicius = (n: number) => Math.round(n).toLocaleString('lt-LT').replace(/\s/g, TARPAS);
+/** „2 500–4 000 €“; kai skirtumo nėra – viena suma. */
+export const euruTarpas = (a: number, b: number) => (Math.round(a) === Math.round(b) ? eurai(a) : `${eurai(Math.min(a, b)).replace(/[\s\u00a0]*€$/, '')}–${eurai(Math.max(a, b))}`);
 export const eurai = (n: number) => `${skaicius(n)}${TARPAS}€`;
 export const euraiCentais = (n: number) => `${n.toLocaleString('lt-LT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\s/g, TARPAS)}${TARPAS}€`;
 

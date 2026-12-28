@@ -41,7 +41,7 @@ export function terminoTekstas(p: Priemone, v: Vertinimas, siandien: string): st
   if (p.statusas === 'uzdarytas') return 'Uždaryta';
   if (nuo && nuo > siandien) return `Nuo ${dataZodziais(nuo)}${iki ? ` iki ${dataZodziais(iki, nuo.slice(0, 4) !== iki.slice(0, 4))}` : ''}`;
   if (iki) return `Iki ${dataZodziais(iki)} – ${v.likoDienu === 0 ? 'šiandien paskutinė diena' : `${liko(v.likoDienu!)}`}`;
-  return tekstas ?? (p.statusas === 'nuolatinis' ? 'Priimama nuolat' : 'Terminas šaltinyje nenurodytas');
+  return (tekstas && didzioji(tekstas)) ?? (p.statusas === 'nuolatinis' ? 'Priimama nuolat' : 'Terminas šaltinyje nenurodytas');
 }
 const liko = (n: number) => `liko ${dienu(n)}`;
 
@@ -56,7 +56,7 @@ export function Saltinis({ p, siandien }: { p: Priemone; siandien: string }) {
   const pries = patikrintaPries(p, siandien);
   return (
     <p class="saltinis">
-      {p.saltiniai.length ? <>Šaltinis: {p.saltiniai.map((s, i) => <>{i > 0 && ', '}<a key={s.url} href={s.url} target="_blank" rel="noreferrer noopener">{s.pavadinimas}</a>{!s.oficialus && ' (neoficialus)'}</>)}. </> : 'Šaltinio nėra. '}
+      {p.saltiniai.length ? <>Šaltinis: {p.saltiniai.map((s, i) => <>{i > 0 && ', '}<a key={s.url} href={s.url} target="_blank" rel="noreferrer noopener">{s.pavadinimas}{p.saltiniai.findIndex((x) => x.pavadinimas === s.pavadinimas) < i && ` (${p.saltiniai.slice(0, i + 1).filter((x) => x.pavadinimas === s.pavadinimas).length})`}</a>{!s.oficialus && ' (neoficialus)'}</>)}. </> : 'Šaltinio nėra. '}
       {p.patikrinta ? `Tikrinta ${dataZodziais(p.patikrinta)}` : 'Netikrinta.'}
       {pries !== null && pries > SENA_PO && <strong class="pastaba"> Tikrinta seniai – pasitikrinkite šaltinyje.</strong>}
     </p>

@@ -1,5 +1,16 @@
 [
   {
+    "saskaita": {
+      "pastaba": "Prašymą teikite tais pačiais kalendoriniais metais, kai sumokėjote."
+    },
+    "dalys": {
+      "rinkodara": {
+        "iki": 80
+      },
+      "skaitmeninimas": {
+        "iki": 50
+      }
+    },
     "id": "svv-siauliu-r",
     "pavadinimas": "Smulkiojo ir vidutinio verslo plėtros rėmimo programa",
     "skelbia": "Šiaulių rajono savivaldybė",
@@ -121,6 +132,26 @@
     ]
   },
   {
+    "dalys": {
+      "iranga": {
+        "iki": 100,
+        "riba": 3000
+      },
+      "skaitmeninimas": {
+        "iki": 100,
+        "riba": 2000
+      },
+      "rinkodara": {
+        "iki": 100,
+        "riba": 1500
+      },
+      "patalpos": {
+        "iki": 50
+      },
+      "eksportas": {
+        "iki": 50
+      }
+    },
     "id": "svv-vilniaus-r",
     "pavadinimas": "Smulkiojo ir vidutinio verslo rėmimo fondas",
     "skelbia": "Vilniaus rajono savivaldybė",
@@ -296,6 +327,29 @@
     "avansas": 0
   },
   {
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "men": 12
+    },
+    "dalys": {
+      "iranga": {
+        "nuo": 10,
+        "iki": 50,
+        "riba": 3000
+      },
+      "skaitmeninimas": {
+        "iki": 50,
+        "riba": 500
+      },
+      "steigimas": {
+        "riba": 300,
+        "iki": null
+      },
+      "idarbinimas": {
+        "riba": 400,
+        "iki": null
+      }
+    },
     "id": "svv-radviliskio-r",
     "pavadinimas": "Smulkiojo ir vidutinio verslo rėmimo programa",
     "skelbia": "Radviliškio rajono savivaldybė",
@@ -385,6 +439,10 @@
     ]
   },
   {
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "men": 12
+    },
     "id": "svv-silutes-r",
     "pavadinimas": "Finansinė parama smulkiajam verslui",
     "skelbia": "Šilutės rajono savivaldybė",
@@ -466,6 +524,12 @@
     "avansas": 0
   },
   {
+    "dalys": {
+      "idarbinimas": {
+        "nuo": 50,
+        "iki": 75
+      }
+    },
     "id": "uzt-subsidija",
     "pavadinimas": "Įdarbinimas subsidijuojant",
     "skelbia": "Užimtumo tarnyba",
@@ -541,7 +605,8 @@
       "„Vienos įmonės“ deklaracija",
       "De minimis klausimynas"
     ],
-    "avansas": 0
+    "avansas": 0,
+    "tvarka": "pirma_teikti"
   },
   {
     "id": "ilte-startuok",
@@ -1036,6 +1101,12 @@
     ]
   },
   {
+    "dalys": {
+      "mtep": {
+        "nuo": 60,
+        "iki": 80
+      }
+    },
     "id": "zaliasis-eksperimentas",
     "pavadinimas": "Žaliasis eksperimentas 2026",
     "skelbia": "Inovacijų agentūra",
@@ -1416,6 +1487,7 @@
     ]
   },
   {
+    "fiksuota": true,
     "id": "jaunuju-ukininku-dotacija",
     "pavadinimas": "Jaunųjų ūkininkų įsikūrimas: dotacija",
     "skelbia": "Nacionalinė mokėjimo agentūra",
@@ -1592,6 +1664,7 @@
     "avansas": 0
   },
   {
+    "tik_jei": "jūsų veikla susijusi su gynybos, pilietiškumo ar istorijos temomis",
     "id": "kam-nvo-2027",
     "pavadinimas": "Nevyriausybinių organizacijų veiklos programos 2027 m.",
     "skelbia": "Krašto apsaugos ministerija",
@@ -1654,10 +1727,13 @@
     "dokumentai": [
       "Paraiškos forma",
       "Registrų centro išrašas"
-    ],
-    "tik_jei": "jūsų veikla susijusi su gynybos, pilietiškumo ar istorijos temomis"
+    ]
   },
   {
+    "tvarka": "pirma_teikti",
+    "saskaita": {
+      "pastaba": "Pirma gaunate čekį, tik tada mokate mokestį."
+    },
     "id": "sme-fund-2027",
     "pavadinimas": "ES fondas prekių ženklams, dizainui ir patentams (SME Fund)",
     "skelbia": "EUIPO",
@@ -1724,6 +1800,34 @@
     "avansas": 0
   },
   {
+    "dalys": {
+      "di": {
+        "iki": 80,
+        "riba": 1000
+      },
+      "iranga": {
+        "riba": 3000,
+        "iki": null
+      },
+      "idarbinimas": {
+        "riba": 3000,
+        "iki": null
+      },
+      "patalpos": {
+        "riba": 2000,
+        "iki": null
+      },
+      "rinkodara": {
+        "riba": 1000,
+        "iki": null
+      },
+      "skaitmeninimas": {
+        "iki": null
+      },
+      "steigimas": {
+        "iki": null
+      }
+    },
     "id": "svv-druskininku",
     "pavadinimas": "Smulkiojo ir vidutinio verslo rėmimo programa",
     "skelbia": "Druskininkų savivaldybė",
@@ -1807,6 +1911,10 @@
     "avansas": 0
   },
   {
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "men": 9
+    },
     "id": "siauliu-m-iranga",
     "pavadinimas": "Įrangos ir įrankių įsigijimo išlaidų dalinis padengimas",
     "skelbia": "Šiaulių miesto savivaldybė",
@@ -1922,6 +2030,10 @@
     ]
   },
   {
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "men": 9
+    },
     "id": "siauliu-m-reklama",
     "pavadinimas": "Reklamos ir svetainės išlaidų dalinis padengimas",
     "skelbia": "Šiaulių miesto savivaldybė",
@@ -2036,6 +2148,11 @@
     ]
   },
   {
+    "tik_jei": "patalpos yra Vilniaus gatvėje tarp Žemaitės g. ir Draugystės pr.",
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "men": 9
+    },
     "id": "siauliu-m-nuoma",
     "pavadinimas": "Komercinių patalpų nuomos dalinis padengimas",
     "skelbia": "Šiaulių miesto savivaldybė",
@@ -2325,6 +2442,7 @@
     ]
   },
   {
+    "tik_jei": "projektas Šiauliams naujas: robotika, automatizavimas, naujas produktas ar skaitmeninimas",
     "id": "siauliu-m-inovatyvus",
     "pavadinimas": "Parama inovatyviam verslui",
     "skelbia": "Šiaulių miesto savivaldybė",
@@ -2689,6 +2807,10 @@
     "avansas": 0
   },
   {
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "pastaba": "Lapkričio ir gruodžio išlaidoms prašoma kitais metais."
+    },
     "id": "svv-panevezio-r",
     "pavadinimas": "Smulkiojo ir vidutinio verslo skatinimas",
     "skelbia": "Panevėžio rajono savivaldybė",
@@ -2767,6 +2889,30 @@
     ]
   },
   {
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "men": 12
+    },
+    "dalys": {
+      "iranga": {
+        "iki": 50,
+        "riba": 2000
+      },
+      "skaitmeninimas": {
+        "iki": 50,
+        "riba": 1000
+      },
+      "mokymai": {
+        "iki": 50
+      },
+      "patalpos": {
+        "iki": 80,
+        "riba": 1500
+      },
+      "rinkodara": {
+        "iki": 100
+      }
+    },
     "id": "svv-telsiu-r",
     "pavadinimas": "Smulkiojo ir vidutinio verslo bei kaimo plėtros programa",
     "skelbia": "Telšių rajono savivaldybė",
@@ -2851,6 +2997,34 @@
     "konkurencija": "Programai buvo skirta 179 438,82 €, priėmimas sustabdytas jau balandžio 15 d."
   },
   {
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "pastaba": "2026 m. tiko išlaidos nuo 2025 m. balandžio 1 d. 2027 m. laikotarpis dar nepaskelbtas."
+    },
+    "dalys": {
+      "iranga": {
+        "nuo": 50,
+        "iki": 80,
+        "riba": 1500
+      },
+      "skaitmeninimas": {
+        "iki": 80,
+        "riba": 1500
+      },
+      "rinkodara": {
+        "riba": 1500,
+        "iki": null
+      },
+      "mokymai": {
+        "iki": null
+      },
+      "eksportas": {
+        "iki": null
+      },
+      "steigimas": {
+        "iki": null
+      }
+    },
     "id": "svv-birzu-r",
     "pavadinimas": "Smulkiojo verslo plėtros programa",
     "skelbia": "Biržų rajono savivaldybė",
@@ -2938,6 +3112,36 @@
     ]
   },
   {
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "pastaba": "Tinka šių ir praėjusių kalendorinių metų išlaidos."
+    },
+    "dalys": {
+      "steigimas": {
+        "iki": 100,
+        "riba": 500
+      },
+      "iranga": {
+        "iki": 50,
+        "riba": 500
+      },
+      "patalpos": {
+        "iki": 50,
+        "riba": 500
+      },
+      "skaitmeninimas": {
+        "iki": 50,
+        "riba": 500
+      },
+      "rinkodara": {
+        "iki": 50,
+        "riba": 500
+      },
+      "mokymai": {
+        "riba": 500,
+        "iki": null
+      }
+    },
     "id": "svv-raseiniu-r",
     "pavadinimas": "Smulkaus ir vidutinio verslo rėmimas",
     "skelbia": "Raseinių rajono savivaldybė",
@@ -3102,6 +3306,10 @@
     ]
   },
   {
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "men": 12
+    },
     "id": "svv-moletu-r",
     "pavadinimas": "Smulkiojo ir vidutinio verslo rėmimas",
     "skelbia": "Molėtų rajono savivaldybė",
@@ -3248,6 +3456,7 @@
     "avansas": 0
   },
   {
+    "tvarka": "pirma_pirkti",
     "id": "svv-anyksciu-r",
     "pavadinimas": "Smulkiojo ir vidutinio verslo skatinimas",
     "skelbia": "Anykščių rajono savivaldybė",
@@ -3321,6 +3530,13 @@
     "konkurencija": "2025 m. gautos apie 23 paraiškos, paremta 16"
   },
   {
+    "tik_jei": "priimate į darbą pameistrį – jūsų pačių mokymų neapmoka",
+    "dalys": {
+      "idarbinimas": {
+        "nuo": 60,
+        "iki": 70
+      }
+    },
     "id": "uzt-pameistryste",
     "pavadinimas": "Pameistrystė: kompensacija už mokomą darbuotoją",
     "skelbia": "Užimtumo tarnyba",
@@ -3390,7 +3606,7 @@
       "SVV statuso deklaracija",
       "„Vienos įmonės“ deklaracija"
     ],
-    "tik_jei": "priimate į darbą pameistrį – jūsų pačių mokymų neapmoka"
+    "tvarka": "pirma_teikti"
   },
   {
     "id": "uzt-vui",
@@ -3593,6 +3809,12 @@
     ]
   },
   {
+    "dalys": {
+      "bendruomenes_veikla": {
+        "nuo": 95,
+        "iki": 100
+      }
+    },
     "id": "kaimo-bendruomenes",
     "pavadinimas": "Nacionalinė parama kaimo bendruomenių veiklai",
     "skelbia": "Žemės ūkio ministerija, paraiškas priima NMA",
@@ -3658,6 +3880,7 @@
     "konkurencija": "2026 m. visai šaliai skirta 1,2 mln. €"
   },
   {
+    "tik_jei": "jūsų gaminiai turi tautinio paveldo sertifikatą (A arba B kategorijos)",
     "id": "tautinis-paveldas",
     "pavadinimas": "Tautinio paveldo veiklos finansavimas",
     "skelbia": "Žemės ūkio ministerija, paraiškas priima NMA",
@@ -3738,8 +3961,7 @@
       "2027 m. datos",
       "Kokia dalis išlaidų kompensuojama"
     ],
-    "konkurencija": "2026 m. kvietimo biudžetas 100 000 €",
-    "tik_jei": "jūsų gaminiai turi tautinio paveldo sertifikatą (A arba B kategorijos)"
+    "konkurencija": "2026 m. kvietimo biudžetas 100 000 €"
   },
   {
     "id": "investicijos-i-valdas",
@@ -4028,6 +4250,7 @@
     ]
   },
   {
+    "tik_jei": "turite proveržio technologiją su jau išbandytu prototipu",
     "id": "eic-accelerator",
     "pavadinimas": "EIC Accelerator",
     "skelbia": "Europos inovacijų taryba",
@@ -4091,10 +4314,16 @@
     "patikimumas": "dalinai",
     "ko_nezinom": [
       "Keturios 2027 m. datos paimtos iš konsultantų puslapių"
-    ],
-    "tik_jei": "turite proveržio technologiją su jau išbandytu prototipu"
+    ]
   },
   {
+    "tik_jei": "kuriate naują technologiją kartu su partneriu kitoje šalyje",
+    "dalys": {
+      "mtep": {
+        "nuo": 60,
+        "iki": 80
+      }
+    },
     "id": "eurostars-12",
     "pavadinimas": "Eurostars, 12 kvietimas",
     "skelbia": "Eureka tinklas, Lietuvos dalį finansuoja Lietuvos mokslo taryba",
@@ -4154,10 +4383,32 @@
     "ko_nezinom": [
       "12 kvietimo datos iš konsultantų puslapio",
       "Nacionalinės sąlygos iš 2024 m. kvietimo"
-    ],
-    "tik_jei": "kuriate naują technologiją kartu su partneriu kitoje šalyje"
+    ]
   },
   {
+    "dalys": {
+      "iranga": {
+        "iki": 50,
+        "riba": 5000
+      },
+      "patalpos": {
+        "iki": 80,
+        "riba": 2400
+      },
+      "skaitmeninimas": {
+        "iki": 80,
+        "riba": 2000
+      },
+      "steigimas": {
+        "iki": null
+      },
+      "rinkodara": {
+        "iki": null
+      },
+      "eksportas": {
+        "iki": null
+      }
+    },
     "id": "svv-zarasu-r",
     "pavadinimas": "Smulkiojo verslo paramos konkursas",
     "skelbia": "Zarasų rajono savivaldybė",
@@ -4305,6 +4556,32 @@
     "kontaktai": "+370 387 66 377"
   },
   {
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "men": 12
+    },
+    "dalys": {
+      "iranga": {
+        "iki": 50,
+        "riba": 2000
+      },
+      "rinkodara": {
+        "iki": 70,
+        "riba": 1000
+      },
+      "skaitmeninimas": {
+        "iki": 70,
+        "riba": 1000
+      },
+      "mokymai": {
+        "iki": 50,
+        "riba": 500
+      },
+      "steigimas": {
+        "iki": 100,
+        "riba": 100
+      }
+    },
     "id": "svv-plunges-r",
     "pavadinimas": "Smulkiojo ir vidutinio verslo rėmimas",
     "skelbia": "Plungės rajono savivaldybė",
@@ -4404,6 +4681,34 @@
     ]
   },
   {
+    "dalys": {
+      "steigimas": {
+        "iki": 100,
+        "riba": 200
+      },
+      "iranga": {
+        "riba": 4000,
+        "iki": null
+      },
+      "patalpos": {
+        "riba": 1000,
+        "iki": null
+      },
+      "mokymai": {
+        "riba": 1000,
+        "iki": null
+      },
+      "skaitmeninimas": {
+        "riba": 500,
+        "iki": null
+      },
+      "idarbinimas": {
+        "iki": null
+      },
+      "eksportas": {
+        "iki": null
+      }
+    },
     "id": "svv-kazlu-rudos",
     "pavadinimas": "Smulkiojo ir vidutinio verslo rėmimas",
     "skelbia": "Kazlų Rūdos savivaldybė",
@@ -4498,6 +4803,7 @@
     ]
   },
   {
+    "tvarka": "pirma_pirkti",
     "id": "svv-traku-r",
     "pavadinimas": "Smulkiojo ir vidutinio verslo rėmimo programa",
     "skelbia": "Trakų rajono savivaldybė",
@@ -4640,9 +4946,28 @@
       "2027 m. kvietimo data"
     ],
     "avansas": 0,
-    "kontaktai": "+370 342 60 062"
+    "kontaktai": "+370 342 60 062",
+    "tvarka": "pirma_pirkti"
   },
   {
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "men": 12
+    },
+    "dalys": {
+      "rinkodara": {
+        "iki": 50,
+        "riba": 1000
+      },
+      "eksportas": {
+        "iki": 50,
+        "riba": 1000
+      },
+      "steigimas": {
+        "iki": 50,
+        "riba": 150
+      }
+    },
     "id": "svv-vilkaviskio-nuolatine",
     "pavadinimas": "Parama steigimui, mugėms, verslo planui ir pritaikymui",
     "skelbia": "Vilkaviškio rajono savivaldybė",
@@ -4713,6 +5038,32 @@
     "kontaktai": "+370 342 60 062"
   },
   {
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "men": 15
+    },
+    "dalys": {
+      "skaitmeninimas": {
+        "iki": 80,
+        "riba": 1000
+      },
+      "rinkodara": {
+        "iki": 50
+      },
+      "steigimas": {
+        "nuo": 80,
+        "iki": 100,
+        "riba": 500
+      },
+      "patalpos": {
+        "riba": 2000,
+        "iki": null
+      },
+      "idarbinimas": {
+        "riba": 1000,
+        "iki": null
+      }
+    },
     "id": "svv-lazdiju-r",
     "pavadinimas": "Savivaldybės parama verslui",
     "skelbia": "Lazdijų rajono savivaldybė",
@@ -4879,6 +5230,36 @@
     "kontaktai": "+370 669 40343"
   },
   {
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "men": 24
+    },
+    "dalys": {
+      "iranga": {
+        "iki": 50,
+        "riba": 1000
+      },
+      "rinkodara": {
+        "iki": 50,
+        "riba": 700
+      },
+      "skaitmeninimas": {
+        "iki": 50,
+        "riba": 700
+      },
+      "patalpos": {
+        "iki": 50,
+        "riba": 700
+      },
+      "mokymai": {
+        "iki": 50,
+        "riba": 700
+      },
+      "steigimas": {
+        "iki": 50,
+        "riba": 150
+      }
+    },
     "id": "svv-marijampoles",
     "pavadinimas": "Verslo išlaidų dalies kompensavimas",
     "skelbia": "Marijampolės savivaldybė",
@@ -5039,6 +5420,36 @@
     "kontaktai": "paslauga@marijampole.lt, +370 343 90 011"
   },
   {
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "men": 3
+    },
+    "dalys": {
+      "iranga": {
+        "iki": 60,
+        "riba": 3000
+      },
+      "skaitmeninimas": {
+        "iki": 70,
+        "riba": 500
+      },
+      "patalpos": {
+        "iki": 50,
+        "riba": 500
+      },
+      "mokymai": {
+        "iki": 100
+      },
+      "steigimas": {
+        "iki": null
+      },
+      "rinkodara": {
+        "iki": null
+      },
+      "idarbinimas": {
+        "iki": null
+      }
+    },
     "id": "svv-kedainiu-r",
     "pavadinimas": "Smulkiojo verslo rėmimo fondas",
     "skelbia": "Kėdainių rajono savivaldybė",
@@ -5211,6 +5622,7 @@
     "konkurencija": "Ankstesni projektai gavo, pvz., 26 252 € ir 46 908 €"
   },
   {
+    "tik_jei": "projektas diegia naujovę arba kelia vietos gaminio vertę ir sukursite darbo vietą",
     "id": "vvg-moletu-verte",
     "pavadinimas": "Inovatyvus vietos verslas (LEADER)",
     "skelbia": "Molėtų rajono vietos veiklos grupė",
@@ -5474,6 +5886,7 @@
     "kontaktai": "info@trvvg.lt, +370 616 58 021"
   },
   {
+    "tik_jei": "perimate tėvų ar senelių pieno arba mėsos gyvulių ūkį",
     "id": "ukio-peremimas",
     "pavadinimas": "Bendradarbiavimas dėl ūkio perėmimo",
     "skelbia": "Žemės ūkio ministerija, paraiškas priima NMA",
@@ -5565,10 +5978,10 @@
       "Datos paimtos iš žemės ūkio portalo"
     ],
     "avansas": 0,
-    "konkurencija": "2027–2028 m. skirta 6 mln. €",
-    "tik_jei": "perimate tėvų ar senelių pieno arba mėsos gyvulių ūkį"
+    "konkurencija": "2027–2028 m. skirta 6 mln. €"
   },
   {
+    "tik_jei": "kuriate ar gaminate gynybos technologijas",
     "id": "step-defence",
     "pavadinimas": "STEP defence: gynybos technologijų kūrimas ir gamyba",
     "skelbia": "Inovacijų agentūra",
@@ -5642,8 +6055,7 @@
       "Finansavimo procentas",
       "Pajamų ir veiklos trukmės reikalavimai (rengiami)"
     ],
-    "konkurencija": "Visam kvietimui planuojama 33,2 mln. €",
-    "tik_jei": "kuriate ar gaminate gynybos technologijas"
+    "konkurencija": "Visam kvietimui planuojama 33,2 mln. €"
   },
   {
     "id": "skaitmeniniu-inovaciju-centrai",
@@ -6608,6 +7020,11 @@
     "ko_nezinom": []
   },
   {
+    "tik_jei": "imate paskolą ūkio investicijoms ir norite susigrąžinti palūkanas",
+    "tvarka": "pirma_teikti",
+    "saskaita": {
+      "pastaba": "Iki paraiškos nepasirašykite nei pirkimo, nei paskolos sutarties."
+    },
     "id": "ilte-palukanu-kompensavimas-ukiui",
     "pavadinimas": "Palūkanų kompensavimas žemės ūkio investicijoms",
     "skelbia": "ILTE",
@@ -6692,8 +7109,7 @@
     "patikimumas": "dalinai",
     "ko_nezinom": [
       "Kiek lėšų skirta 2027 metams – puslapyje nurodyta tik 2026 metų suma."
-    ],
-    "tik_jei": "imate paskolą ūkio investicijoms ir norite susigrąžinti palūkanas"
+    ]
   },
   {
     "id": "ilte-garantijos-ukiui",
@@ -7007,6 +7423,7 @@
     "ko_nezinom": []
   },
   {
+    "tvarka": "pirma_pirkti",
     "id": "sildymo-irenginiai",
     "pavadinimas": "Seno katilo keitimas: kompensacija gyventojams",
     "skelbia": "Lietuvos energetikos agentūra",
@@ -7676,6 +8093,24 @@
     ]
   },
   {
+    "dalys": {
+      "steigimas": {
+        "iki": 100,
+        "riba": 150
+      },
+      "mokymai": {
+        "iki": 100,
+        "riba": 200
+      },
+      "eksportas": {
+        "iki": 50,
+        "riba": 200
+      },
+      "rinkodara": {
+        "iki": 50,
+        "riba": 200
+      }
+    },
     "id": "svv-kaisiadoriu-r-islaidos",
     "pavadinimas": "Kaišiadorys: steigimo, mokymų ir parodų išlaidų kompensavimas",
     "skelbia": "Kaišiadorių rajono savivaldybė",
@@ -8106,6 +8541,12 @@
     ]
   },
   {
+    "dalys": {
+      "bendruomenes_veikla": {
+        "nuo": 70,
+        "iki": 90
+      }
+    },
     "id": "nvo-kaisiadoriu-r",
     "pavadinimas": "Kaišiadorys: bendruomenių projektai",
     "skelbia": "Kaišiadorių rajono savivaldybė",

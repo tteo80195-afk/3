@@ -19,7 +19,7 @@ const BUTINI = ['id', 'pavadinimas', 'skelbia', 'tipas', 'statusas', 'suma', 'in
   'pirma_diena', 'atmetimo_rizika', 'saltiniai', 'patikrinta', 'patikimumas', 'ko_nezinom'];
 
 /** Laukai, kurių gali nebūti. `demo` – tik bandomiesiems įrašams. */
-const NEBUTINI = ['demo', 'irodymai', 'dokumentai', 'kontaktai', 'avansas', 'trukmes', 'reikia_pirma', 'konkurencija', 'tik_jei'];
+const NEBUTINI = ['demo', 'irodymai', 'dokumentai', 'kontaktai', 'avansas', 'trukmes', 'reikia_pirma', 'konkurencija', 'tik_jei', 'tvarka', 'saskaita', 'dalys', 'fiksuota'];
 
 /** Failas gali būti sąrašas arba objektas su lauku `priemones`. */
 export function sarasas(duomenys: unknown): unknown {
@@ -82,6 +82,17 @@ function viena(p: unknown, k: K, persp: K) {
     if (!arNuoroda(o.url)) k(`saltiniai[${i}].url nėra nuoroda`);
   });
   if (p.tik_jei !== undefined && !tekstas(p.tik_jei)) k('tik_jei turi būti tekstas');
+  if (p.tvarka !== undefined && p.tvarka !== 'pirma_pirkti' && p.tvarka !== 'pirma_teikti') k('tvarka turi būti pirma_pirkti arba pirma_teikti');
+  if (p.saskaita !== undefined) {
+    const e = p.saskaita as Record<string, unknown> | null;
+    if (!e || typeof e !== 'object' || (e.men === undefined && e.pastaba === undefined) || (e.men !== undefined && !(Number.isInteger(e.men) && (e.men as number) > 0)) || (e.pastaba !== undefined && !tekstas(e.pastaba))) k('saskaita turi būti { men?, pastaba? }');
+  }
+  if (p.dalys !== undefined) {
+    const proc = (x: unknown) => typeof x === 'number' && x > 0 && x <= 100;
+    for (const [t, d] of Object.entries((p.dalys ?? {}) as Record<string, Record<string, unknown>>)) {
+      if (!(p.tikslai as string[]).includes(t) || !(d.iki === null || proc(d.iki)) || (d.nuo !== undefined && !(proc(d.nuo) && proc(d.iki) && (d.nuo as number) < (d.iki as number))) || (d.riba !== undefined && !(typeof d.riba === 'number' && d.riba > 0))) k(`dalys.${t}: bloga dalis arba tokio tikslo nėra`);
+    }
+  }
   if (p.konkurencija !== undefined && !tekstas(p.konkurencija)) k('konkurencija turi būti tekstas');
   if (p.reikia_pirma !== undefined && !tekstas(p.reikia_pirma)) k('reikia_pirma turi būti priemonės id');
   if (p.dokumentai !== undefined && !(Array.isArray(p.dokumentai) && p.dokumentai.every(tekstas))) k('dokumentai turi būti tekstų sąrašas');

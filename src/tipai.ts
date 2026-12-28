@@ -44,6 +44,9 @@ export interface Salyga {
   tekstas: string;
 }
 
+/** Kokią dalį ir iki kiek dengia konkrečiam tikslui. `iki: null` – šaltinyje nenurodyta. */
+export interface TiksloDalis { nuo?: number; iki: number | null; riba?: number }
+
 export interface Priemone {
   id: string;
   pavadinimas: string;
@@ -73,6 +76,14 @@ export interface Priemone {
   reikia_pirma?: string;
   /** Siaura paskirtis, kurios anketa nepatikrina: „tinka tik jei …“. Tokia priemonė niekada nesiūloma pirma. */
   tik_jei?: string;
+  /** Kas pirma: pirkti ir prašyti kompensacijos ar teikti ir laukti atsakymo. Nėra lauko – šaltinyje neradome. */
+  tvarka?: 'pirma_pirkti' | 'pirma_teikti';
+  /** Kiek mėnesių nuo sąskaitos dar galima prašyti, kita sąskaitų sąlyga. */
+  saskaita?: { men?: number; pastaba?: string };
+  /** Kai dalis ir riba skirtingos kiekvienam tikslui. */
+  dalys?: Partial<Record<string, TiksloDalis>>;
+  /** Fiksuota išmoka, o ne dalis nuo išlaidų. */
+  fiksuota?: true;
   trukmes?: { sprendimas_men: number | null; ismokejimas_men: number | null };
   patikrinta: string | null;
   patikimumas: 'patvirtinta' | 'dalinai';

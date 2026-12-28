@@ -7,7 +7,8 @@ import { didzioji } from '../variklis/formatai';
 import { dienuSkirtumas } from '../variklis/vertink';
 import { pasiulymoIvykis } from '../variklis/pirkimai';
 import { visiPasiulymai } from './Pirkimai';
-import { atsisiusti, DemoZyma, TipoZyma } from '../ui/bendri';
+import { Turejo } from './Rezultatai';
+import { atsisiusti, pavadinimas, DemoZyma, TipoZyma } from '../ui/bendri';
 
 interface Irasas { data: string; rusis: 'iki' | 'nuo'; id: string; kelias: string; pav: string; e?: Eilute }
 
@@ -16,17 +17,19 @@ export function Terminai() {
   const eil = useMemo(() => eilutes(b, siandien).filter((e) => e.grupe !== 'netinka' && e.grupe !== 'nepatikrinta' && !['uzdarytas', 'sustabdytas'].includes(e.p.statusas)), [b, siandien]);
   const pasiulymai = visiPasiulymai(b.pirkimai).filter((p) => p.terminas >= siandien);
   const irasai: Irasas[] = eil.flatMap((e) => {
-    const { nuo, iki } = e.p.terminas; const r: Irasas[] = []; const x = { id: e.p.id, kelias: `priemone/${e.p.id}`, pav: e.p.pavadinimas, e };
+    const { nuo, iki } = e.p.terminas; const r: Irasas[] = []; const x = { id: e.p.id, kelias: `priemone/${e.p.id}`, pav: pavadinimas(e.p), e };
     if (nuo && nuo > siandien) r.push({ data: nuo, rusis: 'nuo', ...x });
     if (iki && iki >= siandien) r.push({ data: iki, rusis: 'iki', ...x });
     return r;
   }).concat(pasiulymai.map((p) => ({ data: p.terminas, rusis: 'iki' as const, id: p.id, kelias: `pasiulymas/${p.id}/pirkimas`, pav: p.pavadinimas.trim() || 'Pasiūlymas be pavadinimo' }))).sort((x, y) => x.data.localeCompare(y.data));
   const menesiai = [...new Set(irasai.map((i) => i.data.slice(0, 7)))];
   const nuolat = eil.filter((e) => e.v.verdiktas !== 'laukti' && !e.p.terminas.iki && !(e.p.terminas.nuo && e.p.terminas.nuo > siandien));
+  const turejo = eil.filter((e) => e.turejoPrasideti && e.grupe !== 'kitam_tikslui');
   const visi = eil.flatMap((e) => priemonesIvykiai(e.p, siandien, false)).concat(pasiulymai.map(pasiulymoIvykis));
   return (
     <div class="terminai">
       <h1 tabIndex={-1}>Terminai</h1>
+      {turejo.length > 0 && <section><h2>Pasitikrinkite šiandien</h2>{turejo.map((e) => <div key={e.p.id}><h3><a href={`#/priemone/${e.p.id}`}>{pavadinimas(e.p)}</a></h3><Turejo e={e} /></div>)}</section>}
       {irasai.length ? (
         <>
           <p class="ivadas">Datos galimybių, kurių jūsų atsakymai neatmetė. Netinkamų čia nerodome.{pasiulymai.length > 0 && ' Kartu – jūsų pasiūlymai viešiesiems pirkimams.'}</p>
@@ -53,7 +56,7 @@ export function Terminai() {
           ))}
         </>
       ) : <p class="ivadas">Artimiausių terminų nėra. <a href="#/">Patikrinkite, kas jums tinka</a></p>}
-      {nuolat.length > 0 && <section class="nuolat"><h2>Be paskutinės dienos</h2><ul class="trumpos">{nuolat.map((e) => <li key={e.p.id}><a href={`#/priemone/${e.p.id}`}>{e.p.pavadinimas}</a><p>{e.p.terminas.tekstas ?? 'Terminas šaltinyje nenurodytas'}</p></li>)}</ul></section>}
+      {nuolat.length > 0 && <section class="nuolat"><h2>Be paskutinės dienos</h2><ul class="trumpos">{nuolat.map((e) => <li key={e.p.id}><a href={`#/priemone/${e.p.id}`}>{pavadinimas(e.p)}</a><p>{e.p.terminas.tekstas ?? 'Terminas šaltinyje nenurodytas'}</p></li>)}</ul></section>}
     </div>
   );
 }

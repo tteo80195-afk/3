@@ -39,10 +39,10 @@ else {
   for (const p of r.pakeisti) console.log(`= ${p.mano} pakeistas vadovo įrašu „${p.vadovo}“ (${p.del})`);
   for (const p of r.skiriasi) console.log(`! ${p.id}: ${p.laukas} skiriasi – vadovo ${p.vadovo}, surinkta ${p.surinkta}. Palieku vadovo.`);
   for (const p of r.panasus) console.log(`? ${p.mano} ir vadovo „${p.vadovo}“ remiasi tuo pačiu puslapiu – patikrinkite, ar tai ne tas pats`);
-  // Mūsų santrauka to, ką anketa patikrinti negali, bet kas lemia viską (iš tos pačios priemonės sąlygų).
-  const siauros = JSON.parse(readFileSync('data/siauros.json', 'utf8')) as Record<string, string>;
-  for (const id of Object.keys(siauros)) if (!r.priemones.some((p) => p.id === id)) console.log(`? data/siauros.json: priemonės „${id}“ nebėra`);
-  s = r.priemones.map((p) => (siauros[p.id] ? { ...p, tik_jei: siauros[p.id]! } : p));
+  // Mūsų laukai (`tik_jei`, `saskaita`, `dalys`, `fiksuota`): tų pačių šaltinio sąlygų santrauka, kurios vadovo schemoje nėra. `tvarka` – tik kur jos nenurodė vadovas.
+  const papildymai = JSON.parse(readFileSync('data/papildymai.json', 'utf8')) as Record<string, Partial<Priemone>>;
+  for (const id of Object.keys(papildymai)) if (!r.priemones.some((p) => p.id === id)) console.log(`? data/papildymai.json: priemonės „${id}“ nebėra`);
+  s = skaityk(JSON.stringify(r.priemones.map((p) => ({ ...papildymai[p.id], ...p }))), 'Sulietas sąrašas');
   writeFileSync(VIETA, `${JSON.stringify(s, null, 2)}\n`);
 }
 // Vadovo profiliai su rankiniu atsakymu – testams (testai/tikri.test.ts).

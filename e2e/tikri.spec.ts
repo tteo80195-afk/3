@@ -5,8 +5,8 @@ import type { Page } from '@playwright/test';
 
 // Tikri duomenys, tikrinami jų patikrinimo dieną.
 const T = '/tikri/';
-const atverk = async (page: Page, busena: object, kelias = 'rezultatai') => {
-  await page.clock.setFixedTime(new Date('2026-12-28T12:00:00+02:00'));
+const atverk = async (page: Page, busena: object, kelias = 'rezultatai', diena = '2026-12-28') => {
+  await page.clock.setFixedTime(new Date(`${diena}T12:00:00+02:00`));
   await page.addInitScript((b) => { localStorage.setItem('paramu-radaras', JSON.stringify(b)); }, busena);
   await page.goto(`${T}#/${kelias}`); await expect(page.locator('main h1')).toBeVisible();
 };
@@ -36,6 +36,33 @@ test('priemonės puslapis: pirmas žingsnis netoli, telefonas paspaudžiamas, pu
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(3000);
   await page.getByText('Dokumentai, kurių prašo skelbėjas (6)').click();
   await expect(page.locator('.sk-rezultatas dl')).toContainText(/Sumokėti iš anksto5\s000\s€/);
+});
+test('pirma pirkti: sąskaitos data pasako, iki kada prašyti', async ({ page }) => {
+  await atverk(page, ZMONES.siauliai, 'priemone/siauliu-m-iranga');
+  await expect(page.getByRole('heading', { name: 'Pirma nusipirkite ir apmokėkite, tada prašykite' })).toBeVisible();
+  const d = page.getByLabel('Jau pirkote? Sąskaitos data');
+  await d.fill('2026-04-01'); await expect(page.locator('.saskaitos-data')).toContainText('Nespėsite');
+  await d.fill('2026-10-15'); await expect(page.locator('.saskaitos-data')).toContainText(/Tinka\. Prašymą teikite nuo 2027\sm\. sausio 2\sd\. iki 2027\sm\. liepos 15\sd\.Įsidėti/);
+  const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Įsidėti į kalendorių/ }).click()]);
+  expect(f.suggestedFilename()).toMatch(/saskaita\.ics$/);
+  await expect(page.locator('.sk-rezultatas')).toContainText(/4\s000\s€ liktų jūsų išlaida/);
+});
+test('kvietimas, kurio pradžia atėjo, – pirmas, su nuoroda ir likusiomis dienomis', async ({ page }) => {
+  await atverk(page, ZMONES.sodyba, 'rezultatai', '2027-01-12');
+  const k = page.locator('.kortele').first(); await expect(k).toHaveAttribute('data-id', 'vvg-moletu-turizmas');
+  await expect(k).toContainText(/Turėjo prasidėti sausio 11\sd\. Pasitikrinkite šiandien\. Iki termino liko 41 diena\./);
+  await expect(k.getByRole('link', { name: 'Atidaryti skelbimą' })).toHaveAttribute('href', /moletuvvg\.lt/);
+  await page.goto(`${T}#/terminai`); await expect(page.getByRole('heading', { name: 'Pasitikrinkite šiandien' })).toBeVisible();
+});
+test('planas: teikti pirmą dieną, svetimiems tikslams sumų nėra, spausdinta vienodai', async ({ page }) => {
+  await atverk(page, { ...ZMONES.elektrikas, planas: ['svv-siauliu-r', 'sme-fund-2027', 'uzt-subsidija'] }, 'planas');
+  const d = page.locator('.pl-dalis');
+  await expect(d.nth(0)).toContainText(/vasario 1\sd\. Pateikti paraišką/); await expect(d.nth(0)).toContainText(/Duotų iki 3\s000\s€, jūsų dalis 2\s000\s€/); await expect(d.nth(0)).toContainText('Prieš pirkdami paklauskite');
+  for (const i of [1, 2]) { await expect(d.nth(i)).not.toContainText('jūsų dalis'); await expect(d.nth(i)).toContainText('reikia atskiro projekto'); }
+  await expect(d.nth(1)).toContainText('Nepirkite, kol negavote patvirtinimo');
+  await page.emulateMedia({ media: 'print' });
+  const dydis = (s: string) => page.locator(s).first().evaluate((x) => parseFloat(getComputedStyle(x).fontSize));
+  expect(await dydis('.pl-kontaktai')).toBeLessThan(await dydis('.pl-dalis li'));
 });
 test('santrauka buhalterei telpa į vieną A4 lapą', async ({ page }) => {
   for (const [z, id] of [['elektrikas', 'svv-siauliu-r'], ['kirpeja', 'svv-radviliskio-r'], ['itSkola', 'di-vystymas-2'], ['mb', 'ilte-startuok'], ['mb', 'zaliasis-eksperimentas'], ['elektrikas', 'svv-druskininku']] as const) {
