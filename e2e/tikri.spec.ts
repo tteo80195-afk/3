@@ -146,6 +146,7 @@ for (const rusis of ['priemone', 'santrauka']) test(`visi puslapiai „${rusis}�
     const r: string[] = [];
     for (const x of visi) {
       location.hash = `#/${k}/${x}`; await new Promise((t) => { requestAnimationFrame(() => requestAnimationFrame(t)); });
+      for (const iki = Date.now() + 3000; !document.querySelector('main h1') && Date.now() < iki;) await new Promise((t) => { requestAnimationFrame(t); }); // puslapio dalis dar kraunama
       document.querySelectorAll('details').forEach((d) => { d.open = true; });
       const w = document.documentElement.scrollWidth; const t = document.body.innerText;
       if (w > 360) r.push(`${k}/${x}: ${w} px`); if (/undefined|NaN|\bnull\b/.test(t)) r.push(`${k}/${x}: ${/.{0,30}(undefined|NaN|\bnull\b).{0,30}/.exec(t)![0]}`); if (!document.querySelector('main h1')) r.push(`${k}/${x}: tuščia`);

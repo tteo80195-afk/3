@@ -7,11 +7,11 @@ import { vietine } from './ivertis';
 import { klausimas, papildyk } from './klausimai';
 import type { Savivaldybe } from './savivaldybe';
 import { nuoAtlyginimo } from './pinigai';
-import { galSvetima, kada, kiekDuotu, klausimasKlientui, pasitikslinti, pirmaPasitikslinti, suma, tikJei, type KlientoSarasas } from './pasiulymai';
+import { galSvetima, kada, kiekDuotu, klausimasKlientui, nebespeja, pasitikslinti, pirmaPasitikslinti, suma, tikJei, type KlientoSarasas } from './pasiulymai';
 
 /** Kodėl klientui nieko nesiūlome ir ką vieną dalyką sužinoti, kad pasiūlymas atsirastų. */
-export type KodelRusis = 'truksta' | 'siaura' | 'tikslas' | 'veliau' | 'uzdaryta' | 'savivaldybe' | 'netinka';
-export const KODEL: Record<KodelRusis, string> = { truksta: 'Trūksta duomenų', siaura: 'Siaura paskirtis', tikslas: 'Kitam tikslui', veliau: 'Dar ne laikas', uzdaryta: 'Uždaryta', savivaldybe: 'Savivaldybė nepatikrinta', netinka: 'Netinka' };
+export type KodelRusis = 'truksta' | 'siaura' | 'nebespes' | 'tikslas' | 'veliau' | 'uzdaryta' | 'savivaldybe' | 'netinka';
+export const KODEL: Record<KodelRusis, string> = { truksta: 'Trūksta duomenų', siaura: 'Siaura paskirtis', nebespes: 'Baigiasi', tikslas: 'Kitam tikslui', veliau: 'Dar ne laikas', uzdaryta: 'Uždaryta', savivaldybe: 'Savivaldybė nepatikrinta', netinka: 'Netinka' };
 /** Čia užtenka vieno kliento atsakymo; kitur reikia laukti arba skambinti skelbėjui. */
 export const ATSAKYMO = new Set<KodelRusis>(['truksta', 'siaura', 'tikslas']);
 export interface Kodel { rusis: KodelRusis; kodel: string; /** Vienas veiksmas ar klausimas. */ suzinok: string; /** Klausimas pačiam klientui – tinka į laišką. */ klientui: string | null; /** Kas atsirastų, jei atsakymas palankus. */ atsirastu: Eilute | null }
@@ -38,6 +38,8 @@ export function kodelNieko(s: KlientoSarasas, siandien: string): Kodel | null {
     if (nes) return { rusis: 'truksta', kodel: `Nesupratome „${nes}“ (${ko})${kitu > 0 ? `, trūksta ir dar ${kitu}` : ''}.`, suzinok: `Parašykite lentelėje paprasčiau, pvz., „${PAPRASCIAU[l] ?? '12'}“, ir įkelkite iš naujo.`, klientui: ['formos', 'savivaldybe', 'tikslai'].includes(l) ? klausimasKlientui(s.k, l) : null, atsirastu };
     return { rusis: 'truksta', kodel: `Lentelėje nėra: ${ko}${kitu > 0 ? ` (ir dar ${kitu})` : ''}.`, suzinok: klausimas(l).klausimas, klientui: klausimas(l).klausimas, atsirastu };
   }
+  const vel = nebespeja(s).find((e) => !e.v.neaisku.length);
+  if (vel) return { rusis: 'nebespes', kodel: `Tinka ${pav(vel)}, ${kiekDuotu(vel).toLowerCase()}, bet baigiasi ${dataZodziais(vel.p.terminas.iki!)}, paraiškos greičiausiai nebespėsite.`, suzinok: 'Ar klientas dokumentus jau turi? Jei ne, paklauskite skelbėjo, kada kvies kitą kartą.', klientui: null, atsirastu: vel };
   const vietoje = s.eil.filter((e) => vietine(e.p) && e.p.skelbia !== 'Užimtumo tarnyba' && pakopa(e.p) === 0 && e.v.isvados.every((i) => i.salyga.laukas !== 'savivaldybe' || i.rezultatas === 'TAIP'));
   // 2. Viskas tinka, tik klientas nori ne to: užtenka paklausti, ar reikia ir šito. Pirma – savo savivaldybės pinigai.
   const kitam = s.eil.filter((e) => e.grupe === 'kitam_tikslui' && pakopa(e.p) === 0 && !e.perDidele && !e.p.tik_jei && !e.p.reikia_pirma && !e.v.trukstaLauku.length && !netikMastas(e, s) && kada(e, siandien, true) !== null && kada(e, siandien, true) !== 'veliau').sort((x, y) => Number(vietine(y.p)) - Number(vietine(x.p)) || (suma(y) ?? 0) - (suma(x) ?? 0));

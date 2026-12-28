@@ -1,8 +1,8 @@
 import type { Laukas, Priemone } from '../tipai';
-import { eilutes, nebespes, pakopa, PRIEMONES, type Eilute } from '../duomenys';
+import { eilutes, kliudo, nebespes, pakopa, PRIEMONES, salygine, type Eilute } from '../duomenys';
 import { TUSCIA } from '../saugykla';
 import { dataZodziais, pridetiDienu } from './datos';
-import { NEDUODA, perMenesi } from './pinigai';
+import { grazinama, NEDUODA, nuoAtlyginimo, perMenesi } from './pinigai';
 import { beTasko, didzioji, eurai, mazoji } from './formatai';
 import { vietine } from './ivertis';
 import { klausimas } from './klausimai';
@@ -26,7 +26,9 @@ export function kada(e: Eilute, siandien: string, kitam = false): { kada: Kada; 
   return { kada: !kitam && iki && iki <= pridetiDienu(siandien, BAIGIASI_PER) ? 'baigiasi' : 'atvira', data: iki };
 }
 /** Didžiausia suma šiam klientui pagal skelbimą: jo projektas, jo tikslas, programos riba. `null` – skelbime sumos nėra. */
-export const suma = (e: Eilute): number | null => e.parama?.parama ?? e.dalis.riba;
+export const suma = (e: Eilute): number | null => e.parama?.parama ?? ribaKlientui(e);
+/** Kai procento nežinome, nerodome daugiau, nei kainuoja kliento projektas. */
+const ribaKlientui = (e: Eilute): number | null => (e.dalis.riba !== null && e.projektas && !grazinama(e.p) && !nuoAtlyginimo(e.p) && !perMenesi(e.p) ? Math.min(e.dalis.riba, e.projektas) : e.dalis.riba);
 /** Rikiavimui: suma, padidinta, kai laikas spaudžia. Suma be skaičiaus prilyginama mažai, kad neužgožtų žinomų. */
 export function svoris(p: Pasiulymas, siandien: string): number {
   const d = p.data ? dienuSkirtumas(siandien, p.data) : null;
@@ -47,8 +49,10 @@ export function klientoSarasas(k: Klientas, siandien: string, visos = PRIEMONES)
   siulyti.sort((x, y) => laiptas(x) - laiptas(y) || svoris(y, siandien) - svoris(x, siandien));
   return { k, eil, siulyti, veliau, paskolu: tinka.filter((e) => pakopa(e.p) === 1 && e.grupe !== 'patikslink').length };
 }
+/** Klientui tiktų, bet baigiasi taip greitai, kad paraiškos parengti greičiausiai nebespės. */
+export const nebespeja = (s: KlientoSarasas) => s.eil.filter((e) => arTinka(e) && pakopa(e.p) === 0 && nebespes(e) && !salygine(e));
 export const arTinka = (e: Eilute) => ['gali_dabar', 'ruoskis', 'patikslink'].includes(e.grupe) && !e.perDidele && !e.p.reikia_pirma;
-const laiptas = (p: Pasiulymas) => (p.truksta.length ? 2 : 0) + (tikJei(p) ? 1 : 0);
+const laiptas = (p: Pasiulymas) => (p.truksta.length ? 2 : 0) + (tikJei(p) || kliudo(p.e) ? 1 : 0);
 /** Klientai, dėl kurių verta skambinti pirmiausia: daugiau pinigų ir mažiau laiko – aukščiau. */
 export function visiKlientai(kl: Klientas[], siandien: string, visos = PRIEMONES): KlientoSarasas[] {
   const l = (s: KlientoSarasas) => (s.siulyti[0] ? laiptas(s.siulyti[0]) : 9); const sv = (s: KlientoSarasas) => (s.siulyti[0] ? svoris(s.siulyti[0], siandien) : 0);
@@ -76,7 +80,7 @@ export function pirmasZingsnis(p: Priemone): string | null {
 }
 export const suTasku = (t: string) => (/ d$/.test(t) ? `${t}.` : t.replace(/\u00a0d$/, '\u00a0d.'));
 export const kadaTekstas = (p: Pasiulymas): string => { const d = p.data && beTasko(dataZodziais(p.data, false)); return p.e.turejoPrasideti ? 'Turėjo prasidėti, pasitikrinkite skelbimą' : p.kada === 'prasideda' ? `Prasideda ${d}` : p.kada === 'baigiasi' ? `Baigiasi ${d}` : d ? `Atvira iki ${d}` : 'Atvira, be termino'; };
-export const kiekDuotu = (e: Eilute): string => (e.parama ? `iki ${eurai(e.parama.parama)}` : e.dalis.neduoda ? didzioji(NEDUODA) : e.dalis.riba === null && e.dalis.gali ? `gali būti iki ${eurai(e.dalis.gali.suma)}` : e.dalis.riba !== null ? `iki ${eurai(e.dalis.riba)}${perMenesi(e.p)}` : didzioji(e.p.suma.tekstas ?? 'suma nenurodyta'));
+export const kiekDuotu = (e: Eilute): string => (e.parama ? `iki ${eurai(e.parama.parama)}` : e.dalis.neduoda ? didzioji(NEDUODA) : e.dalis.riba === null && e.dalis.gali ? `gali būti iki ${eurai(e.dalis.gali.suma)}` : e.dalis.riba !== null ? `iki ${eurai(ribaKlientui(e)!)}${perMenesi(e.p)}` : didzioji(e.p.suma.tekstas ?? 'suma nenurodyta'));
 /** Didesnė suma, kurios dar nežadame: priklauso nuo daikto kainos ar kito nežinomo atsakymo. */
 export const galiButi = (e: Eilute): string | null => (e.gali ?? e.dalis.gali ? `Gali būti iki ${eurai((e.gali ?? e.dalis.gali)!.suma)}, jei: ${mazoji(beTasko((e.gali ?? e.dalis.gali)!.tekstas))}` : null);
 

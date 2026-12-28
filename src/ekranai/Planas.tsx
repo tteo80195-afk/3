@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { gauk, keisk, koduok, iskoduok, perjunk, useBukle, useSiandien } from '../saugykla';
-import { eilutes, type Eilute } from '../duomenys';
+import { eilutes, nebespesTekstas, type Eilute } from '../duomenys';
 import { ics, priemonesIvykiai, grafikas } from '../variklis/kalendorius';
 import { dataZodziais } from '../variklis/datos';
 import { beTasko, eurai, euruTarpas } from '../variklis/formatai';
@@ -62,11 +62,11 @@ export function ManoPlanas() {
 }
 
 function PlanoDalis({ e, siandien }: { e: Eilute; siandien: string }) {
-  const { p, v, parama, srautas, maziausiai: m } = e; const pirma = p.reikia_pirma ? null : kasPirma(p); const g = grafikas(p, siandien); const s = p.saltiniai.find((x) => x.oficialus);
+  const { p, v, parama, srautas, maziausiai: m } = e; const pirma = p.reikia_pirma ? null : kasPirma(p); const nesp = nebespesTekstas(e); const g = grafikas(p, siandien).filter((d) => !nesp || d.data === p.terminas.iki); const s = p.saltiniai.find((x) => x.oficialus);
   return (
     <section class="pl-dalis">
       <div class="pl-pav"><h2><a href={`#/priemone/${p.id}`}>{pavadinimas(p)}</a></h2><button type="button" class="nuoroda nespausdinti" onClick={() => perjunk('planas', p.id)} aria-label={`Išimti: ${p.pavadinimas}`}>Išimti</button></div><Skelbia p={p} />
-      <p class="pl-faktai">{TIPU_PAV[p.tipas]}. {beTasko(terminoTekstas(p, v, siandien))}. {parama ? <>{p.tipas === 'paskola' ? 'Paskola iki' : 'Duotų iki'} {euruTarpas((m ?? parama).parama, parama.parama)}, jūsų dalis {euruTarpas(parama.savi, (m ?? parama).savi)}, sumokėti iš anksto {eurai(srautas!.isAnksto)}.{e.aplinkybes.trukstaPinigu && <> <b>Jums trūksta {eurai(srautas!.truksta)}.</b> <a class="nespausdinti" href="#/pinigai">Kaip pergyventi iki išmokos</a></>}</> : <>Suma: {beTasko(sumosTekstas(p, e.dalis))}.{v.tikslasSutampa === false && ' Šiai priemonei reikia atskiro projekto.'}{e.reikiaProjekto && ` Reikia didesnio projekto: bent ${eurai(e.reikiaProjekto)}.`}</>}{e.turejoPrasideti && <> <b>{v.laikas}</b></>}{pirma && <> <b>{pirma.antraste}.</b> {pirma.tekstas}</>}{p.tik_jei && <> Tinka tik jei {p.tik_jei}.</>}</p>
+      <p class="pl-faktai">{TIPU_PAV[p.tipas]}. {beTasko(terminoTekstas(p, v, siandien))}. {parama ? <>{p.tipas === 'paskola' ? 'Paskola iki' : 'Duotų iki'} {euruTarpas((m ?? parama).parama, parama.parama)}, jūsų dalis {euruTarpas(parama.savi, (m ?? parama).savi)}, sumokėti iš anksto {eurai(srautas!.isAnksto)}.{e.aplinkybes.trukstaPinigu && <> <b>Jums trūksta {eurai(srautas!.truksta)}.</b> <a class="nespausdinti" href="#/pinigai">Kaip pergyventi iki išmokos</a></>}</> : <>{/^sum/i.test(sumosTekstas(p, e.dalis)) ? '' : 'Suma: '}{beTasko(sumosTekstas(p, e.dalis))}.{v.tikslasSutampa === false && ' Šiai priemonei reikia atskiro projekto.'}{e.reikiaProjekto && ` Reikia didesnio projekto: bent ${eurai(e.reikiaProjekto)}.`}</>}{e.turejoPrasideti && <> <b>{v.laikas}</b></>}{nesp && <> <b>{nesp}</b></>}{pirma && <> <b>{pirma.antraste}.</b> {pirma.tekstas}</>}{p.tik_jei && <> Tinka tik jei {p.tik_jei}.</>}</p>
       <div class="pl-stulpeliai">
         <div><h3>Pirma diena</h3><ol>{pirmaDiena(p).map((d) => <li key={d}>{d}</li>)}</ol>
           {g.length > 0 && <><h3>Datos</h3><ul>{g.map((d) => <li key={d.id}><b>{dataZodziais(d.data, false)}</b> {d.tekstas}.{d.pastaba && ` ${d.pastaba}`}</li>)}</ul></>}

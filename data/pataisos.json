@@ -2439,6 +2439,27 @@
      "reiksme": 49,
      "jei_ne": "netinka",
      "tekstas": "Labai maža arba maža įmonė: mažiau nei 50 darbuotojų"
+    },
+    {
+     "laukas": "sektorius",
+     "op": "yra",
+     "reiksme": [
+      "statyba",
+      "gamyba",
+      "paslaugos",
+      "prekyba",
+      "it",
+      "maistas",
+      "turizmas",
+      "kultura",
+      "socialine",
+      "sveikata",
+      "gynyba",
+      "transportas",
+      "kita"
+     ],
+     "jei_ne": "netinka",
+     "tekstas": "Finansuojama tik ne žemės ūkio veikla"
     }
    ]
   },
@@ -3622,7 +3643,7 @@
       "transportas",
       "kita"
      ],
-     "jei_ne": "ispeja",
+     "jei_ne": "netinka",
      "tekstas": "Žemės ūkio veikla, statybos ir paslaugos statyboms neremiamos"
     }
    ],

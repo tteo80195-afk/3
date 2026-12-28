@@ -1,3 +1,4 @@
+import { dienu } from './variklis/datos';
 import zali from 'virtual:priemones';
 import type { Priemone, Profilis, Salyga } from './tipai';
 import { ikelk, nepatikrinta } from './variklis/schema';
@@ -83,6 +84,7 @@ export const skirtaBendra = (e: Eilute) => e.v.isvados.filter((i) => i.salyga.je
   && !(Array.isArray(i.salyga.reiksme) && i.salyga.reiksme.length > 6)).length;
 /** Suma, kuri kelis kartus viršija žmogaus metų pajamas, popieriuje tinka, bet praktiškai neįveikiama. */
 export function perDidele(p: Priemone, pajamos: number | null): boolean {
+  if (p.salygos.some((s) => s.laukas === 'formos' && Array.isArray(s.reiksme) && s.reiksme.every((f) => ['bendruomene', 'asociacija', 'vsi'].includes(String(f))))) return false; // organizacijos iš savo pajamų projektų nefinansuoja
   if (!pajamos) return false; // dar neprasidėjusiai veiklai lyginti nėra su kuo
   if (p.suma.min !== null && p.suma.min > pajamos) return true;
   return p.tipas === 'dotacija' && (p.suma.max ?? 0) > 10 * pajamos;
@@ -94,6 +96,11 @@ export const nebespes = (e: Eilute) => e.v.likoDienu !== null && e.v.likoDienu <
 export const turejoPrasideti = (p: Priemone, siandien: string) => p.statusas === 'planuojamas' && !!p.terminas.nuo && p.terminas.nuo <= siandien && (!p.terminas.iki || p.terminas.iki >= siandien);
 /** Rodome pačiame viršuje: rytoj gali būti per vėlu. */
 const skubu = (e: Eilute) => e.turejoPrasideti && e.grupe === 'ruoskis' && pakopa(e.p) === 0 && !e.perDidele && !e.p.tik_jei;
+
+/** Įspėjimas tiems, kurie paraiškos greičiausiai nebespės parengti; `null` – laiko užtenka. Tas pats sakinys visuose ekranuose. */
+export const nebespesTekstas = (e: Eilute): string | null => (nebespes(e) ? `${e.v.likoDienu === 0 ? 'Šiandien paskutinė diena' : `Liko ${dienu(e.v.likoDienu!)}`}, greičiausiai nebespėsite. Teikite tik jei dokumentai jau paruošti.` : null);
+/** Įmonės dydis ar sritis neatitinka to, kas parašyta kvietime, nors griežtai neatmetame (yra išimčių arba tai praėjusio kvietimo sąlyga). */
+export const kliudo = (e: Eilute): string | null => (e.p.tik_jei ? null : e.v.isvados.find((i) => i.rezultatas === 'NE' && i.salyga.jei_ne === 'ispeja' && ['sektorius', 'darbuotojai'].includes(i.salyga.laukas))?.salyga.tekstas ?? null);
 
 /** Skirta naujai pradedantiems, o žmogus dirba ilgiau ar trukmės nepasakė: antraštėje nežadame. */
 export const abejotina = (e: Eilute) => e.v.isvados.some((i) => i.salyga.laukas === 'veiklos_men' && i.salyga.op === 'ne_daugiau' && i.salyga.jei_ne === 'ispeja' && i.rezultatas !== 'TAIP');
@@ -125,7 +132,7 @@ function nauda(e: Eilute, b: Pick<Bukle, 'atsakymai' | 'projektoSuma'>, profilis
 const greit = (p: Priemone, siandien: string) => !!p.terminas.nuo && dienuSkirtumas(siandien, p.terminas.nuo) <= 183;
 export function svarbiausia(eil: Eilute[], siandien: string): Eilute | null {
   const tinka = eil.filter((e) => (e.grupe === 'gali_dabar' || e.grupe === 'ruoskis') && !nebespes(e));
-  const tiksli = (e: Eilute) => !e.perDidele && !salygine(e) && !(pakopa(e.p) === 0 && abejotina(e)); const pirma = tinka.find(tiksli) ?? tinka[0] ?? null;
+  const tiksli = (e: Eilute) => !e.perDidele && !salygine(e) && !kliudo(e) && !(pakopa(e.p) === 0 && abejotina(e)); const pirma = tinka.find(tiksli) ?? tinka[0] ?? null;
   // Kvietimo be datos ar tolimo nesiūlome pirma, kol yra negrąžinamų pinigų, kurių galima prašyti jau dabar arba žinoma, kada netrukus bus galima ir kiek duos.
   const tolima = (e: Eilute) => pakopa(e.p) === 0 && e.grupe === 'ruoskis' && !e.turejoPrasideti && (!greit(e.p, siandien) || e.dalis.riba === null);
   if (pirma && tolima(pirma)) return tinka.find((e) => tiksli(e) && !tolima(e) && pakopa(e.p) === 0 && e.p.tipas !== 'ismoka') ?? pirma;

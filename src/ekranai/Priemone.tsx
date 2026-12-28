@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import { keisk, perjunk, useBukle, useSiandien } from '../saugykla';
-import { eilute, PIRMA_KARTA, pirmaKarta, PRIEMONES, type Eilute } from '../duomenys';
+import { eilute, nebespesTekstas, PIRMA_KARTA, pirmaKarta, PRIEMONES, type Eilute } from '../duomenys';
 import { Antspaudas, atsisiusti, DemoZyma, failoVardas, Irodymai, Kontaktai, pavadinimas, Saltinis, SukciuIspejimas, terminoTekstas, TipoZyma } from '../ui/bendri';
 import { atsakymoTekstas, klausimas, papildyk } from '../variklis/klausimai';
 import { dataZodziais } from '../variklis/datos';
@@ -35,6 +35,7 @@ export function PriemonesPuslapis({ id }: { id: string }) {
         <p class="zymos">{__BANDOMIEJI__ && p.demo && <DemoZyma />}<TipoZyma p={p} /><span>{terminoTekstas(p, v, siandien)}</span></p>
         <p>Skelbia: {p.skelbia}{p.suma.tekstas && `. ${didzioji(p.suma.tekstas)}`}</p>
         {e.grupe === 'nepatikrinta' && <p class="ispejimas">Neturime patikrinto oficialaus šaltinio, todėl nežinome, ar šis kvietimas tikrai vyksta. Prieš ką nors darydami paklauskite skelbėjo.</p>}
+        {nebespesTekstas(e) && <p class="ispejimas">{nebespesTekstas(e)}</p>}
         {p.reikia_pirma && v.verdiktas !== 'netinka' && <p class="ispejimas">Tinka tik tiems, kas jau gavo kitą paramą: <a href={`#/priemone/${p.reikia_pirma}`}>{PRIEMONES.find((x) => x.id === p.reikia_pirma)?.pavadinimas ?? p.reikia_pirma}</a>. Jei jos neturite, pradėkite nuo jos.</p>}
         {p.tik_jei && v.verdiktas !== 'netinka' && <p class="ispejimas">Tinka tik jei {p.tik_jei}.</p>}
         {e.dalis.neduoda && v.verdiktas !== 'netinka' && <p class="ispejimas">{e.dalis.neduoda}</p>}
@@ -75,7 +76,7 @@ function Salygos({ e }: { e: Eilute }) {
         const l: Laukas = i.salyga.laukas; const minksta = i.salyga.jei_ne === 'ispeja'; const kl = l === 'regionas' ? 'savivaldybe' : l;
         return (
           <li key={i.salyga.tekstas} class={`s-${i.rezultatas}${minksta ? ' minksta' : ''}`}>
-            <b>{i.salyga.tekstas}{minksta && !(p0.tik_jei && l === 'sektorius') && <small> (pageidavimas, ne reikalavimas)</small>}</b>
+            <b>{i.salyga.tekstas}{minksta && !(p0.tik_jei && l === 'sektorius') && <small> (gali būti išimčių: paklauskite skelbėjo)</small>}</b>
             <span>{klausimas(kl).trumpai}: {atsakymoTekstas(kl, a, b.nezinau)} <a href={kl === 'formos' ? '#/' : `#/anketa/${kl}`}>{i.rezultatas === 'NEZINOMA' ? 'Atsakyti' : 'Keisti'}</a></span>
             {i.pastaba && <small>{i.pastaba}</small>}
           </li>

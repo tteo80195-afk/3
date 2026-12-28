@@ -167,7 +167,21 @@ Vienas surinko, kitas, nematęs pirmojo išrašų, iš naujo atvėrė visus šal
 
 Taip pat ištaisyti trijų bandymų radiniai (išgalvoti žmonės, skubanti buhalterė, klientų lentelės iš skirtingų programų): eilutė „Iš viso“ nebelaikoma klientu, skolų įspėjimas – prie kliento, laiške ir CSV, prieš pakeičiant sąrašą pasakoma, kas dings, bendruomenių parama rodoma pagal kryptį (turtui iki 3 500 €, ne 5 500 €).
 
-Patikrinta: 343 variklio ir 157 naršyklės testai.
+### Bandymas su 24 išgalvotais žmonėmis po LEADER įkėlimo: 11 radinių
+
+| Kas buvo negerai | Kaip dabar |
+|---|---|
+| Statybininkui siūlyti Šalčininkų ir Kazlų Rūdos kvietimai, kurie statybos neremia; ūkininkui – Varėnos, Ukmergės ir Pakruojo „ne žemės ūkio“ kvietimai | Netinka, su priežastimi |
+| Įmonei su 60 darbuotojų rašyta „Visas sąlygas atitinkate“, nors kvietimas mažoms įmonėms | „Neatitinkate: … Paklauskite skelbėjo“; į antraštę nekeliama |
+| Griežtas draudimas vadintas „pageidavimu“ | „Gali būti išimčių: paklauskite skelbėjo“ |
+| Klientui rodyta 62 222 €, nors projektas kainuoja 30 000 € | Ne daugiau, nei kainuoja projektas |
+| Klientui sakyta „pinigų nėra“, nors tinkamas kvietimas baigiasi rytoj | „Baigiasi“ su data, suma ir pastaba, kad greičiausiai nebespės |
+| Įspėjimas „greičiausiai nebespėsite“ buvo tik kortelėje | Ir priemonės puslapyje, plane, sąrašuose; planas nebesiūlo rengti paraiškos per dieną |
+| Bendruomenei parama laikyta „per didele“ dėl mažų jos pajamų | Organizacijoms pajamų nebelyginame |
+
+**Nepataisyta:** Akmenės, Jonavos, Biržų ir Kazlų Rūdos verslo kvietimuose nenurodyta, ar tinka vien įrangos pirkimas, todėl norinčiam tik įrangos juos rodome „Kitose galimybėse“.
+
+Patikrinta: 349 variklio ir 157 naršyklės testai. Per vieną iš keturių pilnų paleidimų vienas naršyklės testas krito ir nepasikartojo; tikėtina priežastis – per trumpas laukimas, testas dabar laukia ilgiau.
 
 ## Pasiūlymas savininkui dėl kainų (programoje nerodoma)
 

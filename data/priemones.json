@@ -7912,6 +7912,27 @@
         "reiksme": 49,
         "jei_ne": "netinka",
         "tekstas": "Labai maža arba maža įmonė: mažiau nei 50 darbuotojų"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
@@ -8796,7 +8817,7 @@
           "transportas",
           "kita"
         ],
-        "jei_ne": "ispeja",
+        "jei_ne": "netinka",
         "tekstas": "Žemės ūkio veikla, statybos ir paslaugos statyboms neremiamos"
       }
     ],
@@ -16878,7 +16899,7 @@
           "transportas",
           "kita"
         ],
-        "jei_ne": "ispeja",
+        "jei_ne": "netinka",
         "tekstas": "Finansuojama tik ne žemės ūkio veikla, statyba taip pat neremiama"
       }
     ],
@@ -17831,6 +17852,34 @@
         "reiksme": true,
         "jei_ne": "netinka",
         "tekstas": "Veikla turi vykti kaimo vietovėje, grupės teritorijoje"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
+      },
+      {
+        "laukas": "veiklos_men",
+        "op": "ne_daugiau",
+        "reiksme": 12,
+        "jei_ne": "ispeja",
+        "tekstas": "2026 m. kvietime įmonė turėjo būti įregistruota mažiau nei prieš 12 mėn."
       }
     ],
     "rankines_salygos": [
@@ -20123,7 +20172,7 @@
           "transportas",
           "kita"
         ],
-        "jei_ne": "ispeja",
+        "jei_ne": "netinka",
         "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
@@ -21496,6 +21545,27 @@
         "reiksme": true,
         "jei_ne": "netinka",
         "tekstas": "Rajone, bet ne Ukmergės mieste"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Finansuojama tik ne žemės ūkio veikla"
       }
     ],
     "rankines_salygos": [
