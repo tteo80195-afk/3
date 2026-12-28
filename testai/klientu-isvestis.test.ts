@@ -20,7 +20,7 @@ const P = ikelk((tikri as unknown as Priemone[]).map((p) => (ATLYGINIMO.includes
 const H = 'Klientas;Forma;Savivaldybė;Sritis;Veikia mėn.;Darbuotojai;Metų pajamos;Savininko amžius;Ko reikia;Projekto suma;Skolos';
 const sar = (...e: string[]) => visiKlientai(importuok([H, ...e].join('\n'), D).klientai, D, P);
 const PVZ = visiKlientai(importuok(readFileSync('data/klientai-pavyzdys.csv', 'utf8'), D).klientai, D, P);
-const eurais = (t: string) => { const m = /^iki ([\d\s\u00a0]+)€$/.exec(t); return m ? Number(m[1]!.replace(/\D/g, '')) : null; };
+const eurais = (t: string) => { const m = /^iki ([\d\s\u00a0]+)€(?: per mėnesį)?$/.exec(t); return m ? Number(m[1]!.replace(/\D/g, '')) : null; };
 
 describe('parama nuo atlyginimo', () => {
   const stogai = sar('UAB Stogas;UAB;Pasvalio r.;Statyba;60;8;300000;41;įdarbinti;40000;ne');
