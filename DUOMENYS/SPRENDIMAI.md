@@ -25,3 +25,6 @@
 | 12-28 | 23 įrašus, kurių Code neatvėrė, iš naujo perskaičiau pats | Daugumoje savivaldybių ribos skiriasi pagal pirkinį, todėl 12 įrašų gavo `pakopos`. |
 | 12-28 | „Iniciatyvos Kaunui“ skaičiuojama nuo 80 %, ne 90 % | 90 % galioja tik kultūrai. Kai neaišku, rodome mažesnį skaičių. |
 | 12-28 | Pameistrystei „de minimis“ grąžinta kaip tvirtas teiginys | Tarnybos puslapyje taip parašyta apie mokymą ir meistro atlyginimą. Įdarbinimui subsidijuojant lieka „pasiklauskite“. |
+| 12-28 | Priimtos dar 38 Code pataisos vadovo įrašams | Dauguma – sąlygos, kurios buvo tik tekste, todėl variklis jų nematė (dydis, skolos, „tik pirmais metais“). Šalčininkų kvietimo Nr. 9 datų pats patvirtinti negalėjau: puslapis neatsidarė, remiuosi Code citata iš oficialaus šaltinio. |
+| 12-28 | „Erasmus jauniesiems verslininkams“ gavo `tik_jei` | Tai stažuotė užsienyje. Ji neturi būti pirmas patarimas pradedančiam verslą Lietuvoje. |
+| 12-28 | Jurbarko sumos eurais pagal 2027 m. minimalią algą (1 245 €) | Nuostatuose ribos nurodytos minimaliomis algomis. |

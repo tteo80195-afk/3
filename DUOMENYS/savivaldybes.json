@@ -66,9 +66,10 @@
    "pastaba": "Priimta 2026 m. balandžio 1 – gegužės 1 d. Skambinkite +370 426 56 368."
   },
   "Jurbarko r.": {
-   "verslo_programa": "yra_be_salygu",
-   "priemones": [],
-   "pastaba": "Naujos taisyklės patvirtintos 2026 m. gegužės 28 d., vertinama kas ketvirtį. Sąlygų oficialiame puslapyje neperskaitėme."
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-jurbarko-r"
+   ]
   },
   "Kaišiadorių r.": {
    "verslo_programa": "yra",
@@ -209,9 +210,9 @@
    ]
   },
   "Prienų r.": {
-   "verslo_programa": "yra_be_salygu",
+   "verslo_programa": "netikrinta",
    "priemones": [],
-   "pastaba": "Pagal antrinį šaltinį paraiškos priimamos visus metus. Sąlygų oficialiame puslapyje neradome, paklauskite savivaldybės."
+   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
   },
   "Radviliškio r.": {
    "verslo_programa": "yra",
@@ -246,9 +247,9 @@
    ]
   },
   "Šakių r.": {
-   "verslo_programa": "yra_be_salygu",
+   "verslo_programa": "netikrinta",
    "priemones": [],
-   "pastaba": "2026 m. paraiškos rinktos balandį ir spalį. Sąlygų neperskaitėme."
+   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
   },
   "Šalčininkų r.": {
    "verslo_programa": "netikrinta",
