@@ -4,14 +4,16 @@ Atsako mažoms įmonėms, meistrams, ūkininkams ir bendruomenėms: kokia parama
 
 Visi atsakymai lieka naršyklėje. Serverio, paskyrų ir mokėjimų nėra.
 
-Duomenys – `data/priemones.json`. Jie suliejami iš dviejų vietų: projekto vadovo šakos `uzduotys` (`DUOMENYS/priemones.json`, šie laimi) ir mūsų surinktų `data/surinkta.json`, kur prie sumos ir termino pridėta šaltinio citata. Bandomieji įrašai (`testai/demo.json`) naudojami tik testams.
+Duomenys – `data/priemones.json`. Jie suliejami iš dviejų vietų: projekto vadovo šakos `uzduotys` (`DUOMENYS/priemones.json`, šie laimi) ir mūsų surinktų `data/surinkta.json`, kur prie sumos ir termino pridėta šaltinio citata. Vėliau rastos vadovo įrašų klaidos – `data/pataisos.json`, senesnio audito istorija – `data/audito-istorija.json`. Šiuo metu 204 įrašai, iš jų 100 kaimo (LEADER) kvietimų. Bandomieji įrašai (`testai/demo.json`) naudojami tik testams.
 
 ## Kas yra viduje
 
 - Anketa ir rezultatai su paaiškinimu, priemonės puslapis su skaičiuokle, santrauka buhalterei (`#/santrauka/…`).
 - Terminai (.ics), planas, paraiškos juodraštis (.docx, PDF), viešųjų pirkimų vedlys.
 - `#/pokyciai` – kas pasikeitė nuo praėjusio karto; `#/deriniai` – ką galima imti kartu ir de minimis skaitiklis; `#/pinigai` – kada išleisite, kada grįš; `#/zemelapis` – savivaldybės.
-- `#/klientai` – buhalteriams: klientų lentelė (.xlsx, .csv) ir kam ką siūlyti šį mėnesį. Pavyzdys – `data/klientai-pavyzdys.csv`.
+- `#/klientai` – buhalteriams: klientų lentelė (.xlsx, .csv) ir kam ką siūlyti šį mėnesį. Pavyzdinė lentelė – `data/klientai-pavyzdys.csv`.
+- `#/pavyzdys` – parodomasis kelias buhalterei per 2 minutes: 10 išgalvotų klientų, laiškas ir užpildyta tikra forma.
+- `#/forma/…` – tikros savivaldybių paraiškos (.docx): Vilniaus r., Pasvalio r., Kauno r., Kaišiadorių r. (dvi).
 
 ## Paleidimas
 
@@ -27,10 +29,11 @@ npm run dev
 | Komanda | Ką daro |
 |---|---|
 | `npm test` | variklio testai |
-| `npm run e2e` | naršyklės testai (reikia „Chromium“: `npx playwright install chromium`) |
+| `npm run e2e` | naršyklės testai (reikia „Chromium“: `npx playwright install chromium`). Jei 4188 prievadas užimtas: `PRIEVADAS=4210 npm run e2e` |
 | `npm run duomenys` | parsiunčia vadovo duomenis iš `origin/uzduotys`, sulieja su mūsų, patikrina pagal schemą; klaida – nenulinis išėjimo kodas |
 | `npm run nuorodos` | **leisti kas savaitę**: atveria visus šaltinius, patikrina, ar citatos ir formos nepasikeitė, įrašo `data/patikra.json`. Trunka apie minutę. Po to surinkti iš naujo |
 | `npm run build` | tipų patikra ir surinkimas į `dist/` |
+| `VIENAS=1 npx vite build` | vienas failas `dist-vienas/index.html`, veikia be interneto |
 | `npm run foto` | po surinkimo nufotografuoja visus ekranus 390x844 ir 1440x900 |
 
 Planas – [PLANAS.md](PLANAS.md), eiga – [EIGA.md](EIGA.md), sprendimai – [SPRENDIMAI.md](SPRENDIMAI.md).
