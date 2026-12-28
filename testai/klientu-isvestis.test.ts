@@ -31,7 +31,7 @@ describe('parama nuo atlyginimo', () => {
     const jos = P.filter(nuoAtlyginimo); expect(jos.length).toBeGreaterThan(1);
     for (const p of jos) {
       const e = eilute(p, { ...TUSCIA, atsakymai: { formos: ['uab'], tikslai: [...p.tikslai] }, projektoSuma: 40000 }, D); expect(e.parama, p.id).toBeNull(); expect(e.srautas).toBeNull(); expect(e.dalis).toEqual({ nuo: null, iki: null, riba: null });
-      expect(kiekDuotu(e).toLowerCase()).toBe(p.suma.tekstas!.toLowerCase()); expect(sumosTekstas(p, e.dalis.riba).toLowerCase()).toBe(p.suma.tekstas!.toLowerCase());
+      expect(kiekDuotu(e).toLowerCase()).toBe(p.suma.tekstas!.toLowerCase()); expect(sumosTekstas(p, e.dalis).toLowerCase()).toBe(p.suma.tekstas!.toLowerCase());
       expect(skaiciuokPriemone(p, 40000, 0, { procentai: 75 }, p.tikslai).parama, p.id).toBeNull(); // net jei seniau įrašytas procentas
     }
   });

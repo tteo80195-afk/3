@@ -38,6 +38,14 @@ test('priemonės puslapis: pirmas žingsnis netoli, telefonas paspaudžiamas, pu
   await page.getByText('Dokumentai, kurių prašo skelbėjas (6)').click();
   await expect(page.locator('.sk-rezultatas dl')).toContainText(/Sumokėti iš anksto5\s000\s€/);
 });
+test('kai tikslui netinka nė viena pakopa, programa tarp kitų galimybių ir priežastis matoma', async ({ page }) => {
+  const el = ZMONES.elektrikas as { atsakymai: object }; const z = (veiklos_men: number) => ({ ...el, atsakymai: { ...el.atsakymai, savivaldybe: 'Kėdainių r.', tikslai: ['iranga'], veiklos_men } });
+  await atverk(page, z(30)); await page.getByText('Kitos galimybės, ne jūsų pirkiniui').click();
+  const e = page.locator('.trumpos li', { has: page.locator('a[href="#/priemone/svv-kedainiu-r"]') }); await expect(e).toContainText('„Įranga pirmaisiais veiklos metais“. Jūsų atsakymai to neatitinka.');
+  if (process.env.FOTO) await e.screenshot({ path: `${process.env.FOTO}/a.png` });
+  await e.locator('a').first().click(); await expect(page.locator('.p-virsus .ispejimas')).toContainText('Įranga pirmaisiais veiklos metais'); await expect(page.locator('.skaiciuokle')).not.toContainText('Duotų iki'); await expect(page.locator('.p-pav .antspaudas')).toHaveText('Ne šiam tikslui');
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/b.png`, fullPage: true });
+});
 test('pirma pirkti: sąskaitos data pasako, iki kada prašyti', async ({ page }) => {
   await atverk(page, ZMONES.siauliai, 'priemone/siauliu-m-iranga');
   await expect(page.getByRole('heading', { name: 'Pirma nusipirkite ir apmokėkite, tada prašykite' })).toBeVisible();

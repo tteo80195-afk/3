@@ -1,6 +1,6 @@
 import type { Priemone } from '../tipai';
 import { keisk, useBukle, useSiandien } from '../saugykla';
-import { atsargiai, beTasko, eurai, euruTarpas } from '../variklis/formatai';
+import { atsargiai, beTasko, didzioji, eurai, euruTarpas } from '../variklis/formatai';
 import { busimasProfilis } from '../variklis/vertink';
 import { NEDUODA, reikiaProjekto, skaiciuokPriemone, tiksloDalis } from '../variklis/pinigai';
 import { atsakymoTekstas, papildyk } from '../variklis/klausimai';
@@ -33,7 +33,7 @@ export function Skaiciuokle({ p, atskiras }: { p: Priemone; atskiras: boolean })
         <SkaiciausLaukas etikete="Savų pinigų turite" vienetas="€" max={1e9} vietoj="0" reiksme={savi} keisti={set('savi')}
           pagalba={mano.savi === undefined && typeof b.atsakymai.nuosavos_lesos === 'object' && b.atsakymai.nuosavos_lesos ? `Anketoje nurodėte ${atsakymoTekstas('nuosavos_lesos', b.atsakymai)}. Skaičiuojame nuo mažesnės sumos.` : undefined} />
         {p.fiksuota ? <IsmokosLaukas p={p} /> : <SkaiciausLaukas etikete={paskola ? 'Kokią dalį dengia paskola' : 'Paramos dalis'} vienetas="%" max={100} reiksme={procentai ?? undefined} keisti={set('procentai')}
-          pagalba={dalis.neduoda ? 'Šiam tikslui jūsų atveju neduoda: žiūrėkite sąlygas.' : dalis.iki === null ? !p.pakopos && !p.dalys && p.intensyvumas.tekstas ? `${beTasko(p.intensyvumas.tekstas)}.` : 'Jūsų tikslui šaltinyje nenurodyta. Įrašykite tik jei sužinojote iš skelbėjo.' : mano.procentai !== undefined && mano.procentai !== dalis.iki ? `Šaltinyje: ${dalis.iki} %` : p.pakopos ? 'Pagal jūsų tikslą ir atsakymus.' : p.intensyvumas.tekstas ?? undefined} />}
+          pagalba={dalis.neduoda ? `${didzioji(NEDUODA)}.` : dalis.iki === null ? !p.pakopos && !p.dalys && p.intensyvumas.tekstas ? `${beTasko(p.intensyvumas.tekstas)}.` : 'Jūsų tikslui šaltinyje nenurodyta. Įrašykite tik jei sužinojote iš skelbėjo.' : mano.procentai !== undefined && mano.procentai !== dalis.iki ? `Šaltinyje: ${dalis.iki} %` : p.pakopos ? 'Pagal jūsų tikslą ir atsakymus.' : p.intensyvumas.tekstas ?? undefined} />}
         <details>
           <summary>Laikas ir avansas (mūsų prielaidos)</summary>
           <p>{p.avansas !== undefined ? `Pagal šaltinį iš karto išmokama ${p.avansas} %. Laikas – mūsų prielaida.` : 'Šių skaičių šaltinyje neturime.'} Tikslius raskite kvietimo apraše arba paklauskite skelbėjo.</p>
@@ -47,7 +47,7 @@ export function Skaiciuokle({ p, atskiras }: { p: Priemone; atskiras: boolean })
       <div class="sk-rezultatas">
         {!projektas ? <p>Įrašykite projekto kainą – parodysime, kiek duotų {zodis}, kiek reikės savų ir kada pinigai grįš.</p>
           : reikia ? <p class="ispejimas"><strong>Reikia didesnio projekto: bent {eurai(reikia)}.</strong> Mažiausia galima suma – {eurai(p.suma.min!)}.</p>
-          : !r || !s ? <p class="pastaba">{p.fiksuota ? `Išmoka fiksuota: ${p.suma.tekstas ?? 'suma nurodyta šaltinyje'}. Nuo projekto kainos ji nepriklauso. Įrašykite, kokios sumos prašysite.` : dalis.neduoda ? `Pagal jūsų atsakymus ${NEDUODA}. Iš šios programos galite gauti: ${beTasko(p.suma.tekstas ?? 'žiūrėkite skelbimą')}.` : !p.pakopos && !p.dalys && p.intensyvumas.tekstas ? `${beTasko(p.intensyvumas.tekstas)}. Tikslią sumą pasakys skelbėjas.` : 'Paramos dalis jūsų tikslui šaltinyje nenurodyta, todėl skaičiaus nerodome. Paklauskite skelbėjo ir įrašykite procentus.'}</p>
+          : !r || !s ? <p class="pastaba">{p.fiksuota ? `Išmoka fiksuota: ${p.suma.tekstas ?? 'suma nurodyta šaltinyje'}. Nuo projekto kainos ji nepriklauso. Įrašykite, kokios sumos prašysite.` : dalis.neduoda ? dalis.neduoda : !p.pakopos && !p.dalys && p.intensyvumas.tekstas ? `${beTasko(p.intensyvumas.tekstas)}. Tikslią sumą pasakys skelbėjas.` : 'Paramos dalis jūsų tikslui šaltinyje nenurodyta, todėl skaičiaus nerodome. Paklauskite skelbėjo ir įrašykite procentus.'}</p>
             : (
               <>
                 <dl class="skaiciai">

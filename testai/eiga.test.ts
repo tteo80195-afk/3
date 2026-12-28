@@ -110,7 +110,7 @@ describe('suma – tik tam, kam priemonė skirta', () => {
     const vyr = eilute(p('svv-radviliskio-r'), { ...TUSCIA, projektoSuma: 5000, atsakymai: { ...PROF['kirpeja-liudijimas']!, formos: ['mb'], veiklos_men: 6, amzius: undefined } } as Bukle, D); expect(vyr).toMatchObject({ parama: { parama: 1000 }, gali: { suma: 2500, vienetas: null } });
   });
   it('atlyginimo kompensacija – pusė paskolos: iš vienos 25 000 € paskolos daugiausia 12 500 €', () => {
-    const x = e('esfa-darbo-uzmokestis', b(['idarbinimas'], 100000)); expect(x.p.suma.max).toBe(12500); expect(sumosTekstas(x.p, x.dalis.riba)).toMatch(/^iki 12\s500\s€$/);
+    const x = e('esfa-darbo-uzmokestis', b(['idarbinimas'], 100000)); expect(x.p.suma.max).toBe(12500); expect(sumosTekstas(x.p, x.dalis)).toMatch(/^iki 12\s500\s€$/);
     expect(JSON.stringify([x.p.suma, x.p.irodymai, x.p.rankines_salygos, kiekDuotu(x)])).not.toMatch(/25\s000/);
   });
   it('jaunas iki 29 m. pirmus 12 mėn. – 80 % be klausimo apie daiktą; kitiems lieka 50 %', () => {
@@ -121,11 +121,24 @@ describe('suma – tik tam, kam priemonė skirta', () => {
   });
   it('kai tikrai žinome, kad tikslui neduoda, visos programos ribos nerodome', () => {
     const x = (tikslai: string[], veiklos_men?: number) => e('svv-prienu-r', { ...b(tikslai), atsakymai: { ...PROF.elektrikas!, savivaldybe: 'Prienų r.', tikslai, veiklos_men } } as Bukle);
-    const ne = x(['iranga'], 60); expect(ne).toMatchObject({ grupe: 'kitam_tikslui', parama: null, gali: null, dalis: { riba: null, neduoda: true } });
-    expect(kiekDuotu(ne)).toBe('Šiam tikslui jūsų atveju neduoda'); expect(sumosTekstas(ne.p, ne.dalis.riba, ne.dalis.neduoda)).toBe('šiam tikslui jūsų atveju neduoda'); expect(suma(ne)).toBeNull();
+    const ne = x(['iranga'], 60); expect(ne).toMatchObject({ grupe: 'kitam_tikslui', parama: null, gali: null, dalis: { riba: null, neduoda: expect.stringContaining('Jūsų atsakymai to neatitinka') } });
+    expect(kiekDuotu(ne)).toBe('Šiam tikslui jūsų atveju neduoda'); expect(sumosTekstas(ne.p, ne.dalis)).toBe('šiam tikslui jūsų atveju neduoda'); expect(suma(ne)).toBeNull();
     expect(x(['iranga', 'mokymai'], 60)).toMatchObject({ grupe: 'gali_dabar', parama: { parama: 300 } });
     expect(x(['iranga'], 20)).toMatchObject({ grupe: 'gali_dabar', parama: { parama: 2500 } });
     expect(x(['iranga']).dalis.neduoda).toBeUndefined();
+  });
+  it('Kėdainiuose įranga – tik pirmaisiais metais: 30 mėn. neduoda ir sako kodėl, 8 mėn. – 60 %, be atsakymo klausia', () => {
+    const x = (veiklos_men?: number, tikslai = ['iranga'], projektas: number | null = null) => e('svv-kedainiu-r', { ...TUSCIA, projektoSuma: projektas, atsakymai: { ...PROF.elektrikas!, savivaldybe: 'Kėdainių r.', tikslai, veiklos_men } } as Bukle);
+    const ne = x(30); expect(ne.grupe).toBe('kitam_tikslui'); expect(ne.dalis.neduoda).toBe('Jūsų tikslui duoda tik tai: „Įranga pirmaisiais veiklos metais“. Jūsų atsakymai to neatitinka.');
+    expect(kiekDuotu(ne) + sumosTekstas(ne.p, ne.dalis)).not.toMatch(/\d/); expect(x(30, ['iranga'], 5000)).toMatchObject({ grupe: 'kitam_tikslui', parama: null, gali: null });
+    expect(x(30, ['iranga', 'skaitmeninimas'], 5000)).toMatchObject({ grupe: 'gali_dabar', parama: { parama: 500 } });
+    expect(x(8)).toMatchObject({ grupe: 'gali_dabar', dalis: { iki: 60, riba: 3000 } }); expect(x(8, ['iranga'], 4000).parama!.parama).toBe(2400);
+    const nez = x(undefined); expect(nez).toMatchObject({ grupe: 'patikslink', dalis: { gali: { suma: 3000 } } }); expect(nez.v.trukstaLauku).toContain('veiklos_men'); expect(sumosTekstas(nez.p, nez.dalis)).toMatch(/^gali būti iki 3\s000\s€$/);
+  });
+  it('nežinoma pakopos sąlyga tampa klausimu, net kai pačios priemonės sąlygos atsakytos', () => {
+    const q = { ...p('svv-prienu-r'), salygos: [], pakopos: [{ tikslai: ['iranga'], procentai: 50, riba: 4500, tekstas: 'Įranga jaunam verslui', salygos: [{ laukas: 'veiklos_men', op: 'ne_daugiau', reiksme: 36, jei_ne: 'netinka', tekstas: 'Iki 3 metų' }] }] } as unknown as Priemone;
+    const x = (veiklos_men?: number) => eilute(q, { ...TUSCIA, atsakymai: { formos: ['mb'], tikslai: ['iranga'], veiklos_men } } as Bukle, D);
+    expect(x()).toMatchObject({ grupe: 'patikslink', v: { trukstaLauku: ['veiklos_men'] } }); expect(x(10).grupe).toBe('gali_dabar'); expect(x(50).grupe).toBe('kitam_tikslui');
   });
   it('dalis pagal tikslą, o ne didžiausia programoje', () => {
     expect(tiksloDalis(p('svv-raseiniu-r'), ['iranga'])).toEqual({ nuo: null, iki: 50, riba: 500 });

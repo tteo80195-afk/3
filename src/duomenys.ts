@@ -1,5 +1,5 @@
 import zali from 'virtual:priemones';
-import type { Priemone, Profilis } from './tipai';
+import type { Priemone, Profilis, Salyga } from './tipai';
 import { ikelk, nepatikrinta } from './variklis/schema';
 import { busimasProfilis, vertink, type Vertinimas } from './variklis/vertink';
 import { papildyk } from './variklis/klausimai';
@@ -57,11 +57,18 @@ function laukiaMen(p: Priemone, siandien: string, mano?: Record<string, number>)
   const men = priemonesPlanas(p, siandien).laukiaMen; laukimas.set(p, { diena: siandien, men }); return men;
 }
 
+/** Pakopos sąlyga be atsakymo tampa tokiu pat klausimu kaip ir nežinoma kieta priemonės sąlyga. */
+function suKlausimais(v: Vertinimas, salygos: Salyga[]): Vertinimas {
+  const nauji = salygos.map((salyga) => ({ salyga, rezultatas: 'NEZINOMA' as const }));
+  return { ...v, isvados: [...v.isvados, ...nauji], neaisku: [...v.neaisku, ...nauji], trukstaLauku: [...new Set([...v.trukstaLauku, ...salygos.map((s) => (s.laukas === 'regionas' ? 'savivaldybe' : s.laukas))])], verdiktas: v.verdiktas === 'gali_dabar' || v.verdiktas === 'ruoskis' ? 'patikslink' : v.verdiktas };
+}
+
 export function eilute(p: Priemone, b: Bukle, siandien: string, profilis: Profilis = papildyk(b.atsakymai)): Eilute {
-  const v = vertink(profilis, p, siandien);
-  const projektas = b.skaiciuokles[p.id]?.projektas ?? (v.tikslasSutampa === false ? null : b.projektoSuma);
+  const v0 = vertink(profilis, p, siandien);
+  const projektas = b.skaiciuokles[p.id]?.projektas ?? (v0.tikslasSutampa === false ? null : b.projektoSuma);
   const tada = busimasProfilis(profilis, p, siandien).profilis; // pakopos pagal veiklos trukmę – priėmimo pradžiai, kaip ir sąlygos
   const dalis = tiksloDalis(p, b.atsakymai.tikslai ?? [], { profilis: tada, projektas, mano: b.skaiciuokles[p.id] });
+  const v = dalis.klausti && v0.tikslasSutampa !== false ? suKlausimais(v0, dalis.klausti) : v0; // nežinome, ar šiam tikslui iš viso duotų – pirma klausiame
   const reikia = reikiaProjekto(p, projektas, b.skaiciuokles[p.id]?.procentai ?? dalis.iki);
   const grupe: Grupe = v.verdiktas === 'netinka' ? 'netinka' : nepatikrinta(p) ? 'nepatikrinta' : v.verdiktas === 'laukti' ? 'laukti' : p.reikia_pirma ? 'pirma_kita' : v.tikslasSutampa === false || dalis.neduoda ? 'kitam_tikslui' : reikia ? 'permaza' : v.verdiktas;
   const { laikas, parama, srautas, savi, maziausiai, gali } = duodaPinigu(p) && !reikia ? skaiciuokPriemone(p, projektas ?? 0, atsargiai(profilis.nuosavos_lesos), b.skaiciuokles[p.id], b.atsakymai.tikslai ?? [], tada, laukiaMen(p, siandien, b.skaiciuokles[p.id])) : { laikas: null, parama: null, srautas: null, savi: undefined, maziausiai: null, gali: null };

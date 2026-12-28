@@ -4,7 +4,7 @@ import type { Verdiktas, Vertinimas } from '../variklis/vertink';
 import type { Priemone, Tipas } from '../tipai';
 import { dataZodziais, dienu } from '../variklis/datos';
 import { didzioji, eurai, skaicius, skaitytiSkaiciu } from '../variklis/formatai';
-import { duodaPinigu, grazinama, NEDUODA, perMenesi } from '../variklis/pinigai';
+import { duodaPinigu, grazinama, NEDUODA, perMenesi, type Dalis } from '../variklis/pinigai';
 import type { Eilute } from '../duomenys';
 import { PATIKRA } from '../patikros-duomenys';
 import { patvirtinta, senatis } from '../variklis/patikra';
@@ -34,6 +34,7 @@ export const TIPU_PAV: Record<Tipas, string> = {
 /** Su skola „Tinka“ rašome tik ten, kur šaltinis ją leidžia; turėjusiam prasidėti kvietimui „Ruoškitės“ meluotų. */
 export function Antspaudas({ v, e, didelis }: { v: Verdiktas; e?: Eilute; didelis?: boolean }) {
   const b = useBukle(); const beSkolos = b.atsakymai.skolos === true && v === 'gali_dabar' && !!e && duodaPinigu(e.p) && !e.v.isvados.some((i) => i.salyga.laukas === 'skolos' && i.rezultatas === 'TAIP');
+  if (e?.dalis.neduoda && (v === 'gali_dabar' || v === 'ruoskis')) return <span class={`antspaudas a-laukti${didelis ? ' didelis' : ''}`}>Ne šiam tikslui</span>;
   const tikJei = !!e?.p.tik_jei && !e.tiketina && v === 'gali_dabar' && !beSkolos; const maza = !!e?.reikiaProjekto && e.grupe === 'permaza';
   return <span class={`antspaudas a-${beSkolos || tikJei || maza ? 'ruoskis' : v}${didelis ? ' didelis' : ''}`}>{maza ? 'Per mažas projektas' : tikJei ? 'Tik jei' : beSkolos ? 'Tiktų be skolos' : v === 'ruoskis' && e?.turejoPrasideti ? 'Pasitikrinkite' : VERDIKTAI[v]}</span>;
 }
@@ -56,11 +57,12 @@ function terminas(p: Priemone, v: Vertinimas, siandien: string): string {
 }
 const liko = (n: number) => `liko ${dienu(n)}`;
 
-/** `riba` – kiek daugiausia šiam žmogaus tikslui; be jos rodome visos programos ribą, nebent tikrai žinome, kad šiam tikslui neduoda. */
-export function sumosTekstas(p: Priemone, riba = p.suma.max, neduoda = false): string {
-  if (neduoda) return NEDUODA;
+/** `d` – kiek daugiausia šiam žmogaus tikslui; be jos rodome visos programos ribą. */
+export function sumosTekstas(p: Priemone, d?: Dalis): string {
+  if (d?.neduoda) return NEDUODA;
   if (p.pagrindas) return p.suma.tekstas ? didzioji(p.suma.tekstas) : 'dalis darbuotojo atlyginimo';
-  const { min, tekstas: t } = p.suma; const max = riba ?? p.suma.max; const tekstas = t && didzioji(t);
+  if (d?.riba === null && d.gali) return `gali būti iki ${eurai(d.gali.suma)}`;
+  const { min, tekstas: t } = p.suma; const max = d?.riba ?? (d && p.pakopos ? null : p.suma.max); const tekstas = t && didzioji(t);
   if (max !== null) return `${min && min < max ? `${skaicius(min)}–` : min === max ? '' : 'iki '}${eurai(max)}${perMenesi(p)}`;
   return tekstas ?? 'šaltinyje nenurodyta';
 }
