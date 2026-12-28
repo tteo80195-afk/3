@@ -21,3 +21,7 @@
 | 12-28 | Raseiniams, Molėtams, Radviliškiui, Šilutei ir Šiaulių r. – „pirma pirkti“ | Šaltiniai kalba apie jau patirtas išlaidas. Šiaulių r. tvarka iki galo neparašyta, todėl prie įrašo lieka „ko nežinome“. |
 | 12-28 | Kainų puslapis neviešinamas, kol savininkas nenusprendė | Vartotojas mokamų paslaugų neprašė, o 149 € kaina už paslaugą, kurios nėra, kenkia programai, kuri pati įspėja apie sukčius. |
 | 12-28 | Užimtumo tarnybos subsidijoms „de minimis“ teiginys sušvelnintas | Tarnybos puslapis mini de minimis, o ministro įsakymas – valstybės pagalbos reglamentą. Vienareikšmio atsakymo neradome. |
+| 12-28 | Priimtos Code audito pataisos 45 vadovo įrašams | Auditas rado, kad iš atvertų 71 įrašo 33 turėjo klaidą. Kelias pataisas patikrinau pats (Biržai, Šiaulių m., DI kvietimas) – teisingos. Vadovo failas vėl vienintelis tiesos šaltinis. |
+| 12-28 | 23 įrašus, kurių Code neatvėrė, iš naujo perskaičiau pats | Daugumoje savivaldybių ribos skiriasi pagal pirkinį, todėl 12 įrašų gavo `pakopos`. |
+| 12-28 | „Iniciatyvos Kaunui“ skaičiuojama nuo 80 %, ne 90 % | 90 % galioja tik kultūrai. Kai neaišku, rodome mažesnį skaičių. |
+| 12-28 | Pameistrystei „de minimis“ grąžinta kaip tvirtas teiginys | Tarnybos puslapyje taip parašyta apie mokymą ir meistro atlyginimą. Įdarbinimui subsidijuojant lieka „pasiklauskite“. |

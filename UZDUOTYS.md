@@ -202,53 +202,110 @@ Būsenos: `NEATLIKTA`, `TIKRINAMA` (Code sako, kad baigė), `PRIIMTA` (vadovas p
 - **Ką padaryti:** kai `tvarka: pirma_pirkti`, planas: gauti kainas → nusipirkti ir apmokėti banko pavedimu (tais metais, kuriuos leidžia `saskaita`) → susirinkti sąskaitą ir banko išrašą → pateikti. Pirkti siūlyti sausį, kad spėtų į pirmą priėmimo dieną; jei nespės, teikti iškart sumokėjus. Prieš pirkimo žingsnį vienas sakinys: „Pirkite tik tai, ką pirktumėte ir be paramos: grąžinimas negarantuotas“. Darbo datų nedėti savaitgaliais (sausio 9 d. – šeštadienis).
 - **Kaip tikrinsiu:** `elektrikas` + `svv-siauliu-r`: ekrane, PDF ir `.ics` yra pirkimo ir apmokėjimo žingsnis 2027 m. ir prieš pateikimą; nė viena darbo data ne šeštadienį ar sekmadienį; `sme-fund-2027` pirkimo žingsnio prieš paraišką neturi.
 - **Svarba:** A
-- **Būsena:** NEATLIKTA
+- **Būsena:** PRIIMTA (planas: sausio 12 d. pirkti ir apmokėti, vasario 1 d. prašymas)
 
 ## 24. Pakopos: procentas pagal daikto kainą ir žmogų
 - **Kodėl svarbu:** elektrikui už 5 000 € įrankių rodome „duotų iki 3 000 €“. Šiaulių r. 80 % grąžina tik už daiktą nuo 3 000 € ir kai veikla iki 2 metų. Už keletą smulkių įrankių tikras atsakymas – 1 500 €. Suklydome dvigubai, ir klaida buvo mano duomenyse.
 - **Ką padaryti:** palaikyti lauką `pakopos` (`SCHEMA.md`). Atmesti pakopas, kurių sąlygos netenkinamos arba projekto suma mažesnė už `vienetas_nuo`. Jei lieka kelios ir jos skiriasi tik daikto kaina, klausti vietoje: „Ar bent vienas daiktas kainuoja 3 000 € ar daugiau?“ Kol neatsakyta, rodyti mažesnę sumą ir „gali būti iki 3 000 €, jei…“. Lauką turi 2 įrašai; tavo `dalys` ten, kur `pakopos` yra, nebenaudoti.
 - **Kaip tikrinsiu:** `elektrikas`, įranga, 5 000 €: neatsakius 1 500 €, „ne“ 1 500 €, „taip“ 3 000 €; 2 000 € projektas: 1 000 €. Tas pats su 30 mėnesių veikla: 1 500 €. `kirpeja-liudijimas`: matomas procentas, ne „šaltinyje nenurodyta“.
 - **Svarba:** A
-- **Būsena:** NEATLIKTA
+- **Būsena:** PRIIMTA (1 500 / 3 000 / 1 000 €); tuščioms pakopoms žr. 34
 
 ## 25. Su skola antraštė negali kviesti teikti paraiškos
 - **Kodėl svarbu:** profiliui su skola didžiausiomis raidėmis parašyta „Dabar galite kreiptis“, o po ja geltoname langelyje „Pirma sutvarkykite skolą“. Žmogus perskaitys tik pirmą.
 - **Ką padaryti:** kai `skolos: true`, antraštė „Pirma sutvarkykite skolą“, toliau „Sutvarkius realiausia: X“. Ženklas „Tinka“ prie kortelių, kuriose skolos sąlyga nežinoma, keičiamas į „Tiktų be skolos“.
 - **Kaip tikrinsiu:** `it-su-skola`: pirmame ekrane nėra „Dabar galite kreiptis“ ir nė vieno žalio „Tinka“ prie dotacijos be skolos sąlygos; `pirmoji` lieka tas pats.
 - **Svarba:** A
-- **Būsena:** NEATLIKTA
+- **Būsena:** PRIIMTA
 
 ## 26. Turėjusio prasidėti kvietimo tekstai sau neprieštarauja
 - **Kodėl svarbu:** 2027-01-12 antraštė sako „Pasitikrinkite šiandien“, o žemiau „paraiškų dar nepriima“ ir „Kol laukiate“. Žmogus nesupras, ar skubėti.
 - **Ką padaryti:** tokiems įrašams atskira grupė „Pasitikrinkite šiandien“ be „dar nepriima“. Antraštės pastraipą suskaidyti į trumpus sakinius: dabar vienas sakinys jungia keturias mintis ir gramatiškai lūžta („…atitinkate, ji skirta būtent tokiems kaip jūs, pinigų grąžinti nereikia ir…“).
 - **Kaip tikrinsiu:** data 2027-01-12, `sodyba-moletai`: puslapyje nėra „dar nepriima“ ir „Kol laukiate“ prie šios priemonės; nė vienas antraštės sakinys neilgesnis kaip 14 žodžių.
 - **Svarba:** B
-- **Būsena:** NEATLIKTA
+- **Būsena:** PRIIMTA (testas su 2027-01-12)
 
 ## 27. Rezultatai per tris ekranus, ne per septyniasdešimt
 - **Kodėl svarbu:** rezultatų puslapio aukštis 390 px pločiu: elektrikas 4 128 px, sodyba 6 480 px, kooperatyvas 8 109 px, o atsakiusiam „nežinau“ – 57 457 px. Tai 68 telefono ekranai. Kas mažiausiai žino, gauna daugiausia teksto.
 - **Ką padaryti:** pilna kortelė tik pirmoms dviem kiekvienos grupės priemonėms, kitos – viena eilutė (pavadinimas, skelbėjas, suma, data), išskleidžiama paspaudus. Kai trūksta daug atsakymų, vietoj sąrašo – 1–3 klausimai, kurie labiausiai sumažina neaiškumą, ir mygtukas „Rodyti visas“.
 - **Kaip tikrinsiu:** nieko neišskleidus visi 15 profilių ≤ 4 000 px, `nezino` ≤ 2 500 px ir jame matomas klausimas be slinkimo.
 - **Svarba:** A
-- **Būsena:** NEATLIKTA
+- **Būsena:** PRIIMTA (ilgiausias 3 783 px, `nezino` 2 441 px)
 
 ## 28. Kainų puslapį paslėpti
 - **Kodėl svarbu:** rodome 149 €, 29 € ir 4 € kainas paslaugoms, kurių nėra. Savininkas dėl jų nesprendė, o programa, kuri įspėja apie sukčius, neturi pati rodyti neegzistuojančių pasiūlymų.
 - **Ką padaryti:** nuorodą „Kainos“ išimti iš viso meniu ir poraštės, `#/kainos` nukreipti į pradžią. Medžiagą perkelti į `EIGA.md` kaip pasiūlymą savininkui.
 - **Kaip tikrinsiu:** programoje nėra „149 €“, „svarstoma kaina“ ir nuorodos į `kainos`.
 - **Svarba:** B
-- **Būsena:** NEATLIKTA
+- **Būsena:** PRIIMTA
 
 ## 29. Nauji duomenys
 - **Kodėl svarbu:** pasikeitė 5 savivaldybių tvarka, statusai ir reikalavimai; sena versija dar rodo netikslias sumas.
 - **Ką padaryti:** `npm run duomenys`; išimti `nvo-kauno-m-paslaugos` ir `nvo-kauno-m-kultura`; peržiūrėti `papildymai.json`, kad neliktų laukų, kuriuos jau turi vadovo įrašai (`tvarka`, `dalys` prie `pakopos`).
 - **Kaip tikrinsiu:** `kauno-asociacija` mato vieną „Iniciatyvos Kaunui“; antraštės 15 iš 15; `npm run duomenys` nerašo „laukas schemoje neaprašytas“.
 - **Svarba:** A
-- **Būsena:** NEATLIKTA
+- **Būsena:** PRIIMTA; naujas failas – 35
 
 ## 30. Naršyklės testas, kuris kartais krinta
 - **Kodėl svarbu:** `e2e/tikri.spec.ts:75` pas mane krito po 20 s bendrame paleidime, o vienas praėjo per 8 s. Testas, kuris krinta be priežasties, išmoko nekreipti dėmesio į raudoną.
 - **Ką padaryti:** suskaidyti pagal ekranus arba duoti jam `test.setTimeout(60_000)`.
 - **Kaip tikrinsiu:** `npm run e2e` tris kartus iš eilės be klaidų dviejų branduolių kompiuteryje.
 - **Svarba:** C
+- **Būsena:** PRIIMTA (147 iš 147 vienu paleidimu)
+
+---
+
+# Po 4 rato (12-28 16:25), tikrintas 056c105
+
+**Įspūdis:** 23–30 priimtos. Build, 265 testai ir 147 naršyklės testai praėjo, išorinių užklausų iš programos nėra. Faktų auditas buvo naudingiausias šios dienos darbas: 33 iš 71 atverto įrašo buvo klaidingi, ir dauguma klaidų mano. Pataisas priėmiau. Iš 34 tavo neatvertų įrašų 23 perskaičiau pats.
+
+**Eilė: 35, 31, 33, 34, 32, 36, 37.** Naujų ekranų nepradėk.
+
+## 31. Atlyginimo subsidija skaičiuojama nuo projekto kainos
+- **Kodėl svarbu:** klientų sąraše stogdengiams rodoma „Įdarbinimas subsidijuojant, iki 30 000 €“. Tai 75 % nuo 40 000 € projekto. Iš tikrųjų mokama 50–75 % vieno darbuotojo atlyginimo, ne daugiau kaip 1,5 minimalios algos per mėnesį, dažniausiai iki 6 mėnesių. Suma kelis kartus per didelė, o buhalterė ją parodys klientui.
+- **Ką padaryti:** laukas `pagrindas: "atlyginimas"`. Tokiai priemonei iš projekto kainos nieko neskaičiuoti nei kortelėje, nei plane, nei klientų sąraše, CSV ar laiške; rodyti `suma.tekstas`. Į bendrą klientų sumą neįtraukti ir tai pasakyti.
+- **Kaip tikrinsiu:** programoje, laiške ir CSV nėra „30 000 €“ prie `uzt-subsidija`; testas visoms priemonėms su `pagrindas`.
+- **Svarba:** A
+- **Būsena:** NEATLIKTA
+
+## 32. Klientų suma turi sutapti su sąrašu
+- **Kodėl svarbu:** viršuje parašyta 161 400 €, o sudėjus 15 rodomų eilučių išeina 159 000 €. Buhalterė sudės pirmiausia tai. Vienas nesutapimas, ir ji nebetikės kitais skaičiais.
+- **Ką padaryti:** viršuje rodyti lygiai tų sumų, kurios matomos, sumą (po vieną iš kliento). CSV pabaigoje – ta pati suma.
+- **Kaip tikrinsiu:** testas: antraštės suma = eilučių suma, su 30 pavyzdinių klientų ir su atsitiktiniais.
+- **Svarba:** A
+- **Būsena:** NEATLIKTA
+
+## 33. Projektas mažesnis už mažiausią sumą
+- **Kodėl svarbu:** IT įmonei su 5 000 € projektu antraštėje siūlomas DI kvietimas, kortelėje geltonai pažymėta „Duotų iki 4 000 €“, o žemiau – „Mažiausia galima suma 40 000 €, jūsų projektas per mažas“. Trys teiginiai, kurių du neteisingi.
+- **Ką padaryti:** kai parama nuo projekto sumos mažesnė už `suma.min`: „Duotų iki“ nerodyti, antraštėje ir klientų sąraše nesiūlyti, kortelę perkelti į „Kitos galimybės“ su sakiniu „Reikia didesnio projekto: bent N €“. N skaičiuoti pagal procentą. Kol projekto kaina neįrašyta, viskas lieka kaip dabar.
+- **Kaip tikrinsiu:** `it-su-skola` su 5 000 € ir su 100 000 €; `pirmoji` testas be projekto kainos lieka 15 iš 15.
+- **Svarba:** A
+- **Būsena:** NEATLIKTA
+
+## 34. Kai tikslui netinka nė viena pakopa
+- **Kodėl svarbu:** Kėdainiuose įrangai pinigus duoda tik pirmaisiais veiklos metais. Trejų metų grožio salonui programa dabar rodytų „Tinka“ ir „šaltinyje nenurodyta“. Teisingas atsakymas – įrangai nebeduoda.
+- **Ką padaryti:** jei pasirinktam tikslui visos pakopos NE, tikslas laikomas nesutampančiu: priemonė eina į „Kitos galimybės“ su priežastimi iš pakopos teksto („Įranga – tik pirmaisiais veiklos metais“). Jei nežinoma, klausti.
+- **Kaip tikrinsiu:** Kėdainių r., įranga, 30 mėn. – ne tarp „Gali dabar“ savo tikslui, priežastis matoma; 8 mėn. – 60 %, iki 3 000 €. `kirpeja-liudijimas`: 20 %, iki 2 000 € (50 % Radviliškyje – tik naujai jaunimo įmonei, ne verslo liudijimui).
+- **Svarba:** A
+- **Būsena:** NEATLIKTA
+
+## 35. Vadovo failas po audito
+- **Kodėl svarbu:** pataisos dabar yra mano faile. Du to paties fakto šaltiniai vėl išsiskirs.
+- **Ką padaryti:** `npm run duomenys`. Iš `data/pataisos.json` ir `data/papildymai.json` išimti mano 79 priemones (audito istoriją palikti atskirame faile, jei reikia), `PO_AUDITO` išvalyti: tris pataisytus atsakymus įrašiau į `profiliai.json`. Išbandžiau atskiroje kopijoje: krinta 4 testai, visi dėl pasenusių laukiamų reikšmių.
+- **Kaip tikrinsiu:** `npm run duomenys` be įspėjimų; mano įrašuose tavo pataisų 0; `npm test` žalias; antraštės 15 iš 15.
+- **Svarba:** A
+- **Būsena:** NEATLIKTA
+
+## 36. Pinigų grafikas ir planas turi sakyti tą patį
+- **Kodėl svarbu:** plane pirkti liepiama sausio 12 d., o „Kada išleisite, kada grįš“ skaičiuoja nuo vasario. Lentelėje liepą „Gaunate 1 500 €“, bet „Lieka −3 000 €“, o skaičiuoklėje tą patį mėnesį −1 500 €. Atrodo kaip aritmetikos klaida.
+- **Ką padaryti:** pradinis pirkimo mėnuo iš plano datų. Lentelėje stulpelis „Mėnesio gale“ abiejuose ekranuose, mažiausia mėnesio suma – tik kai skiriasi, atskirai parašyta.
+- **Kaip tikrinsiu:** `elektrikas`, 5 000 €, savų 2 000 €: abiejuose ekranuose pirkimas sausį, gavus 1 500 € lieka −1 500 €.
+- **Svarba:** B
+- **Būsena:** NEATLIKTA
+
+## 37. „Verslumo skatinimo 3“ atlyginimo kompensacijos riba
+- **Kodėl svarbu:** tavo įraše `esfa-darbo-uzmokestis` parašyta „iki 25 000 €“, o audite pats radai, kad iš didžiausios 25 000 € paskolos išeina iki 12 500 €. Žmogui rodomas dvigubai didesnis skaičius, kurio gauti neįmanoma.
+- **Ką padaryti:** `suma.max` 12 500 ir tekstas „iki pusės panaudotos paskolos, taigi iki 12 500 €“. Taip pat peržiūrėti savo 27 įrašus: ar nėra ribų, kurias kita sąlyga daro nepasiekiamas.
+- **Kaip tikrinsiu:** programoje prie šios priemonės nėra „25 000 €“ kaip gaunamos sumos.
+- **Svarba:** B
 - **Būsena:** NEATLIKTA

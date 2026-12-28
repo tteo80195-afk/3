@@ -32,7 +32,9 @@ Code jo netaiso ranka, o pasiima: `git fetch origin && git show origin/uzduotys:
 | `dokumentai` | sąrašas tekstų |
 | `avansas` | procentai, išmokami prieš išlaidas; `0` = grąžinama tik už jau sumokėtas išlaidas; lauko nėra = nežinoma |
 | `trukmes` | `{sprendimas_men, ismokejimas_men}`, kiekvienas gali būti `null` |
-| `pakopos` | skirtingi procentai skirtingiems pirkiniams: `[{tikslai, procentai, riba, tekstas, vienetas_nuo?, salygos?}]`. `vienetas_nuo` – mažiausia vieno daikto kaina be PVM. Tinka tik pakopos, kurių `salygos` nėra NE. Turi pirmenybę prieš `suma.max` ir `intensyvumas.max` |
+| `pagrindas` | `"atlyginimas"` – parama skaičiuojama nuo darbuotojo atlyginimo, ne nuo projekto kainos. Sumos iš projekto neskaičiuoti, rodyti `suma.tekstas` |
+| `dalys`, `saskaita`, `fiksuota`, `tik_jei`, `tiketina`, `irodymai` | Code sesijos laukai (aprašas `src/tipai.ts`), nuo 4 rato yra ir vadovo faile. Vienam įrašui – arba `dalys`, arba `pakopos` |
+| `pakopos` | skirtingi procentai skirtingiems pirkiniams: `[{tikslai, procentai, riba, tekstas, vienetas_nuo?, salygos?}]`. `vienetas_nuo` – mažiausia vieno daikto kaina be PVM. Tinka tik pakopos, kurių `salygos` nėra NE. Jei tikslui visos pakopos NE, tam tikslui priemonė pinigų neduoda. Turi pirmenybę prieš `suma.max` ir `intensyvumas.max` |
 | `tvarka` | `pirma_pirkti` (pinigai grąžinami tik už jau patirtas išlaidas) arba `pirma_teikti` (pirkus ar įdarbinus anksčiau, parama prarandama). Jei lauko nėra, šaltinyje nerasta: rodyti „pasitikslinkite“ |
 | `konkurencija` | tekstas su tikrais skaičiais, pvz. „2026 m. gautos 568 paraiškos“ |
 
