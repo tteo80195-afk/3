@@ -4,7 +4,7 @@ import { gauk, keisk, perjunk, useBukle, useSiandien } from '../saugykla';
 import { SAVIVALDYBES } from '../variklis/savivaldybes';
 import { dataZodziais } from '../variklis/datos';
 import {
-  AMATAI, naujasPasiulymas, paieskosNuoroda, PIRKIMU_SALTINIAI as S, pranesimuKodai, prisistatymas, suderinkPasiulyma, vietosZodis, type Amatas, type Pasiulymas,
+  AMATAI, pretenzijaIki, naujasPasiulymas, paieskosNuoroda, PIRKIMU_SALTINIAI as S, pranesimuKodai, prisistatymas, suderinkPasiulyma, vietosZodis, type Amatas, type Pasiulymas,
 } from '../variklis/pirkimai';
 import { eiti, SkaiciausLaukas, TekstoLaukas } from '../ui/bendri';
 
@@ -133,6 +133,19 @@ function Z({ id, pav, children }: { id: string; pav: string; children: Component
   const k = `pirkimai:${id}`; const y = useBukle().atlikta.includes(k);
   return <li class={y ? 'atlikta' : ''}><h2>{pav}</h2>{children}<label class="zymimas be-remo"><input type="checkbox" checked={y} aria-label={`Padaryta: ${pav}`} onChange={() => perjunk('atlikta', k)} /><span>Padaryta</span></label></li>;
 }
+/** Pretenzijos laikas skaičiuojamas darbo dienomis, todėl datą lengva supainioti. */
+function Pretenzija() {
+  const [d, setD] = useState(''); const siandien = useSiandien(); const iki = d && d <= siandien ? pretenzijaIki(d) : '';
+  return (
+    <details class="paaiskinta pretenzija"><summary>Manote, kad sprendė neteisingai?</summary>
+      <p>Pretenziją pirkėjui per CVP IS reikia pateikti per 5 darbo dienas. Mažos vertės pirkime sutartį gali pasirašyti iš karto, todėl siųskite tą pačią dieną.</p>
+      <TekstoLaukas etikete="Kada sužinojote sprendimą" data reiksme={d} keisti={setD} />
+      <p role="status">{!d ? '' : !iki ? 'Ši diena dar neatėjo.' : iki < siandien ? <>Laikas baigėsi <b>{dataZodziais(iki)}</b></> : <>Pateikite iki <b>{dataZodziais(iki)}</b></>}</p>
+      <p>Pirkėjas turi atsakyti per 6 darbo dienas. Jei atmes, į teismą kreiptis lieka 5 darbo dienos; prieš tai pasitarkite su teisininku. <span class="saltinis">Šaltinis: <N s={S.pretenzijos} />.</span></p>
+    </details>
+  );
+}
+
 function Vadovas() {
   return (
     <div class="siauras platesnis">
@@ -157,14 +170,25 @@ function Vadovas() {
         </Z>
         <Z id="pateikimas" pav="Pateikite bent diena anksčiau">
           <p>Po termino sistema pasiūlymų nepriima. Nepriima ir neužbaigtų. Pateikto pasiūlymo pataisyti negalima – reikia teikti naują.</p>
+          <p>Mažos vertės pirkime pasiūlymui gali būti skirtos vos 3 darbo dienos (<N s={S.ribos} t="pirkimai.lt" />, neoficialus), todėl vardą, kontaktus ir įkainius susirašykite iš anksto.</p>
           <p>Jei pirkėjas pridėjo savo pasiūlymo formą, pildykite ją, o ne mūsų juodraštį.</p>
         </Z>
         <Z id="po" pav="Po sprendimo">
           <p>Laimėjus CVP IS atsiras užduotis patvirtinti. Pralaimėjus paklauskite pirkėjo kodėl: tai geriausia pamoka kitam kartui.</p>
+          <Pretenzija />
         </Z>
       </ol>
+      <h2>Kiek laiko ir pinigų</h2>
+      <dl class="faktai-eil">
+        <div><dt>Iki 15{'\u00a0'}000{'\u00a0'}€ be PVM</dt><dd>Įstaiga gali kreiptis tiesiai į jus, be skelbimo. <N s={S.neskelbiama} t="VPT" /></dd></div>
+        <div><dt>Mažiau nei 70{'\u00a0'}000{'\u00a0'}€ prekės ir paslaugos, 174{'\u00a0'}000{'\u00a0'}€ darbai</dt><dd>Mažos vertės pirkimas: paprastesnė tvarka. Ribos be PVM. <N s={S.ribos} t="pirkimai.lt, neoficialus" /></dd></div>
+        <div><dt>30 dienų</dt><dd>Per tiek pirkėjas turi sumokėti gavęs sąskaitą. Ilgiau, iki 60 dienų, tik jei taip parašyta sutartyje ir tam yra pagrindas. <N s={S.mokejimai} t="Įstatymo 5 straipsnis" /></dd></div>
+      </dl>
+      <h2>Dėl ko pasiūlymus atmeta</h2>
+      <p>Dažniausiai dėl per didelės kainos ir dėl to, kad pasiūlymas neatitinka pirkimo dokumentų. Trečia priežastis – tiekėjas neatsakė į prašymą patikslinti. Taip buvo didesniuose 2025 m. pirkimuose; kaip yra mažos vertės, duomenų neradome. <span class="saltinis">Šaltinis: <N s={S.atmetimas} /> (neoficialus, remiasi VPT).</span></p>
+      <p>Prieš pateikdami pasitikrinkite pagal trumpą sąrašą: jis yra kiekvieno <a href="#/pirkimai/pasiulymai">jūsų pasiūlymo</a> paskutiniame žingsnyje.</p>
       <p class="saltinis">Šaltiniai: <N s={S.registracija} />, 4, 5.3.10, 10 ir 14 punktai; <N s={S.vadovas} />, 3.9.2, 5.6 ir 6.4 skyriai; <N s={S.forma} />. Tikrinta {dataZodziais(S.tikrinta)} Trečias ir ketvirtas žingsniai – mūsų patarimai.</p>
-      <aside class="ispejimas"><strong>Ko čia nerodome.</strong> Nuo kokios sumos pirkėjas privalo skelbti pirkimą, nustato <N s={S.tvarka} />. Jo perskaityti ir patikrinti dar negalėjome, todėl sumų nerašome.</aside>
+      <aside class="ispejimas"><strong>Ko nepatikrinome.</strong> 70{'\u00a0'}000 ir 174{'\u00a0'}000{'\u00a0'}€ ribų pačiame teisės akte neperskaitėme: svetainė neatsidarė. Prieš remdamiesi jomis atverkite <N s={S.tvarka} t="mažos vertės pirkimų tvarkos aprašą" />.</aside>
     </div>
   );
 }

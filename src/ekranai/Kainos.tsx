@@ -25,6 +25,7 @@ export function Kainos() {
         <ul>
           <li>Kaina bus žinoma iš anksto ir nepriklausys nuo to, ar paramą gausite.</li>
           <li>Paramos negarantuosime: sprendžia tik skelbėjas.</li>
+          <li>Jei parama mažesnė nei 1{'\u00a0'}500{'\u00a0'}€, rengimo nesiūlysime: 149{'\u00a0'}€ suvalgytų per didelę jos dalį.</li>
           <li>Jei patikra rodo „netinka“, paraiškos rengimo nesiūlysime.</li>
           <li>Už vietą rezultatų sąraše skelbėjai mokėti negalės.</li>
         </ul>

@@ -4,7 +4,7 @@ import { dataZodziais } from '../variklis/datos';
 import { atsargiai, eurai, euraiCentais } from '../variklis/formatai';
 import { ics } from '../variklis/kalendorius';
 import {
-  arVerta, pasiulymoDokumentas, pasiulymoIvykis, skaiciuokKaina, suderinkPasiulyma, valandosIkainis, VERTOS_KLAUSIMAI, type Atsakymas, type Kaina, type Pasiulymas, type VertosVerdiktas,
+  arVerta, klaustiIki, PATIKRA, PIRKIMU_SALTINIAI, pasiulymoDokumentas, pasiulymoIvykis, skaiciuokKaina, suderinkPasiulyma, valandosIkainis, VERTOS_KLAUSIMAI, type Atsakymas, type Kaina, type Pasiulymas, type VertosVerdiktas,
 } from '../variklis/pirkimai';
 import { atsisiusti, SkaiciausLaukas, TekstoLaukas } from '../ui/bendri';
 import { DokumentoPerziura } from '../ui/DokumentoPerziura';
@@ -66,6 +66,7 @@ function Pirkimas({ p, set, setK, siandien }: { p: Pasiulymas; set: (x: Partial<
         <TekstoLaukas etikete="Pirkimo ID" reiksme={p.nr} keisti={(nr) => set({ nr })} />
         <TekstoLaukas etikete="Teikti iki" data reiksme={p.terminas} keisti={(terminas) => set({ terminas })} />
       </div>
+      {p.terminas && p.terminas >= siandien && klaustiIki(p.terminas) >= siandien && <p>Neaišku? Mažos vertės pirkime pirkėjo klauskite iki <b>{dataZodziais(klaustiIki(p.terminas))}</b> Kituose pirkimuose datą rasite dokumentuose.</p>}
       {p.terminas && p.terminas >= siandien && <p><button type="button" class="tylus" onClick={() => atsisiusti(ics([pasiulymoIvykis(p)], new Date()), 'pasiulymo-terminas.ics', 'text/calendar;charset=utf-8')}>Įsidėti terminą į kalendorių (.ics)</button></p>}
       <SkaiciausLaukas etikete="Numatoma vertė" vienetas="€" max={1e8} reiksme={p.kaina.biudzetas ?? undefined} keisti={(n) => setK({ biudzetas: n && n > 0 ? n : null })} pagalba="Jei skelbime jos nėra, palikite tuščią. Pasitikrinkite, ar ji be PVM: lyginame su jūsų kaina be PVM." />
       {VERTOS_KLAUSIMAI.map((q) => (
@@ -123,7 +124,7 @@ function KainosLapas({ p }: { p: Pasiulymas }) {
           {k.pvmMoketojas && <tr><td>PVM {k.pvm.toLocaleString('lt-LT')} %</td><td>{euraiCentais(r.pvm)}</td></tr>}
         </tbody>
       </table>
-      {r.isKisenes > 0 && <p>Kol pirkėjas sumokės, iš savų pinigų reikės maždaug <b>{eurai(r.isKisenes)}</b>. Kada sumokės, ieškokite sutarties projekte.</p>}
+      {r.isKisenes > 0 && <p>Kol pirkėjas sumokės, iš savų pinigų reikės maždaug <b>{eurai(r.isKisenes)}</b>. Paprastai apmokama per 30 dienų nuo sąskaitos; tikslų laiką rasite sutarties projekte.</p>}
     </section>
   );
 }
@@ -141,6 +142,10 @@ function Rekvizitai({ p, set, siandien }: { p: Pasiulymas; set: (x: Partial<Pasi
       <SkaiciausLaukas etikete="Pasiūlymas galioja" vienetas="d." max={365} reiksme={p.galiojaDienu} keisti={(n) => set({ galiojaDienu: Math.max(1, Math.round(n ?? 1)) })} pagalba="Įrašykite tiek, kiek prašo pirkėjas." />
       {p.kaina.medziagos > 0 && <label class="zymimas be-remo"><input type="checkbox" checked={p.atskirai} onChange={(e) => set({ atskirai: e.currentTarget.checked })} /><span>Medžiagas ir darbus rodyti atskirai</span></label>}
       <Atsisiuntimas d={() => pasiulymoDokumentas(p, dataZodziais(siandien))} />
+      <h2 id="patikra">Prieš pateikdami pasitikrinkite</h2>
+      <p role="status">{p.patikrinta.length === PATIKRA.length ? 'Viskas pažymėta. Teikite.' : `Pažymėta ${p.patikrinta.length} iš ${PATIKRA.length}.`}</p>
+      <ul class="zymimi">{PATIKRA.map((x) => <li key={x.id}><label class="zymimas"><input type="checkbox" checked={p.patikrinta.includes(x.id)} onChange={() => set({ patikrinta: p.patikrinta.includes(x.id) ? p.patikrinta.filter((y) => y !== x.id) : [...p.patikrinta, x.id] })} /><span>{x.tekstas}</span></label></li>)}</ul>
+      <p class="saltinis">Sąrašas sudarytas mūsų, pagal <a href={PIRKIMU_SALTINIAI.atmetimas.url} target="_blank" rel="noreferrer noopener">{PIRKIMU_SALTINIAI.atmetimas.pav}</a> (neoficialus). Tikrinta {dataZodziais(PIRKIMU_SALTINIAI.tikrinta)}</p>
     </>
   );
 }

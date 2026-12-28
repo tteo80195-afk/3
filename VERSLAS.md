@@ -12,6 +12,18 @@
 
 Sėkmės mokesčio (procento nuo paramos) neimame: jis skatintų žadėti ir kelti sumas.
 
+## Su kuo lygins
+
+Iš projekto vadovo tyrimo `DUOMENYS/KONKURENTAI.md` (šaka `uzduotys`), viešos kainos, žiūrėta 2026-12-28; mes jų iš naujo netikrinome.
+
+| Kas | Kaina | Mums |
+|---|---|---|
+| Paraiškų rengėjai (paslaugos.lt) | 290–1 000 € už projektą, vidurkis 590 € | Jie parašo už žmogų, mes tik peržiūrime. 149 € – ketvirtis vidurkio |
+| kompensacijos.lt | atrodo nemokama | Todėl visa patikra turi likti nemokama |
+| Tenderfy.lt, ManoPirkimai.lt | 23 € per mėnesį; 280 € per metus | Priminimai už 4 € pigesni, bet pirkimų skelbimų jie neapima |
+
+**Riba:** 149 € neturi viršyti dešimtadalio paramos, todėl peržiūros nesiūlome, kai parama mažesnė nei 1 500 €. Tai atmeta dalį savivaldybių paramų meistrams – jiems lieka nemokamas juodraštis.
+
 ## Ar atsiperka
 
 Prielaidos: vienai peržiūrai reikia 3,5 val., valanda kainuoja 20 €; duomenų priežiūrai reikia 20 val. per mėnesį (400 €); kitos pastovios išlaidos – 100 € per mėnesį. Mokesčiai ir mokėjimų įmonės mokestis neįskaičiuoti.

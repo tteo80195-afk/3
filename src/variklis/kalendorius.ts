@@ -13,6 +13,12 @@ const SVENTES = ['01-01', '02-16', '03-11', '05-01', '06-24', '07-06', '08-15', 
 const VELYKOS = ['2027-03-29', '2028-04-17', '2029-04-02'];
 const poilsis = (d: string) => [0, 6].includes(new Date(`${d}T00:00:00Z`).getUTCDay()) || SVENTES.includes(d.slice(5)) || VELYKOS.includes(d);
 export function darboDiena(d: string): string { let x = d; while (poilsis(x)) x = pridetiDienu(x, 1); return x; }
+/** Darbo diena, einanti `n`-oji po (arba prieš, jei n < 0) nurodytos. Pati nurodyta diena neskaičiuojama. */
+export function darboDienos(d: string, n: number): string {
+  let x = d; const z = n < 0 ? -1 : 1;
+  for (let i = Math.abs(n); i > 0;) { x = pridetiDienu(x, z); if (!poilsis(x)) i--; }
+  return x;
+}
 
 /** Trumpesnis langas – dažniausiai konkursas su balais: ten svarbiau kokybė, ne pirma diena. */
 const TRUMPAS_LANGAS = 60;

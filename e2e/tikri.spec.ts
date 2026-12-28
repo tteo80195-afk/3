@@ -86,3 +86,15 @@ for (const e of TIKRI) test(`prieinamumas, tikri duomenys: ${e.vardas}`, async (
   expect(r).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+test('pirkimai: pretenzijos data ir patikros sąrašas išlieka', async ({ page }) => {
+  await atverk(page, ZMONES.elektrikas, 'pirkimai/dalyvauti');
+  await page.getByText('Manote, kad sprendė neteisingai?').click();
+  await page.getByLabel('Kada sužinojote sprendimą').fill('2026-12-28');
+  await expect(page.locator('.pretenzija')).toContainText(/Pateikite iki 2027\sm\. sausio 5\sd\./);
+  await page.goto(`${T}#/pirkimai/pasiulymai`); await page.getByRole('button', { name: 'Skaičiuoti naują pasiūlymą' }).click();
+  await page.getByLabel('Teikti iki').fill('2027-01-15'); await expect(page.getByText(/klauskite iki 2027\sm\. sausio 13\sd\./)).toBeVisible();
+  await page.locator('.zingsniu-juosta').getByRole('link', { name: 'Pasiūlymas' }).click();
+  await page.getByLabel(/CVP IS rodo, kad pasiūlymas pateiktas/).check(); await expect(page.getByText('Pažymėta 1 iš 7.')).toBeVisible();
+  const kitas = await page.context().newPage(); await kitas.goto(page.url()); // ne reload: jis vėl įrašytų pradinę būseną
+  await expect(kitas.getByLabel(/CVP IS rodo, kad pasiūlymas pateiktas/)).toBeChecked();
+});

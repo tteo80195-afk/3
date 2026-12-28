@@ -309,6 +309,8 @@ td:last-child, th:last-child { text-align: right; padding-right: 0; white-space:
 }
 
 /* Viešieji pirkimai */
+.faktai-eil { margin: 0 0 24px; } .faktai-eil div { padding: 12px 0; border-top: 1px solid var(--linija); } .faktai-eil dt { font-weight: 700; } .faktai-eil dd { margin: 0; }
+.pretenzija { margin: 12px 0; }
 .amatai { margin-bottom: 32px; }
 .per-visa { grid-column: 1 / -1; border-top: 1px solid var(--linija); padding-top: 28px; }
 .paieskos { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

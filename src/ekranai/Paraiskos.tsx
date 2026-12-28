@@ -1,13 +1,13 @@
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { keisk, useBukle, useSiandien } from '../saugykla';
+import { keisk, perjunk, useBukle, useSiandien } from '../saugykla';
 import { eilutes, PRIEMONES } from '../duomenys';
 import { dataZodziais } from '../variklis/datos';
 import { eurai, euraiCentais } from '../variklis/formatai';
 import { tekstu } from '../variklis/dokumentas';
 import { papildyk } from '../variklis/klausimai';
 import {
-  dokumentas, isViso, naujasJuodrastis, paramaIs, patikra, skyrius, suderinkJuodrasti, ZINGSNIAI, type Juodrastis, type Pastaba, type Zingsnis,
+  dokumentas, isViso, priesSiunciant, naujasJuodrastis, paramaIs, patikra, skyrius, suderinkJuodrasti, ZINGSNIAI, type Juodrastis, type Pastaba, type Zingsnis,
 } from '../variklis/juodrastis';
 import { eiti, SkaiciausLaukas, TekstoLaukas } from '../ui/bendri';
 import { Blokai, DokumentoPerziura } from '../ui/DokumentoPerziura';
@@ -176,6 +176,18 @@ function Kopijuoti({ tekstas, etikete = 'Kopijuoti šį skyrių' }: { tekstas: (
   );
 }
 
+function PriesSiunciant({ j, pr }: { j: Juodrastis; pr: Parameters<typeof skyrius>[2] }) {
+  const b = useBukle(); const s = priesSiunciant(pr, PRIEMONES.find((p) => p.id === j.priemone) ?? null); const r = (id: string) => `${j.id}:siusti:${id}`; const n = s.filter((x) => b.atlikta.includes(r(x.id))).length;
+  return (
+    <>
+      <h2>Prieš išsiųsdami</h2>
+      <p>Šių dalykų iš juodraščio nematome, bet dėl jų paraiškas grąžina. <span role="status">Pažymėta {n} iš {s.length}.</span></p>
+      <ul class="zymimi">{s.map((x) => <li key={x.id}><label class="zymimas"><input type="checkbox" checked={b.atlikta.includes(r(x.id))} onChange={() => perjunk('atlikta', r(x.id))} /><span>{x.tekstas}</span></label></li>)}</ul>
+      <p class="saltinis">Sudaryta pagal priemonių sąlygas ir konsultantų patarimus: <a href="https://probaltic.lt/lt/kaip-parengti-paraiska-inovaciju-agenturai/" target="_blank" rel="noreferrer noopener">probaltic.lt</a>, <a href="https://lobistai.lt/straipsnis/valstybes-pagalba-verslui-2026-galimybes-reikalavimai" target="_blank" rel="noreferrer noopener">lobistai.lt</a> (neoficialūs).</p>
+    </>
+  );
+}
+
 function Perziura({ j, pastabos, d, set, pr }: { j: Juodrastis; pastabos: Pastaba[]; d: () => ReturnType<typeof dokumentas>; set: (x: Partial<Juodrastis>) => void; pr: Parameters<typeof skyrius>[2] }) {
   return (
     <div class="par-dvi perziura">
@@ -185,6 +197,7 @@ function Perziura({ j, pastabos, d, set, pr }: { j: Juodrastis; pastabos: Pastab
         <Atsisiuntimas d={d} />
         <h2>Ką dar pataisyti</h2>
         <Pastabos p={pastabos} id={j.id} suSkyrium />
+        <PriesSiunciant j={j} pr={pr} />
         <h2>Kopijuoti po skyrių</h2>
         <p>Jei paraiška pildoma internetu, kopijuokite kiekvieną skyrių atskirai.</p>
         {ZINGSNIAI.map((z) => <Kopijuoti key={z.id} etikete={z.skyrius} tekstas={() => tekstu(skyrius(z.id, j, pr))} />)}

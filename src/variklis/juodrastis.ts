@@ -3,6 +3,7 @@ import type { Blokas, Dokumentas0 } from './dokumentas';
 import { atsargiai, euraiCentais, eurai, skaicius, skaiciausTekstas, skaiciusPradzioje } from './formatai';
 import { atsakymoTekstas } from './klausimai';
 import { skaiciuokParama } from './pinigai';
+import { kasPirma } from './eiga';
 import { tustiZodziai, turiSkaiciu, tvarkyk } from './tekstas';
 
 export interface Pirkinys { pav: string; kiekis: number; kaina: number; kam: string; pasiulymas: boolean }
@@ -201,5 +202,19 @@ export function patikra(j: Juodrastis, pr: Profilis, p: Priemone | null): Pastab
   laukas('testinumas', j.testinumas, 'Parašykite, iš ko veikla gyvuos pasibaigus paramai.', 40);
   const ri = j.rizikos.filter((x) => x.rizika.trim()); if (ri.length < 2) d('rizikos', false, 'Įvardykite bent dvi rizikas. Projektas be rizikų atrodo neapgalvotas.');
   for (const x of ri) if (!x.atsakas.trim()) d('rizikos', true, `Ką darysite, jei „${x.rizika.trim()}“?`);
+  return r;
+}
+
+/** Ko iš juodraščio nematyti, bet dėl ko paraiškas grąžina. Pagal vadovo tyrimą DUOMENYS/ATMETIMO-PRIEZASTYS.md. */
+export function priesSiunciant(pr: Profilis, p: Priemone | null): { id: string; tekstas: string }[] {
+  const f = pr.formos ?? []; const nvo = f.some((x) => ['bendruomene', 'asociacija', 'vsi'].includes(x)); const verslas = !nvo && f.some((x) => x !== 'gyventojas');
+  const r: { id: string; tekstas: string }[] = []; const pirma = p && !p.reikia_pirma ? kasPirma(p)?.kas : undefined;
+  if (pirma === 'pirk') r.push({ id: 'pirkta', tekstas: 'Viskas nupirkta ir apmokėta, turiu sąskaitas ir banko išrašus' });
+  if (pirma === 'teik') r.push({ id: 'nepirkta', tekstas: 'Nieko dar nepirkau, neužsakiau ir nesumokėjau avanso' });
+  if (pirma === 'nezinoma') r.push({ id: 'paklausta', tekstas: 'Paklausiau skelbėjo, ar pirkti prieš paraišką, ar tik po jos' });
+  r.push({ id: 'skolos', tekstas: 'Šiandien pasitikrinau: skolų VMI, „Sodrai“ ir savivaldybei nėra' });
+  if (verslas) r.push({ id: 'susijusios', tekstas: 'Įskaičiavau ir kitas įmones, kurias valdau aš ar mano šeimos nariai' }, { id: 'deminimis', tekstas: 'Susumavau visą per 3 metus gautą paramą' });
+  if (nvo) r.push({ id: 'nvo', tekstas: 'Registrų centre pasitikrinau, ar yra nevyriausybinės organizacijos žyma' });
+  r.push({ id: 'sumos', tekstas: 'Sumos visuose dokumentuose tos pačios' }, { id: 'parasas', tekstas: 'Turiu veikiantį elektroninį parašą' }, { id: 'patikslinimai', tekstas: 'Išsiuntus kasdien tikrinsiu paštą: į prašymą patikslinti reikia atsakyti laiku' });
   return r;
 }

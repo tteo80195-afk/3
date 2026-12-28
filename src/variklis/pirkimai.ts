@@ -2,7 +2,7 @@ import { dienuSkirtumas } from './vertink';
 import { dataZodziais, dienu } from './datos';
 import { didzioji, beTasko, eurai, euraiCentais } from './formatai';
 import { tvarkyk } from './tekstas';
-import type { Ivykis } from './kalendorius';
+import { darboDienos, type Ivykis } from './kalendorius';
 import type { Blokas, Dokumentas0 } from './dokumentas';
 
 /* ---------- Oficialūs šaltiniai ---------- */
@@ -17,6 +17,11 @@ export const PIRKIMU_SALTINIAI = {
   kodai: { pav: 'CVP IS kodų žinynas', url: `${CVPIS}/cpv/displayCpvAction.do` },
   pradzia: { pav: 'CVP IS', url: `${CVPIS}/home.do` },
   isplestine: { pav: 'CVP IS išplėstinė paieška', url: `${CVPIS}/prepareAdvancedSearch.do?type=cftFTS` },
+  pretenzijos: { pav: 'Viešųjų pirkimų įstatymo 102 straipsnis', url: 'https://klausk.vpt.lt/hc/lt/articles/360016428039' },
+  mokejimai: { pav: 'Mokėjimų vėlavimo prevencijos įstatymo 5 straipsnis', url: 'https://www.infolex.lt/ta/12068:str5' },
+  /** Neoficialūs: rodomi tik su nuoroda ir žodžiu „neoficialus“. */
+  ribos: { pav: 'Pirkimai.lt apie mažos vertės pirkimus', url: 'https://pirkimai.lt/blog/mazos-vertes-pirkimai' },
+  atmetimas: { pav: 'Pirkimai.lt apie pasiūlymų atmetimą', url: 'https://pirkimai.lt/blog/viesuju-pirkimu-pasiulymas' },
   /** Neatverta: svetainė atmetė automatinę užklausą. Rodoma tik kaip nuoroda, be mūsų teiginių. */
   tvarka: { pav: 'Mažos vertės pirkimų tvarkos aprašas', url: 'https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/a5a0b8525d0611e7a53b83ca0142260e/asr' },
 } as const;
@@ -104,13 +109,29 @@ export const VERTOS_KLAUSIMAI = [
 ] as const;
 export type VertosId = (typeof VERTOS_KLAUSIMAI)[number]['id'];
 
+/** Prieš spaudžiant „pateikti“. Pagal pirkimai.lt atmetimo priežastis ir CVP IS vadovą. */
+export const PATIKRA = [
+  { id: 'reikalavimai', tekstas: 'Prie kiekvieno reikalavimo turiu atsakymą ir failą, kuris tai įrodo' },
+  { id: 'formos', tekstas: 'Pirkėjo formos nepakeistos. Dėl klaidų jose klausiau pirkėjo' },
+  { id: 'kaina', tekstas: 'Kaina visur ta pati: formoje, pasiūlyme ir prieduose' },
+  { id: 'pvm', tekstas: 'Aišku, ar kaina su PVM, ar be jo' },
+  { id: 'pagrindimas', tekstas: 'Jei kaina labai maža, galiu paaiškinti, iš ko ji susideda' },
+  { id: 'busena', tekstas: 'CVP IS rodo, kad pasiūlymas pateiktas, o ne juodraštis' },
+  { id: 'pastas', tekstas: 'Kasdien tikrinsiu CVP IS žinutes: į prašymą patikslinti reikia atsakyti laiku' },
+] as const;
+/** Mažos vertės pirkime klausti galima likus bent 2 darbo dienoms iki termino. */
+export const klaustiIki = (terminas: string) => darboDienos(terminas, -2);
+/** Pretenzijai – 5 darbo dienos, skaičiuojant nuo kitos dienos. */
+export const pretenzijaIki = (suzinojau: string) => darboDienos(suzinojau, 5);
+
 export interface Pasiulymas {
+  patikrinta: string[];
   id: string; keista: string; pavadinimas: string; pirkejas: string; nr: string; terminas: string;
   vardas: string; veiklosNr: string; kontaktai: string; darbai: string; atlikimas: string; garantija: string; galiojaDienu: number; atskirai: boolean;
   atsakymai: Partial<Record<VertosId, Atsakymas>>; kaina: Kaina;
 }
 export const naujasPasiulymas = (id: string, dabar: string): Pasiulymas => ({
-  id, keista: dabar, pavadinimas: '', pirkejas: '', nr: '', terminas: '', vardas: '', veiklosNr: '', kontaktai: '', darbai: '', atlikimas: '', garantija: '', galiojaDienu: 60, atskirai: false, atsakymai: {}, kaina: PRADINE_KAINA,
+  id, keista: dabar, pavadinimas: '', pirkejas: '', nr: '', terminas: '', vardas: '', veiklosNr: '', kontaktai: '', darbai: '', atlikimas: '', garantija: '', patikrinta: [], galiojaDienu: 60, atskirai: false, atsakymai: {}, kaina: PRADINE_KAINA,
 });
 const DATA = /^\d{4}-\d{2}-\d{2}$/;
 /** Priima tik to paties pavidalo reikšmes: sugadintas įrašas neturi sulaužyti puslapio. */
@@ -125,6 +146,7 @@ export function suderinkPasiulyma(x: unknown): Pasiulymas | null {
   const p = imk(naujasPasiulymas(o.id, ''), o);
   p.kaina = imk(PRADINE_KAINA, o.kaina);
   const biudzetas = (o.kaina as Kaina | undefined)?.biudzetas; p.kaina.biudzetas = typeof biudzetas === 'number' && biudzetas > 0 ? biudzetas : null;
+  p.patikrinta = Array.isArray(o.patikrinta) ? PATIKRA.map((x) => x.id as string).filter((x) => (o.patikrinta as unknown[]).includes(x)) : [];
   if (!DATA.test(p.terminas)) p.terminas = '';
   const a = (o.atsakymai && typeof o.atsakymai === 'object' ? o.atsakymai : {}) as Record<string, unknown>;
   p.atsakymai = Object.fromEntries(VERTOS_KLAUSIMAI.filter((k) => ['taip', 'ne', 'nezinau'].includes(a[k.id] as string)).map((k) => [k.id, a[k.id]])) as Pasiulymas['atsakymai'];

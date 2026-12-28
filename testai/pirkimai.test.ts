@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  AMATAI, arVerta, naujasPasiulymas, paieskosNuoroda, pasiulymoDokumentas, PRADINE_KAINA, pranesimuKodai, prisistatymas, skaiciuokKaina, suderinkPasiulyma, valandosIkainis, vietosZodis, type Pasiulymas,
+  AMATAI, arVerta, klaustiIki, pretenzijaIki, naujasPasiulymas, paieskosNuoroda, pasiulymoDokumentas, PRADINE_KAINA, pranesimuKodai, prisistatymas, skaiciuokKaina, suderinkPasiulyma, valandosIkainis, vietosZodis, type Pasiulymas,
 } from '../src/variklis/pirkimai';
 import { tekstu } from '../src/variklis/dokumentas';
 
@@ -62,4 +62,16 @@ describe('paieška ir duomenys', () => {
     expect(p.vardas).toBe(''); expect(p.terminas).toBe(''); expect(p.atsakymai).toEqual({}); expect(p.kaina).toEqual({ ...PRADINE_KAINA, medziagos: 5 });
     expect(suderinkPasiulyma(P)).toEqual(P);
   });
+});
+
+it('terminai darbo dienomis: savaitgaliai ir šventės neskaičiuojami, pati diena – taip pat', () => {
+  expect(pretenzijaIki('2026-12-28')).toBe('2027-01-05'); // sausio 1 d. – šventė, 2–3 d. – savaitgalis
+  expect(pretenzijaIki('2027-01-08')).toBe('2027-01-15');
+  expect(klaustiIki('2027-01-15')).toBe('2027-01-13'); expect(klaustiIki('2027-01-18')).toBe('2027-01-14');
+  expect(klaustiIki('2027-01-15T10:00'.slice(0, 10))).toBe('2027-01-13');
+});
+it('patikros sąrašas: senas įrašas be jo ir svetimi raktai nesulaužo', () => {
+  const p = naujasPasiulymas('p1', ''); const { patikrinta: _, ...senas } = p;
+  expect(suderinkPasiulyma(senas)!.patikrinta).toEqual([]);
+  expect(suderinkPasiulyma({ ...p, patikrinta: ['busena', 'blogas', 5, 'kaina'] })!.patikrinta).toEqual(['kaina', 'busena']);
 });

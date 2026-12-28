@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import type { Priemone, Profilis } from '../src/tipai';
 import { JUODRASTIS } from '../scripts/foto-ekranai.mjs';
-import { dokumentas, isViso, naujasJuodrastis, paramaIs, patikra, santrauka, skyrius, suderinkJuodrasti } from '../src/variklis/juodrastis';
+import { dokumentas, isViso, naujasJuodrastis, paramaIs, patikra, priesSiunciant, santrauka, skyrius, suderinkJuodrasti } from '../src/variklis/juodrastis';
 import { tekstu } from '../src/variklis/dokumentas';
 import { tustiZodziai, tvarkyk } from '../src/variklis/tekstas';
 import { iDocx, iPdf } from '../src/variklis/eksportas';
@@ -57,4 +59,13 @@ describe('juodraštis', () => {
     const w = new Uint8Array(await (await iDocx(d)).arrayBuffer()); expect(String.fromCharCode(w[0]!, w[1]!)).toBe('PK'); expect(w.length).toBeGreaterThan(5000);
     const p = new Uint8Array(await (await iPdf(d)).arrayBuffer()); expect(String.fromCharCode(...p.slice(0, 5))).toBe('%PDF-');
   });
+});
+
+it('prieš išsiunčiant: sąrašas pagal tai, kas teikia ir kuri priemonė', () => {
+  const P = JSON.parse(readFileSync('data/priemones.json', 'utf8')) as Priemone[]; const p = (id: string) => P.find((x) => x.id === id)!;
+  const ids = (formos: string[], x: Priemone | null) => priesSiunciant({ formos } as Profilis, x).map((y) => y.id);
+  expect(ids(['uab'], p('svv-marijampoles'))).toEqual(['pirkta', 'skolos', 'susijusios', 'deminimis', 'sumos', 'parasas', 'patikslinimai']);
+  expect(ids(['bendruomene'], null)).toEqual(['skolos', 'nvo', 'sumos', 'parasas', 'patikslinimai']);
+  expect(ids(['iv_pazyma'], p('sme-fund-2027'))[0]).toBe('nepirkta'); expect(ids(['iv_pazyma'], p('svv-siauliu-r'))[0]).toBe('paklausta');
+  expect(ids([], null)).toEqual(['skolos', 'sumos', 'parasas', 'patikslinimai']);
 });
