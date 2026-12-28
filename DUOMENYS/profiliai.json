@@ -29,7 +29,9 @@
      "uzt-subsidija",
      "ilte-garantija-ind",
      "ilte-portfelines3",
-     "ilte-startuok"
+     "ilte-startuok",
+     "uzt-pameistryste",
+     "erasmus-verslininkams"
     ],
     "ruoskis": [
      "svv-siauliu-r",
@@ -68,7 +70,11 @@
      "ilte-garantija-ind",
      "ilte-portfelines3",
      "ilte-startuok",
-     "di-vystymas-2"
+     "di-vystymas-2",
+     "uzt-pameistryste",
+     "erasmus-verslininkams",
+     "eic-accelerator",
+     "eurostars-12"
     ],
     "ruoskis": [
      "sme-fund-2027"
@@ -103,7 +109,8 @@
     "gali_dabar": [
      "uzt-subsidija",
      "ilte-portfelines3",
-     "trumpos-grandines-2026"
+     "trumpos-grandines-2026",
+     "uzt-pameistryste"
     ],
     "ruoskis": [
      "trumpos-grandines-2027",
@@ -112,7 +119,9 @@
      "labai-smulkiu-ukiu"
     ],
     "patikslink": [],
-    "laukti": []
+    "laukti": [
+     "investicijos-i-valdas"
+    ]
    },
    "pastaba": "„Labai smulkių ūkių plėtra“ prasideda 2027-09-01: tada ūkiui bus 18 mėnesių, todėl 12 mėnesių sąlyga bus įvykdyta. Atmesti pagal šiandienos 10 mėnesių būtų klaida."
   },
@@ -143,7 +152,9 @@
      "uzt-subsidija",
      "kam-nvo-2027"
     ],
-    "ruoskis": [],
+    "ruoskis": [
+     "kaimo-bendruomenes"
+    ],
     "patikslink": [],
     "laukti": []
    }
@@ -173,7 +184,8 @@
    },
    "laukiama": {
     "gali_dabar": [
-     "ilte-verslumas3"
+     "ilte-verslumas3",
+     "erasmus-verslininkams"
     ],
     "ruoskis": [],
     "patikslink": [],
@@ -207,10 +219,14 @@
      "uzt-subsidija",
      "ilte-garantija-ind",
      "ilte-portfelines3",
-     "svv-vilniaus-r"
+     "svv-vilniaus-r",
+     "uzt-pameistryste",
+     "eic-accelerator",
+     "eurostars-12"
     ],
     "ruoskis": [
-     "sme-fund-2027"
+     "sme-fund-2027",
+     "tautinis-paveldas"
     ],
     "patikslink": [],
     "laukti": []
@@ -246,7 +262,8 @@
      "ilte-portfelines3",
      "svv-radviliskio-r",
      "ilte-startuok",
-     "ilte-verslumas3"
+     "ilte-verslumas3",
+     "erasmus-verslininkams"
     ],
     "ruoskis": [],
     "patikslink": [],
@@ -281,7 +298,11 @@
      "uzt-subsidija",
      "ilte-garantija-ind",
      "ilte-portfelines3",
-     "di-vystymas-2"
+     "di-vystymas-2",
+     "uzt-pameistryste",
+     "eic-accelerator",
+     "eurostars-12",
+     "erasmus-verslininkams"
     ],
     "ruoskis": [
      "svv-kauno-r",
@@ -319,10 +340,12 @@
     "gali_dabar": [
      "uzt-subsidija",
      "ilte-garantija-ind",
-     "ilte-portfelines3"
+     "ilte-portfelines3",
+     "uzt-pameistryste"
     ],
     "ruoskis": [
-     "sme-fund-2027"
+     "sme-fund-2027",
+     "tautinis-paveldas"
     ],
     "patikslink": [],
     "laukti": []
@@ -354,10 +377,14 @@
     "gali_dabar": [
      "uzt-subsidija",
      "ilte-garantija-ind",
-     "ilte-portfelines3"
+     "ilte-portfelines3",
+     "uzt-pameistryste",
+     "eic-accelerator",
+     "eurostars-12"
     ],
     "ruoskis": [
-     "sme-fund-2027"
+     "sme-fund-2027",
+     "tautinis-paveldas"
     ],
     "patikslink": [
      "svv-siauliu-r",
@@ -368,7 +395,29 @@
      "ilte-startuok",
      "ilte-verslumas3",
      "di-vystymas-2",
-     "zaliasis-eksperimentas"
+     "zaliasis-eksperimentas",
+     "erasmus-verslininkams",
+     "invest-mtep",
+     "uzt-vui",
+     "svv-druskininku",
+     "siauliu-m-iranga",
+     "siauliu-m-reklama",
+     "siauliu-m-nuoma",
+     "siauliu-m-inovatyvus",
+     "siauliu-m-konkursas-18-29",
+     "siauliu-m-konkursas-45",
+     "svv-klaipedos-r",
+     "svv-alytaus-m",
+     "svv-alytaus-r",
+     "svv-panevezio-r",
+     "svv-telsiu-r",
+     "svv-birzu-r",
+     "svv-raseiniu-r",
+     "svv-pasvalio-r",
+     "svv-moletu-r",
+     "svv-mazeikiu-r",
+     "svv-anyksciu-r",
+     "vvg-sirvintu-verslas"
     ],
     "laukti": []
    }
@@ -399,14 +448,18 @@
     "gali_dabar": [
      "uzt-subsidija",
      "ilte-portfelines3",
-     "trumpos-grandines-2026"
+     "trumpos-grandines-2026",
+     "uzt-pameistryste"
     ],
     "ruoskis": [
      "trumpos-grandines-2027",
      "labai-smulkiu-ukiu"
     ],
     "patikslink": [],
-    "laukti": []
+    "laukti": [
+     "svv-telsiu-r",
+     "investicijos-i-valdas"
+    ]
    }
   }
  ]

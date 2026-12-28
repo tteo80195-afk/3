@@ -19,7 +19,7 @@ Code jo netaiso ranka, o pasiima: `git fetch origin && git show origin/uzduotys:
 | `rankines_salygos` | sakiniai, kurių variklis patikrinti negali; rodomi kaip „pasitikrink pats“ |
 | `pirma_diena` | 1–5 konkretūs žingsniai |
 | `atmetimo_rizika` | dėl ko šitą priemonę realiausiai prarastum |
-| `saltiniai` | `[{pavadinimas, url, oficialus}]` |
+| `saltiniai` | `[{pavadinimas, url, oficialus}]`. `oficialus: true` – valstybės, savivaldybės ar ES institucija, jos įstaiga arba vietos veiklos grupė. Jei institucija ne pati skelbia priemonę, tai parašyta `ko_nezinom` |
 | `patikrinta` | data, kada vadovas pats atidarė šaltinį |
 | `patikimumas` | `patvirtinta` (sąlygos perskaitytos oficialiame šaltinyje) arba `dalinai` (dalis laukų nepatikrinta; `ko_nezinom` sako kurie) |
 | `ko_nezinom` | sąrašas; rodomas vartotojui, neslepiamas |
