@@ -48,7 +48,7 @@ export function SrautoGrafikas({ s }: { s: Srautas }) {
       <p class="g-paaiskinimas" aria-live="polite">{r ? <><b>{r.men} mėn.</b> Lieka {eurai(r.likutis)}{r.islaidos > 0 && `, sumokate ${eurai(r.islaidos)}`}{r.iplaukos > 0 && `, gaunate ${eurai(r.iplaukos)}`}. {r.ivykiai.join('. ')}</> : 'Mėnesiai nuo paraiškos pateikimo. Palieskite stulpelį.'}</p>
       <details>
         <summary>Visi mėnesiai lentelėje</summary>
-        <div class="slenka"><table>
+        <div class="slenka" tabIndex={0} role="region" aria-label="Pinigų lentelė"><table>
           <thead><tr><th>Mėn.</th><th>Kas vyksta</th><th>Sumokate</th><th>Gaunate</th><th>Lieka</th></tr></thead>
           <tbody>{m.map((x) => <tr key={x.men}><td>{x.men}</td><td>{x.ivykiai.join('; ') || '–'}</td><td>{x.islaidos ? eurai(x.islaidos) : '–'}</td><td>{x.iplaukos ? eurai(x.iplaukos) : '–'}</td><td class={x.likutis < 0 ? 'klaida' : ''}>{eurai(x.likutis)}</td></tr>)}</tbody>
         </table></div>

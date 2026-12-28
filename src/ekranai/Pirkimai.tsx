@@ -98,7 +98,7 @@ function Paieska() {
 
 function Kopija({ t }: { t: string }) {
   const [z, setZ] = useState(false);
-  return <button type="button" class="kodas" aria-label={`Kopijuoti kodą ${t}`} onClick={async () => { try { await navigator.clipboard.writeText(t); setZ(true); setTimeout(() => setZ(false), 2000); } catch { /* kodas matomas, jį galima pažymėti ranka */ } }}>{t}<small role="status">{z ? 'nukopijuota' : 'kopijuoti'}</small></button>;
+  return <button type="button" class="kodas" onClick={async () => { try { await navigator.clipboard.writeText(t); setZ(true); setTimeout(() => setZ(false), 2000); } catch { /* kodas matomas, jį galima pažymėti ranka */ } }}>{t}<small role="status">{z ? 'nukopijuota' : 'kopijuoti'}</small></button>;
 }
 
 function Neskelbiami({ a, sav, n, set }: { a: Amatas; sav: string; n: Nustatymai; set: (x: Partial<Nustatymai>) => void }) {

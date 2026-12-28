@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
-import preact from '@preact/preset-vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
 /**
@@ -17,7 +16,7 @@ const duomenys = () => {
 // `VIENAS=1` surenka vieną .html failą, kurį galima atidaryti be serverio.
 export default defineConfig({
   base: './',
-  plugins: [preact(), duomenys(), ...(process.env.VIENAS ? [viteSingleFile()] : [])],
+  plugins: [duomenys(), ...(process.env.VIENAS ? [viteSingleFile()] : [])],
   build: { outDir: process.env.ISVESTIS ?? (process.env.VIENAS ? 'dist-vienas' : 'dist'), chunkSizeWarningLimit: 3000 },
   test: { include: ['testai/**/*.test.ts'] },
 });

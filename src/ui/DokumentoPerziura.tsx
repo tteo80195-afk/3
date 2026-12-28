@@ -10,7 +10,7 @@ export function Blokai({ b }: { b: Blokas[] }) {
         if (x.t === 'sarasas') return <ul key={i}>{x.eilutes.map((e) => <li key={e}>{e}</li>)}</ul>;
         const kl = (n: number) => (x.desineje.includes(n) ? 'des' : '');
         return (
-          <div class="slenka" key={i}><table class="dok-lentele">
+          <div class="slenka" key={i} tabIndex={0} role="region" aria-label="Lentelė"><table class="dok-lentele">
             <thead><tr>{x.antraste.map((t, n) => <th key={n} class={kl(n)}>{t}</th>)}</tr></thead>
             <tbody>{x.eilutes.map((e, k) => <tr key={k}>{e.map((t, n) => <td key={n} class={kl(n)}>{t}</td>)}</tr>)}</tbody>
             {x.suma && <tfoot><tr>{x.suma.map((t, n) => <td key={n} class={kl(n)}>{t}</td>)}</tr></tfoot>}
