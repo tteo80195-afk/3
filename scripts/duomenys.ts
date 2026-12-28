@@ -39,7 +39,10 @@ else {
   for (const p of r.pakeisti) console.log(`= ${p.mano} pakeistas vadovo įrašu „${p.vadovo}“ (${p.del})`);
   for (const p of r.skiriasi) console.log(`! ${p.id}: ${p.laukas} skiriasi – vadovo ${p.vadovo}, surinkta ${p.surinkta}. Palieku vadovo.`);
   for (const p of r.panasus) console.log(`? ${p.mano} ir vadovo „${p.vadovo}“ remiasi tuo pačiu puslapiu – patikrinkite, ar tai ne tas pats`);
-  s = r.priemones;
+  // Mūsų santrauka to, ką anketa patikrinti negali, bet kas lemia viską (iš tos pačios priemonės sąlygų).
+  const siauros = JSON.parse(readFileSync('data/siauros.json', 'utf8')) as Record<string, string>;
+  for (const id of Object.keys(siauros)) if (!r.priemones.some((p) => p.id === id)) console.log(`? data/siauros.json: priemonės „${id}“ nebėra`);
+  s = r.priemones.map((p) => (siauros[p.id] ? { ...p, tik_jei: siauros[p.id]! } : p));
   writeFileSync(VIETA, `${JSON.stringify(s, null, 2)}\n`);
 }
 // Vadovo profiliai su rankiniu atsakymu – testams (testai/tikri.test.ts).

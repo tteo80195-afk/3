@@ -71,6 +71,8 @@ export interface Priemone {
   avansas?: number;
   /** Id priemonės, kurią būtina jau turėti (pvz., kompensacija tik gavusiems tam tikrą paskolą). */
   reikia_pirma?: string;
+  /** Siaura paskirtis, kurios anketa nepatikrina: „tinka tik jei …“. Tokia priemonė niekada nesiūloma pirma. */
+  tik_jei?: string;
   trukmes?: { sprendimas_men: number | null; ismokejimas_men: number | null };
   patikrinta: string | null;
   patikimumas: 'patvirtinta' | 'dalinai';

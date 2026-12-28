@@ -32,6 +32,7 @@ export function PriemonesPuslapis({ id }: { id: string }) {
         <p>Skelbia: {p.skelbia}{p.suma.tekstas && `. ${didzioji(p.suma.tekstas)}`}</p>
         {e.grupe === 'nepatikrinta' && <p class="ispejimas">Neturime patikrinto oficialaus šaltinio, todėl nežinome, ar šis kvietimas tikrai vyksta. Prieš ką nors darydami paklauskite skelbėjo.</p>}
         {p.reikia_pirma && v.verdiktas !== 'netinka' && <p class="ispejimas">Tinka tik tiems, kas jau gavo kitą paramą: <a href={`#/priemone/${p.reikia_pirma}`}>{PRIEMONES.find((x) => x.id === p.reikia_pirma)?.pavadinimas ?? p.reikia_pirma}</a>. Jei jos neturite, pradėkite nuo jos.</p>}
+        {p.tik_jei && v.verdiktas !== 'netinka' && <p class="ispejimas">Tinka tik jei {p.tik_jei}.</p>}
         {v.laikas && <p class="pastaba">{v.laikas}</p>}
         <p class="mygtukai"><button type="button" class="mygtukas" aria-pressed={itraukta} onClick={() => perjunk('planas', p.id)}>{itraukta ? 'Plane ✓' : 'Į mano planą'}</button>{duodaPinigu(p) && v.verdiktas !== 'netinka' && <button type="button" class="mygtukas antras" onClick={() => sukurkJuodrasti(p.id)}>Rengti paraišką</button>}{itraukta && <a href="#/planas">Atidaryti planą</a>}<a href={`#/santrauka/${p.id}`}>Santrauka buhalterei</a></p>
       </header>

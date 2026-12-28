@@ -152,8 +152,8 @@ export const failoVardas = (t: string) => t.normalize('NFD').replace(/[\u0300-\u
 
 /** Savivaldybių programos vadinasi beveik vienodai, todėl šalia rašome, kurios jos. */
 export function pavadinimas(p: Priemone): string {
-  const s = p.salygos.find((x) => x.laukas === 'savivaldybe' && x.jei_ne === 'netinka'); const v = s && String([s.reiksme].flat()[0]);
-  return v && !p.pavadinimas.includes(v.slice(0, 5)) ? `${p.pavadinimas} (${v.replace(' ', '\u00a0')})` : p.pavadinimas;
+  const s = p.salygos.find((x) => x.laukas === 'savivaldybe' && x.jei_ne === 'netinka'); const v = s ? [s.reiksme].flat().map(String) : [];
+  return v.length && !p.pavadinimas.includes(v[0]!.slice(0, 5)) ? `${p.pavadinimas} (${v.map((x) => x.replace(' ', '\u00a0')).join(', ')})` : p.pavadinimas;
 }
 
 /** Telefonas ir el. paštas – paspaudžiami. */
