@@ -16,13 +16,16 @@ export interface Klausimas {
   id: string; z: Zingsnis; rusis: 'tekstas' | 'ilgas' | 'skaicius' | 'data' | 'taipne' | 'patvirtinu';
   klausimas: string; /** Kaip šis langelis vadinasi formoje. */ formoje: string; pagalba?: string; pvz?: string; vienetas?: string;
   /** Asmens kodas, banko sąskaita: neišsaugome net naršyklėje. */ jautrus?: true; privaloma?: true; kam?: 'imone' | 'zmogus'; jei?: (r: Reiksmes) => boolean;
+  /** Taip / ne klausimui: atsakymas, dėl kurio paramos gali neduoti, ir ką tada parašyti. */ ispeja?: { kai: boolean; tekstas: string };
 }
-export interface Priedas { id: string; pav: string; v: Vieta; /** Kada reikia: visada, tik pagal pasirinktą paramą arba tik žmogui. */ kada?: string[] | 'zmogus' }
+export interface Priedas { id: string; pav: string; /** Nėra – formoje priedų sąrašo nėra, primename tik žmogui. */ v?: Vieta; /** Kada reikia: visada, tik pagal pasirinktą paramą arba tik žmogui. */ kada?: string[] | 'zmogus' }
 export interface Samata { pav: string; suma: number }
 export interface Reiksmes { t: Record<string, string>; n: Record<string, number>; b: Record<string, boolean>; rusys: Record<string, number>; priedai: Record<string, number>; samata: Samata[] }
 export interface Forma {
   priemone: string; pav: string; puslapis: string; failoUrl: string; failoSha256: string; tikrinta: string; failas: string;
   kurSiusti: string; didziausia: number; /** Kiek metų galioja bendra riba. */ ribaPer: string; daugiausiaRusiu?: { n: number; tekstas: string };
+  /** Kai bendros ribos nėra: ką savivaldybė sako apie dažnumą ir sumas. */ ribosTekstas?: string;
+  /** Į formą rašoma prašoma dalis (pagal procentus ir ribą), o ne visa sumokėta suma. */ prasoma?: 'centais' | 'eurais';
   rusys: Rusis[]; klausimai: Klausimas[]; priedai: Priedas[]; priedoLapai: boolean; samatosEiluciu: number; zinotina: string[];
   zenklai: Zenklas[]; irasai: (r: Reiksmes, siandien: string) => Irasas[];
 }
@@ -32,6 +35,9 @@ const tx = (v: Vieta, tekstas: string | undefined, vietoj = false): Irasas[] => 
 const sk = (n: number | undefined) => (n === undefined ? undefined : n.toLocaleString('lt-LT', { maximumFractionDigits: 2 }).replace(/\u00a0/g, ' '));
 const cen = (n: number) => euraiCentais(n).replace(/\s*€$/, '').replace(/\u00a0/g, ' ');
 const ilgaData = (d: string) => { const [m, men, dd] = d.split('-'); return `${m} m. ${MENESIAI_KILM[Number(men) - 1]} ${Number(dd)} d.`; };
+const menData = (d: string) => { const [m, men, dd] = d.split('-'); return `${m} m. ${MENESIAI_KILM[Number(men) - 1]} mėn. ${Number(dd)} d.`; };
+/** Kiek už šią išlaidų rūšį galima prašyti: dalis nuo sumokėtos sumos, bet ne daugiau už ribą. */
+export const prasomaDalis = (f: Forma, x: Rusis, sumoketa: number) => { const c = Math.min(x.riba * 100, Math.floor(sumoketa * (x.procentai ?? 100) + 1e-6)); return f.prasoma === 'eurais' ? Math.floor(c / 100) : c / 100; };
 export const rusiuSuma = (r: Reiksmes) => Object.values(r.rusys).reduce((n, x) => n + x, 0);
 
 const BENDRI = {
@@ -95,7 +101,7 @@ export const VILNIAUS_R: Forma = {
     ...tx({ b: 10 }, ilgaData(siandien)), ...tx({ b: 12 }, r.t.vieta), ...tx(c(14, 1), r.t.vardas), ...tx(c(14, 2), r.t.kodas || r.t.asmensKodas), ...tx(c(14, 3), r.t.pazyma), ...tx(c(14, 4), r.t.adresas), ...tx(c(14, 5), r.t.veiklosAdresas), ...tx(c(14, 6), r.t.telefonas), ...tx(c(14, 7), r.t.pastas), ...tx(c(14, 8), r.t.svetaine), ...tx(c(14, 9), [r.t.bankas, r.t.saskaita].filter(Boolean).join(', ')),
     ...tx(c(14, 11), r.n.darbuotojai === undefined ? undefined : `${sk(r.n.darbuotojai)}${r.n.darbuotojai ? `, iš jų Vilniaus rajono gyventojų – ${sk(r.n.vietiniai) ?? '…'}` : ''}`), ...tx(c(14, 12), sk(r.n.pajamos)), ...tx(c(14, 13), sk(r.n.turtas)), ...tx(c(16, 2), r.t.evrk),
     ...VILNIAUS_R.rusys.filter((x) => x.id in r.rusys).flatMap((x) => [...tx(x.v, 'X'), ...(r.rusys[x.id]! > 0 ? tx({ ...x.v, l: 2 }, cen(r.rusys[x.id]!)) : [])]),
-    ...tx(c(20, 1, 0), r.t.problema), ...tx(c(22, 1, 0), r.t.sprendimas), ...VILNIAUS_R.priedai.flatMap((p) => (r.priedai[p.id] ? tx(p.v, String(r.priedai[p.id])) : [])), ...tx(c(25, 7), r.t.kitas, true),
+    ...tx(c(20, 1, 0), r.t.problema), ...tx(c(22, 1, 0), r.t.sprendimas), ...VILNIAUS_R.priedai.flatMap((p) => (p.v && r.priedai[p.id] ? tx(p.v, String(r.priedai[p.id])) : [])), ...tx(c(25, 7), r.t.kitas, true),
     ...tx({ b: 34 }, r.t.pareigos || r.t.pasirasys ? parasoEilute(r.t.pareigos, r.t.pasirasys) : undefined, true),
   ],
 };
@@ -147,13 +153,49 @@ export const PASVALIO_R: Forma = {
       ...(viso > 0 ? [...tx(c(33, 0), cen(viso)), ...tx(c(37, 9), cen(viso))] : []), ...(r.n.prasoma ? tx(c(33, 2), cen(r.n.prasoma)) : []),
       // Pirmoje eilutėje – savivaldybės pavyzdys: jį pakeičiame pirma tikra išlaida, o ko žmogus neįrašė, paliekame tuščia.
       ...(() => { const s = r.samata.filter((x) => x.pav.trim() || x.suma).slice(0, 8); return s.length ? s : [{ pav: '', suma: 0 }]; })().flatMap((x, i): Irasas[] => [`${i + 1}.`, x.pav.trim(), x.suma ? cen(x.suma) : ''].map((tekstas, l) => ({ v: c(37, i + 1, l), tekstas, vietoj: true }))),
-      ...PASVALIO_R.priedai.filter((p) => r.priedai[p.id]).map((p): Irasas => ({ v: p.v, pazymek: true })), ...(r.priedai.kiti ? tx({ b: 44 }, r.t.kitas) : []), ...(r.b.susipazines ? [{ v: c(46, 0, 0), pazymek: true } as Irasas] : []), ...(r.b.teisinga ? [{ v: c(46, 1, 0), pazymek: true } as Irasas] : []),
+      ...PASVALIO_R.priedai.flatMap((p): Irasas[] => (p.v && r.priedai[p.id] ? [{ v: p.v, pazymek: true }] : [])), ...(r.priedai.kiti ? tx({ b: 44 }, r.t.kitas) : []), ...(r.b.susipazines ? [{ v: c(46, 0, 0), pazymek: true } as Irasas] : []), ...(r.b.teisinga ? [{ v: c(46, 1, 0), pazymek: true } as Irasas] : []),
       ...tx({ ...c(48, 0), p: 1 }, ilgaData(siandien), true), ...tx(c(50, 0, 0), r.t.pareigos), ...tx(c(50, 0, 4), r.t.pasirasys),
     ];
   },
 };
 
-export const FORMOS: Forma[] = [VILNIAUS_R, PASVALIO_R];
+const KS = 'https://kaisiadorys.lt/verslininkams/parama-verslui/75';
+const KS_SIUSTI = 'Siųskite el. paštu dokumentai@kaisiadorys.lt arba atneškite į Kaišiadorių rajono savivaldybės administraciją, 119 kab.';
+/** Buveinė ir veiklos vieta formoje – vienas langelis. */
+const dviVietos = (r: Reiksmes) => { const [a, v] = [r.t.adresas?.trim(), r.t.veiklosAdresas?.trim()]; return a && v && a !== v ? `${a}\nVeikla: ${v}` : a || v; };
+export const KAISIADORIU: Forma = {
+  priemone: 'svv-kaisiadoriu-islaidos', pav: 'Paraiška suteikti paramą. Kaišiadorių rajono savivaldybės smulkiojo verslo skatinimo nuostatų 1 priedas', failas: 'kaisiadoriu-r', puslapis: KS, tikrinta: '2026-12-28',
+  failoUrl: 'https://kaisiadorys.lt/lt/doclib/cv49drsvmez5yjzx9uhwxn1cc9yts6x5', failoSha256: 'e084e0579a32099f17149e96f8e15152d52a4931a69897bec3837af09d322cea',
+  kurSiusti: KS_SIUSTI, didziausia: 550, ribaPer: 'vienoje paraiškoje', ribosTekstas: 'Per metus mokymams duoda iki 200 €, parodoms iš viso iki 400 €. Sumas rašykite be PVM.', prasoma: 'centais',
+  rusys: [
+    { id: 'steigimas', pav: 'Įmonės steigimas', procentai: 100, riba: 150, pastaba: 'Notaras, Registrų centras, dokumentų parengimas.', tikslai: ['steigimas'], v: { b: 24 } },
+    { id: 'mokymai', pav: 'Privalomi mokymai', procentai: 100, riba: 200, pastaba: 'Tik darbuotojų sauga ir sveikata, priešgaisrinė sauga, buhalterinė apskaita.', tikslai: ['mokymai'], v: { b: 27 } },
+    { id: 'parodos', pav: 'Dalyvavimas parodose', procentai: 50, riba: 200, pastaba: 'Registracija, plotas, stendas, reklama, eksponatų draudimas, kelionė.', tikslai: ['eksportas'], v: { b: 30 } },
+  ],
+  klausimai: [
+    { ...BENDRI.vardas, formoje: 'Įmonės pavadinimas arba asmens vardas, pavardė' }, { ...BENDRI.kodasI, formoje: 'Įmonės arba asmens kodas' }, { ...BENDRI.kodasZ, formoje: 'Įmonės arba asmens kodas' },
+    { id: 'pvm', z: 'jus', rusis: 'tekstas', klausimas: 'PVM mokėtojo kodas, jei turite', formoje: 'PVM mokėtojo kodas' }, { ...BENDRI.saskaita, formoje: 'Atsiskaitomoji sąskaita' },
+    { ...BENDRI.adresas, formoje: 'Verslo vykdymo (buveinės) adresas ir pagrindinė veiklos vykdymo vieta' }, { ...BENDRI.veiklosAdresas, formoje: 'Verslo vykdymo (buveinės) adresas ir pagrindinė veiklos vykdymo vieta' }, { ...BENDRI.telefonas, formoje: 'Telefonas ir elektroninio pašto adresas' }, { ...BENDRI.pastas, formoje: 'Telefonas ir elektroninio pašto adresas' },
+    { id: 'isteigta', z: 'jus', rusis: 'data', klausimas: 'Kada pradėjote veiklą?', formoje: 'Veiklos vykdymo pradžia', privaloma: true }, { ...BENDRI.darbuotojai, formoje: 'Darbuotojų skaičius' }, { ...BENDRI.pajamos, formoje: 'Ataskaitinio laikotarpio metinė apyvarta' }, { ...BENDRI.turtas, formoje: 'Turimo turto vertė (nurodyta balanse)' }, { ...BENDRI.evrk, formoje: 'Pagrindinė vykdoma veikla' },
+    { ...BENDRI.pasirasys, formoje: 'Vardas, pavardė' }, { ...BENDRI.pareigos, formoje: 'Pareigos įmonėje' },
+  ],
+  priedai: [{ id: 'saskaitos', pav: 'Išlaidų dokumentų kopijos: sąskaitos, sutartys' }, { id: 'apmokejimas', pav: 'Apmokėjimo įrodymai: banko išrašai, kvitai' }, { id: 'pazyma', pav: 'Verslo liudijimo arba individualios veiklos pažymos kopija', kada: 'zmogus' }],
+  priedoLapai: false, samatosEiluciu: 0,
+  zinotina: ['Tinka išlaidos, patirtos ne anksčiau kaip prieš 12 mėnesių iki prašymo.', 'Veikla turi būti ne ilgesnė kaip 5 metai, o buveinė ir pagrindinė veikla – Kaišiadorių rajone.', 'Netinka, jei savivaldybei ar „Sodrai“ skolingi 10 € ar daugiau.', 'Pasirašydami patvirtinate, kad jums nėra bankroto bylos ir kad nepažeidėte kitos paramos sutarties.'],
+  zenklai: [
+    { v: { b: 6 }, yra: '____' }, { v: { b: 8 }, yra: '____' }, { v: { b: 10 }, yra: '____' }, { v: { b: 11 }, yra: 'Pareiškėjo pavadinimas, buveinės adresas, telefono numeris' }, { v: { b: 19 }, yra: 'mėn.' },
+    { v: { b: 24 }, yra: 'steigimo' }, { v: { b: 25 }, yra: 'Pageidaujama dengti išlaidų suma – ____' }, { v: { b: 27 }, yra: 'Kvalifikacijos' }, { v: { b: 28 }, yra: 'Pageidaujama dengti išlaidų suma – ____' }, { v: { b: 30 }, yra: 'parodose' }, { v: { b: 31 }, yra: 'Pageidaujama dengti išlaidų suma – ____' }, { v: { b: 33 }, yra: 'Subsidija' },
+    ...['Įmonės pavadinimas', 'asmens kodas', 'PVM', 'Atsiskaitomoji', 'buveinės', 'Telefonas', 'pradžia', 'Darbuotojų', 'apyvarta', 'turto', 'Pagrindinė vykdoma'].map((yra, e) => ({ v: c(36, e, 0), yra })), { v: c(44, 0, 0), yra: 'užpildymo data' }, { v: c(44, 0, 1), yra: 'mėn.' }, { v: c(46, 0, 0), yra: 'Vardas, pavardė' }, { v: c(48, 0, 0), yra: 'Pareigos' }, { v: c(50, 0, 0), yra: 'Parašas' },
+  ],
+  irasai: (r, siandien) => [
+    ...tx({ b: 6 }, r.t.vardas, true), ...tx({ b: 8 }, r.t.adresas, true), ...tx({ b: 10 }, r.t.telefonas, true), ...tx({ b: 19 }, menData(siandien), true),
+    ...KAISIADORIU.rusys.filter((x) => x.id in r.rusys).flatMap((x): Irasas[] => [{ v: x.v, pazymek: true }, ...(r.rusys[x.id]! > 0 ? tx({ b: x.v.b + 1 }, `Pageidaujama dengti išlaidų suma – ${cen(prasomaDalis(KAISIADORIU, x, r.rusys[x.id]!))} Eur`, true) : [])]),
+    ...[r.t.vardas, r.t.kodas || r.t.asmensKodas, r.t.pvm, r.t.saskaita, dviVietos(r), [r.t.telefonas, r.t.pastas].filter(Boolean).join(', '), r.t.isteigta, sk(r.n.darbuotojai), r.n.pajamos === undefined ? undefined : `${sk(r.n.pajamos)} Eur`, r.n.turtas === undefined ? undefined : `${sk(r.n.turtas)} Eur`, r.t.evrk].flatMap((t, e) => tx(c(36, e), t)),
+    ...tx(c(44, 0), menData(siandien), true), ...tx(c(46, 0), r.t.pasirasys), ...tx(c(48, 0), r.t.pareigos),
+  ],
+};
+
+export const FORMOS: Forma[] = [VILNIAUS_R, PASVALIO_R, KAISIADORIU];
 export const formaPagal = (priemone: string) => FORMOS.find((f) => f.priemone === priemone) ?? null;
 
 export const arImone = (pr: Profilis) => !!pr.formos?.some((f) => ['mb', 'uab', 'ii', 'kooperatyvas', 'vsi', 'asociacija', 'bendruomene'].includes(f));
@@ -192,7 +234,7 @@ export function suderinkReiksmes(f: Forma, x: unknown): Reiksmes | null {
 
 /** Kiek daugiausia leidžia puslapyje nurodytos ribos. */
 export function daugiausia(f: Forma, r: Reiksmes): number {
-  const s = f.rusys.filter((x) => x.id in r.rusys).reduce((n, x) => n + Math.min(x.riba, f.samatosEiluciu ? x.riba : r.rusys[x.id]! * (x.procentai ?? 100) / 100), 0);
+  const s = f.rusys.filter((x) => x.id in r.rusys).reduce((n, x) => n + (f.prasoma ? prasomaDalis(f, x, r.rusys[x.id]!) : Math.min(x.riba, f.samatosEiluciu ? x.riba : r.rusys[x.id]! * (x.procentai ?? 100) / 100)), 0);
   return Math.min(f.didziausia, s, f.samatosEiluciu && r.samata.length ? r.samata.reduce((n, x) => n + x.suma, 0) || Infinity : Infinity);
 }
 export interface Truksta { z: Zingsnis; tekstas: string; svarbu: boolean; /** Įrašyta, bet netinka – rodome iškart prie laukų. */ klaida?: true }
@@ -204,7 +246,8 @@ export function patikraForma(f: Forma, r: Reiksmes, imone: boolean): Truksta[] {
   if (!f.samatosEiluciu) for (const x of yra) if (!r.rusys[x.id]) p('parama', `Kiek sumokėjote: ${x.pav.toLowerCase()}?`);
   if (f.samatosEiluciu) { const e = r.samata.filter((x) => x.pav.trim() && x.suma > 0); if (!e.length) p('parama', 'Surašykite bent vieną išlaidą su suma.'); r.samata.forEach((x, i) => { if (!!x.pav.trim() !== x.suma > 0) p('parama', x.suma > 0 ? `Išlaida ${i + 1}: parašykite, ką pirkote ar pirksite.` : `Išlaida ${i + 1}: įrašykite sumą.`); }); const m = daugiausia(f, r); if (r.n.prasoma && yra.length && r.n.prasoma > m) p('parama', `Prašote ${eurai(r.n.prasoma)}, o pagal ribas galima daugiausia ${eurai(m)}.`, true, true); }
   if (r.b.vmi === false || r.b.sodra === false || r.b.skolingas === true) p('kodel', 'Su skola prašymą greičiausiai atmes. Pirma sumokėkite.', true, true);
-  if (r.b.gavo) p('kodel', 'Parama duodama kartą per 2 metus. Pasitikrinkite, ar jau praėjo.', false, true);
+  const ispejimai = klausimaiKam(f, imone, r).filter((k) => k.ispeja && r.b[k.id] === k.ispeja.kai); for (const k of ispejimai) p(k.z, k.ispeja!.tekstas, false, true);
+  if (r.b.gavo && !ispejimai.some((k) => k.id === 'gavo')) p('kodel', 'Parama duodama kartą per 2 metus. Pasitikrinkite, ar jau praėjo.', false, true);
   if (!Object.values(r.priedai).some(Boolean)) p('failas', 'Pažymėkite, kokius dokumentus pridedate.');
   for (const k of f.klausimai.filter((q) => q.jautrus && (!q.kam || q.kam === (imone ? 'imone' : 'zmogus')))) if (!r.t[k.id]?.trim()) p('jus', `${k.klausimas}: liks tuščia, įrašysite ranka.`, false);
   return s;

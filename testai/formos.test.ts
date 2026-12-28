@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { FORMOS, formosIrasai, PASVALIO_R, patikraForma, pradinesReiksmes, suderinkReiksmes, TUSCIOS, VILNIAUS_R, daugiausia, type Forma, type Reiksmes } from '../src/variklis/formos';
+import { FORMOS, formosIrasai, KAISIADORIU, PASVALIO_R, patikraForma, pradinesReiksmes, prasomaDalis, suderinkReiksmes, TUSCIOS, VILNIAUS_R, daugiausia, type Forma, type Reiksmes } from '../src/variklis/formos';
 import { medis, pildykDocx, pildykXml, tekstasIs } from '../src/variklis/docxforma';
 import { rasykZip, zipFailai } from '../src/variklis/zip';
 import priemones from '../data/priemones.json';
@@ -33,6 +33,18 @@ describe('tikros savivaldybių formos', () => {
     expect(langelis(x, 29, 0, 1).zymeta).toBe(true); expect(langelis(x, 29, 0, 2).zymeta).toBe(false); expect(langelis(x, 31, 0, 2).zymeta).toBe(true); expect(langelis(x, 31, 5, 2).zymeta).toBe(true);
     expect(langelis(x, 37, 1, 1).t).toBe('Suvirinimo aparatas'); expect(langelis(x, 37, 2, 1).t).toBe('Stalas'); expect(langelis(x, 37, 9, 1).t).toContain('1 800,40'); expect(langelis(x, 33, 2, 1).t).toContain('1 200'); expect(x).not.toContain('Parodos stendo');
     expect(langelis(x, 42, 9, 1).zymeta).toBe(true); expect(langelis(x, 46, 0, 0).zymeta).toBe(true); expect(langelis(x, 46, 1, 0).zymeta).toBe(false); expect(langelis(x, 50, 0, 4).t).toBe('Ona Pavyzdė');
+  });
+  it.each([[true, 'MB Pavyzdys', '000000000'], [false, 'Ona Pavyzdė', '00000000000']])('Kaišiadorių r. (įmonė: %s): pažymi tik savo langelius, rašo prašomą dalį, o ne sumokėtą sumą', async (imone, vardas, kodas) => {
+    const r = { ...TUSCIOS, t: { vardas, kodas: '000000000', asmensKodas: '00000000000', pvm: 'LT000', saskaita: 'LT00', adresas: 'Pavyzdžio g. 1', veiklosAdresas: 'Pavyzdžio g. 2', telefonas: '+370 600 00000', pastas: 'ona@example.lt', isteigta: '2025-03-10', evrk: '31.00', pasirasys: 'Ona Pavyzdė', pareigos: 'direktorė' }, n: { darbuotojai: 2, pajamos: 12000, turtas: 5000 }, rusys: { steigimas: 120.5, parodos: 500 }, priedai: { saskaitos: 1 } };
+    const x = await xmlIs(await pildykDocx(failas(KAISIADORIU), formosIrasai(KAISIADORIU, r, imone, '2026-12-28'), KAISIADORIU.zenklai)); medis(x); const k = kunas(x); const p = (b: number) => tekstasIs(x, k[b]!); const zym = (b: number) => x.slice(k[b]!.a, k[b]!.g).includes('<w:checked/>');
+    expect([6, 8, 10, 19].map(p)).toEqual([vardas, 'Pavyzdžio g. 1', '+370 600 00000', '2026 m. gruodžio mėn. 28 d.']); expect([22, 24, 27, 30, 33].map(zym)).toEqual([false, true, false, true, false]);
+    expect(p(25)).toBe('Pageidaujama dengti išlaidų suma – 120,50 Eur'); expect(p(28)).toContain('____'); expect(p(31)).toBe('Pageidaujama dengti išlaidų suma – 200,00 Eur'); expect(p(34)).toContain('____');
+    expect([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((e) => langelis(x, 36, e, 1).t)).toEqual([vardas, kodas, 'LT000', 'LT00', 'Pavyzdžio g. 1Veikla: Pavyzdžio g. 2', '+370 600 00000, ona@example.lt', '2025-03-10', '2', '12 000 Eur', imone ? '5 000 Eur' : '', '31.00']);
+    expect(langelis(x, 44, 0, 1).t).toBe('2026 m. gruodžio mėn. 28 d.'); expect(langelis(x, 46, 0, 1).t).toBe('Ona Pavyzdė'); expect(langelis(x, 48, 0, 1).t).toBe('direktorė'); expect(langelis(x, 50, 0, 1).t).toBe(''); expect(langelis(x, 54, 0, 1).t).toBe(''); expect(p(39)).toContain('informacija yra teisinga');
+    expect(daugiausia(KAISIADORIU, r)).toBe(320.5); expect(patikraForma(KAISIADORIU, r, imone).filter((y) => y.svarbu)).toEqual([]);
+  });
+  it('prašoma dalis: procentai, riba ir apvalinimas žemyn', () => {
+    const [st, , pa] = KAISIADORIU.rusys; expect(prasomaDalis(KAISIADORIU, st!, 149.99)).toBe(149.99); expect(prasomaDalis(KAISIADORIU, st!, 0.29)).toBe(0.29); expect(prasomaDalis(KAISIADORIU, st!, 151)).toBe(150); expect(prasomaDalis(KAISIADORIU, pa!, 100.01)).toBe(50);
   });
   it('pasikeitusios formos nepildo', async () => {
     const x = await xmlIs(failas(VILNIAUS_R)); expect(() => pildykXml(x, [], [{ v: { b: 14, e: 1, l: 0 }, yra: 'Kitas klausimas' }])).toThrow('forma pasikeitė');

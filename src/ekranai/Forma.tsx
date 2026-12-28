@@ -7,11 +7,11 @@ import { beTasko, eurai, euraiCentais } from '../variklis/formatai';
 import { dataZodziais, kiek } from '../variklis/datos';
 import { papildyk } from '../variklis/klausimai';
 import { suderinkJuodrasti, type Juodrastis } from '../variklis/juodrastis';
-import { arImone, daugiausia, formaPagal, formosIrasai, klausimaiKam, patikraForma, pradinesReiksmes, reikiaPriedo, rusiuSuma, suderinkReiksmes, ZINGSNIAI, type Forma, type Klausimas, type Reiksmes, type Truksta } from '../variklis/formos';
+import { arImone, daugiausia, formaPagal, formosIrasai, klausimaiKam, patikraForma, pradinesReiksmes, prasomaDalis, reikiaPriedo, rusiuSuma, suderinkReiksmes, ZINGSNIAI, type Forma, type Klausimas, type Reiksmes, type Truksta } from '../variklis/formos';
 import { atsisiusti, failoVardas, SkaiciausLaukas, SukciuIspejimas, TekstoLaukas } from '../ui/bendri';
 
 /** Formos failai įdėti į programą: naršyklė jų iš niekur nesisiunčia, veikia ir be interneto. */
-const FAILAI: Record<string, () => Promise<{ default: string }>> = { 'vilniaus-r': () => import('../../data/formos/vilniaus-r.docx?inline'), 'pasvalio-r': () => import('../../data/formos/pasvalio-r.docx?inline') };
+const FAILAI: Record<string, () => Promise<{ default: string }>> = { 'vilniaus-r': () => import('../../data/formos/vilniaus-r.docx?inline'), 'pasvalio-r': () => import('../../data/formos/pasvalio-r.docx?inline'), 'kaisiadoriu-r': () => import('../../data/formos/kaisiadoriu-r.docx?inline') };
 export async function uzpildyta(f: Forma, r: Reiksmes, imone: boolean, siandien: string): Promise<Uint8Array> {
   const url = (await FAILAI[f.failas]!()).default; const { pildykDocx } = await import('../variklis/docxforma');
   return pildykDocx(Uint8Array.from(atob(url.slice(url.indexOf(',') + 1)), (c) => c.charCodeAt(0)), formosIrasai(f, r, imone, siandien), f.zenklai);
@@ -96,7 +96,7 @@ function Rusys({ f, r, set }: { f: Forma; r: Reiksmes; set: Set }) {
   const viso = f.samatosEiluciu ? r.samata.reduce((n, x) => n + (x.suma || 0), 0) : rusiuSuma(r); const riba = daugiausia(f, r); const zymeta = Object.keys(r.rusys).length;
   return (
     <>
-      <p>{f.daugiausiaRusiu?.tekstas} Iš viso iki {eurai(f.didziausia)} {f.ribaPer}.</p>
+      <p>{f.daugiausiaRusiu?.tekstas} {f.ribosTekstas ?? `Iš viso iki ${eurai(f.didziausia)} ${f.ribaPer}.`}</p>
       <ul class="zymimi formos-rusys">{f.rusys.map((x) => (
         <li key={x.id}>
           <label class="zymimas be-remo"><input type="checkbox" checked={x.id in r.rusys} onChange={(e) => { const yra = e.currentTarget.checked; set((s) => { const m = { ...s.rusys }; if (yra) m[x.id] = 0; else delete m[x.id]; return { rusys: m }; }); }} /><span>{x.pav}<small>{x.procentai ? `${x.procentai} % išlaidų, ` : ''}iki {eurai(x.riba)}. {x.pastaba}</small></span></label>
@@ -145,8 +145,8 @@ function Failas({ f, r, imone, siandien, truksta, adresas, kam }: { f: Forma; r:
 function Formoje({ f, r, imone, z, siandien }: { f: Forma; r: Reiksmes; imone: boolean; z: string; siandien: string }) {
   const reiksme = (k: Klausimas): ComponentChildren => k.rusis === 'skaicius' ? r.n[k.id]?.toLocaleString('lt-LT') : k.rusis === 'taipne' ? (r.b[k.id] === undefined ? '' : r.b[k.id] ? 'Taip' : 'Ne') : k.rusis === 'patvirtinu' ? (r.b[k.id] ? 'Pažymėta' : '') : r.t[k.id]?.trim();
   const e: [string, ComponentChildren][] = klausimaiKam(f, imone, r).filter((k) => k.z === z).map((k) => [beTasko(k.formoje), reiksme(k)]);
-  if (z === 'parama') { const s: [string, ComponentChildren][] = f.rusys.filter((x) => x.id in r.rusys).map((x) => [x.pav, f.samatosEiluciu ? 'Pažymėta' : r.rusys[x.id] ? euraiCentais(r.rusys[x.id]!) : '']); e.unshift(...s, ...r.samata.filter((x) => x.pav.trim()).map((x): [string, ComponentChildren] => [x.pav, x.suma ? euraiCentais(x.suma) : ''])); }
-  if (z === 'failas') e.unshift(...f.priedai.filter((p) => r.priedai[p.id]).map((p): [string, ComponentChildren] => [p.pav, f.priedoLapai ? kiek(r.priedai[p.id]!, 'lapas', 'lapai', 'lapų') : 'Pažymėta']), ['Data', siandien]);
+  if (z === 'parama') { const s: [string, ComponentChildren][] = f.rusys.filter((x) => x.id in r.rusys).map((x) => [x.pav, f.samatosEiluciu ? 'Pažymėta' : r.rusys[x.id] ? euraiCentais(f.prasoma ? prasomaDalis(f, x, r.rusys[x.id]!) : r.rusys[x.id]!) : '']); e.unshift(...s, ...r.samata.filter((x) => x.pav.trim()).map((x): [string, ComponentChildren] => [x.pav, x.suma ? euraiCentais(x.suma) : ''])); }
+  if (z === 'failas') e.unshift(...f.priedai.filter((p) => p.v && r.priedai[p.id]).map((p): [string, ComponentChildren] => [p.pav, f.priedoLapai ? kiek(r.priedai[p.id]!, 'lapas', 'lapai', 'lapų') : 'Pažymėta']), ['Data', siandien]);
   // Tas pats langelis gali turėti du klausimus (bankas ir sąskaita).
   const sujungta = [...e.reduce((m, [k, v]) => m.set(k, [...(m.get(k) ?? []), v]), new Map<string, ComponentChildren[]>())].map(([k, v]) => [k, v.filter(Boolean)] as const);
   return <div class="popierius" aria-live="off"><h3>{f.pav}</h3>{sujungta.length ? <dl class="formoje">{sujungta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.length ? v.map((x, i) => <>{i > 0 && ', '}{x}</>) : <span class="tuscia">tuščia</span>}</dd></div>)}</dl> : <p class="tuscia">Dar nieko nepažymėta.</p>}</div>;
