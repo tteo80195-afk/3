@@ -9,3 +9,9 @@
 | 12-28 | Rodoma ir realiai gaunama suma, ir savas įnašas | „Iki 100 000 €“ klaidina, jei reikia savų 43 000 €. |
 | 12-28 | Programa lietuviškai | Tikslinė grupė – meistrai, ūkininkai, bendruomenės. |
 | 12-28 | Šaltinis tik oficialus; antrinis leidžiamas nebent kaip nuoroda, kur ieškoti | Vartotojo reikalavimas. Senesniame puslapyje buvo antrinių šaltinių ir keli terminai pasirodė klaidingi. |
+| 12-28 | Priemonė be oficialaus šaltinio išimama, net jei portalas patikimas | Reikalavimas buvo tik oficialūs šaltiniai. Keturios savivaldybės dėl to išimtos ir surašytos `NEITRAUKTA.md`. |
+| 12-28 | Vietos veiklos grupė laikoma oficialiu šaltiniu | Ji pati skelbia ir vertina LEADER kvietimus. |
+| 12-28 | Vardinių el. pašto adresų nerašome, tik bendrus ir telefonus | Repozicija vieša. Ankstesniuose šios šakos įkėlimuose keli tarnybiniai vardiniai adresai buvo; naujausioje versijoje jų nėra. |
+| 12-28 | „Realiausia“ rodo dotaciją prieš paskolą, vietinę prieš ES | Elektrikui 3 mln. € paskola nėra atsakymas. |
+| 12-28 | Tikimybių procentų nerodome | Joks šaltinis jų neskelbia; išgalvotas skaičius griauna pasitikėjimą. |
+| 12-28 | Senojo puslapio startuolių priemonės neįtrauktos | Jos skirtos kitiems produktams. Laikas skirtas savivaldybėms, kurios tinka meistrams. |
