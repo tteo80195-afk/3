@@ -319,7 +319,7 @@ td:last-child, th:last-child { text-align: right; padding-right: 0; white-space:
 .paieskos b { font: 750 1.25rem/1.15 var(--h); overflow-wrap: anywhere; } .paieskos span { font-size: .92rem; color: #d7ddfb; }
 .kodai { list-style: none; padding: 0; } .kodai li { display: flex; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px dashed var(--linija); line-height: 1.3; }
 .kodas { flex: none; display: grid; min-height: 48px; padding: 4px 12px; border: 1.5px solid #a9b1cb; border-radius: 4px; background: var(--lapas); font: 750 1.2rem/1.1 var(--h); font-variant-numeric: tabular-nums; cursor: pointer; text-align: center; align-content: center; } .kodas:hover { border-color: var(--melyna); } .kodas small { font: 400 .85rem/1.1 var(--t); color: var(--melyna); }
-.laiskas { margin-bottom: 16px; }
+.laiskas { margin-bottom: 16px; white-space: pre-line; }
 .zingsniai-nr { list-style: none; padding: 0; counter-reset: z; } .zingsniai-nr > li { counter-increment: z; position: relative; padding: 0 0 20px 56px; border-left: 0; }
 .zingsniai-nr > li::before { content: counter(z); position: absolute; left: 0; top: -4px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--melyna); color: #fff; font: 800 1.3rem/1 var(--h); } .zingsniai-nr > .atlikta::before { content: '✓'; background: var(--zalia); }
 .zingsniai-nr > li:not(:last-child)::after { content: ''; position: absolute; left: 18px; top: 42px; bottom: 8px; width: 2px; background: var(--linija); }

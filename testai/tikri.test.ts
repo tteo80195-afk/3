@@ -8,9 +8,10 @@ import { eilutes, svarbiausia } from '../src/duomenys';
 import { TUSCIA } from '../src/saugykla';
 import { ikelk, nepatikrinta, tikrinkPriemones } from '../src/variklis/schema';
 import { artimiausios } from '../src/variklis/artimiausia';
-import { suliek } from '../src/variklis/suliejimas';
-import { menesiuSkirtumas, vertink } from '../src/variklis/vertink';
+import { suderinkStatusa, suliek } from '../src/variklis/suliejimas';
+import { laikoVerdiktas, menesiuSkirtumas, vertink } from '../src/variklis/vertink';
 import type { Profilis } from '../src/tipai';
+import { terminoTekstas } from '../src/ui/bendri';
 
 // Tikri duomenys ir rankiniai atsakymai galioja patikrinimo dienai.
 const DIENA = '2026-12-28';
@@ -115,5 +116,29 @@ describe('suliejimas su vadovo failu', () => {
   it('vardinis paštas pašalinamas, bendras lieka', () => {
     const k = (t: string) => suliek([{ ...m, kontaktai: t }], []).priemones[0]!.kontaktai;
     expect(k('vardas.pavarde@x.lt, +370 5 000')).toBe('+370 5 000'); expect(k('info@x.lt')).toBe('info@x.lt');
+  });
+});
+
+describe('statusas ir datos nesikerta', () => {
+  it('nė vienas įrašas su būsima pradžia nevadinamas atviru', () => {
+    for (const p of P) {
+      if (p.statusas === 'patvirtintas') expect(p.terminas.nuo! > p.patikrinta!, p.id).toBe(true);
+      if ((p.statusas === 'atviras' || p.statusas === 'nuolatinis') && p.terminas.nuo && p.patikrinta) expect(p.terminas.nuo <= p.patikrinta, p.id).toBe(true);
+    }
+    expect(P.filter((p) => p.statusas === 'patvirtintas').length).toBeGreaterThan(10);
+  });
+  it('schema neįleidžia „atviro“ su būsima pradžia, o sulieti jį pervadina', () => {
+    const p = { ...P.find((x) => x.statusas === 'patvirtintas')!, statusas: 'atviras' as const };
+    expect(tikrinkPriemones([p]).klaidos.join()).toContain('patvirtintas');
+    expect(suderinkStatusa(p).statusas).toBe('patvirtintas'); expect(tikrinkPriemones([suderinkStatusa(p)]).klaidos).toEqual([]);
+  });
+  it('„patvirtintas“ atėjus dienai pats tampa galimu, o praėjus terminui – uždarytu', () => {
+    const p = P.find((x) => x.id === 'siauliu-m-nuoma')!;
+    expect(laikoVerdiktas(p, '2027-01-01').verdiktas).toBe('ruoskis'); expect(laikoVerdiktas(p, p.terminas.nuo!).verdiktas).toBe('gali_dabar');
+  });
+  it('kai datos iš naujienų portalo, tai parašyta prie datos', () => {
+    const p = P.find((x) => x.id === 'labai-smulkiu-ukiu')!;
+    expect(terminoTekstas(p, vertink({}, p, '2026-12-28'), '2026-12-28')).toContain('(data iš pienoukis.lt, neoficialu)');
+    for (const x of P) if (x.saltiniai.some((s) => s.url.includes('kalendorius'))) expect(x.terminas_is, x.id).toBeTruthy();
   });
 });

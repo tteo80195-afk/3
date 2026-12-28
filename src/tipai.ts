@@ -1,7 +1,8 @@
 /** Tipai pagal DUOMENYS/SCHEMA.md (v1, šaka `uzduotys`). */
 
 export const TIPAI = ['dotacija', 'subsidija', 'paskola', 'garantija', 'investicija', 'ismoka', 'paslauga'] as const;
-export const STATUSAI = ['atviras', 'nuolatinis', 'planuojamas', 'uzdarytas', 'sustabdytas'] as const;
+/** `patvirtintas` – datos paskelbtos, bet priėmimas dar neprasidėjo: tikrinimo dieną `nuo` buvo ateityje. Jam atėjus elgiamės kaip su `atviras`. */
+export const STATUSAI = ['atviras', 'patvirtintas', 'nuolatinis', 'planuojamas', 'uzdarytas', 'sustabdytas'] as const;
 export const OP = ['bent_viena', 'yra', 'lygu', 'ne_maziau', 'ne_daugiau'] as const;
 export const FORMOS = ['gyventojas', 'individuali_veikla', 'verslo_liudijimas', 'mb', 'uab', 'ii', 'kooperatyvas', 'asociacija', 'bendruomene', 'vsi', 'ukininkas'] as const;
 export const SEKTORIAI = ['statyba', 'gamyba', 'paslaugos', 'prekyba', 'it', 'zemes_ukis', 'maistas', 'turizmas', 'kultura', 'socialine', 'sveikata', 'gynyba', 'transportas', 'kita'] as const;
@@ -82,6 +83,8 @@ export interface Priemone {
   saskaita?: { men?: number; pastaba?: string };
   /** Kai dalis ir riba skirtingos kiekvienam tikslui. */
   dalys?: Partial<Record<string, TiksloDalis>>;
+  /** Terminas paimtas iš šio neoficialaus puslapio – rodome prie pačios datos. */
+  terminas_is?: string;
   /** Fiksuota išmoka, o ne dalis nuo išlaidų. */
   fiksuota?: true;
   trukmes?: { sprendimas_men: number | null; ismokejimas_men: number | null };

@@ -85,7 +85,7 @@ export function ics(ivykiai: Ivykis[], sukurta: Date): string {
 export function priemonesIvykiai(p: Priemone, siandien: string, suDarbais: boolean): Ivykis[] {
   if (nebepriima(p)) return [];
   const url = p.saltiniai.find((s) => s.oficialus)?.url;
-  const apie = [p.skelbia, p.terminas.tekstas, url ? `Šaltinis: ${url}` : null, p.patikrinta ? `Tikrinta ${p.patikrinta}. Prieš teikdami pasitikrinkite terminą šaltinyje.` : null].filter(Boolean).join('\n');
+  const apie = [p.skelbia, p.terminas.tekstas, p.terminas_is ? `Datos iš neoficialaus puslapio: ${p.terminas_is}` : null, url ? `Šaltinis: ${url}` : null, p.patikrinta ? `Tikrinta ${p.patikrinta}. Prieš teikdami pasitikrinkite terminą šaltinyje.` : null].filter(Boolean).join('\n');
   const r: Ivykis[] = [];
   if (p.terminas.nuo && p.terminas.nuo > siandien) r.push({ uid: `${p.id}-nuo`, data: p.terminas.nuo, pavadinimas: `Pradedamos priimti paraiškos: ${p.pavadinimas}`, aprasymas: apie, url, priminimai: [7, 0] });
   if (suDarbais) for (const d of grafikas(p, siandien)) if (d.id !== 'terminas') r.push({ uid: `${p.id}-${d.id}`, data: d.data, pavadinimas: `${d.tekstas}: ${p.pavadinimas}`, url, priminimai: [0] });

@@ -11,6 +11,7 @@ import { Paraiska, Paraiskos } from './ekranai/Paraiskos';
 import { Pirkimai } from './ekranai/Pirkimai';
 import { PasiulymoVedlys } from './ekranai/Pasiulymas';
 import { Kainos } from './ekranai/Kainos';
+import { Savivaldybe } from './ekranai/Savivaldybe';
 import { Apsauga } from './ekranai/Apsauga';
 import { ManoDuomenys } from './ekranai/ManoDuomenys';
 
@@ -68,6 +69,7 @@ function Ekranas({ pirmas, antras, trecias }: { pirmas: string; antras?: string;
     case 'priemone': return <PriemonesPuslapis key={antras} id={antras ?? ''} />;
     case 'santrauka': return <Santrauka id={antras ?? ''} />;
     case 'kainos': return <Kainos />;
+    case 'savivaldybe': return <Savivaldybe />;
     case 'apsauga': return <Apsauga />;
     case 'duomenys': return <ManoDuomenys />;
     default: return <section class="siauras"><h1 tabIndex={-1}>Tokio puslapio nėra</h1><p><a class="mygtukas" href="#/">Grįžti į pradžią</a></p></section>;

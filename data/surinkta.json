@@ -1100,7 +1100,9 @@
     "rankines_salygos": [
       "Reikia finansų įstaigos atsisakymo pažymos arba įrodymo, kad nukentėjote nuo stichijos ar rinkos kainų.",
       "Finansiniai rodikliai turi atitikti nurodytas ribas.",
-      "Paskola – iki 36 mėnesių."
+      "Paskola – iki 36 mėnesių.",
+      "Įmonių grupei bendra paskolų suma – iki 1 000 000 €.",
+      "Visos jūsų paskolos pagal šią priemonę kartu – iki 50 % vidutinių metinių pajamų."
     ],
     "pirma_diena": [
       "Paprašykite banko raštiško atsisakymo finansuoti.",
@@ -1123,7 +1125,9 @@
     ],
     "patikrinta": "2026-12-28",
     "patikimumas": "patvirtinta",
-    "ko_nezinom": []
+    "ko_nezinom": [
+      "Puslapyje nurodyta ir 300 000 € riba visoms prašomoms ir negrąžintoms paskoloms. Ar ji taikoma jums, paklauskite ILTE."
+    ]
   },
   {
     "id": "ilte-perdirbimas",
@@ -1913,7 +1917,7 @@
     "pavadinimas": "Seno katilo keitimas: kompensacija gyventojams",
     "skelbia": "Lietuvos energetikos agentūra",
     "tipas": "ismoka",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": null,
@@ -2489,7 +2493,7 @@
     "pavadinimas": "Šiauliai: įrangos ir įrankių išlaidų dalinis padengimas",
     "skelbia": "Šiaulių miesto savivaldybė",
     "tipas": "subsidija",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": 3000,
@@ -2606,7 +2610,7 @@
     "pavadinimas": "Šiauliai: reklamos ir svetainės išlaidų kompensavimas",
     "skelbia": "Šiaulių miesto savivaldybė",
     "tipas": "subsidija",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": 1000,
@@ -2722,7 +2726,7 @@
     "pavadinimas": "Šiauliai: patalpų nuomos centre išlaidų dalinis padengimas",
     "skelbia": "Šiaulių miesto savivaldybė",
     "tipas": "subsidija",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": 3000,

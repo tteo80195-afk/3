@@ -8,7 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { nepatikrinta, sarasas, tikrinkPriemones } from '../src/variklis/schema';
-import { suliek } from '../src/variklis/suliejimas';
+import { suderinkStatusa, suliek } from '../src/variklis/suliejimas';
 import { laikoVerdiktas } from '../src/variklis/vertink';
 import { vilniausData } from '../src/variklis/datos';
 import type { Priemone } from '../src/tipai';
@@ -22,6 +22,7 @@ const git = (...a: string[]) => execFileSync('git', a, { encoding: 'utf8', stdio
 function skaityk(turinys: string, kas: string): Priemone[] {
   let d: unknown;
   try { d = JSON.parse(turinys); } catch (e) { stabdyk(`${kas}: ne tvarkingas JSON – ${(e as Error).message}`); }
+  if (Array.isArray(d)) d = d.map((p) => suderinkStatusa(p as Priemone));
   const { klaidos, perspejimai } = tikrinkPriemones(d);
   for (const p of perspejimai) console.log(`! ${p}`);
   if (klaidos.length) stabdyk(`${klaidos.map((k) => `✗ ${k}`).join('\n')}\n${kas}: klaidų ${klaidos.length}. Niekas neįrašyta.`);

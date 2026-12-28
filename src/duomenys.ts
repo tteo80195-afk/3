@@ -10,7 +10,7 @@ import { dienuSkirtumas } from './variklis/vertink';
 import type { Bukle } from './saugykla';
 
 /** „3 000 €“, „50 %“ ir „2 d.“ eilutės gale neskaidomi. */
-const nelauzyk = (x: unknown): unknown => JSON.parse(JSON.stringify(x).replace(/(\d) (?=\d{3}(?!\d)|[€%]|(?:d|m|mln|mlrd|mėn|val|tūkst|str)\.)/g, '$1\u00a0').replace(/(mln\.|tūkst\.) (?=€)/g, '$1\u00a0'));
+export const nelauzyk = (x: unknown): unknown => JSON.parse(JSON.stringify(x).replace(/(\d) (?=\d{3}(?!\d)|[€%]|(?:d|m|mln|mlrd|mėn|val|tūkst|str)\.)/g, '$1\u00a0').replace(/(mln\.|tūkst\.) (?=€)/g, '$1\u00a0'));
 export const PRIEMONES = ikelk(nelauzyk(zali));
 export const DEMO = PRIEMONES.some((p) => p.demo);
 

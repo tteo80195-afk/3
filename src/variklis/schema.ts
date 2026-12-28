@@ -19,7 +19,7 @@ const BUTINI = ['id', 'pavadinimas', 'skelbia', 'tipas', 'statusas', 'suma', 'in
   'pirma_diena', 'atmetimo_rizika', 'saltiniai', 'patikrinta', 'patikimumas', 'ko_nezinom'];
 
 /** Laukai, kurių gali nebūti. `demo` – tik bandomiesiems įrašams. */
-const NEBUTINI = ['demo', 'irodymai', 'dokumentai', 'kontaktai', 'avansas', 'trukmes', 'reikia_pirma', 'konkurencija', 'tik_jei', 'tvarka', 'saskaita', 'dalys', 'fiksuota'];
+const NEBUTINI = ['demo', 'irodymai', 'dokumentai', 'kontaktai', 'avansas', 'trukmes', 'reikia_pirma', 'konkurencija', 'tik_jei', 'tvarka', 'saskaita', 'dalys', 'fiksuota', 'terminas_is'];
 
 /** Failas gali būti sąrašas arba objektas su lauku `priemones`. */
 export function sarasas(duomenys: unknown): unknown {
@@ -82,6 +82,13 @@ function viena(p: unknown, k: K, persp: K) {
     if (!arNuoroda(o.url)) k(`saltiniai[${i}].url nėra nuoroda`);
   });
   if (p.tik_jei !== undefined && !tekstas(p.tik_jei)) k('tik_jei turi būti tekstas');
+  if (p.terminas_is !== undefined && !(Array.isArray(p.saltiniai) && p.saltiniai.some((s) => s.url === p.terminas_is && s.oficialus === false))) k('terminas_is turi būti vienas iš neoficialių šaltinių');
+  const tikrinta = p.patikrinta as string | null; const nuo = (t as { nuo?: string | null } | null)?.nuo;
+  if (data(tikrinta) && data(nuo)) {
+    if ((p.statusas === 'atviras' || p.statusas === 'nuolatinis') && nuo! > tikrinta!) k(`statusas „${p.statusas}“, bet tikrinant priėmimas dar nebuvo prasidėjęs – turi būti „patvirtintas“`);
+    if (p.statusas === 'patvirtintas' && nuo! <= tikrinta!) k('statusas „patvirtintas“, bet tikrinant priėmimas jau buvo prasidėjęs – turi būti „atviras“');
+  }
+  if (p.statusas === 'patvirtintas' && !data(nuo)) k('statusui „patvirtintas“ būtina terminas.nuo');
   if (p.tvarka !== undefined && p.tvarka !== 'pirma_pirkti' && p.tvarka !== 'pirma_teikti') k('tvarka turi būti pirma_pirkti arba pirma_teikti');
   if (p.saskaita !== undefined) {
     const e = p.saskaita as Record<string, unknown> | null;

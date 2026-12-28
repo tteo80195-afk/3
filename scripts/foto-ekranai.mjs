@@ -59,6 +59,7 @@ export const ZMONES = {
   itSkola: zmogus({ formos: ['uab'], savivaldybe: 'Kauno r.', veiklos_men: 30, darbuotojai: 5, apyvarta: 150000, amzius: 33, sektorius: 'it', tikslai: ['di'], skolos: true }),
   siauliai: zmogus({ formos: ['mb'], savivaldybe: 'Šiaulių m.', veiklos_men: 30, darbuotojai: 2, apyvarta: 60000, amzius: 38, sektorius: 'gamyba', tikslai: ['iranga'] }, { projektoSuma: 4000 }),
   sodyba: zmogus({ formos: ['gyventojas'], savivaldybe: 'Molėtų r.', veiklos_men: 0, darbuotojai: 0, apyvarta: 0, amzius: 45, sektorius: 'turizmas', tikslai: ['steigimas', 'iranga'], kaimo_vietove: true }, { projektoSuma: 40000 }),
+  jurbarkas: zmogus({ formos: ['individuali_veikla'], savivaldybe: 'Jurbarko r.', veiklos_men: 18, darbuotojai: 0, apyvarta: 22000, amzius: 34, sektorius: 'statyba', tikslai: ['iranga'] }, { projektoSuma: 3000 }),
   niekas: zmogus({ formos: ['gyventojas'], savivaldybe: 'Vilniaus m.', amzius: 40, sektorius: 'paslaugos', tikslai: ['patalpos'] }),
 };
 export const TIKRI = [
@@ -74,5 +75,6 @@ export const TIKRI = [
   { vardas: 't-terminai', kelias: 'terminai', busena: ZMONES.elektrikas },
   { vardas: 't-planas', kelias: 'planas', busena: { ...ZMONES.elektrikas, planas: ['svv-siauliu-r', 'sme-fund-2027', 'uzt-subsidija'] } },
   { vardas: 't-sodyba', kelias: 'rezultatai', busena: ZMONES.sodyba },
+  { vardas: 't-savivaldybe', kelias: 'savivaldybe', busena: ZMONES.jurbarkas },
   { vardas: 't-pirkimai', kelias: 'pirkimai', busena: { ...ZMONES.elektrikas, pirkimai: { nustatymai: { amatas: 'elektra' } } } },
 ];

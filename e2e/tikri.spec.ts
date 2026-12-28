@@ -98,3 +98,14 @@ test('pirkimai: pretenzijos data ir patikros sąrašas išlieka', async ({ page 
   const kitas = await page.context().newPage(); await kitas.goto(page.url()); // ne reload: jis vėl įrašytų pradinę būseną
   await expect(kitas.getByLabel(/CVP IS rodo, kad pasiūlymas pateiktas/)).toBeChecked();
 });
+test('savivaldybė be patikrintos programos: ką žinome, šaltinis ir laiškas', async ({ page }) => {
+  await atverk(page, ZMONES.jurbarkas);
+  await expect(page.locator('.sav-zinia')).toContainText('dar nepatikrinome'); await page.locator('.sav-zinia a').click();
+  await expect(h1(page)).toHaveText('Jurbarko r. savivaldybės parama verslui');
+  await expect(page.locator('main')).toContainText('(neoficialus)'); await expect(page.locator('.laiskas')).toContainText('pirkti įrangą ar įrankius');
+  await expect(page.getByRole('link', { name: 'Atverti savivaldybės puslapį' })).toHaveAttribute('href', 'https://www.jurbarkas.lt/parama-verslui/');
+});
+test('neoficiali data pažymėta prie paties termino', async ({ page }) => {
+  await atverk(page, ZMONES.elektrikas, 'priemone/labai-smulkiu-ukiu');
+  await expect(page.locator('.zymos').first()).toContainText('(data iš pienoukis.lt, neoficialu)');
+});

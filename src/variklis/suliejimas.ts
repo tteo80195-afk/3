@@ -5,6 +5,10 @@ const oficialus = (p: Priemone) => p.saltiniai.filter((s) => s.oficialus).map((s
 /** Vardinis darbuotojo paštas (vardas.pavarde@…) – asmens duomenys, jų programoje nerodome. */
 const beVardiniuPastu = (t: string) => t.split(/,\s*/).filter((x) => !/^[a-z-]+\.[a-z-]+@/i.test(x)).join(', ');
 
+/** Vadovo schemoje „atviras“ apima ir kvietimus su būsima pradžia. Kad statusas ir datos nesikirstų, tokius pavadiname „patvirtintas“. */
+export const suderinkStatusa = (p: Priemone): Priemone =>
+  (p.statusas === 'atviras' || p.statusas === 'nuolatinis') && p.patikrinta && p.terminas.nuo && p.terminas.nuo > p.patikrinta ? { ...p, statusas: 'patvirtintas' } : p;
+
 export interface Suliejimas {
   priemones: Priemone[];
   pakeisti: { mano: string; vadovo: string; del: 'tas pats id' | 'ta pati nuoroda' }[];

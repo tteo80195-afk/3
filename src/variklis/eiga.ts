@@ -31,7 +31,7 @@ export function pagalSaskaita(p: Priemone, saskaita: string, siandien: string): 
   const nuo = p.terminas.nuo && p.terminas.nuo > siandien ? p.terminas.nuo : null;
   if (nuo && nuo > iki) return { tinka: false, iki, tekstas: `Nespėsite: priimama nuo ${d(nuo)}, o sąskaita tinka tik iki ${d(iki)}` };
   if (nuo) return { tinka: true, iki, tekstas: `Tinka. Prašymą teikite nuo ${d(nuo)} iki ${d(iki)}` };
-  if (p.statusas !== 'atviras' && p.statusas !== 'nuolatinis') return { tinka: true, iki, tekstas: `Dabar prašymų nepriima. Ši sąskaita tiks, jei priims iki ${d(iki)}` };
+  if (!['atviras', 'patvirtintas', 'nuolatinis'].includes(p.statusas)) return { tinka: true, iki, tekstas: `Dabar prašymų nepriima. Ši sąskaita tiks, jei priims iki ${d(iki)}` };
   const galas = p.terminas.iki && p.terminas.iki < iki ? p.terminas.iki : iki;
   if (galas < siandien) return { tinka: false, iki, tekstas: 'Priėmimas jau baigėsi' };
   return { tinka: true, iki: galas, tekstas: `Tinka. Prašymą pateikite iki ${d(galas)}` };

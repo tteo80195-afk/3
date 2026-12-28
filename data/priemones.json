@@ -15,7 +15,7 @@
     "pavadinimas": "Smulkiojo ir vidutinio verslo plėtros rėmimo programa",
     "skelbia": "Šiaulių rajono savivaldybė",
     "tipas": "dotacija",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": 3000,
@@ -753,6 +753,7 @@
     ]
   },
   {
+    "terminas_is": "https://probaltic.lt/lt/paskolos-verslumo-skatinimas-3/",
     "id": "ilte-verslumas3",
     "pavadinimas": "Paskola „Verslumo skatinimas 3“",
     "skelbia": "ILTE per finansavimo partnerius",
@@ -1287,11 +1288,12 @@
     "ko_nezinom": []
   },
   {
+    "terminas_is": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/",
     "id": "trumpos-grandines-2027",
     "pavadinimas": "Trumpos tiekimo grandinės (2027 m. balandis)",
     "skelbia": "Nacionalinė mokėjimo agentūra",
     "tipas": "dotacija",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": 150000,
@@ -1373,11 +1375,12 @@
     ]
   },
   {
+    "terminas_is": "https://pienoukis.lt/jaunuju-ukininku-lengvatines-paskolos-2027/",
     "id": "jaunuju-ukininku-paskola",
     "pavadinimas": "Jaunųjų ūkininkų įsikūrimas: lengvatinė paskola",
     "skelbia": "Nacionalinė mokėjimo agentūra",
     "tipas": "paskola",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": 100000,
@@ -1488,11 +1491,12 @@
   },
   {
     "fiksuota": true,
+    "terminas_is": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/",
     "id": "jaunuju-ukininku-dotacija",
     "pavadinimas": "Jaunųjų ūkininkų įsikūrimas: dotacija",
     "skelbia": "Nacionalinė mokėjimo agentūra",
     "tipas": "dotacija",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": 60000,
@@ -1585,11 +1589,12 @@
     "avansas": 80
   },
   {
+    "terminas_is": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/",
     "id": "labai-smulkiu-ukiu",
     "pavadinimas": "Labai smulkių ūkių plėtra",
     "skelbia": "Nacionalinė mokėjimo agentūra",
     "tipas": "dotacija",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": 25000,
@@ -1738,7 +1743,7 @@
     "pavadinimas": "ES fondas prekių ženklams, dizainui ir patentams (SME Fund)",
     "skelbia": "EUIPO",
     "tipas": "dotacija",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": 700,
@@ -1832,7 +1837,7 @@
     "pavadinimas": "Smulkiojo ir vidutinio verslo rėmimo programa",
     "skelbia": "Druskininkų savivaldybė",
     "tipas": "dotacija",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": 6000,
@@ -1919,7 +1924,7 @@
     "pavadinimas": "Įrangos ir įrankių įsigijimo išlaidų dalinis padengimas",
     "skelbia": "Šiaulių miesto savivaldybė",
     "tipas": "dotacija",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": 3000,
@@ -2038,7 +2043,7 @@
     "pavadinimas": "Reklamos ir svetainės išlaidų dalinis padengimas",
     "skelbia": "Šiaulių miesto savivaldybė",
     "tipas": "dotacija",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": 1000,
@@ -2157,7 +2162,7 @@
     "pavadinimas": "Komercinių patalpų nuomos dalinis padengimas",
     "skelbia": "Šiaulių miesto savivaldybė",
     "tipas": "dotacija",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": 3000,
@@ -2544,7 +2549,7 @@
     "pavadinimas": "Smulkiojo verslo plėtros skatinimo programa",
     "skelbia": "Klaipėdos rajono savivaldybė",
     "tipas": "dotacija",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": 3000,
@@ -2815,7 +2820,7 @@
     "pavadinimas": "Smulkiojo ir vidutinio verslo skatinimas",
     "skelbia": "Panevėžio rajono savivaldybė",
     "tipas": "dotacija",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": null,
@@ -4251,6 +4256,7 @@
   },
   {
     "tik_jei": "turite proveržio technologiją su jau išbandytu prototipu",
+    "terminas_is": "https://evolutioneurope.eu/blog/eic-work-programme-2027-draft/",
     "id": "eic-accelerator",
     "pavadinimas": "EIC Accelerator",
     "skelbia": "Europos inovacijų taryba",
@@ -4324,6 +4330,7 @@
         "iki": 80
       }
     },
+    "terminas_is": "https://probaltic.lt/lt/eurostars-12-kvietimas-paraiskos-iki-2027-kovo-4/",
     "id": "eurostars-12",
     "pavadinimas": "Eurostars, 12 kvietimas",
     "skelbia": "Eureka tinklas, Lietuvos dalį finansuoja Lietuvos mokslo taryba",
@@ -5887,6 +5894,7 @@
   },
   {
     "tik_jei": "perimate tėvų ar senelių pieno arba mėsos gyvulių ūkį",
+    "terminas_is": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/",
     "id": "ukio-peremimas",
     "pavadinimas": "Bendradarbiavimas dėl ūkio perėmimo",
     "skelbia": "Žemės ūkio ministerija, paraiškas priima NMA",
@@ -6905,7 +6913,9 @@
     "rankines_salygos": [
       "Reikia finansų įstaigos atsisakymo pažymos arba įrodymo, kad nukentėjote nuo stichijos ar rinkos kainų.",
       "Finansiniai rodikliai turi atitikti nurodytas ribas.",
-      "Paskola – iki 36 mėnesių."
+      "Paskola – iki 36 mėnesių.",
+      "Įmonių grupei bendra paskolų suma – iki 1 000 000 €.",
+      "Visos jūsų paskolos pagal šią priemonę kartu – iki 50 % vidutinių metinių pajamų."
     ],
     "pirma_diena": [
       "Paprašykite banko raštiško atsisakymo finansuoti.",
@@ -6928,7 +6938,9 @@
     ],
     "patikrinta": "2026-12-28",
     "patikimumas": "patvirtinta",
-    "ko_nezinom": []
+    "ko_nezinom": [
+      "Puslapyje nurodyta ir 300 000 € riba visoms prašomoms ir negrąžintoms paskoloms. Ar ji taikoma jums, paklauskite ILTE."
+    ]
   },
   {
     "id": "ilte-perdirbimas",
@@ -7428,7 +7440,7 @@
     "pavadinimas": "Seno katilo keitimas: kompensacija gyventojams",
     "skelbia": "Lietuvos energetikos agentūra",
     "tipas": "ismoka",
-    "statusas": "atviras",
+    "statusas": "patvirtintas",
     "suma": {
       "min": null,
       "max": null,

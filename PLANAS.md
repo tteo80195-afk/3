@@ -52,6 +52,23 @@ Tikslas: per 3 minutes žmogus sužino, kokius pinigus realiai gali gauti, kiek 
 - [x] 12. Laukai `kontaktai`, `dokumentai`, `avansas`, `trukmes`, `konkurencija`
 - [x] 13. Neskelbiamos apklausos riba 15 000 € be PVM
 
+## 9. Vadovo 14–18 užduotys
+- [x] 14. Plano datos nuo priėmimo pradžios
+- [x] 15. Suma tik sutampančiam tikslui
+- [x] 16. Pirma pirkti ar pirma teikti
+- [x] 17. Planuotas kvietimas, kurio pradžia atėjo
+- [x] 18. Nelaužomi tarpai, PDF smulkmenos
+
+## 10. Patikra 14:40
+- [x] ILTE žemės ūkio apyvartinių paskolų 1 000 000 € grupės riba ir 300 000 € bendra riba
+- [x] Statusas „patvirtintas“ ir testas, kad statusas ir datos nesikirstų
+- [x] Neoficiali data pažymėta prie paties termino
+- [ ] A. Kas pasikeitė nuo praėjusio karto
+- [ ] B. Deriniai ir de minimis skaitiklis
+- [ ] C. Grynieji: kada išleidžiu, kada grįžta, tiltas
+- [ ] D. Savivaldybių žemėlapis
+- [ ] E. Konsultanto režimas: 30 klientų iš CSV per 2 min.
+
 ## Nuolat
 - [ ] Po kiekvieno gabalo: testai, nuotraukos 390x844 ir 1440x900, commit, push, `git fetch` (šaka `uzduotys`)
 - [x] Tikrų duomenų įkėlimas iš `DUOMENYS/`: `npm run duomenys` sulieja, `npm run saltiniai` patikrina citatas

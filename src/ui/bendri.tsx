@@ -34,7 +34,12 @@ export function Antspaudas({ v, didelis }: { v: Verdiktas; didelis?: boolean }) 
 export const DemoZyma = () => <span class="demo">DEMO – tokios paramos nėra</span>;
 export const TipoZyma = ({ p }: { p: Priemone }) => <span class={`tipas${grazinama(p) ? ' grazinama' : ''}`}>{TIPU_PAV[p.tipas]}</span>;
 
+/** Kai data paimta ne iš skelbėjo, tai parašome prie pačios datos, o ne puslapio apačioje. */
+export const terminoIs = (p: Priemone) => (p.terminas_is ? ` (data iš ${new URL(p.terminas_is).hostname.replace(/^www\./, '')}, neoficialu)` : '');
 export function terminoTekstas(p: Priemone, v: Vertinimas, siandien: string): string {
+  const t = terminas(p, v, siandien); return p.terminas_is && !/^(Priėmimas|Uždaryta|Baigėsi)/.test(t) ? `${t}${terminoIs(p)}` : t;
+}
+function terminas(p: Priemone, v: Vertinimas, siandien: string): string {
   const { nuo, iki, tekstas } = p.terminas;
   if (p.statusas === 'sustabdytas') return 'Priėmimas sustabdytas';
   if (iki && iki < siandien) return `Baigėsi ${dataZodziais(iki)}`;

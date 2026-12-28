@@ -1,3 +1,4 @@
+import { savZinia } from './Savivaldybe';
 import { useMemo, useState } from 'preact/hooks';
 import { atsakyk, keisk, perjunk, useBukle, useSiandien } from '../saugykla';
 import { DEMO, eilutes, nebespes, pakopa, skirtaBendra, svarbiausia, type Eilute, type Grupe } from '../duomenys';
@@ -33,6 +34,7 @@ export function Rezultatai() {
   const tinka = [...dabar, ...ruoskis]; const negrazinamu = tinka.filter((e) => duodaPinigu(e.p) && !grazinama(e.p) && !e.perDidele && !e.p.tik_jei).length; const ypatingos = tinka.filter((e) => pakopa(e.p) === 0 && !e.perDidele && e.p.tik_jei && e !== pradeti);
   const artimos = niekas || !negrazinamu ? artimiausios(niekas ? eil : eil.filter((e) => !grazinama(e.p) && e.v.tikslasSutampa !== false), papildyk(b.atsakymai), siandien) : [];
   const sav = b.atsakymai.savivaldybe; const savYra = !sav || eil.some((e) => e.p.salygos.some((s) => s.laukas === 'savivaldybe' && [s.reiksme].flat().some((x) => beSav(String(x)) === beSav(sav))));
+  const zinia = savZinia(sav, b.atsakymai.formos);
 
   // Pirma ta grupė, kurioje yra svarbiausia galimybė.
   const sk = { dabar: <Skyrius key="d" pav="Gali dabar" pirma={pradeti?.p.id} eil={dabar} />, ruoskis: <Skyrius key="r" pav="Ruoškitės" paaiskinimas="Sąlygas atitinkate, bet paraiškų dar nepriima." pirma={pradeti?.p.id} eil={ruoskis} /> };
@@ -46,6 +48,7 @@ export function Rezultatai() {
         {kolLaukiate && <p>Kol laukiate, jau dabar galite kreiptis: <a href={`#/priemone/${kolLaukiate.p.id}`}>{pavadinimas(kolLaukiate.p)}</a>{pakopa(kolLaukiate.p) === 1 && ' (paskola)'}.</p>}
         {ypatingos.map((e) => <p key={e.p.id}>Pinigų grąžinti nereikėtų, bet tinka tik jei {e.p.tik_jei}: <a href={`#/priemone/${e.p.id}`}>{pavadinimas(e.p)}</a>.</p>)}
         {tinka.length > 1 && <p>{sudetis(tinka)}</p>}
+        {zinia && <p class="sav-zinia">{zinia.lygis === 'neradome' ? <>Ar {sav} savivaldybė remia smulkųjį verslą, neradome.</> : <><b>{sav} savivaldybė turi savo paramą verslui</b>, bet jos sąlygų dar nepatikrinome.</>} <a href="#/savivaldybe">{zinia.lygis === 'neradome' ? 'Laiškas savivaldybei' : 'Ką žinome ir ką daryti'}</a></p>}
         {niekas && <NiekasNetinka eil={eil} artimos={artimos} />}
         {pradeti && <p><a href={`#/santrauka/${pradeti.p.id}`}>Vieno puslapio santrauka buhalterei</a></p>}
         {DEMO && <p class="demo-juosta">Čia rodomi bandomieji įrašai, pažymėti DEMO. Tokių paramų nėra – jie tik parodo, kaip veikia patikra.</p>}
@@ -67,7 +70,7 @@ export function Rezultatai() {
       <Suskleista pav="Laukti – dabar uždaryta" eil={g('laukti')} paaiskinimas="Dalis kvietimų kartojasi. Verta žinoti, kam ruoštis." />
       <Suskleista pav="Nepatikrinta" eil={g('nepatikrinta')} paaiskinimas="Neturime patikrinto oficialaus šaltinio, todėl šių galimybių nerodome kaip atvirų." />
       <Suskleista pav="Netinka" eil={g('netinka')} />
-      {!savYra && <p class="pastaba">{sav} savivaldybės verslo rėmimo programos mūsų sąraše dar nėra. Tai nereiškia, kad jos nėra – paklauskite savivaldybės.</p>}
+      {!zinia && !savYra && <p class="pastaba">{sav} savivaldybės verslo rėmimo programos mūsų sąraše dar nėra. Tai nereiškia, kad jos nėra – paklauskite savivaldybės.</p>}
       <SukciuIspejimas trumpas />
     </div>
   );
@@ -117,7 +120,7 @@ function NiekasNetinka({ eil, artimos }: { eil: Eilute[]; artimos: Artima[] }) {
         {artima && <li>{artima.truksta[0]?.zingsnis ?? (artima.uzdaryta ? <>Įsidėkite priminimą: priėmimas dabar uždarytas. <a href="#/terminai">Terminai</a></> : 'Apsvarstykite, ar jums aktualus kitas tikslas.')}</li>}
         {kitiPinigai > 0 && <li>Yra {kiek(kitiPinigai, 'galimybė', 'galimybės', 'galimybių')} kitam tikslui. <a href="#/anketa/tikslai">Pakeisti, kam reikia pinigų</a></li>}
         {pagalba.length > 0 && <li>Pasinaudokite nemokama pagalba: {pagalba.map((e, i) => <>{i > 0 && ', '}<a key={e.p.id} href={`#/priemone/${e.p.id}`}>{e.p.pavadinimas}</a></>)}.</li>}
-        <li>Paklauskite savo savivaldybės{b.atsakymai.savivaldybe ? ` (${b.atsakymai.savivaldybe})` : ''}, ar ji turi verslo arba bendruomenių rėmimo programą.</li>
+        <li>Paklauskite savo savivaldybės{b.atsakymai.savivaldybe ? ` (${b.atsakymai.savivaldybe})` : ''}, ar ji turi verslo arba bendruomenių rėmimo programą.{savZinia(b.atsakymai.savivaldybe, b.atsakymai.formos) && <> <a href="#/savivaldybe">Laiškas jau parašytas</a></>}</li>
         <li>Kai pasikeis veiklos trukmė, pajamos ar forma, pasitikrinkite iš naujo – atsakymai lieka išsaugoti.</li>
       </ol>
     </div>

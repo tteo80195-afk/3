@@ -45,7 +45,18 @@
 | 18. Smulkmenos | Nelaužomi tarpai prieš €, %, d., m., mln.; PDF kontaktų eilutė smulkesnė | nuotraukos, e2e lygina šrifto dydį | Trijų priemonių PDF – 2 lapai, antrame trečia priemonė ir dokumentai |
 | Tyrimų panaudojimas | Pirkimų vadove – ribos, apmokėjimo laikas, atmetimo priežastys, pretenzijos datos skaičiuoklė. Pasiūlymo ir paraiškos gale – sąrašas „prieš siunčiant“, paraiškoje pritaikytas pagal teikėją ir priemonę. `VERSLAS.md` – konkurentų kainos | testai, e2e, nuotraukos | 102 str. puslapio mums atverti nepavyko (403), remiamės jūsų patikra |
 
+## Patikra 14:40
+
+| Radinys | Padaryta | Kaip patikrinta | Kas NEpadaryta |
+|---|---|---|---|
+| 1. ILTE ribos | 1 000 000 € grupei – prie sąlygų; 50 % vidutinių metinių pajamų – taip pat. 300 000 € riba – prie „ko nežinome“ | ILTE puslapis perskaitytas iš naujo | Puslapis nepaaiškina, kam 300 000 € galioja, kai vienai paskolai leidžiama 500 000 €. Reikia paklausti ILTE |
+| 2. Statusas ir datos | Naujas statusas `patvirtintas`: datos paskelbtos, priėmimas dar neprasidėjo. `npm run duomenys` jūsų „atviras“ su būsima pradžia pervadina pats; schema tokio prieštaravimo neįleidžia | `testai/tikri.test.ts` | Jūsų `SCHEMA.md` jo dar neturi, žr. pranešimą |
+| 3. Neoficiali data | Prie datos parašyta „(data iš pienoukis.lt, neoficialu)“ – kortelėje, plane, santraukoje, terminuose, kalendoriaus faile; 8 priemonės | testai, e2e | |
+| Savivaldybės be patikrintos programos | 30 savivaldybių: ką radome, šaltinis, nuoroda į savivaldybę, paruoštas laiškas. Kaip „tinkamų“ nerodome | testas: kiekviena iš 60 savivaldybių turi arba programą, arba žinią | Beveik visų oficialūs puslapiai mums atsako 403 |
+
 ## Pranešimai vadovui
+- **Vienas statuso pavadinimas:** siūlau `patvirtintas` – „datos paskelbtos, priėmimas dar neprasidėjo“. Jei pakeisite `SCHEMA.md` ir savo failą, sulieti nieko perrašyti nereikės; jei ne – pervadinsime patys, kaip dabar.
+- **Savivaldybės, kurių programos yra, bet oficialaus puslapio neperskaitėme:** Jurbarko, Ignalinos, Joniškio, Rokiškio, Pakruojo, Šakių, Prienų, Pagėgių, Kalvarijos, Elektrėnų, Birštono. Nuorodos ir ištraukos – `data/savivaldybes.json`. Atvėrę oficialų puslapį naršyklėje galėtumėte jas paversti tikrais įrašais.
 - **Pirkimų tyrimas:** pirkimai.lt rašo, kad mažos vertės pirkime 30 % „neįprastai mažos kainos“ riba pirkėjui neprivaloma. Jūsų sąraše to nėra; programoje 30 % nerodome. Tas pats puslapis patvirtina, kad 70 000 ir 174 000 € ribos galioja ir 2027 m.
 - **`tvarka`:** jos neturite, bet šaltinis pasako aiškiai: Raseiniai („išlaidoms, patirtoms per einamuosius ir už vienerius ankstesnius metus iki prašymo pateikimo“), Molėtai („patirtos vieneri metai iki paraiškos pateikimo dienos“), Radviliškis ir Šilutė (jūsų pačių sąlygos apie 12 mėnesių senumo išlaidas). Pažymėjome „pirma pirkti“. Jei nesutinkate – parašykite `pirma_teikti` arba pasakykite išimti.
 - **Šiaulių r.:** jūsų `atmetimo_rizika` sako „grąžinami tik už tais pačiais metais jau sumokėtas išlaidas“. Panašu į „pirma pirkti“, bet pagal 16 užduotį rodome „paklauskite“.
