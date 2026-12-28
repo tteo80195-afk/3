@@ -1,5 +1,56 @@
 # Eiga
 
+## Trumpai savininkui (2026-12-28, 17:45)
+
+**Kas yra.** Veikianti programa žmogui ir buhalterei. Duomenyse 205 įrašai: 28 atviri kvietimai, 36 su paskelbta būsima data, 37 nuolatiniai, 81 planuojamas, 23 uždaryti ar sustabdyti.
+
+**Kiek patikrinta**
+
+| | Įrašų |
+|---|---|
+| Šaltinis perskaitytas 2026-12-28 | 204 iš 205. Nepatikrintas vienas – `uzt-savarankiskas`, žmogui jis nerodomas kaip atviras |
+| Iš jų kompiuteris vėliau pats rado tą pačią citatą šaltinyje | 166 |
+| Šaltinis atsiveria, bet palyginti turi žmogus | 14 |
+| Šaltinis kompiuteriui neatsiveria (dažniausiai 403) | 24. Kas savaitę juos pertikrinti gali tik žmogus naršykle |
+| Atviri kvietimai, sutikrinti dviejų nepriklausomų tikrintojų | 26 iš 28, du neatsivėrė |
+
+„Patikrinta“ reiškia, kad suma, terminas ir kam skirta sulyginti su šaltiniu tą dieną. Tai nėra garantija: per dvigubą patikrą 12 iš 28 atvirų kvietimų radome klaidą, dažniausiai sąlygose. Kitiems įrašams dviejų nepriklausomų tikrintojų neskyrėme: LEADER kvietimus peržiūrėjo vienas papildomas tikrintojas, dalį kitų – faktų auditas (žr. toliau).
+
+**Savivaldybės.** 36 iš 60 verslo programų sąlygos perskaitytos. **15 – „yra, bet sąlygų nepatikrinome“:** Akmenės r., Birštono, Elektrėnų, Ignalinos r., Jonavos r., Joniškio r., Kalvarijos, Kretingos r., Pagėgių, Pakruojo r., Rietavo, Rokiškio r., Šilalės r., Tauragės r., Utenos r. 5 programų neradome, 4 savivaldybių dar netikrinome.
+
+**Kada pasens**
+
+| Data | Kas nutiks |
+|---|---|
+| Gruodžio 29–30 d. | Baigiasi 6 iš 28 atvirų kvietimų. Programa juos uždarys pati |
+| Sausio 2–4 d. | Turi prasidėti 11 kvietimų. Programa parašys „Pasitikrinkite šiandien“ arba parodys kaip atvirus, bet ar tikrai prasidėjo, turi pažiūrėti žmogus |
+| Sausio 12 d. | Praėjus daugiau nei 14 dienų nuo atnaujinimo, programa perspėja, kad duomenys seni |
+| Vasario 12 d. | Praėjus daugiau nei 45 dienoms, kiekvienas nepertikrintas įrašas perspėja atskirai |
+
+Datos keičiasi pačios, o sumos ir sąlygos – ne. Jei skelbėjas jas pakeis, be savaitės patikros programa rodys senas.
+
+**Ką savininkas turi padaryti pirmą savaitę**
+
+1. **Sausio 4 d., pirmadienį:** pereiti `ATNAUJINIMAS.md` (apie 20 min.). Pirmą kartą skirti 40 min. ir turėti šalia žmogų, kuris yra naudojęs juodą langą: „Windows“ ir „Mac“ kompiuteriuose to dar nebandėme.
+2. **Atverti 15 savivaldybių puslapių** paprasta naršykle ir išsaugoti tvarkos aprašus PDF failais. Nuorodos – `data/savivaldybiu-zinios.json`. Pradėti nuo Elektrėnų, Rokiškio r., Tauragės r., Joniškio r., Kretingos r. ir Jonavos r.: jos 2026 m. tikrai skyrė paramą.
+3. **Parodyti programą vienai buhalterei** pagal `PARDAVIMAS.md` ir užsirašyti jos klausimus. Kainos nežadėti: ji nepatvirtinta.
+4. **Atverti vieną užpildytą formą tikroje „Word“** ir palyginti su savivaldybės forma prieš ką nors teikiant.
+5. **Nuspręsti, kur programa bus pasiekiama.** Kol kas ji niekur nepaskelbta: yra tik failai.
+
+**5 svarbiausi kiti darbai**
+
+1. 15 savivaldybių sąlygos – didžiausia duomenų spraga.
+2. Tikros buhalterės pokalbis: visi buhalterės klausimai programoje kol kas yra mūsų spėjimas.
+3. Tokia pati dviguba patikra 36 kvietimams su paskelbta data, dar prieš jiems atsidarant. Atviruose klaidų sąlygose buvo daug, todėl tikėtina, kad jų yra ir čia.
+4. Kelias naujam kvietimui įrašyti be programuotojo. Dabar savininkas gali tik atnaujinti esamus.
+5. Daugiau savivaldybių formų: dabar pildomos keturių savivaldybių.
+
+**Neišbandyta:** su tikra buhaltere, tikrame telefone, su ekrano skaitytuvu, tikroje „Word“, tikrame „Google“ ar „Apple“ kalendoriuje. Nė viena forma niekur neteikta.
+
+**Švari kopija iš „GitHub“ (17:41):** `npm ci`, 376 programos testai, `npm run build`, 159 naršyklės testai praeina. Vieno failo versija (3,4 MB) atsidaro išjungus internetą, `#/pavyzdys` joje veikia, pavyzdinė forma atsisiunčia, klaidų ir išorinių užklausų nėra.
+
+## Užduotys
+
 Žymėjimas: užduočių numeriai – iš `UZDUOTYS.md` (šaka `uzduotys`).
 
 | Užduotis | Padaryta | Kaip patikrinta | Kas NEpadaryta |
@@ -20,7 +71,7 @@
 | Kainos (planas) | Puslapis `#/kainos`, mokėjimų nėra | nuotraukos, e2e 360 px | 149 € ir 4 € – mūsų spėjimas, su klientais nepatikrinta |
 | Prieinamumas | Automatinė `axe` patikra 22 ekranams | `e2e/prieinamumas.spec.ts` | Su tikru ekrano skaitytuvu (NVDA, VoiceOver) nebandyta |
 | Kodo peržiūra | Peržiūrėtas visas `src/`, ištaisytos rastos klaidos: „10.000“ buvo suprantama kaip 10, pasiūlyme sugadinamas el. paštas, uždarytam kvietimui siūlomos datos ir kt. | `testai/perziura.test.ts`, `e2e/perziura.spec.ts` | Peržiūrą darė tas pats, kas rašė kodą – kito žmogaus akių dar nebuvo |
-| Vieno failo versija | `VIENAS=1 npx vite build` → `dist-vienas/index.html` (2,5 MB), atsidaro be interneto ir serverio | Atverta per `file://`: anketa, `.docx`, PDF, jokių išorinių užklausų | Tikrame telefone nebandyta |
+| Vieno failo versija | `VIENAS=1 npx vite build` → `dist-vienas/index.html` (3,4 MB), atsidaro be interneto ir serverio | Atverta per `file://`: anketa, `.docx`, PDF, jokių išorinių užklausų | Tikrame telefone nebandyta |
 | Verslo modelis | `VERSLAS.md` | skaičiai perskaičiuoti | Visos prielaidos nepatikrintos su klientais |
 
 ## Tikri duomenys ir 7–13 užduotys
