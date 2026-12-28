@@ -27,7 +27,7 @@
 
 | Užduotis | Padaryta | Kaip patikrinta | Kas NEpadaryta |
 |---|---|---|---|
-| A. Tikros priemonės | 204 įrašai: 79 vadovo ir 125 mūsų; 203 su patikros data. Mūsų surinkti – `data/surinkta.json`, kiekvienas su citata iki 15 žodžių | `npm run nuorodos` iš naujo atsiunčia puslapius ir ieško citatų | `uzt-savarankiskas` neatvertas – „nepatikrinta“, be sumų. Kazlų Rūdos PDF skaitytas ranka, ne programa |
+| A. Tikros priemonės | 205 įrašai, 204 su patikros data. Mūsų surinkti – `data/surinkta.json`, kiekvienas su citata iki 15 žodžių | `npm run nuorodos` iš naujo atsiunčia puslapius ir ieško citatų | `uzt-savarankiskas` neatvertas – „nepatikrinta“, be sumų. Kazlų Rūdos PDF skaitytas ranka, ne programa |
 | B. Profiliai | 13 vadovo profilių ir 10 mūsų su rankiniu atsakymu bei svarbiausia priemone | `testai/tikri.test.ts`, 100 % sutampa. Papildžius duomenis, dalį mūsų atsakymų peržiūrėjome iš naujo pagal naujų priemonių sąlygas | Mūsų atsakymus rašė ir tikrino tas pats autorius |
 | C. Niekas netinka | Artimiausia priemonė, ko trūksta, kiek laukti, kiti žingsniai | `testai/tikri.test.ts`, e2e, nuotraukos | „Artimumas“ – mūsų taisyklės, ne statistika |
 | D. Santrauka buhalterei | `#/santrauka/<id>`: suma, terminas, pinigai iš anksto, klausimai, dokumentai | e2e: 6 priemonės, kiekviena 1 A4 lapas | Tikram buhalteriui nerodyta |
@@ -183,12 +183,57 @@ Taip pat ištaisyti trijų bandymų radiniai (išgalvoti žmonės, skubanti buha
 
 Patikrinta: 349 variklio ir 157 naršyklės testai. Per vieną iš keturių pilnų paleidimų vienas naršyklės testas krito ir nepasikartojo; tikėtina priežastis – per trumpas laukimas, testas dabar laukia ilgiau.
 
+## Patikra 16:55 ir užduotis „kad buhalterei būtų gėda nesinaudoti“
+
+| Punktas | Padaryta | Kaip patikrinta | Kas NEpadaryta |
+|---|---|---|---|
+| Kvietimo biudžetas | „Visam kvietimui skirta 145 189 €: jei visi prašytų didžiausios sumos, užtektų maždaug 3 projektams“ – 77 įrašuose | kiekviena suma sulyginta su šaltiniu, klaidingų 0 | Kitų kvietimų biudžeto šaltinyje neradome – nieko nerodome |
+| Be interneto | Kartą atidaryta svetainė veikia išjungus internetą, parašo, kurios dienos duomenys | e2e | Tikrame telefone nebandyta |
+| Kvietimas baigiasi | „Greičiausiai nebespėsite, ruoškitės kitam“, kai lieka mažiau, nei reikia pasiruošti | e2e, testas | |
+| Per kiek pasiruošiu | Kiekvienai priemonei – darbo dienos pagal dokumentus ir prašymo formą | testai | Dienos – mūsų vertinimas, ne statistika |
+| Priminimai | Klientų ir savo kalendoriuje – prieš 30, 14 ir 5 dienas | testas | Į tikrą „Google“ kalendorių neįkelta |
+| A. Savivaldybės be sąlygų | Ieškota visoms 16. Jurbarko r. sąlygas davė vadovas. Šešioms parodoma, kiek jos realiai paskyrė 2026 m. (valstybės pagalbos registras KOTIS): Elektrėnų, Jonavos r., Joniškio r., Kretingos r., Rokiškio r., Tauragės r. | registro įrašai atverti | **15 savivaldybių sąlygos neperskaitytos.** Jų svetainės, e-seimas ir e-tar mums atsako 403, neapeidinėjome. Reikia žmogaus su naršykle |
+| B. 28 atviri kvietimai | Du tikrintojai, nematę vienas kito išvadų, iš naujo atvėrė šaltinius | lentelė žemiau | 2 neatsivėrė (403), 1 perskaitytas tik konsultanto puslapyje |
+| C. Parodomasis kelias | Matyti, iš kokios lentelės padarytas atsakymas, kiek stulpelių užtenka, kas siunčia laišką ir kas teikia formą, ir trys žingsniai savo klientams. Nuoroda buhalterei – pradžios ekrane | e2e, nuotraukos | Su tikra buhaltere neišbandyta |
+| D. Savaitės vadovas | `ATNAUJINIMAS.md` ir `npm run savaite`: kompiuteris patikrina nuorodas ir paruošia puslapį su iki 12 įrašų; savininkas pažymi, kas pasikeitė; `npm run savaite -- baigta` surenka programą, o klaidos atveju viską grąžina | testai; visas kelias pereitas naršyklėje | Naujo kvietimo taip įrašyti negalima, tik atnaujinti esamą. „Windows“ ir „Mac“ kompiuteriuose nebandyta |
+
+### 28 atviri kvietimai: dviguba patikra
+
+| | Kvietimų |
+|---|---|
+| Viskas sutapo | 7 |
+| Klaida | 12 |
+| Trūko sąlygos ar kitos informacijos | 7 |
+| Neatsivėrė: `trumpos-grandines-2026`, `kam-nvo-2027` | 2 |
+
+- Terminuose klaidų nerasta. Klaidos dažniausiai buvo sąlygose: kokios sritys neremiamos, kiek etatų reikia, kiek laiko turi veikti. Pataisyta.
+- Sumų klaida viena: `invest-mtep` – iki 1 500 000 €, ne 1 800 000 € (300 000 € priedas tik Baltijos jūros regiono projektams).
+- `esfa-darbo-uzmokestis`: abu tikrintojai rado ribą 25 000 €, bet ją pasiektų tik žmogus su dviem paskolomis. Pagal 37 užduotį rodome 12 500 €, apie dvi paskolas parašyta įraše.
+- `iniciatyvos-kaunui`: 80 % tikrintojams rasti nepavyko (403). Skaičius – vadovo skaitymas.
+- `eurostars-12`: sutikrinta tik su konsultanto puslapiu.
+- Zarasų, `trumpos-grandines-2026` kvietimai baigiasi gruodžio 30 d., Alytaus r. – 29 d.
+
+### 38–43 užduotys
+
+| Užduotis | Padaryta | Kaip patikrinta | Kas NEpadaryta |
+|---|---|---|---|
+| 38. Antraštė neliepia pirkti | „Grąžina dalį už pirkinį: X“, pirmas sakinys – „Prieš pirkdami paskambinkite…“, trūkstant pinigų – „Pirkti skolintais pinigais dėl paramos neverta: grąžintų tik iki N €“ | visi vadovo profiliai su keturiomis kainomis: nė vienoje antraštėje nėra „nusipirkite“ | |
+| 39. Tikslas nežinomas | Antraštė – „Kam reikia pinigų?“ su pasirinkimais vietoje. „Skirta būtent tokiems kaip jūs“ – tik kai tikslas pasirinktas ir sutampa | testas; e2e: į viską „Nežinau“, tada pasirinkus tikslą | |
+| 40. Duomenų suliejimas | Jūsų priimtos pataisos išimtos iš `pataisos.json`; liko naujos, rastos per dvigubą patikrą. Jurbarko r. žemėlapyje – „sąlygas patikrinome“ | `npm run duomenys` be klaidų | |
+| 41. Laiškas ir CSV | Prie kiekvienos priemonės – kada pirkti; tas pats CSV stulpelyje „Pirkimo tvarka“ | testas visoms trims reikšmėms | |
+| 42. Pradžia | Viena eilutė „Tikriname N galimybių“, sąrašas tik po pirmo atsakymo | e2e: ne daugiau 1 400 px (390 px pločio telefone, be poraštės) | |
+| 43. Švari pabaiga | README, šis failas | švari kopija, žr. žemiau | |
+
+**Iš antro bandymo su išgalvotais žmonėmis ištaisyta:** miesto verslui nebesiūlomi kaimo kvietimai, per jauna veikla įvardijama, pinigų ekranas ima tuos pačius savus pinigus kaip skaičiuoklė, formoje neleidžiama prašyti daugiau, nei kainuoja.
+
+**Dėl `svv-anyksciu-r`:** vienas pagalbininkas užblokuotą Anykščių puslapį buvo atvėręs per kopiją kitu adresu. To turinio nenaudojome: programoje rodomas jūsų pačių įrašas be mūsų pataisų.
+
 ## Pasiūlymas savininkui dėl kainų (programoje nerodoma)
 
 Paraiškos peržiūra – 149 € (tik kai parama nuo 1 500 €), klientų sąrašas buhalteriams – 29 € per mėnesį, priminimai – 4 € per mėnesį. Tai mūsų prielaidos, skaičiavimai – `VERSLAS.md`. Tokių paslaugų dar nėra; reikia jūsų sprendimo.
 
 ## Pranešimai vadovui
-- **Po jūsų failo radome dar 38 jūsų įrašų pataisas** (`data/pataisos.json`, kiekviena su šaltiniu). Prašome perkelti į savo failą. Svarbiausios – neteisinga suma: `ilte-portfelines3` ūkininkams 468 750 €, ne 2 812 500 €; `ukio-peremimas` 70 000 € perėmimui ir 200 000 € investicijoms, ne 270 000 €; `erasmus-verslininkams` 1 200 € ir `kulturos-stipendija` 800 € – per mėnesį; `kaimo-bendruomenes` turtui 3 500 €. Neteisinga būsena: `vvg-salcininku-verslas` priima iki 2027-02-15, `svv-svencioniu-r` – kasmet kovo 1 – gegužės 15 d.
+- **38 ankstesnes pataisas priėmėte, ačiū.** Po dvigubos patikros `data/pataisos.json` yra 35 naujos, kiekviena su pagrindu; svarbiausia – `invest-mtep` 1 500 000 €. Ankstesnės buvo: `ilte-portfelines3` ūkininkams 468 750 €, ne 2 812 500 €; `ukio-peremimas` 70 000 € perėmimui ir 200 000 € investicijoms, ne 270 000 €; `erasmus-verslininkams` 1 200 € ir `kulturos-stipendija` 800 € – per mėnesį; `kaimo-bendruomenes` turtui 3 500 €. Neteisinga būsena: `vvg-salcininku-verslas` priima iki 2027-02-15, `svv-svencioniu-r` – kasmet kovo 1 – gegužės 15 d.
 - **`esfa-darbo-uzmokestis`:** „gauti neįmanoma“ nevisiškai tikslu – ILTE atsakymuose leidžiamos dvi paskolos po 25 000 €.
 - **Jūsų įrašų pataisos** – `data/pataisos.json`. Jei įrašą pakeisite, mūsų pataisa jam nustoja galioti ir `npm run duomenys` tai pasako.
 - **`di-vystymas-2`:** nuostatai reikalauja bent 145 000 € pajamų kasmet, todėl mažesnei IT įmonei dabar rodome „netinka“.
@@ -197,12 +242,11 @@ Paraiškos peržiūra – 149 € (tik kai parama nuo 1 500 €), klientų sąra
 - **„Iniciatyvos Kaunui“:** jūsų vienas įrašas ir mūsų du (socialinių paslaugų iki 80 %, kultūros iki 90 %) yra to paties kvietimo dalys. Palikome visus, jūsų rodomas pirmas.
 - **Kaišiadorys:** mūsų du įrašus išėmėme, palikome jūsų.
 - **Vienas statuso pavadinimas:** siūlau `patvirtintas` – „datos paskelbtos, priėmimas dar neprasidėjo“. Jei pakeisite `SCHEMA.md` ir savo failą, sulieti nieko perrašyti nereikės; jei ne – pervadinsime patys, kaip dabar.
-- **Savivaldybės, kurių verslo programa yra, bet sąlygų neperskaitėme:** Akmenės r., Birštono, Elektrėnų, Ignalinos r., Jonavos r., Joniškio r., Jurbarko r., Kalvarijos, Kretingos r., Pagėgių, Pakruojo r., Rietavo, Rokiškio r., Šilalės r., Tauragės r., Utenos r. Nuorodos ir ištraukos – `data/savivaldybiu-zinios.json`. Atvėrę oficialų puslapį naršyklėje galėtumėte jas paversti tikrais įrašais.
+- **Savivaldybės, kurių verslo programa yra, bet sąlygų neperskaitėme:** Akmenės r., Birštono, Elektrėnų, Ignalinos r., Jonavos r., Joniškio r., Kalvarijos, Kretingos r., Pagėgių, Pakruojo r., Rietavo, Rokiškio r., Šilalės r., Tauragės r., Utenos r. Nuorodos ir ištraukos – `data/savivaldybiu-zinios.json`. Atvėrę oficialų puslapį naršyklėje galėtumėte jas paversti tikrais įrašais.
 - **Pirkimų tyrimas:** pirkimai.lt rašo, kad mažos vertės pirkime 30 % „neįprastai mažos kainos“ riba pirkėjui neprivaloma. Jūsų sąraše to nėra; programoje 30 % nerodome. Tas pats puslapis patvirtina, kad 70 000 ir 174 000 € ribos galioja ir 2027 m.
 - **`tvarka`:** jos neturite, bet šaltinis pasako aiškiai: Raseiniai („išlaidoms, patirtoms per einamuosius ir už vienerius ankstesnius metus iki prašymo pateikimo“), Molėtai („patirtos vieneri metai iki paraiškos pateikimo dienos“), Radviliškis ir Šilutė (jūsų pačių sąlygos apie 12 mėnesių senumo išlaidas). Pažymėjome „pirma pirkti“. Jei nesutinkate – parašykite `pirma_teikti` arba pasakykite išimti.
 - **Šiaulių r.:** jūsų `atmetimo_rizika` sako „grąžinami tik už tais pačiais metais jau sumokėtas išlaidas“. Panašu į „pirma pirkti“, bet pagal 16 užduotį rodome „paklauskite“.
 - **Šiaulių m. konkursas vyresniems nei 45 m.:** gali dalyvauti ir dar neturintys veiklos. [Savivaldybės puslapyje](https://www.siauliai.lt/list/view/verslo-remimas) parašyta: „jei jis dalyvavo kaip fizinis asmuo, iki paramos teikimo sutarties pasirašymo dienos, turi įsteigti įmonę“. Jūsų įraše `gyventojas` neįtrauktas, todėl bedarbiui rodome „netinka“. Prašome pasitikrinti.
-- **`invest-mtep`:** jūsų riba 1 500 000 €, esinvesticijos.lt puslapyje radome ir „1 800 000,00 €“. Palikta jūsų.
 - **`di-vystymas-2`:** oficialiai pagrindinė veikla turi būti IT ir įmonė – mažoji ar vidutinė. Rodome kaip „pasitikrinkite patys“.
 - **`zaliasis-eksperimentas`:** oficialiai dar reikia 3 metų veiklos, vidutinių pajamų nuo 145 000 € ir 51 % pajamų iš savo produkcijos.
 - **`ilte-verslumas3`:** [oficialus puslapis](https://ilte.lt/visi-finansavimo-sprendimai/paskolos-verslumo-skatinimas-3-199) atsidaro, suma ir terminas patvirtinti – galima keisti iš „dalinai“.

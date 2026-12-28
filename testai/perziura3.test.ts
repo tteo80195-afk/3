@@ -4,7 +4,7 @@ import { TUSCIA, type Bukle } from '../src/saugykla';
 import { kodelRealiausia } from '../src/ekranai/Rezultatai';
 import { klientoSarasas, klientuIvykiai, nebespeja } from '../src/variklis/pasiulymai';
 import { kodelNieko } from '../src/variklis/kodel';
-import { FORMOS } from '../src/variklis/formos';
+import { FORMOS, patikraForma, TUSCIOS } from '../src/variklis/formos';
 import { FORMU_KLAUSIMAI, pasiruosimoTekstas } from '../src/variklis/ivertis';
 import { reikalingi } from '../src/variklis/dokumentai';
 import { biudzetoTekstas, uzteks } from '../src/variklis/pinigai';
@@ -73,5 +73,20 @@ describe('kiek laiko reikia ir kiek pinigų skirta', () => {
   it('be interneto ir seniai neatnaujinus – pasakoma duomenų diena', () => {
     expect(senumoTekstas('2026-12-28', '2026-12-30', false)).toBeNull(); expect(T(senumoTekstas('2026-12-28', '2026-12-28', true)!)).toBe('Nėra interneto. Duomenys – 2026 m. gruodžio 28 d.. Prieš teikdami terminą pasitikrinkite skelbime.'.replace('d..', 'd.'));
     expect(T(senumoTekstas('2026-12-28', '2027-01-18', false)!)).toMatch(/\(prieš 21 dieną\)\. Terminai galėjo pasikeisti/);
+  });
+});
+
+describe('antro bandymo radiniai', () => {
+  const e = (id: string, a: Profilis) => visos(a).find((x) => x.p.id === id)!;
+  it('miesto verslui kaimo kvietimas nesiūlomas', () => {
+    const a: Profilis = { ...bendra, formos: ['mb'], savivaldybe: 'Telšių r.', kaimo_vietove: false, sektorius: 'paslaugos', veiklos_men: 3, tikslai: ['iranga'] };
+    expect(e('vvg-telsiu-verslas', a).v.verdiktas).toBe('netinka');
+  });
+  it('formoje negalima prašyti daugiau, nei kainuoja, o žmonės skaičiuojami sveikais skaičiais', () => {
+    let n = 0;
+    for (const f of FORMOS) for (const k of f.klausimai.filter((k) => ['žm.', 'm.'].includes(k.vienetas ?? '') && k.kam !== 'zmogus' && !k.jei)) { n++; expect(patikraForma(f, { ...TUSCIOS, n: { [k.id]: 2.5 } }, true).some((x) => x.klaida && /sveiką skaičių/.test(x.tekstas)), k.id).toBe(true); }
+    expect(n).toBeGreaterThan(0);
+    const f = FORMOS.find((x) => x.klausimai.some((k) => k.id === 'bendraSuma'))!; const r = f.rusys[0]!.id;
+    const praso = (suma: number) => patikraForma(f, { ...TUSCIOS, n: { bendraSuma: 1000 }, rusys: { [r]: suma } }, false).some((x) => /daugiau, nei kainuoja/.test(x.tekstas)); expect(praso(1500)).toBe(true); expect(praso(900)).toBe(false);
   });
 });

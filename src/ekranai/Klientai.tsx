@@ -125,6 +125,7 @@ function Sarasas({ s, siandien }: { s: KlientoSarasas[]; siandien: string }) {
         <button type="button" class="mygtukas antras" onClick={() => window.print()}>Spausdinti</button>
         <button type="button" class="mygtukas antras" aria-expanded={ikelti} onClick={() => setIkelti(!ikelti)}>Keisti klientus</button>
       </div>
+      {iv.length > 0 && <p class="pastaba nespausdinti">Kalendorius primins likus 30, 14 ir 5 dienoms iki kiekvieno termino.</p>}
       {ikelti && <section class="nespausdinti"><Ikelimas baigta={() => setIkelti(false)} />
         {trinti ? <div class="ispejimas"><p>Bus ištrinti visi klientai ir pažymėjimai. Atkurti nepavyks.</p><p class="mygtukai"><button type="button" class="mygtukas pavojus" onClick={istrinkKlientus}>Ištrinti klientus</button><button type="button" class="mygtukas antras" onClick={() => setTrinti(false)}>Palikti</button></p></div>
           : <p><button type="button" class="nuoroda" onClick={() => setTrinti(true)}>Ištrinti klientų sąrašą…</button></p>}</section>}

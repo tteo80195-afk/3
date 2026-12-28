@@ -2017,5 +2017,84 @@
     "url": "https://web-prod.inovacijuagentura.lt/wp-content/uploads/2026/11/mokymai-pareiskejamas-zaliasis-eksperimentas-2026.pdf"
    }
   ]
+ },
+ "vvg-telsiu-verslas": {
+  "verdiktas": "KLAIDA",
+  "kada": "2026-12-28",
+  "laukai": {
+   "salygos": [
+    {
+     "laukas": "savivaldybe",
+     "op": "yra",
+     "reiksme": [
+      "Telšių r.",
+      "Rietavo"
+     ],
+     "jei_ne": "netinka",
+     "tekstas": "Telšių rajone arba Rietavo savivaldybėje"
+    },
+    {
+     "laukas": "formos",
+     "op": "bent_viena",
+     "reiksme": [
+      "individuali_veikla",
+      "verslo_liudijimas",
+      "mb",
+      "uab",
+      "ii",
+      "ukininkas",
+      "gyventojas"
+     ],
+     "jei_ne": "netinka",
+     "tekstas": "Labai mažai ar mažai įmonei arba žmogui"
+    },
+    {
+     "laukas": "kaimo_vietove",
+     "op": "lygu",
+     "reiksme": true,
+     "jei_ne": "netinka",
+     "tekstas": "Kaimo vietovėje (Telšių ir Rietavo miestai netinka)"
+    },
+    {
+     "laukas": "veiklos_men",
+     "op": "ne_daugiau",
+     "reiksme": 6,
+     "jei_ne": "ispeja",
+     "tekstas": "2025 m. kvietime verslas turėjo būti įregistruotas ne seniau kaip prieš 6 mėnesius"
+    },
+    {
+     "laukas": "darbuotojai",
+     "op": "ne_daugiau",
+     "reiksme": 49,
+     "jei_ne": "ispeja",
+     "tekstas": "2025 m. kvietime tiko labai mažos ir mažos įmonės"
+    },
+    {
+     "laukas": "sektorius",
+     "op": "yra",
+     "reiksme": [
+      "statyba",
+      "paslaugos",
+      "prekyba",
+      "it",
+      "maistas",
+      "turizmas",
+      "kultura",
+      "socialine",
+      "sveikata",
+      "gynyba",
+      "transportas",
+      "kita"
+     ],
+     "jei_ne": "ispeja",
+     "tekstas": "2025 m. kvietime remtos tik paslaugos, gamyba netiko"
+    }
+   ]
+  },
+  "pries": "3952d92eca24",
+  "rasta": [
+   "Pačiame įraše parašyta, kad 2025 m. kvietime remtos tik paslaugos, bet ūkininkavimas buvo tarp tinkamų sričių"
+  ],
+  "pagrindas": []
  }
 }
