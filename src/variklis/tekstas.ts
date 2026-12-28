@@ -7,7 +7,9 @@ export function tvarkyk(t: string): string {
   let s = t.replace(/\r/g, '').replace(/[ \t]+/g, ' ').trim();
   if (!s) return '';
   // Kalbos užpildai, be kurių sakinys lieka toks pat.
-  s = s.replace(new RegExp(`${L}(?:nu|na|tipo|žodžiu|trumpai tariant|kaip sakant)${R},?\\s*`, 'giu'), '');
+  s = s.replace(new RegExp(`${L}(?:nu|na|žodžiu|trumpai tariant|kaip sakant)${R},?\\s*`, 'giu'), '');
+  // „Tipo“ – užpildas tik sakinio pradžioje ar tarp kablelių; „C tipo laikiklis“ turi likti.
+  s = s.replace(/(^|[.!?]\s+|\n)tipo,?\s+/giu, '$1').replace(/,\s*tipo,\s*/giu, ', ');
   s = s.replace(zodis('nusipirkti|nupirkti'), 'įsigyti').replace(zodis('nusipirksiu|nupirksiu'), 'įsigysiu').replace(zodis('nusipirksime|nupirksime|nupirksim'), 'įsigysime');
   s = s.replace(/(\d)\s*(?:eurų|eurus|eurai|euro|euras|eur|EUR)(?![\p{L}])/gu, '$1 €').replace(/(\d)\s*(?:procentų|procentus|procentai|procentais|proc\.?)(?![\p{L}])/gu, '$1 %');
   s = s.replace(/(?<![\d.,\u00a0])(\d{4,})(?=\s*€)/g, (n) => Number(n).toLocaleString('lt-LT').replace(/\s/g, '\u00a0')).replace(/(\d) (\d{3}) ?€/g, '$1\u00a0$2\u00a0€').replace(/(\d) ?€/g, '$1\u00a0€').replace(/(\d) ?%/g, '$1\u00a0%');

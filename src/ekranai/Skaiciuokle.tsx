@@ -1,7 +1,7 @@
 import type { Priemone } from '../tipai';
 import { keisk, useBukle } from '../saugykla';
 import { atsargiai, eurai } from '../variklis/formatai';
-import { ismokamaIskart, piniguSrautas, skaiciuokParama, SRAUTO_PRIELAIDOS } from '../variklis/pinigai';
+import { skaiciuokPriemone } from '../variklis/pinigai';
 import { atsakymoTekstas } from '../variklis/klausimai';
 import { menesiu } from '../variklis/datos';
 import { SkaiciausLaukas } from '../ui/bendri';
@@ -15,13 +15,7 @@ export function Skaiciuokle({ p }: { p: Priemone }) {
     return { skaiciuokles: { ...s.skaiciuokles, [p.id]: x } };
   });
   const projektas = b.projektoSuma ?? 0;
-  const procentai = mano.procentai ?? p.intensyvumas.max;
-  const riba = mano.riba ?? p.suma.max;
-  const savi = mano.savi ?? atsargiai(b.atsakymai.nuosavos_lesos);
-  const avansas = mano.avansas ?? (ismokamaIskart(p) ? 100 : 0);
-  const laikas = { ...SRAUTO_PRIELAIDOS, ...Object.fromEntries(Object.entries(mano).filter(([k]) => k in SRAUTO_PRIELAIDOS)) } as typeof SRAUTO_PRIELAIDOS;
-  const r = skaiciuokParama(projektas, procentai, riba);
-  const s = r ? piniguSrautas({ projektas, parama: r.parama, savi: savi ?? 0, avansas, ...laikas }) : null;
+  const { procentai, riba, savi, avansas, laikas, parama: r, srautas: s } = skaiciuokPriemone(p, projektas, atsargiai(b.atsakymai.nuosavos_lesos), mano);
   const paskola = p.tipas === 'paskola'; const zodis = paskola ? 'paskola' : 'parama';
 
   return (

@@ -168,8 +168,10 @@ export function arVerta(p: Pasiulymas, siandien: string, savi?: number): { verdi
 /** Pasiūlymas pirkėjui. Savikainos, atsargos ir pelno pirkėjui nerodome. */
 export function pasiulymoDokumentas(p: Pasiulymas, data: string): Dokumentas0 {
   const r = skaiciuokKaina(p.kaina); const blokai: Blokas[] = [];
-  const eil = (h: string, t: string, ko: string) => blokai.push({ t: 'h', tekstas: h }, t.trim() ? { t: 'p', tekstas: tvarkyk(t) } : { t: 'truksta', tekstas: ko });
-  eil('Tiekėjas', [p.vardas.trim(), p.veiklosNr.trim() && `kodas arba pažymos Nr. ${p.veiklosNr.trim()}`, p.kontaktai.trim()].filter(Boolean).join(', '), 'jūsų vardas ar įmonė, kodas ir kontaktai');
+  const eil = (h: string, t: string, ko: string) => blokai.push({ t: 'h', tekstas: h }, ...(t.trim() ? tvarkyk(t).split('\n').map((e): Blokas => ({ t: 'p', tekstas: e })) : [{ t: 'truksta', tekstas: ko } as Blokas]));
+  // Vardas, numeris ir kontaktai rašomi tiksliai taip, kaip įvesti: teksto tvarkymas sugadintų el. paštą.
+  const tiekejas = [p.vardas.trim(), p.veiklosNr.trim() && `kodas arba pažymos Nr. ${p.veiklosNr.trim()}`, p.kontaktai.trim()].filter(Boolean).join(', ');
+  blokai.push({ t: 'h', tekstas: 'Tiekėjas' }, tiekejas ? { t: 'p', tekstas: tiekejas } : { t: 'truksta', tekstas: 'jūsų vardas ar įmonė, kodas ir kontaktai' });
   if (!p.vardas.trim() && (p.veiklosNr.trim() || p.kontaktai.trim())) blokai.push({ t: 'truksta', tekstas: 'jūsų vardas ir pavardė arba įmonės pavadinimas' });
   eil('Ką siūlome', p.darbai, 'ką tiksliai padarysite ar pristatysite');
   blokai.push({ t: 'h', tekstas: 'Kaina' });

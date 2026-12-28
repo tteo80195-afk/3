@@ -3,12 +3,14 @@ import { useEffect, useId, useState } from 'preact/hooks';
 import type { Verdiktas, Vertinimas } from '../variklis/vertink';
 import type { Priemone, Tipas } from '../tipai';
 import { dataZodziais, dienu } from '../variklis/datos';
-import { eurai, skaicius } from '../variklis/formatai';
+import { eurai, skaicius, skaitytiSkaiciu } from '../variklis/formatai';
 import { grazinama } from '../variklis/pinigai';
 import { patikrintaPries, SENA_PO } from '../duomenys';
 
+/** Nukirpta ar sugadinta nuoroda („abc%“) neturi sustabdyti programos. */
+const iskoduokDali = (t: string) => { try { return decodeURIComponent(t); } catch { return t; } };
 export function useKelias(): string[] {
-  const imti = () => location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  const imti = () => location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(iskoduokDali);
   const [k, set] = useState(imti);
   useEffect(() => {
     const f = () => { set(imti()); window.scrollTo(0, 0); };
@@ -61,12 +63,6 @@ export function Saltinis({ p, siandien }: { p: Priemone; siandien: string }) {
   );
 }
 
-/** „12 500,50“ → 12500.5; tuščia ar klaidinga – null */
-export function skaitytiSkaiciu(t: string): number | null {
-  const s = t.replace(/[\s\u00a0€%]/g, '').replace(',', '.');
-  if (!s || !/^\d*\.?\d*$/.test(s) || s === '.') return null;
-  return Number(s);
-}
 export const rasytiSkaiciu = (n: number) => n.toLocaleString('lt-LT', { maximumFractionDigits: 2 });
 
 export function SkaiciausLaukas(props: {

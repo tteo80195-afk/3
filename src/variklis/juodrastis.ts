@@ -1,6 +1,6 @@
 import type { Priemone, Profilis } from '../tipai';
 import type { Blokas, Dokumentas0 } from './dokumentas';
-import { atsargiai, euraiCentais, eurai, skaicius, skaiciausTekstas } from './formatai';
+import { atsargiai, euraiCentais, eurai, skaicius, skaiciausTekstas, skaiciusPradzioje } from './formatai';
 import { atsakymoTekstas } from './klausimai';
 import { skaiciuokParama } from './pinigai';
 import { tustiZodziai, turiSkaiciu, tvarkyk } from './tekstas';
@@ -57,7 +57,9 @@ export function suderinkJuodrasti(x: unknown): Juodrastis | null {
   return j;
 }
 
-export const isViso = (j: Juodrastis) => Math.round(j.pirkiniai.reduce((s, p) => s + p.kiekis * p.kaina, 0) * 100) / 100;
+/** Tik pirkiniai su pavadinimu: tie patys, kurie rodomi sąmatos lentelėje. */
+export const suPavadinimu = (j: Juodrastis) => j.pirkiniai.filter((x) => x.pav.trim());
+export const isViso = (j: Juodrastis) => Math.round(suPavadinimu(j).reduce((s, p) => s + p.kiekis * p.kaina, 0) * 100) / 100;
 export const paramaIs = (j: Juodrastis) => skaiciuokParama(isViso(j), j.procentai, j.riba);
 
 export type Zingsnis = 'pareiskejas' | 'problema' | 'sprendimas' | 'islaidos' | 'rezultatai' | 'grafikas' | 'testinumas' | 'rizikos';
@@ -77,7 +79,6 @@ const FORMA_VARD: Record<string, string> = {
   mb: 'mažoji bendrija', uab: 'uždaroji akcinė bendrovė', ii: 'individuali įmonė', kooperatyvas: 'kooperatyvas', asociacija: 'asociacija', bendruomene: 'bendruomeninė organizacija', vsi: 'viešoji įstaiga', ukininkas: 'ūkininkas',
 };
 const menesiai = (d: DarboEilute) => (d.trukme === 1 ? `${d.nuo}` : `${d.nuo}–${d.nuo + d.trukme - 1}`);
-const skaicDalis = (t: string) => { const m = t.replace(/[\s\u00a0]/g, '').replace(',', '.').match(/^-?\d+(\.\d+)?/); return m ? Number(m[0]) : null; };
 
 /** Vieno skyriaus tekstas. Ko nėra – pažymima „papildyti“, o ne sugalvojama. */
 export function skyrius(z: Zingsnis, j: Juodrastis, pr: Profilis): Blokas[] {
@@ -132,7 +133,7 @@ export function skyrius(z: Zingsnis, j: Juodrastis, pr: Profilis): Blokas[] {
 }
 
 function pokytis(r: Rodiklis): string {
-  const a = skaicDalis(r.dabar); const b = skaicDalis(r.bus);
+  const a = skaiciusPradzioje(r.dabar); const b = skaiciusPradzioje(r.bus);
   if (a === null || b === null) return '–';
   const d = b - a; const z = d > 0 ? '+' : d < 0 ? '−' : '';
   const s = (n: number) => n.toLocaleString('lt-LT', { maximumFractionDigits: 1 }).replace(/\s/g, '\u00a0');
@@ -175,8 +176,9 @@ export function patikra(j: Juodrastis, pr: Profilis, p: Priemone | null): Pastab
   if (!j.zala.trim()) d('problema', true, 'Parašykite, kiek ši bėda kainuoja.'); else if (!turiSkaiciu(j.zala)) d('problema', true, 'Prie žalos nėra nė vieno skaičiaus. Pridėkite valandas, eurus ar prarastus klientus.');
   laukas('sprendimas', j.sprendimas, 'Parašykite, ką konkrečiai padarysite.'); if (!j.kodel.trim()) d('sprendimas', false, 'Paaiškinkite, kodėl renkatės būtent tai, o ne pigesnį variantą.');
 
-  const e = j.pirkiniai.filter((x) => x.pav.trim()); const viso = isViso(j); const par = paramaIs(j);
+  const e = suPavadinimu(j); const viso = isViso(j); const par = paramaIs(j);
   if (!e.length) d('islaidos', true, 'Surašykite, ką pirksite.');
+  if (j.pirkiniai.some((x) => !x.pav.trim() && x.kaina > 0)) d('islaidos', true, 'Yra pirkinys su kaina, bet be pavadinimo. Kol jo neįrašėte, į sumą jo neskaičiuojame.');
   for (const x of e) { if (!x.kaina) d('islaidos', true, `„${x.pav.trim()}“ neturi kainos.`); if (!x.kam.trim()) d('islaidos', false, `Parašykite, kam reikia „${x.pav.trim()}“.`); }
   const be = e.filter((x) => !x.pasiulymas && x.kaina > 0); if (be.length) d('islaidos', false, `Dar neturite tiekėjo pasiūlymo raštu: ${be.map((x) => x.pav.trim()).join(', ')}.`);
   if (viso > 0 && !par) d('islaidos', true, 'Nenurodyta, kokią dalį dengia parama.');
@@ -188,7 +190,7 @@ export function patikra(j: Juodrastis, pr: Profilis, p: Priemone | null): Pastab
   const ro = j.rodikliai.filter((x) => x.pav.trim());
   if (!ro.length) d('rezultatai', true, 'Pridėkite bent vieną skaičių, kuris pasikeis.');
   for (const x of ro) {
-    const a = skaicDalis(x.dabar); const b = skaicDalis(x.bus);
+    const a = skaiciusPradzioje(x.dabar); const b = skaiciusPradzioje(x.bus);
     if (a === null || b === null) d('rezultatai', true, `Rodikliui „${x.pav.trim()}“ reikia skaičių: kiek dabar ir kiek bus.`);
     else if (a === b) d('rezultatai', false, `Rodiklis „${x.pav.trim()}“ nesikeičia.`);
     else if (a > 0 && b / a > 3) d('rezultatai', false, `„${x.pav.trim()}“ išauga ${skaicius(b / a)} kartus. Būkite pasirengę paaiškinti, kaip tai pavyks.`);

@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { gauk, istrinkViska, keisk, suderink, TUSCIA, useBukle } from '../saugykla';
+import { gauk, istrinkViska, keisk, suderink, TUSCIA, useBukle, type Bukle } from '../saugykla';
 import { atsakymoTekstas, atsakyta, KLAUSIMAI } from '../variklis/klausimai';
 import { atsisiusti } from '../ui/bendri';
 
@@ -7,6 +7,8 @@ export function ManoDuomenys() {
   const b = useBukle();
   const [klausia, setKlausia] = useState(false);
   const [zinute, setZinute] = useState('');
+  const [kopija, setKopija] = useState<Bukle | null>(null);
+  const imk = (n: Bukle) => { keisk(() => n); setKopija(null); setZinute('Kopija įkelta.'); };
   const klausimai = KLAUSIMAI.filter((k) => atsakyta(k.id, b.atsakymai, b.nezinau));
   return (
     <article class="tekstas">
@@ -29,11 +31,22 @@ export function ManoDuomenys() {
             try {
               const n = suderink(JSON.parse(await f.text()));
               if (n === TUSCIA) throw new Error();
-              keisk(() => n); setZinute('Kopija įkelta.');
+              setZinute('');
+              // Klausiame tik tada, kai yra ką prarasti.
+              if (JSON.stringify(gauk()) === JSON.stringify(TUSCIA)) imk(n); else setKopija(n);
             } catch { setZinute('Šio failo perskaityti nepavyko. Reikia failo, kurį anksčiau čia atsisiuntėte.'); }
           }} />
         </label>
       </p>
+      {kopija && (
+        <div class="ispejimas" role="alert">
+          <p>Kopija pakeis viską, kas dabar įrašyta: atsakymus, planą, juodraščius ir pasiūlymus. Naujesni juodraščiai dings.</p>
+          <p class="mygtukai">
+            <button type="button" class="mygtukas pavojus" onClick={() => imk(kopija)}>Pakeisti kopija</button>
+            <button type="button" class="mygtukas antras" onClick={() => setKopija(null)}>Palikti dabartinius</button>
+          </p>
+        </div>
+      )}
       <h2>Ištrinti</h2>
       {klausia ? (
         <div class="ispejimas">

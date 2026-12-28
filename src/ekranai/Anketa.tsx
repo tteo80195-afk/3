@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { Laukas, Profilis } from '../tipai';
 import { atsakyk, gauk, useBukle, useSiandien } from '../saugykla';
-import { anketosKlausimai, atsakymoTekstas, atsakyta, klausimas, type Klausimas } from '../variklis/klausimai';
+import { anketosKlausimai, atsakymoTekstas, atsakyta, klausimas, KLAUSIMAI, type Klausimas } from '../variklis/klausimai';
 import type { Verdiktas } from '../variklis/vertink';
 import { eilutes, PRIEMONES, type Eilute } from '../duomenys';
 import { eiti, SukciuIspejimas } from '../ui/bendri';
@@ -11,7 +11,12 @@ export function Anketa({ pradzia, klausimoId }: { pradzia: boolean; klausimoId?:
   const b = useBukle();
   const siandien = useSiandien();
   const { atsakymai: a, nezinau: n } = b;
-  const klausimai = useMemo(() => anketosKlausimai(a, n, b.eile, PRIEMONES, siandien), [b, siandien]);
+  const klausimai = useMemo(() => {
+    const s = anketosKlausimai(a, n, b.eile, PRIEMONES, siandien);
+    // Iš priemonės puslapio galima ateiti prie klausimo, kurio trumpoje anketoje nėra – jį vis tiek rodome.
+    const papildomas = !pradzia && !s.some((x) => x.id === klausimoId) && KLAUSIMAI.find((x) => x.id === klausimoId);
+    return papildomas ? [...s, papildomas] : s;
+  }, [b, siandien, pradzia, klausimoId]);
   const eil = useMemo(() => eilutes(b, siandien), [b, siandien]);
   const rasta = klausimai.findIndex((k) => k.id === klausimoId);
   const nr = pradzia ? 0 : Math.max(0, rasta);

@@ -5,7 +5,7 @@ import { vertink, type Vertinimas } from './variklis/vertink';
 import { papildyk } from './variklis/klausimai';
 import { atsargiai } from './variklis/formatai';
 import { darboValandos, tikimybe, type Aplinkybes, type Tikimybe, type Valandos } from './variklis/ivertis';
-import { duodaPinigu, grazinama, ismokamaIskart, piniguSrautas, SRAUTO_PRIELAIDOS, skaiciuokParama, type Parama, type Srautas } from './variklis/pinigai';
+import { duodaPinigu, grazinama, skaiciuokPriemone, type Parama, type Srautas } from './variklis/pinigai';
 import { dienuSkirtumas } from './variklis/vertink';
 import type { Bukle } from './saugykla';
 
@@ -29,12 +29,9 @@ export function eilute(p: Priemone, b: Bukle, siandien: string): Eilute {
   const profilis: Profilis = papildyk(b.atsakymai);
   const v = vertink(profilis, p, siandien);
   const grupe: Grupe = v.verdiktas === 'netinka' ? 'netinka' : nepatikrinta(p) ? 'nepatikrinta' : v.verdiktas === 'laukti' ? 'laukti' : v.tikslasSutampa === false ? 'kitam_tikslui' : v.verdiktas;
-  const projektas = b.projektoSuma;
-  const parama = projektas && duodaPinigu(p) ? skaiciuokParama(projektas, p.intensyvumas.max, p.suma.max) : null;
-  const savi = atsargiai(profilis.nuosavos_lesos);
-  const srautas = projektas && parama ? piniguSrautas({ ...SRAUTO_PRIELAIDOS, projektas, parama: parama.parama, savi: savi ?? 0, avansas: ismokamaIskart(p) ? 100 : 0 }) : null;
+  const { parama, srautas, savi } = duodaPinigu(p) ? skaiciuokPriemone(p, b.projektoSuma ?? 0, atsargiai(profilis.nuosavos_lesos), b.skaiciuokles[p.id]) : { parama: null, srautas: null, savi: undefined };
   const aplinkybes: Aplinkybes = { patirtis: b.patirtis, turimi: new Set(b.turimiDokumentai), trukstaPinigu: savi !== undefined && !!srautas && srautas.truksta > 0 };
-  return { p, v, grupe, parama, srautas, aplinkybes, tikimybe: tikimybe(p, v, profilis, aplinkybes), valandos: darboValandos(p, profilis, aplinkybes) };
+  return { p, v, grupe, parama, srautas, aplinkybes, tikimybe: grupe === 'nepatikrinta' ? null : tikimybe(p, v, profilis, aplinkybes), valandos: darboValandos(p, profilis, aplinkybes) };
 }
 
 /** Realiausia pirma: patikrintos sąlygos, be įspėjimų, negrąžinama, didesnė tikimybė, mažiau darbo. */

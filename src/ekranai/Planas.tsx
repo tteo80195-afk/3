@@ -78,7 +78,7 @@ function PlanoDalis({ e, siandien }: { e: Eilute; siandien: string }) {
 /** Nuoroda su atsakymais. Savų atsakymų be leidimo neperrašome. */
 export function Atidaryti({ kodas }: { kodas: string }) {
   const [nauji] = useState(() => iskoduok(kodas));
-  const [klausti] = useState(() => { const g = gauk(); return g.eile.length > 0 && koduok(g) !== kodas; });
+  const [klausti] = useState(() => { const g = gauk(); return (g.eile.length > 0 || g.planas.length > 0 || g.turimiDokumentai.length > 0 || g.projektoSuma !== null) && koduok(g) !== kodas; });
   const imti = () => { keisk(() => nauji!); location.replace('#/rezultatai'); };
   useEffect(() => { if (nauji && !klausti) imti(); }, []);
   if (nauji && !klausti) return <h1 tabIndex={-1}>Atidaroma…</h1>;
@@ -87,7 +87,7 @@ export function Atidaryti({ kodas }: { kodas: string }) {
       {nauji ? (
         <>
           <h1 tabIndex={-1}>Nuorodoje yra kiti atsakymai</h1>
-          <p>Atidarius jie pakeis tuos, kurie dabar įrašyti šioje naršyklėje.</p>
+          <p>Atidarius jie pakeis jūsų atsakymus, planą ir pažymėtus dokumentus šioje naršyklėje.</p>
           <p class="mygtukai"><button type="button" class="mygtukas" onClick={imti}>Atidaryti ir pakeisti</button><a class="mygtukas antras" href="#/rezultatai">Palikti mano</a></p>
         </>
       ) : (

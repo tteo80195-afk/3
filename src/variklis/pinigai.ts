@@ -67,3 +67,13 @@ export function piniguSrautas(i: SrautoIvestis): Srautas {
   }
   return { menesiai, isAnksto: apv(isAnksto), truksta: apv(Math.max(0, isAnksto - i.savi)), trukstaNuoMen, grizimoMen: likusi > 0 ? galas : S + 1 };
 }
+
+export interface Skaiciavimas { procentai: number | null; riba: number | null; savi: number | undefined; avansas: number; laikas: typeof SRAUTO_PRIELAIDOS; parama: Parama | null; srautas: Srautas | null }
+/** Vienas skaičiavimas visiems ekranams: šaltinio ir anketos reikšmės su žmogaus pataisymais iš skaičiuoklės. */
+export function skaiciuokPriemone(p: Priemone, projektas: number, anketosSavi: number | undefined, mano: Record<string, number> = {}): Skaiciavimas {
+  const procentai = mano.procentai ?? p.intensyvumas.max; const riba = mano.riba ?? p.suma.max;
+  const savi = mano.savi ?? anketosSavi; const avansas = mano.avansas ?? (ismokamaIskart(p) ? 100 : 0);
+  const laikas = { sprendimasMen: mano.sprendimasMen ?? SRAUTO_PRIELAIDOS.sprendimasMen, darbaiMen: mano.darbaiMen ?? SRAUTO_PRIELAIDOS.darbaiMen, ismokaMen: mano.ismokaMen ?? SRAUTO_PRIELAIDOS.ismokaMen };
+  const parama = skaiciuokParama(projektas, procentai, riba);
+  return { procentai, riba, savi, avansas, laikas, parama, srautas: parama && piniguSrautas({ projektas, parama: parama.parama, savi: savi ?? 0, avansas, ...laikas }) };
+}

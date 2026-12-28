@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useMemo } from 'preact/hooks';
 import { keisk, perjunk, useBukle, useSiandien } from '../saugykla';
 import { eilute, PRIEMONES, type Eilute } from '../duomenys';
@@ -23,14 +24,15 @@ export function PriemonesPuslapis({ id }: { id: string }) {
     <article class="priemone">
       <header class="p-virsus">
         <p><a href="#/rezultatai">Visi rezultatai</a></p>
-        <div class="p-pav"><h1 tabIndex={-1}>{p.pavadinimas}</h1><Antspaudas v={v.verdiktas} didelis /></div>
+        <div class="p-pav"><h1 tabIndex={-1}>{p.pavadinimas}</h1>{e.grupe === 'nepatikrinta' ? <span class="antspaudas didelis a-laukti">Nepatikrinta</span> : <Antspaudas v={v.verdiktas} didelis />}</div>
         <p class="zymos">{p.demo && <DemoZyma />}<TipoZyma p={p} /><span>{terminoTekstas(p, v, siandien)}</span></p>
         <p>Skelbia: {p.skelbia}{p.suma.tekstas && `. ${p.suma.tekstas}`}</p>
+        {e.grupe === 'nepatikrinta' && <p class="ispejimas">Neturime patikrinto oficialaus šaltinio, todėl nežinome, ar šis kvietimas tikrai vyksta. Prieš ką nors darydami paklauskite skelbėjo.</p>}
         {v.laikas && <p class="pastaba">{v.laikas}</p>}
         <p class="mygtukai"><button type="button" class="mygtukas" aria-pressed={itraukta} onClick={() => perjunk('planas', p.id)}>{itraukta ? 'Plane ✓' : 'Į mano planą'}</button>{duodaPinigu(p) && v.verdiktas !== 'netinka' && <button type="button" class="mygtukas antras" onClick={() => sukurkJuodrasti(p.id)}>Rengti paraiškos juodraštį</button>}{itraukta && <a href="#/planas">Atidaryti planą</a>}</p>
       </header>
       <section>
-        <h2>{v.verdiktas === 'netinka' ? 'Kodėl netinka' : v.verdiktas === 'patikslink' ? 'Ką jau žinome ir ko trūksta' : 'Kodėl tinka'}</h2>
+        <h2>{v.verdiktas === 'netinka' ? 'Kodėl netinka' : v.verdiktas === 'patikslink' ? 'Ką jau žinome ir ko trūksta' : e.grupe === 'nepatikrinta' ? 'Kurias sąlygas atitiktumėte' : 'Kodėl tinka'}</h2>
         <Salygos e={e} />
         <Dalinai p={p} />
         {p.rankines_salygos.length > 0 && <><h3>Pasitikrinkite patys</h3><p>Šių sąlygų pagal jūsų atsakymus patikrinti negalime.</p><ul>{p.rankines_salygos.map((r) => <li key={r}>{r}</li>)}</ul></>}
@@ -63,24 +65,25 @@ function Salygos({ e }: { e: Eilute }) {
   );
 }
 
+function DarboEilute({ r, children }: { r: string; children: ComponentChildren }) {
+  const b = useBukle();
+  return <li><label class="zymimas"><input type="checkbox" checked={b.atlikta.includes(r)} onChange={() => perjunk('atlikta', r)} /><span>{children}</span></label></li>;
+}
+
 function Darbai({ e, siandien }: { e: Eilute; siandien: string }) {
   const b = useBukle(); const { p } = e;
   const g = grafikas(p, siandien); const iv = priemonesIvykiai(p, siandien, true);
   const dok = dokumentai(p, papildyk(b.atsakymai));
   const turi = dok.filter((d) => b.turimiDokumentai.includes(d.id)).length;
-  const Eil = ({ id, children }: { id: string; children: preact.ComponentChildren }) => {
-    const r = `${p.id}:${id}`;
-    return <li><label class="zymimas"><input type="checkbox" checked={b.atlikta.includes(r)} onChange={() => perjunk('atlikta', r)} /><span>{children}</span></label></li>;
-  };
   return (
     <>
       <section>
         <h2>Ką daryti pirmą dieną</h2>
-        {p.pirma_diena.length ? <ol class="zymimi">{p.pirma_diena.map((d, i) => <Eil key={d} id={`d${i}`}>{d}</Eil>)}</ol> : <p>Žingsnių dar neturime. Pradėkite nuo kvietimo aprašo šaltinyje.</p>}
+        {p.pirma_diena.length ? <ol class="zymimi">{p.pirma_diena.map((d, i) => <DarboEilute key={d} r={`${p.id}:d${i}`}>{d}</DarboEilute>)}</ol> : <p>Žingsnių dar neturime. Pradėkite nuo kvietimo aprašo šaltinyje.</p>}
         {g.length > 0 && (
           <>
             <h3>Toliau iki termino</h3>
-            <ol class="zymimi">{g.map((d) => <Eil key={d.id} id={d.id}><b>{dataZodziais(d.data)}</b> {d.tekstas}</Eil>)}</ol>
+            <ol class="zymimi">{g.map((d) => <DarboEilute key={d.id} r={`${p.id}:${d.id}`}><b>{dataZodziais(d.data)}</b> {d.tekstas}</DarboEilute>)}</ol>
             <p>Datas paskaičiavome nuo termino atgal, su kelių dienų atsarga.</p>
           </>
         )}

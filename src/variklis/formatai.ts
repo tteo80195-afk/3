@@ -17,3 +17,19 @@ export const atsargiai = (s: Skaicius | null | undefined): number | undefined =>
 export const didzioji = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 export const beTasko = (t: string) => t.trim().replace(/[.;\s]+$/, '');
 export const sujungti = (s: string[]) => (s.length < 2 ? s.join('') : `${s.slice(0, -1).join(', ')} ir ${s.at(-1)}`);
+
+/** „10.000“ ir „1.234.567,50“ – taškas skiria tūkstančius, „0.125“ ir „12.5“ – dešimtaines. */
+const beTukstanciu = (s: string) => (/^[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(s) ? s.replaceAll('.', '') : s).replace(',', '.');
+/** „12 500,50“ → 12500.5; tuščia ar klaidinga – null */
+export function skaitytiSkaiciu(t: string): number | null {
+  const s = beTukstanciu(t.replace(/[\s\u00a0€%]/g, ''));
+  if (!s || !/^\d*\.?\d*$/.test(s) || s === '.') return null;
+  return Number(s);
+}
+/** Skaičius teksto pradžioje: „9.000 eurų“ → 9000; nėra – null */
+export function skaiciusPradzioje(t: string): number | null {
+  const m = t.replace(/[\s\u00a0]/g, '').match(/^(-?)(\d+(?:[.,]\d+)*)/);
+  if (!m) return null;
+  const n = Number(beTukstanciu(m[2]!));
+  return Number.isFinite(n) ? (m[1] ? -n : n) : null;
+}

@@ -31,10 +31,10 @@ Tikslas: per 3 minutes žmogus sužino, kokius pinigus realiai gali gauti, kiek 
 - [x] Kainodaros puslapis kaip PLANAS, be mokėjimų
 
 ## 6. Kokybė ir branda (iki 17:55)
-- [ ] Nepriklausoma kodo peržiūra ir klaidų taisymas
-- [ ] Prieinamumo patikra visiems ekranams
-- [ ] `npm audit`, vieno failo versija išbandyti be serverio
-- [ ] Trumpas verslo modelio skaičiavimas `VERSLAS.md`
+- [x] Nepriklausoma kodo peržiūra ir klaidų taisymas
+- [x] Prieinamumo patikra visiems ekranams
+- [x] `npm audit`, vieno failo versija išbandyti be serverio
+- [x] Trumpas verslo modelio skaičiavimas `VERSLAS.md`
 
 ## Nuolat
 - [ ] Po kiekvieno gabalo: testai, nuotraukos 390x844 ir 1440x900, commit, push, `git fetch` (šaka `uzduotys`)

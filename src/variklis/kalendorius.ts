@@ -2,12 +2,15 @@ import type { Priemone } from '../tipai';
 import { pridetiDienu } from './datos';
 import { dienuSkirtumas } from './vertink';
 
+/** Kai paraiškų nebepriima, terminas nebegalioja: nei darbų, nei priminimų nesiūlome. */
+const nebepriima = (p: Priemone) => p.statusas === 'uzdarytas' || p.statusas === 'sustabdytas';
+
 export interface Darbas { id: string; data: string; tekstas: string }
 
 /** Atbulinis grafikas nuo termino iki šiandien. Pateikti siūlome anksčiau nei paskutinę dieną. */
 export function grafikas(p: Priemone, siandien: string): Darbas[] {
   const iki = p.terminas.iki;
-  if (!iki || iki < siandien) return [];
+  if (!iki || iki < siandien || nebepriima(p)) return [];
   const pradzia = p.terminas.nuo && p.terminas.nuo > siandien ? p.terminas.nuo : siandien;
   const liko = dienuSkirtumas(siandien, iki);
   const atsarga = Math.min(5, Math.floor(liko / 5));
@@ -58,6 +61,7 @@ export function ics(ivykiai: Ivykis[], sukurta: Date): string {
 }
 
 export function priemonesIvykiai(p: Priemone, siandien: string, suDarbais: boolean): Ivykis[] {
+  if (nebepriima(p)) return [];
   const url = p.saltiniai.find((s) => s.oficialus)?.url;
   const apie = [p.skelbia, p.terminas.tekstas, url ? `Šaltinis: ${url}` : null, p.patikrinta ? `Tikrinta ${p.patikrinta}. Prieš teikdami pasitikrinkite terminą šaltinyje.` : null].filter(Boolean).join('\n');
   const r: Ivykis[] = [];

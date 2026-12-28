@@ -137,7 +137,7 @@ export function iskoduok(t: string): Partial<Bukle> | null {
     const s = atob(t.replaceAll('-', '+').replaceAll('_', '/'));
     const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(s, (c) => c.charCodeAt(0))));
     const b = suderink({ v: 2, atsakymai: o.a, nezinau: Object.fromEntries((o.n ?? []).map((l: string) => [l, true])), eile: o.e, projektoSuma: o.s, patirtis: o.t, turimiDokumentai: o.d, planas: o.p });
-    if (!Object.keys(b.atsakymai).length) return null;
+    if (![Object.keys(b.atsakymai), Object.keys(b.nezinau), b.turimiDokumentai, b.planas].some((x) => x.length) && b.projektoSuma === null) return null;
     const { atsakymai, nezinau, eile, projektoSuma, patirtis, turimiDokumentai, planas } = b;
     return { atsakymai, nezinau, eile, projektoSuma, patirtis, turimiDokumentai, planas };
   } catch { return null; }
