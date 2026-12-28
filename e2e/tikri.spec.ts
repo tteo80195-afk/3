@@ -181,7 +181,7 @@ test('deriniai: poros su šaltiniu, skaitiklis skaičiuoja ir išlieka, suma per
 });
 test('grynieji: didžiausia trūkstama suma, mėnuo, paskolos ir palūkanos', async ({ page }) => {
   await atverk(page, { ...ZMONES.elektrikas, planas: ['svv-siauliu-r'], atsakymai: { ...(ZMONES.elektrikas as unknown as { atsakymai: object }).atsakymai, nuosavos_lesos: 1000 } }, 'pinigai');
-  await expect(page.locator('mark')).toHaveText(/^\d\s\d{3}\s€$/); await expect(page.locator('.laiko-juosta li').first()).toContainText('2027 m. vasaris'); await expect(page.locator('.tiltas .trumpos li').first()).toBeVisible();
+  await expect(page.locator('mark')).toHaveText(/^\d\s\d{3}\s€$/); await expect(page.locator('.laiko-juosta li').first()).toContainText('2027 m. sausis'); await expect(page.locator('.tiltas .trumpos li').first()).toBeVisible();
   await page.getByLabel(/metines palūkanas/).fill('9'); await expect(page.locator('.tiltas')).toContainText(/Palūkanos kainuotų apie/);
   await page.getByLabel(/Kada (teiksite|pirksite)/).selectOption('2027-05'); await expect(page.locator('.laiko-juosta li').first()).toContainText('2027 m. gegužė');
   await page.getByLabel('Kiek savų pinigų turite').fill('9000'); await expect(page.getByRole('heading', { name: 'Savų pinigų užteks' })).toBeVisible(); await expect(page.locator('.tiltas')).toHaveCount(0);
@@ -271,4 +271,10 @@ test('žemėlapis telefone: pasirinkus puslapis nuslenka prie atsakymo', async (
 test('pirmam vaizdui nereikia nei priemonių sąrašo, nei PDF kroviklių', async ({ page }) => {
   await page.route(/duomenys-|pdfmake|vfs_fonts/, () => new Promise(() => {})); await page.goto(T);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('realiai'); await expect(page.getByRole('button', { name: 'Turiu MB' })).toBeVisible();
+});
+test('elektrikas su 5 000 €: skaičiuoklėje ir grafike pirkimas sausį, gavus 1 500 € lieka −1 500 €; klaidinga kaina lauke lieka', async ({ page }) => {
+  await atverk(page, profilis('elektrikas', { projektoSuma: 5000, planas: ['svv-siauliu-r'] }), 'pinigai'); await expect(page.getByLabel('Kada pirksite')).toHaveValue('2027-01'); await page.getByText('Visi mėnesiai lentelėje').click();
+  const gauna = () => page.locator('.grafikas tbody tr').filter({ hasText: 'Gaunate paramą' }); await expect(gauna()).toContainText(/1\s500\s€.*[−-]1\s500\s€$/); expect(await page.locator('.slenka').evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(1);
+  await page.goto(`${T}#/priemone/svv-siauliu-r`); await expect(page.locator('.sk-rezultatas')).toContainText('po 6 mėnesių'); await page.getByText('Pinigai kiekvieną mėnesį').click(); await page.getByText('Visi mėnesiai lentelėje').click(); await expect(gauna()).toContainText(/1\s500\s€.*[−-]1\s500\s€$/);
+  await page.goto(`${T}#/rezultatai`); const l = page.getByLabel('Kiek iš viso kainuotų'); await l.fill('0'); await l.blur(); await expect(l).toHaveValue('0'); await expect(page.getByText('Įrašykite daugiau nei 0')).toBeVisible();
 });

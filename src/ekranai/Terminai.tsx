@@ -25,7 +25,7 @@ export function Terminai() {
   const menesiai = [...new Set(irasai.map((i) => i.data.slice(0, 7)))];
   const nuolat = eil.filter((e) => e.v.verdiktas !== 'laukti' && !e.p.terminas.iki && !(e.p.terminas.nuo && e.p.terminas.nuo > siandien));
   const turejo = eil.filter((e) => e.turejoPrasideti && e.grupe !== 'kitam_tikslui');
-  const visi = eil.flatMap((e) => priemonesIvykiai(e.p, siandien, false)).concat(pasiulymai.map(pasiulymoIvykis));
+  const visi = eil.filter((e) => e.grupe !== 'pirma_kita').flatMap((e) => priemonesIvykiai(e.p, siandien, false)).concat(pasiulymai.map(pasiulymoIvykis));
   return (
     <div class="terminai">
       <h1 tabIndex={-1}>Terminai</h1>
@@ -46,7 +46,7 @@ export function Terminai() {
                       <div>
                         <p>{i.rusis === 'iki' ? 'Paskutinė diena' : 'Pradeda priimti'} – {liko === 0 ? 'šiandien' : `po ${dienuKilm(liko)}`}{i.e && terminoIs(i.e.p)}</p>
                         <a href={`#/${i.kelias}`}>{i.pav}</a>{i.e && <Skelbia p={i.e.p} />}
-                        {i.e ? <p class="zymos">{__BANDOMIEJI__ && i.e.p.demo && <DemoZyma />}<TipoZyma p={i.e.p} />{i.e.grupe === 'kitam_tikslui' && <span>Kitam tikslui</span>}{i.e.grupe === 'patikslink' && <span>Trūksta jūsų atsakymo</span>}</p> : <p class="zymos"><span>Mano pasiūlymas viešajam pirkimui</span></p>}
+                        {i.e ? <p class="zymos">{__BANDOMIEJI__ && i.e.p.demo && <DemoZyma />}<TipoZyma p={i.e.p} />{i.e.grupe === 'kitam_tikslui' && <span>Kitam tikslui</span>}{i.e.grupe === 'permaza' && <span>Didesniam projektui</span>}{i.e.grupe === 'pirma_kita' && <span>Tik jei jau gavote kitą paramą</span>}{i.e.grupe === 'patikslink' && <span>Trūksta jūsų atsakymo</span>}</p> : <p class="zymos"><span>Mano pasiūlymas viešajam pirkimui</span></p>}
                       </div>
                     </li>
                   );

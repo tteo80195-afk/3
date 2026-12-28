@@ -3,7 +3,7 @@ import type { Menuo, Srautas } from '../variklis/pinigai';
 import { eurai } from '../variklis/formatai';
 
 /** Mėnesio viduryje, prieš išmoką, pinigų gali būti mažiau nei gale. */
-const maziau = (x: Menuo) => (x.dugnas < Math.min(x.likutis, 0) - 0.5 ? `Prieš išmoką – ${eurai(x.dugnas)}` : '');
+const maziau = (x: Menuo) => (x.dugnas < Math.min(x.likutis, 0) - 0.5 ? `prieš išmoką ${eurai(x.dugnas)}` : '');
 
 /** Kiek savų pinigų lieka kiekvieno mėnesio gale. Žemiau nulio – pinigų trūksta. */
 export function SrautoGrafikas({ s, menesis, nuo, antraste = 'Jūsų pinigai mėnesio gale' }: { s: Pick<Srautas, 'menesiai'>; /** Kalendoriaus mėnuo vietoj eilės numerio: trumpai ašiai ir pilnai. */ menesis?: (men: number) => [string, string]; antraste?: string; /** Nuo ko skaičiuojami mėnesiai, jei ne nuo paraiškos. */ nuo?: string }) {
@@ -48,12 +48,12 @@ export function SrautoGrafikas({ s, menesis, nuo, antraste = 'Jūsų pinigai mė
           );
         })}
       </svg>
-      <p class="g-paaiskinimas" aria-live="polite">{r ? <><b>{vardas(r.men)}{menesis && '.'}</b> Lieka {eurai(r.likutis)}{r.islaidos > 0 && `, sumokate ${eurai(r.islaidos)}`}{r.iplaukos > 0 && `, gaunate ${eurai(r.iplaukos)}`}.{maziau(r) && ` ${maziau(r)}.`} {r.ivykiai.join('. ')}</> : menesis ? 'Palieskite stulpelį ir pamatysite, kas tą mėnesį vyksta.' : `${nuo ?? 'Mėnesiai nuo paraiškos pateikimo.'} Palieskite stulpelį.`}</p>
+      <p class="g-paaiskinimas" aria-live="polite">{r ? <><b>{vardas(r.men)}{menesis && '.'}</b> Lieka {eurai(r.likutis)}{r.islaidos > 0 && `, sumokate ${eurai(r.islaidos)}`}{r.iplaukos > 0 && `, gaunate ${eurai(r.iplaukos)}`}.{maziau(r) && ` Mėnesio eigoje, ${maziau(r)}.`} {r.ivykiai.join('. ')}</> : menesis ? 'Palieskite stulpelį ir pamatysite, kas tą mėnesį vyksta.' : `${nuo ?? 'Mėnesiai nuo paraiškos pateikimo.'} Palieskite stulpelį.`}</p>
       <details>
         <summary>Visi mėnesiai lentelėje</summary>
         <div class="slenka" tabIndex={0} role="region" aria-label="Pinigų lentelė"><table>
-          <thead><tr><th>Mėn.</th><th>Kas vyksta</th><th>Sumokate</th><th>Gaunate</th><th>Mėnesio gale</th></tr></thead>
-          <tbody>{m.map((x) => <tr key={x.men}><td>{menesis ? vardas(x.men) : x.men}</td><td>{[...x.ivykiai, maziau(x)].filter(Boolean).join('; ') || '–'}</td><td>{x.islaidos ? eurai(x.islaidos) : '–'}</td><td>{x.iplaukos ? eurai(x.iplaukos) : '–'}</td><td class={x.likutis < 0 ? 'klaida' : ''}>{eurai(x.likutis)}</td></tr>)}</tbody>
+          <thead><tr><th>Mėn.</th><th>Kas vyksta</th><th>Pokytis</th><th>Mėnesio gale</th></tr></thead>
+          <tbody>{m.map((x) => <tr key={x.men}><td>{menesis ? <>{menesis(x.men)[0]}<span class="tik-skaitytuvui"> ({vardas(x.men)})</span></> : x.men}</td><td>{[...x.ivykiai, maziau(x)].filter(Boolean).join('; ') || '–'}</td><td>{x.islaidos > 0 && <div>−{eurai(x.islaidos)}</div>}{x.iplaukos > 0 && <div>+{eurai(x.iplaukos)}</div>}{!x.islaidos && !x.iplaukos && '–'}</td><td class={x.likutis < 0 ? 'klaida' : ''}>{eurai(x.likutis)}</td></tr>)}</tbody>
         </table></div>
       </details>
     </figure>

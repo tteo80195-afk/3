@@ -2,7 +2,7 @@ import { PokyciuJuosta, useMatyta } from './Pokyciai';
 import { savSakinys, savZinia } from './Savivaldybe';
 import { useMemo, useState } from 'preact/hooks';
 import { atsakyk, keisk, perjunk, useBukle, useSiandien } from '../saugykla';
-import { abejotina, DEMO, PRIEMONES, eilutes, nebespes, neTamTikslui, pakopa, salygine, skirtaBendra, svarbiausia, type Eilute, type Grupe } from '../duomenys';
+import { abejotina, DEMO, PRIEMONES, eilutes, nebespes, PIRMA_KARTA, neTamTikslui, pakopa, pirmaKarta, salygine, skirtaBendra, svarbiausia, type Eilute, type Grupe } from '../duomenys';
 import { artimiausios, DAR_ARTIMA, type Artima } from '../variklis/artimiausia';
 import { dienuSkirtumas } from '../variklis/vertink';
 import { atsakyta, atsakymoTekstas, klausimas, papildyk } from '../variklis/klausimai';
@@ -46,7 +46,7 @@ export function Rezultatai() {
   const suSkola = skola ? dabar.filter(galimaSuSkola) : []; const uzt = b.atsakymai.uzt_registruotas === true ? g('nepatikrinta').find((e) => e.p.salygos.some((s) => s.laukas === 'uzt_registruotas' && s.reiksme === true)) : undefined;
   // Pirma ta grupė, kurioje yra svarbiausia galimybė.
   const pilnu = (x: Grupe) => (klausti.length ? 0 : pradeti && pradeti.grupe !== x ? 1 : 2);
-  const sk = { dabar: <Skyrius key="d" pilnu={pilnu('gali_dabar')} pav={skola ? 'Sutvarkius skolą' : 'Gali dabar'} pirma={pradeti?.p.id} eil={dabar.filter((e) => !suSkola.includes(e))} />, ruoskis: <Skyrius key="r" pilnu={siandienos.length ? 1 : pilnu('ruoskis')} pav="Ruoškitės" paaiskinimas="Sąlygas atitinkate, bet paraiškų dar nepriima." pirma={pradeti?.p.id} eil={ruoskis.filter((e) => !e.turejoPrasideti)} />, siandien: <Skyrius key="s" pav="Pasitikrinkite šiandien" paaiskinimas="Priėmimas turėjo prasidėti. Ar tikrai prasidėjo, matysite skelbime." pirma={pradeti?.p.id} eil={siandienos} /> };
+  const sk = { dabar: <Skyrius key="d" pilnu={pilnu('gali_dabar')} pav={skola ? 'Sutvarkius skolą' : 'Gali dabar'} pirma={pradeti?.p.id} eil={dabar.filter((e) => !suSkola.includes(e))} />, ruoskis: <Skyrius key="r" pilnu={siandienos.length ? 1 : pilnu('ruoskis')} pav="Ruoškitės" paaiskinimas="Paraiškų dar nepriima." pirma={pradeti?.p.id} eil={ruoskis.filter((e) => !e.turejoPrasideti)} />, siandien: <Skyrius key="s" pav="Pasitikrinkite šiandien" paaiskinimas="Priėmimas turėjo prasidėti. Ar tikrai prasidėjo, matysite skelbime." pirma={pradeti?.p.id} eil={siandienos} /> };
 
   return (
     <div class="rezultatai">
@@ -97,7 +97,7 @@ export function antraste(e: Eilute, siandien: string, ypatingos: boolean, trukst
   if (e.turejoPrasideti) return `Pasitikrinkite šiandien: ${pavadinimas(p)}`;
   if (v.verdiktas !== 'ruoskis') {
     const truksta = e.aplinkybes.trukstaPinigu && e.srautas ? eurai(e.srautas.truksta) : null;
-    if (p.tvarka === 'pirma_pirkti') return truksta ? `Pirma suraskite trūkstamus ${truksta} pirkiniui, tada prašykite: ${pavadinimas(p)}` : `Pirma nusipirkite, tada prašykite: ${pavadinimas(p)}`;
+    if (p.tvarka === 'pirma_pirkti') return truksta ? `Pirma nusipirkite (jums trūks ${truksta}), tada prašykite: ${pavadinimas(p)}` : `Pirma nusipirkite, tada prašykite: ${pavadinimas(p)}`;
     return truksta ? `Pirma suraskite trūkstamus ${truksta}: ${pavadinimas(p)}` : `Dabar galite kreiptis: ${pavadinimas(p)}`;
   }
   return p.terminas.nuo && p.terminas.nuo > siandien ? `Realiausi pinigai atsidaro ${dataZodziais(p.terminas.nuo, dienuSkirtumas(siandien, p.terminas.nuo) > 300)}: ${pavadinimas(p)}` : `Realiausi pinigai dar neatsidarė: ${pavadinimas(p)}`;
@@ -109,8 +109,9 @@ export function kodelRealiausia(e: Eilute): string[] {
   if (e.turejoPrasideti) r.push('Priėmimas turėjo prasidėti.');
   else if (e.v.verdiktas === 'ruoskis') r.push('Liko sulaukti pradžios.');
   if (e.v.verdiktas === 'gali_dabar' && e.p.tvarka === 'pirma_pirkti' && e.parama && !grazinama(e.p)) r.push(`Grąžintų iki ${eurai(e.parama.parama)} iš ${eurai(e.projektas!)}.`);
-  r.push(abejotina(e) ? 'Skirta naujai pradedantiems: paklauskite, ar dar tinkate.' : 'Visas sąlygas, kurias galime patikrinti, atitinkate.');
-  if (skirtaBendra(e) >= 2 && !abejotina(e)) r.push('Skirta būtent tokiems kaip jūs.');
+  const nauja = abejotina(e) || pirmaKarta(e);
+  r.push(nauja ? 'Skirta pradedantiems pirmą kartą: paklauskite, ar dar tinkate.' : 'Visas sąlygas, kurias galime patikrinti, atitinkate.');
+  if (skirtaBendra(e) >= 2 && !nauja) r.push('Skirta būtent tokiems kaip jūs.');
   if (duodaPinigu(e.p) && !grazinama(e.p)) r.push('Pinigų grąžinti nereikia.');
   r.push(`Paraiškai reikės ${darboTrukme(e.valandos) === 'kelios valandos' ? 'kelių valandų' : darboTrukme(e.valandos).replace('apie', 'maždaug')}.`);
   return r;
@@ -233,7 +234,7 @@ function Kortele({ e, trumpai }: { e: Eilute; trumpai: boolean }) {
   const b = useBukle(); const siandien = useSiandien();
   const { p, v } = e;
   // Pageidavimų tekstai dažnai aprašo išimtis („ilgiau veikiantiems tinka tik…“), varnelė prie jų klaidintų.
-  const tenkina = v.isvados.filter((i) => i.rezultatas === 'TAIP' && i.salyga.jei_ne === 'netinka');
+  const tenkina = v.isvados.filter((i) => i.rezultatas === 'TAIP' && i.salyga.jei_ne === 'netinka' && !(pirmaKarta(e) && PIRMA_KARTA.test(i.salyga.tekstas)));
   const itraukta = b.planas.includes(p.id);
   return (
     <article class="kortele" data-id={p.id} data-verdiktas={v.verdiktas}>
@@ -249,6 +250,7 @@ function Kortele({ e, trumpai }: { e: Eilute; trumpai: boolean }) {
         {b.atsakymai.skolos === true && v.verdiktas === 'gali_dabar' && !p.salygos.some((x) => x.laukas === 'skolos') && <p class="pastaba">Ar skola leidžiama, pasitikslinkite.</p>}
         <div class="k-dvi"><div>
         {!trumpai && tenkina.length > 0 && <Tenkina eil={tenkina} />}
+        {pirmaKarta(e) && <p class="pastaba">Skirta tik pradedantiems pirmą kartą. Jau dirbate, todėl paklauskite skelbėjo, ar dar tinkate.</p>}
         {v.ispejimai.length > 0 && <ul class="saukteliai" aria-label="Įspėjimai">{v.ispejimai.map((i) => <li key={i.salyga.tekstas}>{i.salyga.tekstas}</li>)}</ul>}
         </div><div>
         {!trumpai && <Nezinom p={p} />}
@@ -300,7 +302,7 @@ export function Skaiciai({ e }: { e: Eilute }) {
           <div><dt>Sumokėti iš anksto</dt><dd class={e.aplinkybes.trukstaPinigu ? 'blogai' : ''}>{eurai(srautas!.isAnksto)}</dd></div>
         </> : <>
           <div><dt>Suma</dt><dd class={grazinama(p) || (p.suma.tekstas?.length ?? 0) > 24 ? 'paprasta' : ''}>{duodaPinigu(p) || p.suma.max !== null ? sumosTekstas(p, e.dalis.riba) : 'pinigų neduoda'}</dd></div>
-          {duodaPinigu(p) && <div><dt>{paskola ? 'Dengia' : 'Paramos dalis'}</dt><dd>{daliesTekstas(e)}</dd></div>}
+          {duodaPinigu(p) && <div><dt>{paskola ? 'Dengia' : 'Paramos dalis'}</dt><dd class={daliesTekstas(e).length > 24 ? 'paprasta' : ''}>{daliesTekstas(e)}</dd></div>}
         </>}
         <div><dt>Darbas paraiškai</dt><dd>{darboTrukme(valandos)}</dd></div>
       </dl>

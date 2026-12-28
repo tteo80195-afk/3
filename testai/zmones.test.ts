@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { eilute, eilutes, PRIEMONES, svarbiausia } from '../src/duomenys';
+import { eilute, eilutes, pirmaKarta, PRIEMONES, svarbiausia } from '../src/duomenys';
 import { TUSCIA, type Bukle } from '../src/saugykla';
 import { antraste, galimaSuSkola, kodelRealiausia, nederaSu, sudetis } from '../src/ekranai/Rezultatai';
 import { laikoTekstas } from '../src/ekranai/Grynieji';
@@ -31,7 +31,7 @@ const ukis: Profilis = { ...bendra, formos: ['ukininkas'], savivaldybe: 'Taurag�
 describe('antraštė sako tikrą pirmą žingsnį', () => {
   const an = (x: Bukle) => { const e = svarbiausia(eilutes(x, S), S)!; return { e, t: T(antraste(e, S, false, false)) }; };
   it('kai pirma reikia pirkti ir trūksta pinigų – ne „galite kreiptis“', () => {
-    const { e, t } = an(b(stogdengys, { projektoSuma: 4000 })); expect(e.p.id).toBe('svv-radviliskio-r'); expect(t).toMatch(/^Pirma suraskite trūkstamus 3 000 € pirkiniui, tada prašykite: /);
+    const { e, t } = an(b(stogdengys, { projektoSuma: 4000 })); expect(e.p.id).toBe('svv-radviliskio-r'); expect(t).toMatch(/^Pirma nusipirkite \(jums trūks 3 000 €\), tada prašykite: /);
     expect(kodelRealiausia(e).map(T)).toContain('Grąžintų iki 800 € iš 4 000 €.');
     expect(an(b({ ...stogdengys, nuosavos_lesos: 9000 }, { projektoSuma: 4000 })).t).toMatch(/^Pirma nusipirkite, tada prašykite: /);
   });
@@ -48,6 +48,12 @@ describe('antraštė sako tikrą pirmą žingsnį', () => {
     expect(s(10).p.id).toBe('nauja'); expect(s({ nuo: 36, iki: 60 }).p.id).toBe('kita'); expect(s(null).p.id).toBe('kita');
     expect(kodelRealiausia(s(40, [p])).join(' ')).not.toMatch(/atitinkate|būtent/);
   });
+});
+
+it('„pirmą kartą steigiančiam“ jau ūkininkaujančiam nepažymima kaip tenkinama', () => {
+  const p = priemone({ salygos: [{ laukas: 'formos', op: 'bent_viena', reiksme: ['ukininkas', 'gyventojas'], jei_ne: 'netinka', tekstas: 'Pirmą kartą ūkį steigiančiam žmogui' }] });
+  const e = (x: Profilis) => eilute(p, b({ ...ukis, ...x }), S); expect(pirmaKarta(e({}))).toBe(true); expect(kodelRealiausia(e({})).join(' ')).toMatch(/paklauskite, ar dar tinkate/); expect(kodelRealiausia(e({})).join(' ')).not.toMatch(/atitinkate|būtent/);
+  expect(pirmaKarta(e({ formos: ['gyventojas'], veiklos_men: 0 }))).toBe(false); expect(kodelRealiausia(e({ formos: ['gyventojas'], veiklos_men: 0 })).join(' ')).toMatch(/atitinkate/);
 });
 
 describe('ko žmogus negaus, to neskaičiuojame', () => {
