@@ -10,7 +10,7 @@ Code jo netaiso ranka, o pasiima: `git fetch origin && git show origin/uzduotys:
 | `id` | pastovus trumpas kodas |
 | `pavadinimas`, `skelbia` | kaip oficialiame šaltinyje |
 | `tipas` | `dotacija`, `subsidija`, `paskola`, `garantija`, `investicija`, `ismoka`, `paslauga` (pinigų neduoda) |
-| `statusas` | `atviras`, `nuolatinis`, `planuojamas`, `uzdarytas`, `sustabdytas` |
+| `statusas` | `atviras` (datos paskelbtos ar nustatytos tvarkoje; `nuo` gali būti ateityje, tada iki tos dienos `ruoskis`), `nuolatinis`, `planuojamas` (datos preliminarios arba nežinomos), `uzdarytas`, `sustabdytas` |
 | `suma` | `{min, max, tekstas}` eurais; `null` = šaltinyje nenurodyta |
 | `intensyvumas` | `{max, tekstas}`; `max` procentais; `null` = nenurodyta |
 | `terminas` | `{nuo, iki, tekstas}`; datos `YYYY-MM-DD` arba `null` |

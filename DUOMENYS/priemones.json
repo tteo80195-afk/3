@@ -4,7 +4,7 @@
   "pavadinimas": "Smulkiojo ir vidutinio verslo plėtros rėmimo programa",
   "skelbia": "Šiaulių rajono savivaldybė",
   "tipas": "dotacija",
-  "statusas": "planuojamas",
+  "statusas": "atviras",
   "suma": {
    "min": null,
    "max": 3000,
@@ -521,13 +521,13 @@
   "atmetimo_rizika": "Žmogus įdarbintas prieš kreipiantis į tarnybą, todėl nebėra „siūlytas“.",
   "saltiniai": [
    {
-    "pavadinimas": "Pasvalio rajono savivaldybė pagal Užimtumo tarnybos informaciją",
-    "url": "https://www.pasvalys.lt/naujienos/1/darbdaviams-galimybe-gauti-subsidija-darbo-uzmokesciui:11386",
+    "pavadinimas": "Užimtumo tarnyba",
+    "url": "https://uzt.lt/darbdaviui/subsidijos-darbo-uzmokesciui/",
     "oficialus": true
    },
    {
-    "pavadinimas": "Užimtumo tarnyba",
-    "url": "https://uzt.lt/darbdaviui/subsidijos-darbo-uzmokesciui/",
+    "pavadinimas": "Pasvalio rajono savivaldybė pagal Užimtumo tarnybos informaciją",
+    "url": "https://www.pasvalys.lt/naujienos/1/darbdaviams-galimybe-gauti-subsidija-darbo-uzmokesciui:11386",
     "oficialus": true
    }
   ],
@@ -1110,7 +1110,7 @@
   "pavadinimas": "Trumpos tiekimo grandinės (2027 m. balandis)",
   "skelbia": "Nacionalinė mokėjimo agentūra",
   "tipas": "dotacija",
-  "statusas": "planuojamas",
+  "statusas": "atviras",
   "suma": {
    "min": null,
    "max": 150000,
@@ -1196,7 +1196,7 @@
   "pavadinimas": "Jaunųjų ūkininkų įsikūrimas: lengvatinė paskola",
   "skelbia": "Nacionalinė mokėjimo agentūra",
   "tipas": "paskola",
-  "statusas": "planuojamas",
+  "statusas": "atviras",
   "suma": {
    "min": null,
    "max": 100000,
@@ -1298,7 +1298,7 @@
   "pavadinimas": "Jaunųjų ūkininkų įsikūrimas: dotacija",
   "skelbia": "Nacionalinė mokėjimo agentūra",
   "tipas": "dotacija",
-  "statusas": "planuojamas",
+  "statusas": "atviras",
   "suma": {
    "min": null,
    "max": 60000,
@@ -1395,7 +1395,7 @@
   "pavadinimas": "Labai smulkių ūkių plėtra",
   "skelbia": "Nacionalinė mokėjimo agentūra",
   "tipas": "dotacija",
-  "statusas": "planuojamas",
+  "statusas": "atviras",
   "suma": {
    "min": null,
    "max": 25000,
@@ -1539,7 +1539,7 @@
   "pavadinimas": "ES fondas prekių ženklams, dizainui ir patentams (SME Fund)",
   "skelbia": "EUIPO",
   "tipas": "dotacija",
-  "statusas": "planuojamas",
+  "statusas": "atviras",
   "suma": {
    "min": null,
    "max": 700,
@@ -1576,7 +1576,7 @@
   ],
   "pirma_diena": [
    "Nemokamai pasitikrinkite TMview, ar jūsų pavadinimas laisvas",
-   "Paraišką teik vasario 1 d.: 2026 m. ženklų čekiai baigėsi anksčiau laiko"
+   "Paraišką teikite vasario 1 d.: 2026 m. ženklų čekiai baigėsi anksčiau laiko"
   ],
   "atmetimo_rizika": "Prekių ženklas pateiktas ir apmokėtas dar negavus čekio.",
   "saltiniai": [
@@ -1605,7 +1605,7 @@
   "pavadinimas": "Smulkiojo ir vidutinio verslo rėmimo programa",
   "skelbia": "Druskininkų savivaldybė",
   "tipas": "dotacija",
-  "statusas": "planuojamas",
+  "statusas": "atviras",
   "suma": {
    "min": null,
    "max": 6000,
@@ -1688,7 +1688,7 @@
   "pavadinimas": "Įrangos ir įrankių įsigijimo išlaidų dalinis padengimas",
   "skelbia": "Šiaulių miesto savivaldybė",
   "tipas": "dotacija",
-  "statusas": "planuojamas",
+  "statusas": "atviras",
   "suma": {
    "min": null,
    "max": 3000,
@@ -1785,7 +1785,7 @@
   "pavadinimas": "Reklamos ir svetainės išlaidų dalinis padengimas",
   "skelbia": "Šiaulių miesto savivaldybė",
   "tipas": "dotacija",
-  "statusas": "planuojamas",
+  "statusas": "atviras",
   "suma": {
    "min": null,
    "max": 1000,
@@ -1881,7 +1881,7 @@
   "pavadinimas": "Komercinių patalpų nuomos dalinis padengimas",
   "skelbia": "Šiaulių miesto savivaldybė",
   "tipas": "dotacija",
-  "statusas": "planuojamas",
+  "statusas": "atviras",
   "suma": {
    "min": null,
    "max": 3000,
@@ -2210,7 +2210,7 @@
   "pavadinimas": "Smulkiojo verslo plėtros skatinimo programa",
   "skelbia": "Klaipėdos rajono savivaldybė",
   "tipas": "dotacija",
-  "statusas": "planuojamas",
+  "statusas": "atviras",
   "suma": {
    "min": null,
    "max": 3000,
@@ -2477,7 +2477,7 @@
   "pavadinimas": "Smulkiojo ir vidutinio verslo skatinimas",
   "skelbia": "Panevėžio rajono savivaldybė",
   "tipas": "dotacija",
-  "statusas": "planuojamas",
+  "statusas": "atviras",
   "suma": {
    "min": null,
    "max": null,
