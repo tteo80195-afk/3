@@ -181,7 +181,7 @@ function Skyrius({ pav, paaiskinimas, eil, pirma, pilnu = 2 }: { pav: string; pa
 }
 /** Viena eilutė: pavadinimas, skelbėjas, suma, data. Paspaudus – visa kortelė. */
 function Viena({ e }: { e: Eilute }) {
-  const siandien = useSiandien(); const [atverta, setAtverta] = useState(false); const suma = duodaPinigu(e.p) || e.p.suma.max !== null ? (e.parama ? `iki ${eurai(e.parama.parama)}` : e.dalis.neduoda ? NEDUODA : e.dalis.riba !== null ? `iki ${eurai(e.dalis.riba)}` : 'suma nenurodyta') : 'pinigų neduoda';
+  const siandien = useSiandien(); const [atverta, setAtverta] = useState(false); const suma = duodaPinigu(e.p) || e.p.suma.max !== null ? (e.parama ? `iki ${eurai(e.parama.parama)}` : e.dalis.neduoda ? NEDUODA : e.dalis.riba === null && e.dalis.gali ? `gali būti iki ${eurai(e.dalis.gali.suma)}` : e.dalis.riba !== null ? `iki ${eurai(e.dalis.riba)}` : 'suma nenurodyta') : 'pinigų neduoda';
   return <details class="viena" onToggle={(x) => setAtverta(x.currentTarget.open)}><summary><b>{pavadinimas(e.p)}</b><span>{e.p.skelbia}. {didzioji(suma)}. {beTasko(terminoTekstas(e.p, e.v, siandien))}.</span></summary>{atverta && <Kortele e={e} trumpai />}</details>;
 }
 function Suskleista({ pav, paaiskinimas, eil, atverta }: { pav: string; paaiskinimas?: string; eil: Eilute[]; atverta?: boolean }) {
@@ -202,7 +202,7 @@ function Trumpa({ e }: { e: Eilute }) {
       <a href={`#/priemone/${e.p.id}`}>{pavadinimas(e.p)}</a> <TipoZyma p={e.p} /><Skelbia p={e.p} />
       {e.grupe === 'netinka'
         ? <ul class="kodel-ne">{e.v.netinkaDel.map((i) => <li key={i.salyga.tekstas}>Netinka, nes reikia: „{beTasko(i.salyga.tekstas)}“. Jūsų atsakymas: {atsakymoTekstas(i.salyga.laukas, a, b.nezinau)}.</li>)}</ul>
-        : <p>{beTasko(terminoTekstas(e.p, e.v, siandien))}. {e.grupe === 'laukti' && e.v.neaisku.length === 0 && 'Sąlygas atitinkate.'}{e.grupe === 'kitam_tikslui' && (e.v.neaisku.length ? 'Kelių atsakymų dar trūksta.' : 'Sąlygas atitinkate.')}</p>}
+        : <p>{beTasko(terminoTekstas(e.p, e.v, siandien))}. {e.grupe === 'laukti' && e.v.neaisku.length === 0 && 'Sąlygas atitinkate.'}{e.grupe === 'kitam_tikslui' && (e.dalis.neduoda ?? (e.v.neaisku.length ? 'Kelių atsakymų dar trūksta.' : 'Sąlygas atitinkate.'))}</p>}
     </li>
   );
 }
@@ -279,11 +279,12 @@ export function Skaiciai({ e }: { e: Eilute }) {
           <div><dt>Jūsų dalis</dt><dd>{euruTarpas(parama.savi, (m ?? parama).savi)}</dd></div>
           <div><dt>Sumokėti iš anksto</dt><dd class={e.aplinkybes.trukstaPinigu ? 'blogai' : ''}>{eurai(srautas!.isAnksto)}</dd></div>
         </> : <>
-          <div><dt>Suma</dt><dd class={grazinama(p) || (p.suma.tekstas?.length ?? 0) > 24 ? 'paprasta' : ''}>{duodaPinigu(p) || p.suma.max !== null ? sumosTekstas(p, e.dalis.riba, e.dalis.neduoda) : 'pinigų neduoda'}</dd></div>
+          <div><dt>Suma</dt><dd class={grazinama(p) || (p.suma.tekstas?.length ?? 0) > 24 ? 'paprasta' : ''}>{duodaPinigu(p) || p.suma.max !== null ? sumosTekstas(p, e.dalis) : 'pinigų neduoda'}</dd></div>
           {duodaPinigu(p) && !e.dalis.neduoda && <div><dt>{paskola ? 'Dengia' : 'Paramos dalis'}</dt><dd>{daliesTekstas(e)}</dd></div>}
         </>}
         <div><dt>Darbas paraiškai</dt><dd>{darboTrukme(valandos)}</dd></div>
       </dl>
+      {e.dalis.neduoda && <p class="pastaba">{e.dalis.neduoda}</p>}
       <GalButiDaugiau p={p} gali={e.gali} />
       {p.konkurencija && <p>Konkurencija: {p.konkurencija}.</p>}
       {pirma && <p class={`eiga-eilute kp-${pirma.kas}`}><b>{pirma.antraste}.</b> {p.saskaita?.men ? `Sąskaita – ne senesnė kaip ${kiek(p.saskaita.men, 'mėnesio', 'mėnesių', 'mėnesių')}.` : p.saskaita?.pastaba ?? pirma.tekstas}</p>}

@@ -66,7 +66,7 @@ export const tikJei = (p: Pasiulymas) => !!p.e.p.tik_jei && !p.e.tiketina;
 export const pasitikslinti = (p: Pasiulymas) => tikJei(p) || p.truksta.length > 0;
 export const suTasku = (t: string) => (/ d$/.test(t) ? `${t}.` : t.replace(/\u00a0d$/, '\u00a0d.'));
 export const kadaTekstas = (p: Pasiulymas): string => { const d = p.data && beTasko(dataZodziais(p.data, false)); return p.e.turejoPrasideti ? 'Turėjo prasidėti, pasitikrinkite skelbimą' : p.kada === 'prasideda' ? `Prasideda ${d}` : p.kada === 'baigiasi' ? `Baigiasi ${d}` : d ? `Atvira iki ${d}` : 'Atvira, be termino'; };
-export const kiekDuotu = (e: Eilute): string => (e.parama ? `iki ${eurai(e.parama.parama)}` : e.dalis.neduoda ? didzioji(NEDUODA) : e.dalis.riba !== null ? `iki ${eurai(e.dalis.riba)}` : didzioji(e.p.suma.tekstas ?? 'suma nenurodyta'));
+export const kiekDuotu = (e: Eilute): string => (e.parama ? `iki ${eurai(e.parama.parama)}` : e.dalis.neduoda ? didzioji(NEDUODA) : e.dalis.riba === null && e.dalis.gali ? `gali būti iki ${eurai(e.dalis.gali.suma)}` : e.dalis.riba !== null ? `iki ${eurai(e.dalis.riba)}` : didzioji(e.p.suma.tekstas ?? 'suma nenurodyta'));
 /** Didesnė suma, kurios dar nežadame: priklauso nuo daikto kainos ar kito nežinomo atsakymo. */
 export const galiButi = (e: Eilute): string | null => (e.gali ?? e.dalis.gali ? `Gali būti iki ${eurai((e.gali ?? e.dalis.gali)!.suma)}, jei: ${mazoji(beTasko((e.gali ?? e.dalis.gali)!.tekstas))}` : null);
 

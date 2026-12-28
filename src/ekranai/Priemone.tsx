@@ -37,6 +37,7 @@ export function PriemonesPuslapis({ id }: { id: string }) {
         {e.grupe === 'nepatikrinta' && <p class="ispejimas">Neturime patikrinto oficialaus šaltinio, todėl nežinome, ar šis kvietimas tikrai vyksta. Prieš ką nors darydami paklauskite skelbėjo.</p>}
         {p.reikia_pirma && v.verdiktas !== 'netinka' && <p class="ispejimas">Tinka tik tiems, kas jau gavo kitą paramą: <a href={`#/priemone/${p.reikia_pirma}`}>{PRIEMONES.find((x) => x.id === p.reikia_pirma)?.pavadinimas ?? p.reikia_pirma}</a>. Jei jos neturite, pradėkite nuo jos.</p>}
         {p.tik_jei && v.verdiktas !== 'netinka' && <p class="ispejimas">Tinka tik jei {p.tik_jei}.</p>}
+        {e.dalis.neduoda && v.verdiktas !== 'netinka' && <p class="ispejimas">{e.dalis.neduoda}</p>}
         {e.turejoPrasideti && v.verdiktas !== 'netinka' ? <Turejo e={e} /> : v.laikas && <p class="pastaba">{v.laikas}</p>}
         <p class="mygtukai"><button type="button" class="mygtukas" aria-pressed={itraukta} onClick={() => perjunk('planas', p.id)}>{itraukta ? 'Plane ✓' : 'Į mano planą'}</button>{duodaPinigu(p) && v.verdiktas !== 'netinka' && (formaPagal(p.id) ? <a class="mygtukas antras" href={`#/forma/${p.id}/jus`}>Pildyti tikrą formą</a> : <button type="button" class="mygtukas antras" onClick={() => sukurkJuodrasti(p.id)}>Rengti paraišką</button>)}{itraukta && <a href="#/planas">Atidaryti planą</a>}<a href={`#/santrauka/${p.id}`}>Santrauka buhalterei</a></p>
       </header>
@@ -49,7 +50,7 @@ export function PriemonesPuslapis({ id }: { id: string }) {
         <Nezinom p={p} />
       </section>}
       <div class="skleidiniai">
-        {visos && <details><summary>Kodėl tinka ({v.isvados.length})</summary><p>Atitinkate visas sąlygas, kurias galime patikrinti.</p><Salygos e={e} /></details>}
+        {visos && <details><summary>{e.dalis.neduoda ? 'Kurias programos sąlygas atitinkate' : 'Kodėl tinka'} ({v.isvados.length})</summary><p>Atitinkate visas sąlygas, kurias galime patikrinti.</p><Salygos e={e} /></details>}
         {p.rankines_salygos.length > 0 && <details><summary>Pasitikrinkite patys ({p.rankines_salygos.length})</summary><p>Šių sąlygų pagal jūsų atsakymus patikrinti negalime.</p><ul>{p.rankines_salygos.map((r) => <li key={r}>{r}</li>)}</ul></details>}
         {rizikos.length > 0 && <details><summary>Dėl ko dažniausiai atmeta</summary>{rizikos.map((r) => <p key={r}>{r}</p>)}</details>}
         <Dokumentai e={e} />
