@@ -52,8 +52,8 @@ it('klientui nerodoma didesnė suma, nei kainuoja jo projektas, kai procento ne�
 describe('kiek laiko reikia ir kiek pinigų skirta', () => {
   const kirp: Profilis = { ...bendra, formos: ['individuali_veikla'], savivaldybe: 'Ignalinos r.', sektorius: 'paslaugos', veiklos_men: 24, tikslai: ['iranga'] };
   it('biudžetas – projektais, o ne procentais', () => {
-    expect(T(biudzetoTekstas(pr('vvg-ignalinos-socialinis-verslas-2027'))!)).toBe('Visam kvietimui – 145 189 €: užteks maždaug 3 projektams');
-    expect(uzteks(pr('vvg-anyksciu-verslas-2027'))).toBe('planuojama projektų: 3'); expect(uzteks(pr('vvg-ignalinos-verslas-2027'))).toBe('užteks vienam projektui');
+    expect(T(biudzetoTekstas(pr('vvg-ignalinos-socialinis-verslas-2027'))!)).toBe('Visam kvietimui – 145 189 €: užteks maždaug 3 projektams po 50 000 €');
+    expect(uzteks(pr('vvg-anyksciu-verslas-2027'))).toBe('planuojama projektų: 3'); expect(uzteks(pr('vvg-ignalinos-verslas-2027'))).toMatch(/^užteks vienam projektui už /);
   });
   it('kiekvienai priemonei yra pasiruošimo laikas; turint dokumentus jis trumpesnis', () => {
     for (const e of visos(kirp)) { expect(e.pasiruos.nuo, e.p.id).toBeGreaterThan(0); expect(e.pasiruos.iki, e.p.id).toBeGreaterThanOrEqual(e.pasiruos.nuo); expect(pasiruosimoTekstas(e.pasiruos)).toMatch(/^\d+(–\d+)? (dien|savai)/); }

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import lentele from '../../data/klientai-pavyzdys.csv?raw';
 import { useSiandien } from '../saugykla';
 import { csv, importuok } from '../variklis/klientai';
@@ -28,7 +28,9 @@ export function Pavyzdys() {
   const siandien = useSiandien(); const turi = useKlientai().klientai.length > 0; const lent = useMemo(() => pavyzdziuLentele(lentele), []);
   const s = useMemo(() => visiKlientai(importuok(lent, siandien).klientai, siandien), [siandien]);
   // Tie patys dešimt klientų su mažiau stulpelių: skaičiai suskaičiuoti, ne surašyti.
-  const laiptai = useMemo(() => LAIPTAI.map((st) => visiKlientai(importuok(tikStulpeliai(lent, st), siandien).klientai, siandien).filter(siuloma).length), [siandien]);
+  // Lentelė toli apačioje, o skaičiavimas lėtame telefone trunka: po pirmo vaizdo, po vieną eilutę.
+  const [laiptai, setLaiptai] = useState<number[]>([]);
+  useEffect(() => { let t = 0; const kita = (i: number, turime: number[]) => { if (i === LAIPTAI.length) return; t = window.setTimeout(() => { const n = [...turime, visiKlientai(importuok(tikStulpeliai(lent, LAIPTAI[i]!), siandien).klientai, siandien).filter(siuloma).length]; setLaiptai(n); kita(i + 1, n); }, 250); }; kita(0, []); return () => clearTimeout(t); }, [siandien]);
   const yra = s.filter(siuloma); const kodel = new Map(s.map((x) => [x, kodelNieko(x, siandien)] as const)); const klausti = s.filter((x) => !yra.includes(x) && ATSAKYMO.has(kodel.get(x)?.rusis ?? 'netinka')); const nieko = s.filter((x) => !yra.includes(x) && !klausti.includes(x)); const v = isViso(s);
   const formos = (x: KlientoSarasas) => x.siulyti.map((p) => formaPagal(p.e.p.id)).find((f) => f && PAVYZDINES_FORMOS[f.priemone]?.klientas === nr(x)) ?? null;
   const suForma = s.find(formos); const [id, setId] = useState<string | null>(null); const x = s.find((y) => y.k.id === id) ?? suForma ?? yra[0] ?? s[0]!;
@@ -64,7 +66,7 @@ export function Pavyzdys() {
           <li><b>Pasiruoškite lentelę.</b> Tinka jūsų „Excel“ su stulpelių pavadinimais: suprantame ir „Teisinė forma“, ir „Miestas“. Jei lentelės neturite, imkite šabloną ir ištrinkite dvi pavyzdines eilutes. Pradėkite nuo 5–10 klientų. Vardų nereikia, užtenka kodų, pvz., „K-001“.
             <p><button type="button" class="mygtukas antras" onClick={sablonas}>Atsisiųsti šabloną</button></p></li>
           <li><b>Užpildykite, ką žinote.</b> Tuščias langelis – „nežinau“. Šių {s.length} klientų pavyzdys rodo, kiek ko reikia:
-            <table class="pvz-laiptai"><thead><tr><th>Stulpeliai</th><th>Kam jau galima siūlyti</th></tr></thead><tbody>{STULPELIU_LAIPTAI.map((st, i) => <tr key={i}><td>{i > 0 && 'ir dar: '}{st.map((y) => `„${y}“`).join(', ')}</td><td><b>{laiptai[i]}</b> iš {s.length}</td></tr>)}</tbody></table>
+            <table class="pvz-laiptai"><thead><tr><th>Stulpeliai</th><th>Kam jau galima siūlyti</th></tr></thead><tbody>{STULPELIU_LAIPTAI.map((st, i) => <tr key={i}><td>{i > 0 && 'ir dar: '}{st.map((y) => `„${y}“`).join(', ')}</td><td><b>{laiptai[i] ?? '…'}</b> iš {s.length}</td></tr>)}</tbody></table>
             Prie kitų klientų parašyta, ko dar paklausti. „Ko reikia“ – ką klientas nori pirkti ar daryti: be to paramos parinkti negalime. Prie „Skolos“ ir „Kaime“ rašykite „taip“ arba „ne“.</li>
           <li><b>{turi ? 'Įkelkite savo sąraše.' : 'Įkelkite failą arba įklijuokite lentelę iš „Excel“ kartu su stulpelių pavadinimais.'}</b> Lentelė lieka jūsų naršyklėje. Mes jos negauname ir nematome.
             <p class="mygtukai"><a class="mygtukas" href="#/klientai">{turi ? 'Atidaryti savo sąrašą' : 'Įkelti savo lentelę'}</a></p></li>

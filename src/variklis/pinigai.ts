@@ -123,7 +123,7 @@ export function uzteks(p: Priemone): string | null {
   const b = p.biudzetas; if (!b) return null; if (!b.projektu && !p.suma.max) return '';
   const n = b.projektu ?? b.suma / p.suma.max!; const m = Math.max(1, Math.round(n)); const tiksliai = !!b.projektu || Math.abs(n - m) < 0.02;
   if (m > 200) return '';
-  return b.projektu ? `planuojama projektų: ${b.projektu}` : `užteks ${tiksliai ? '' : 'maždaug '}${m === 1 ? 'vienam projektui' : kiek(m, 'projektui', 'projektams', 'projektų')}`;
+  return b.projektu ? `planuojama projektų: ${b.projektu}` : `užteks ${tiksliai ? '' : 'maždaug '}${m === 1 ? 'vienam projektui' : kiek(m, 'projektui', 'projektams', 'projektų')}${m === 1 ? ' už' : ' po'} ${eurai(p.suma.max!)}`;
 }
 export function biudzetoTekstas(p: Priemone): string | null {
   const b = p.biudzetas; if (!b) return null; const u = uzteks(p);

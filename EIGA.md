@@ -187,7 +187,7 @@ Per vieną iš keturių pilnų paleidimų vienas naršyklės testas krito ir nep
 
 | Punktas | Padaryta | Kaip patikrinta | Kas NEpadaryta |
 |---|---|---|---|
-| Kvietimo biudžetas | „Visam kvietimui skirta 145 189 €: jei visi prašytų didžiausios sumos, užtektų maždaug 3 projektams“ – 77 įrašuose | kiekviena suma sulyginta su šaltiniu, klaidingų 0 | Kitų kvietimų biudžeto šaltinyje neradome – nieko nerodome |
+| Kvietimo biudžetas | „Visam kvietimui – 145 189 €: užteks maždaug 3 projektams po 50 000 €“ – 77 įrašuose | kiekviena suma sulyginta su šaltiniu, klaidingų 0 | Kitų kvietimų biudžeto šaltinyje neradome – nieko nerodome |
 | Be interneto | Kartą atidaryta svetainė veikia išjungus internetą, parašo, kurios dienos duomenys | e2e | Tikrame telefone nebandyta |
 | Kvietimas baigiasi | „Greičiausiai nebespėsite, ruoškitės kitam“, kai lieka mažiau, nei reikia pasiruošti | e2e, testas | |
 | Per kiek pasiruošiu | Kiekvienai priemonei – darbo dienos pagal dokumentus ir prašymo formą | testai | Dienos – mūsų vertinimas, ne statistika |
