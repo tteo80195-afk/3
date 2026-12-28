@@ -21,7 +21,7 @@
  {
   "savivaldybe": "Elektrėnų",
   "lygis": "skaityta",
-  "puslapis": "https://www.elektrenai.lt/",
+  "puslapis": "https://www.elektrenai.lt/go.php/lit/Smulkiojo-verslo-ir-kaimo-pletros-programa/3",
   "kas": "2026 m. priėmė vos dvi savaites: gegužės 4–17 d. Skirta įmonėms iki 10 darbuotojų, individualiai veiklai ir ūkininkams.",
   "saltinis": {
    "pavadinimas": "Infoerdvė",
@@ -110,8 +110,20 @@
  },
  {
   "savivaldybe": "Kupiškio r.",
-  "lygis": "neradome",
+  "lygis": "skaityta",
   "puslapis": "https://www.kupiskis.lt/",
+  "kas": "Kompensuoja per pastaruosius 18 mėnesių patirtas išlaidas; įrangai iki 50 %, daugiausia 2 500 €. Priėmimo datų puslapyje nėra.",
+  "pirma_pirkti": true,
+  "saltinis": {
+   "pavadinimas": "Globalus Kupiškis, Kupiškio rajono savivaldybė",
+   "url": "https://globalus.kupiskis.lt/dirbti/",
+   "oficialus": true
+  },
+  "citata": "iki 50 proc. patirtų išlaidų, bet ne daugiau kaip 2500 eurų",
+  "priemones": [
+   "svv-kupiskio-r",
+   "svv-kupiskio-darbo-vieta"
+  ],
   "patikrinta": "2026-12-28"
  },
  {
@@ -163,20 +175,30 @@
   "savivaldybe": "Prienų r.",
   "lygis": "skaityta",
   "puslapis": "https://www.prienai.lt/",
-  "kas": "Paraiškas priima visus metus ir kompensuoja jau patirtas išlaidas.",
+  "kas": "Kompensuoja jau patirtas išlaidas: iki 50 %, daugiausia 4 500 € per metus. Paraiškas priima pagal poreikį.",
   "pirma_pirkti": true,
   "saltinis": {
-   "pavadinimas": "Kauno prekybos, pramonės ir amatų rūmai",
-   "url": "https://chamber.lt/naujienos/prienu-rajono-savivaldybes-mero-pusryciuose-su-verslininkais-investiciju-galimybes-verslo-aktualijos-ir-prienu-krasto-pletros-perspektyvos/",
-   "oficialus": false
+   "pavadinimas": "VšĮ „Prienai“ (savivaldybės turizmo ir verslo informacija)",
+   "url": "https://www.infoprienai.lt/info/parama/",
+   "oficialus": true
   },
-  "citata": "Paraiškos priimamos visus metus",
+  "citata": "ne daugiau kaip 50 procentų išlaidų ir ne daugiau kaip 4500 Eur",
+  "priemones": [
+   "svv-prienu-r"
+  ],
   "patikrinta": "2026-12-28"
  },
  {
   "savivaldybe": "Rietavo",
-  "lygis": "puslapis",
+  "lygis": "skaityta",
   "puslapis": "https://rietavas.lt/verslui/informacija-verslui/",
+  "kas": "Subsidijuoja pradines steigimo išlaidas mažoms įmonėms, dalį naujos darbo vietos ir technikos išlaidų. Sumų ir datų puslapyje nėra.",
+  "saltinis": {
+   "pavadinimas": "Globalus Rietavas, Rietavo savivaldybė",
+   "url": "https://globalus.rietavas.lt/dirbti/",
+   "oficialus": true
+  },
+  "citata": "subsidijuoja pradines steigimosi išlaidas mažoms ir labai mažoms verslo įmonėms",
   "patikrinta": "2026-12-28"
  },
  {
@@ -224,21 +246,36 @@
  },
  {
   "savivaldybe": "Visagino",
-  "lygis": "puslapis",
+  "lygis": "skaityta",
   "puslapis": "https://www.visaginas.lt/naujienos/kvieciame-teikti-paraiskas-pagal-visagino-savivaldybes-smulkiojo-ir-vidutinio-verslo-pletros-priemones/11304",
+  "kas": "2026 m. paraiškas priėmė iki gegužės 29 d. Įrangai grąžina iki 60 %, daugiausia 6 000 €.",
+  "saltinis": {
+   "pavadinimas": "Visagino savivaldybė",
+   "url": "https://www.visaginas.lt/naujienos/kvieciame-teikti-paraiskas-pagal-visagino-savivaldybes-smulkiojo-ir-vidutinio-verslo-pletros-priemones/11304",
+   "oficialus": true
+  },
+  "citata": "priimamos iki 2026 m. gegužės 29 d. 24 valandos",
+  "priemones": [
+   "svv-visagino"
+  ],
   "patikrinta": "2026-12-28"
  },
  {
   "savivaldybe": "Šakių r.",
   "lygis": "skaityta",
   "puslapis": "https://www.visitsakiai.lt/verslo-pletros-fondas-1/",
-  "kas": "Smulkaus ir vidutinio verslo plėtros fondo paraiškas renka balandį ir spalį, paskoloms – kovą ir rugpjūtį.",
+  "kas": "Smulkaus ir vidutinio verslo plėtros fondo paraiškas renka balandį ir spalį, paskoloms – ir kovą bei rugpjūtį.",
   "saltinis": {
    "pavadinimas": "Šakių turizmo ir verslo informacijos centras",
    "url": "https://www.visitsakiai.lt/verslo-pletros-fondas-1/",
    "oficialus": true
   },
-  "citata": "Balandžio mėn. Visoms priemonėms",
+  "citata": "balandžio ir spalio mėnesį negrąžintinai paramai gauti",
+  "priemones": [
+   "svv-sakiu-r",
+   "svv-sakiu-paskola",
+   "svv-sakiu-ideja"
+  ],
   "patikrinta": "2026-12-28"
  },
  {

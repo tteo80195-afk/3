@@ -119,7 +119,7 @@ test('kas pasikeitė: po mėnesio – tik elektrikui tinkamos naujienos, perži�
 });
 test('trims savivaldybėms – trys skirtingi sakiniai, savo rajono programą turinčiam – jokio', async ({ page }) => {
   const s: string[] = [];
-  for (const sav of ['Kauno m.', 'Utenos r.', 'Visagino']) {
+  for (const sav of ['Kauno m.', 'Utenos r.', 'Širvintų r.']) {
     const p = await page.context().newPage(); await atverk(p, { ...ZMONES.mb, atsakymai: { ...(ZMONES.mb as { atsakymai: object }).atsakymai, savivaldybe: sav } }); s.push(await p.locator('.sav-zinia').innerText()); await p.close();
   }
   expect(new Set(s).size).toBe(3);

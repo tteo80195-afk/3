@@ -3810,5 +3810,1338 @@
     "ko_nezinom": [
       "Puslapio atverti nepavyko, todėl sumos, termino ir sąlygų nerodome."
     ]
+  },
+  {
+    "id": "svv-prienu-r",
+    "pavadinimas": "Smulkiojo ir vidutinio verslo subjektų rėmimas",
+    "skelbia": "Prienų rajono savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "nuolatinis",
+    "suma": {
+      "min": null,
+      "max": 4500,
+      "tekstas": "iki 4 500 € per metus: įrangai iki 4 500 €, svetainei iki 700 €, reklamai ir parodoms po 500 €, steigimui ir mokymams po 300 €. Atskirai: 1 000 € už naują darbo vietą, iki 4 000 € lauko reklamai"
+    },
+    "intensyvumas": {
+      "max": 50,
+      "tekstas": "ne daugiau kaip 50 % išlaidų"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Termino nėra, paraiškos teikiamos pagal poreikį. Pritrūkus pinigų, gali nukelti į kitų metų pirmą ketvirtį"
+    },
+    "tikslai": [
+      "iranga",
+      "steigimas",
+      "rinkodara",
+      "skaitmeninimas",
+      "mokymai",
+      "patalpos",
+      "idarbinimas",
+      "eksportas",
+      "intelektine_nuosavybe"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Prienų r.",
+        "jei_ne": "netinka",
+        "tekstas": "Įmonė ar veikla turi būti įregistruota Prienų r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Mažai ar vidutinei įmonei arba žmogui su individualia veikla ar verslo liudijimu; asociacijoms neskiriama"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Pirminei žemės ūkio gamybai parama neskiriama"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "ispeja",
+        "tekstas": "Reikia pažymos, kad neturite mokestinės skolos"
+      }
+    ],
+    "rankines_salygos": [
+      "Įranga turi būti nauja ir verta bent 500 €, o veikla – ne senesnė kaip 3 metai",
+      "Verslo liudijimas turi būti išpirktas visoms dienoms iki metų pabaigos",
+      "Paramą galima gauti ne daugiau kaip 2 metus iš eilės",
+      "Kartu su kita parama negali viršyti 50 % išlaidų",
+      "Už darbo vietą prašoma tik po 12 mėnesių nuo jos įkūrimo; reikia viso etato",
+      "Neremiami lošimai, medžioklė, lombardai, draudimas ir brokeriai"
+    ],
+    "pirma_diena": [
+      "Parašykite administracija@prienai.lt ir paklauskite, ar dar yra šių metų pinigų ir kada posėdžiauja komisija",
+      "Surinkite pastarųjų 12 mėnesių sąskaitas ir apmokėjimo įrodymus",
+      "Atsisiųskite ir užpildykite paraiškos formą",
+      "Gavę laišką dėl trūkstamų dokumentų, atsakykite per 5 darbo dienas"
+    ],
+    "atmetimo_rizika": "Išlaidos senesnės nei 12 mėnesių arba per 5 darbo dienas nepateikti trūkstami dokumentai.",
+    "saltiniai": [
+      {
+        "pavadinimas": "VšĮ „Prienai“ (savivaldybės turizmo ir verslo informacija)",
+        "url": "https://www.infoprienai.lt/info/parama/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Rėmimo tvarkos aprašas (2025-06-26, Nr. T3-183)",
+        "url": "https://www.infoprienai.lt/data/ckfinder/files/Tvarkos%20apra%C5%A1as.DOC",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [
+      "Ar tvarka keista po 2025 m. birželio: savivaldybės svetainė ir teisės aktų registras neatsidarė, skaitėme informacijos centro paskelbtą tekstą",
+      "Kiek pinigų skirta 2027 m."
+    ],
+    "kontaktai": "administracija@prienai.lt, Laisvės a. 12, Prienai",
+    "avansas": 0,
+    "dokumentai": [
+      "Paraiškos forma",
+      "Sąskaitos ir jų apmokėjimo įrodymai",
+      "VMI arba Registrų centro pažyma, kad nėra skolų",
+      "Nuomos sutartis (jei prašote už nuomą)",
+      "„Sodros“ pažymos apie darbuotojų skaičių (jei prašote už darbo vietą)"
+    ],
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "men": 12
+    },
+    "pakopos": [
+      {
+        "tikslai": [
+          "iranga"
+        ],
+        "procentai": 50,
+        "riba": 4500,
+        "tekstas": "Naujas daiktas, vertas bent 500 €, kai veikla ne senesnė kaip 3 metai",
+        "vienetas_nuo": 500,
+        "salygos": [
+          {
+            "laukas": "veiklos_men",
+            "op": "ne_daugiau",
+            "reiksme": 36,
+            "jei_ne": "netinka",
+            "tekstas": "Veikla ne senesnė kaip 3 metai"
+          }
+        ]
+      },
+      {
+        "tikslai": [
+          "steigimas"
+        ],
+        "procentai": 50,
+        "riba": 300,
+        "tekstas": "Įmonės steigimo išlaidos, kai įmonei ne daugiau kaip 12 mėnesių",
+        "salygos": [
+          {
+            "laukas": "veiklos_men",
+            "op": "ne_daugiau",
+            "reiksme": 12,
+            "jei_ne": "netinka",
+            "tekstas": "Įmonė įsteigta ne anksčiau kaip prieš 12 mėnesių"
+          }
+        ]
+      },
+      {
+        "tikslai": [
+          "rinkodara"
+        ],
+        "procentai": 50,
+        "riba": 500,
+        "tekstas": "Reklama, kai veikla ne senesnė kaip 3 metai",
+        "salygos": [
+          {
+            "laukas": "veiklos_men",
+            "op": "ne_daugiau",
+            "reiksme": 36,
+            "jei_ne": "netinka",
+            "tekstas": "Veikla ne senesnė kaip 3 metai"
+          }
+        ]
+      },
+      {
+        "tikslai": [
+          "rinkodara",
+          "eksportas"
+        ],
+        "procentai": 50,
+        "riba": 500,
+        "tekstas": "Dalyvavimas parodoje, konkurse ar mugėje"
+      },
+      {
+        "tikslai": [
+          "skaitmeninimas"
+        ],
+        "procentai": 50,
+        "riba": 700,
+        "tekstas": "Įmonės svetainė (tik vieną kartą), kai veikla ne senesnė kaip 5 metai",
+        "salygos": [
+          {
+            "laukas": "veiklos_men",
+            "op": "ne_daugiau",
+            "reiksme": 60,
+            "jei_ne": "netinka",
+            "tekstas": "Veikla ne senesnė kaip 5 metai"
+          }
+        ]
+      },
+      {
+        "tikslai": [
+          "mokymai"
+        ],
+        "procentai": 50,
+        "riba": 300,
+        "tekstas": "Kursai ir seminarai, susiję su veikla"
+      },
+      {
+        "tikslai": [
+          "patalpos"
+        ],
+        "procentai": 50,
+        "riba": 4500,
+        "tekstas": "Patalpų nuoma, kai veikla ne senesnė kaip 3 metai",
+        "salygos": [
+          {
+            "laukas": "veiklos_men",
+            "op": "ne_daugiau",
+            "reiksme": 36,
+            "jei_ne": "netinka",
+            "tekstas": "Veikla ne senesnė kaip 3 metai"
+          }
+        ]
+      },
+      {
+        "tikslai": [
+          "idarbinimas"
+        ],
+        "procentai": null,
+        "riba": 1000,
+        "tekstas": "Už kiekvieną naują viso etato darbo vietą"
+      },
+      {
+        "tikslai": [
+          "intelektine_nuosavybe"
+        ],
+        "procentai": 50,
+        "riba": 4500,
+        "tekstas": "Prekės ženklo registravimas, kai veikla ne senesnė kaip 3 metai",
+        "salygos": [
+          {
+            "laukas": "veiklos_men",
+            "op": "ne_daugiau",
+            "reiksme": 36,
+            "jei_ne": "netinka",
+            "tekstas": "Veikla ne senesnė kaip 3 metai"
+          }
+        ]
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "ne daugiau kaip 50 procentų išlaidų ir ne daugiau kaip 4500 Eur",
+        "url": "https://www.infoprienai.lt/data/ckfinder/files/Tvarkos%20apra%C5%A1as.DOC"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "teikia paraiškas Paramos lėšoms gauti pagal poreikį",
+        "url": "https://www.infoprienai.lt/data/ckfinder/files/Tvarkos%20apra%C5%A1as.DOC"
+      }
+    ]
+  },
+  {
+    "id": "svv-sakiu-r",
+    "pavadinimas": "Smulkaus ir vidutinio verslo plėtros fondas: išlaidų kompensavimas",
+    "skelbia": "Šakių rajono savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 4000,
+      "tekstas": "įrangai naujai darbo vietai iki 4 000 €, reklamai, parodai, mokymams ir projektavimui iki 1 500 €, verslo planui iki 1 000 €, įmonės steigimui iki 150 €"
+    },
+    "intensyvumas": {
+      "max": 80,
+      "tekstas": "įrangai ir steigimui 80 %, reklamai, parodai ir mokymams 50 %"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Pagal nuostatus renkama kasmet balandį ir spalį, kol yra pinigų. 2026 m. papildomai rinko lapkritį. 2027 m. tikslios dienos dar nepaskelbtos"
+    },
+    "tikslai": [
+      "iranga",
+      "steigimas",
+      "rinkodara",
+      "mokymai",
+      "eksportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Šakių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Turite būti registruoti Šakių r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Įmonei, viešajai įstaigai arba žmogui su individualia veikla ar verslo liudijimu"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "it",
+          "zemes_ukis",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Didmeninė ir mažmeninė prekyba neremiama"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Augalininkystė, gyvulininkystė ir medžioklė neremiamos"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Negalima turėti skolų valstybei, savivaldybei ar „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Įrangai būtina nauja darbo vieta: darbuotojas pagal sutartį arba mažosios bendrijos narys",
+      "Tarp paramų turi praeiti 12 mėnesių, iš viso galima gauti 2 kartus; steigimui ir naujos darbo vietos įrangai tai netaikoma",
+      "Jei pinigų neužtenka, pirmenybė dar negavusiems paramos, kuriantiems darbo vietas ir verslininkams iki 29 metų",
+      "Taip pat neremiama: gėrimų ir tabako gamyba, automobilių prekyba, finansai, nekilnojamasis turtas, teisinė veikla, lošimai",
+      "PVM mokėtojams PVM nekompensuojamas"
+    ],
+    "pirma_diena": [
+      "Paskambinkite +370 612 17767 ir pasitikrinkite, ar jūsų veikla remiama ir kada balandį prasidės priėmimas",
+      "Susirinkite pastarųjų 24 mėnesių sąskaitas ir banko išrašus",
+      "Įrangai pasiruoškite darbo sutartį arba bendrijos narių sąrašą",
+      "Atsisiųskite prašymo formą ir užpildykite SVV statuso deklaraciją"
+    ],
+    "atmetimo_rizika": "Įranga nupirkta, bet nesukurta nauja darbo vieta, arba veikla yra neremiamų sąraše.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Šakių turizmo ir verslo informacijos centras: Verslo plėtros fondas",
+        "url": "https://www.visitsakiai.lt/verslo-pletros-fondas-1/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Fondo nuostatai (2026-06-19, Nr. T-132)",
+        "url": "https://www.visitsakiai.lt/data/ckfinder/files/SVVPF%20nuostatai%202026%20T-132.pdf",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "2025 m. paraiškų suvestinė",
+        "url": "https://www.visitsakiai.lt/data/ckfinder/files/SVVPF%20paraisk%C5%B3%20suvestin%C4%97%202025%20m_.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [
+      "Kiek pinigų fonde bus 2027 m.",
+      "Tikslios 2027 m. priėmimo dienos: nuostatai nurodo tik mėnesius"
+    ],
+    "kontaktai": "+370 612 17767, Bažnyčios g. 4, Šakiai",
+    "konkurencija": "2025 m. gauta 10 paraiškų, paramą gavo 9, iš viso 13 923,58 €",
+    "avansas": 0,
+    "dokumentai": [
+      "Prašymas su pareiškėjo anketa",
+      "Sąskaitos ir apmokėjimo dokumentai",
+      "SVV statuso deklaracija",
+      "Įsakymai dėl įrangos priskyrimo ilgalaikiam turtui (įrangai)",
+      "VMI ir „Sodros“ pažymos, asmens dokumentas ir gyvenamosios vietos deklaracija (jei kreipiasi žmogus)"
+    ],
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "men": 24
+    },
+    "pakopos": [
+      {
+        "tikslai": [
+          "iranga"
+        ],
+        "procentai": 80,
+        "riba": 4000,
+        "tekstas": "Veiklai būtina įranga, kai veikla ne senesnė kaip 18 mėnesių ir sukuriama darbo vieta",
+        "salygos": [
+          {
+            "laukas": "veiklos_men",
+            "op": "ne_daugiau",
+            "reiksme": 18,
+            "jei_ne": "netinka",
+            "tekstas": "Veikla ne senesnė kaip 18 mėnesių"
+          }
+        ]
+      },
+      {
+        "tikslai": [
+          "iranga"
+        ],
+        "procentai": 80,
+        "riba": 4000,
+        "tekstas": "Įmonei iki 4 metų: įranga naujai viso etato darbo vietai, iki 4 000 € vienai vietai",
+        "salygos": [
+          {
+            "laukas": "veiklos_men",
+            "op": "ne_daugiau",
+            "reiksme": 48,
+            "jei_ne": "netinka",
+            "tekstas": "Įmonė ne senesnė kaip 4 metai"
+          },
+          {
+            "laukas": "formos",
+            "op": "bent_viena",
+            "reiksme": [
+              "mb",
+              "uab",
+              "ii",
+              "kooperatyvas",
+              "vsi"
+            ],
+            "jei_ne": "netinka",
+            "tekstas": "Tik įmonėms"
+          }
+        ]
+      },
+      {
+        "tikslai": [
+          "steigimas"
+        ],
+        "procentai": 80,
+        "riba": 150,
+        "tekstas": "Įmonės steigimo išlaidos"
+      },
+      {
+        "tikslai": [
+          "rinkodara"
+        ],
+        "procentai": 50,
+        "riba": 1500,
+        "tekstas": "Rinkodaros programa"
+      },
+      {
+        "tikslai": [
+          "eksportas"
+        ],
+        "procentai": 50,
+        "riba": 1500,
+        "tekstas": "Vieta parodoje"
+      },
+      {
+        "tikslai": [
+          "mokymai"
+        ],
+        "procentai": 50,
+        "riba": 1500,
+        "tekstas": "Mokymai vienam žmogui; visai įmonei iki 3 000 €"
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "80 procentų veiklai būtinos įrangos įsigijimo išlaidų, bet ne daugiau kaip 4000 eurų",
+        "url": "https://www.visitsakiai.lt/data/ckfinder/files/SVVPF%20nuostatai%202026%20T-132.pdf"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "balandžio ir spalio mėnesį negrąžintinai paramai gauti",
+        "url": "https://www.visitsakiai.lt/data/ckfinder/files/SVVPF%20nuostatai%202026%20T-132.pdf"
+      }
+    ]
+  },
+  {
+    "id": "svv-sakiu-paskola",
+    "pavadinimas": "Smulkaus ir vidutinio verslo plėtros fondas: beprocentė paskola",
+    "skelbia": "Šakių rajono savivaldybė",
+    "tipas": "paskola",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 10000,
+      "tekstas": "iki 10 000 €, be palūkanų"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": "Ne daugiau, nei reikia pagal verslo planą"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Pagal nuostatus renkama kasmet kovą, balandį, rugpjūtį ir spalį, kol yra pinigų. 2027 m. tikslios dienos dar nepaskelbtos"
+    },
+    "tikslai": [
+      "iranga",
+      "apyvartines",
+      "patalpos"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Šakių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Turite būti registruoti Šakių r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas",
+          "vsi"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Mažai ar vidutinei įmonei arba žmogui su individualia veikla ar verslo liudijimu"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "it",
+          "zemes_ukis",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Didmeninė ir mažmeninė prekyba neremiama"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Augalininkystė, gyvulininkystė ir medžioklė neremiamos"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Negalima turėti skolų valstybei, savivaldybei ar „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Už paskolą turi laiduoti kitas žmogus – ne sutuoktinis ir ne įmonės vadovas",
+      "Pusę paskolos reikia grąžinti per 24 mėnesius, visą – per 36 mėnesius",
+      "Paskola turi būti skirta verslui ar jo plėtrai, reikia verslo plano",
+      "Per 10 metų galima gauti ne daugiau kaip 2 paskolas",
+      "Taip pat neremiama: gėrimų ir tabako gamyba, automobilių prekyba, finansai, nekilnojamasis turtas, teisinė veikla, lošimai"
+    ],
+    "pirma_diena": [
+      "Susitarkite su laiduotoju: jam reikės pajamų dokumentų ir anketos",
+      "Parašykite verslo planą pagal fondo pavyzdį ir nurodykite, kiek pinigų reikia",
+      "Paskambinkite +370 612 17767 ir paklauskite, kiek pinigų fonde liko paskoloms"
+    ],
+    "atmetimo_rizika": "Nėra tinkamo laiduotojo.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Šakių turizmo ir verslo informacijos centras: Verslo plėtros fondas",
+        "url": "https://www.visitsakiai.lt/verslo-pletros-fondas-1/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Fondo nuostatai (2026-06-19, Nr. T-132)",
+        "url": "https://www.visitsakiai.lt/data/ckfinder/files/SVVPF%20nuostatai%202026%20T-132.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [
+      "Kiek pinigų paskoloms bus 2027 m.",
+      "Tikslios 2027 m. priėmimo dienos: nuostatai nurodo tik mėnesius"
+    ],
+    "kontaktai": "+370 612 17767, Bažnyčios g. 4, Šakiai",
+    "konkurencija": "2025 m. gautos 9 paraiškos paskoloms, patenkintos visos 9 (kartu su termino pratęsimais)",
+    "dokumentai": [
+      "Prašymas su pareiškėjo anketa",
+      "Verslo planas",
+      "SVV statuso deklaracija",
+      "Laiduotojo anketa, asmens dokumentas ir pajamų dokumentai",
+      "VMI ir „Sodros“ pažymos (jei kreipiasi žmogus)"
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "teikiamos iki 10 000,00 Eur (dešimt tūkstančių eurų) dydžio beprocentės paskolos",
+        "url": "https://www.visitsakiai.lt/data/ckfinder/files/SVVPF%20nuostatai%202026%20T-132.pdf"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "kovo, balandžio, rugpjūčio ir spalio mėnesį 6.3.1 papunktyje aprašytai paramos priemonei",
+        "url": "https://www.visitsakiai.lt/data/ckfinder/files/SVVPF%20nuostatai%202026%20T-132.pdf"
+      }
+    ]
+  },
+  {
+    "id": "svv-sakiu-ideja",
+    "pavadinimas": "Smulkaus ir vidutinio verslo plėtros fondas: jaunimo verslo idėja",
+    "skelbia": "Šakių rajono savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 4000,
+      "tekstas": "iki 4 000 €, bet ne daugiau, nei reikia pagal verslo planą"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Pagal nuostatus renkama kasmet balandį ir spalį, kol yra pinigų. 2026 m. papildomai rinko lapkritį. 2027 m. tikslios dienos dar nepaskelbtos"
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Šakių r.",
+        "jei_ne": "netinka",
+        "tekstas": "Įmonė turi būti Šakių r. savivaldybėje"
+      },
+      {
+        "laukas": "amzius",
+        "op": "ne_daugiau",
+        "reiksme": 29,
+        "jei_ne": "netinka",
+        "tekstas": "Paraišką teikia žmogus iki 29 metų"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "it",
+          "zemes_ukis",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Didmeninė ir mažmeninė prekyba neremiama"
+      },
+      {
+        "laukas": "sektorius",
+        "op": "yra",
+        "reiksme": [
+          "statyba",
+          "gamyba",
+          "paslaugos",
+          "prekyba",
+          "it",
+          "maistas",
+          "turizmas",
+          "kultura",
+          "socialine",
+          "sveikata",
+          "gynyba",
+          "transportas",
+          "kita"
+        ],
+        "jei_ne": "ispeja",
+        "tekstas": "Augalininkystė, gyvulininkystė ir medžioklė neremiamos"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "netinka",
+        "tekstas": "Negalima turėti skolų valstybei, savivaldybei ar „Sodrai“"
+      }
+    ],
+    "rankines_salygos": [
+      "Iki paramos sutarties turite įsteigti įmonę idėjai įgyvendinti; jos vadovas ir bent vienas savininkas – iki 29 metų",
+      "Reikia sukurti viso etato darbo vietą ir išlaikyti ją bent 12 mėnesių; tinka ir mažosios bendrijos narys",
+      "Pinigai skirti tik paraiškoje aprašytai idėjai, kitaip paramą reikės grąžinti",
+      "Taip pat neremiama: gėrimų ir tabako gamyba, automobilių prekyba, finansai, nekilnojamasis turtas, teisinė veikla, lošimai"
+    ],
+    "pirma_diena": [
+      "Parašykite verslo planą pagal fondo pavyzdį",
+      "Paskambinkite +370 612 17767 ir paklauskite, ar įmonę steigti prieš paraišką, ar po sprendimo",
+      "Pasiruoškite prašymą, asmens dokumentą ir gyvenamosios vietos deklaraciją"
+    ],
+    "atmetimo_rizika": "Laiku neįsteigta įmonė arba nesukurta darbo vieta – tada parama grąžinama.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Šakių turizmo ir verslo informacijos centras: Verslo plėtros fondas",
+        "url": "https://www.visitsakiai.lt/verslo-pletros-fondas-1/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Fondo nuostatai (2026-06-19, Nr. T-132)",
+        "url": "https://www.visitsakiai.lt/data/ckfinder/files/SVVPF%20nuostatai%202026%20T-132.pdf",
+        "oficialus": true
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [
+      "Ar „iki 29 metų“ apima ir tuos, kuriems jau suėjo 29",
+      "Ar tinka išlaidos, patirtos prieš paraišką",
+      "Kiek pinigų fonde bus 2027 m. ir tikslios priėmimo dienos"
+    ],
+    "kontaktai": "+370 612 17767, Bažnyčios g. 4, Šakiai",
+    "dokumentai": [
+      "Prašymas su pareiškėjo anketa",
+      "Verslo planas",
+      "Asmens dokumentas ir gyvenamosios vietos deklaracija",
+      "Vėliau: įmonės registro išrašas, SVV statuso deklaracija, darbo sutartis arba bendrijos narių sąrašas"
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "gali būti skiriama 4000 eurų parama jaunimo verslo idėjai įgyvendinti",
+        "url": "https://www.visitsakiai.lt/data/ckfinder/files/SVVPF%20nuostatai%202026%20T-132.pdf"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "balandžio ir spalio mėnesį negrąžintinai paramai gauti",
+        "url": "https://www.visitsakiai.lt/data/ckfinder/files/SVVPF%20nuostatai%202026%20T-132.pdf"
+      }
+    ]
+  },
+  {
+    "id": "svv-visagino",
+    "pavadinimas": "Smulkiojo ir vidutinio verslo plėtros priemonė",
+    "skelbia": "Visagino savivaldybė",
+    "tipas": "subsidija",
+    "statusas": "uzdarytas",
+    "suma": {
+      "min": null,
+      "max": 6000,
+      "tekstas": "naujai įrangai 500–6 000 €, parodoms iki 1 300 €, ES ar valstybės projekto nuosavam įnašui iki 6 000 €; veikiantiems trumpiau nei metus iki 1 000 €. Iš viso iki 6 000 € per 3 metus"
+    },
+    "intensyvumas": {
+      "max": 100,
+      "tekstas": "įrangai iki 60 %, projekto nuosavam įnašui iki 50 %, parodoms iki 100 %"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": "2026-05-29",
+      "tekstas": "2026 m. priimta iki gegužės 29 d., 2027 m. data nepaskelbta. Kvietimas skelbiamas kartą per metus ir trunka bent 20 darbo dienų"
+    },
+    "tikslai": [
+      "iranga",
+      "eksportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Visagino",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Visagino savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Mažai ar vidutinei įmonei arba žmogui su individualia veikla ar verslo liudijimu"
+      },
+      {
+        "laukas": "skolos",
+        "op": "lygu",
+        "reiksme": false,
+        "jei_ne": "ispeja",
+        "tekstas": "Skolų VMI ar „Sodrai“ neturi būti, nebent skola iki 50 € arba sutarta ją atidėti"
+      }
+    ],
+    "rankines_salygos": [
+      "Parama negali būti didesnė už pernai jūsų sumokėtą gyventojų pajamų mokestį; veikiantiems trumpiau nei metus tai negalioja",
+      "Su verslo liudijimu: jis išduotas bent 6 mėnesiams arba dirbate bent 120 dienų per metus",
+      "Galima prašyti tik vienai veiklai ir tik kartą per metus",
+      "Įranga turi būti nauja. Jei jos dar nepirkote, reikia trijų tiekėjų pasiūlymų",
+      "Netinka nuoma, atlyginimai, konsultacijos, taip pat alkoholio, tabako ir degalų prekyba, finansai, nekilnojamasis turtas, lošimai",
+      "Paraiškos vertinamos balais: pirmiau tos, kurios surinko daugiausia"
+    ],
+    "pirma_diena": [
+      "Pasitikrinkite, kiek pajamų mokesčio sumokėjote pernai: daugiau paramos negausite",
+      "Paskambinkite +370 386 36040 ir paklauskite, kada bus 2027 m. kvietimas",
+      "Jei įrangos dar nepirkote, surinkite tris tos pačios įrangos pasiūlymus iš skirtingų pardavėjų"
+    ],
+    "atmetimo_rizika": "Praleistas maždaug mėnesio trukmės kvietimas arba projektas nebaigtas iki spalio 15 d.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Visagino savivaldybė: 2026 m. kvietimas",
+        "url": "https://www.visaginas.lt/naujienos/kvieciame-teikti-paraiskas-pagal-visagino-savivaldybes-smulkiojo-ir-vidutinio-verslo-pletros-priemones/11304",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Visagino savivaldybės tvarkos aprašas",
+        "url": "https://www.visaginas.lt/lt/doclib/glv05hkgs0u4gnnsevw3n8hnapzadxyb",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "ne didesnė nei 6 000 Eur per 3 (trejus) kalendorinius metus",
+        "url": "https://www.visaginas.lt/lt/doclib/glv05hkgs0u4gnnsevw3n8hnapzadxyb"
+      },
+      {
+        "laukas": "suma",
+        "citata": "iki 60 procentų tinkamų finansuoti pareiškėjo išlaidų",
+        "url": "https://www.visaginas.lt/lt/doclib/glv05hkgs0u4gnnsevw3n8hnapzadxyb"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "priimamos iki 2026 m. gegužės 29 d. 24 valandos",
+        "url": "https://www.visaginas.lt/naujienos/kvieciame-teikti-paraiskas-pagal-visagino-savivaldybes-smulkiojo-ir-vidutinio-verslo-pletros-priemones/11304"
+      }
+    ],
+    "dokumentai": [
+      "Paraiškos forma",
+      "„De minimis“ klausimynas",
+      "Registravimo pažymėjimas, verslo liudijimas arba individualios veiklos pažyma",
+      "Trys tiekėjų pasiūlymai arba sąskaitos ir banko išrašai",
+      "VMI pažyma apie skolas ir pernai sumokėtą pajamų mokestį",
+      "Praėjusių metų pajamų dokumentai"
+    ],
+    "kontaktai": "visaginas@visaginas.lt, +370 386 36040",
+    "avansas": 0,
+    "saskaita": {
+      "pastaba": "Tinka tik tų pačių metų išlaidos, patirtos nuo sausio 1 d."
+    },
+    "pakopos": [
+      {
+        "tikslai": [
+          "iranga"
+        ],
+        "procentai": 60,
+        "riba": 6000,
+        "tekstas": "Nauja įranga plėtrai, kai veikiate bent metus",
+        "salygos": [
+          {
+            "laukas": "veiklos_men",
+            "op": "ne_maziau",
+            "reiksme": 12,
+            "jei_ne": "netinka",
+            "tekstas": "Veikla bent 1 metų"
+          }
+        ]
+      },
+      {
+        "tikslai": [
+          "iranga"
+        ],
+        "procentai": 60,
+        "riba": 1000,
+        "tekstas": "Nauja įranga, kai veikiate trumpiau nei metus"
+      },
+      {
+        "tikslai": [
+          "eksportas"
+        ],
+        "procentai": 100,
+        "riba": 1300,
+        "tekstas": "Parodos ir mugės, kai veikiate bent metus: registracija ir plotas iki 1 000 €, stendas ir spaudiniai iki 300 €",
+        "salygos": [
+          {
+            "laukas": "veiklos_men",
+            "op": "ne_maziau",
+            "reiksme": 12,
+            "jei_ne": "netinka",
+            "tekstas": "Veikla bent 1 metų"
+          }
+        ]
+      },
+      {
+        "tikslai": [
+          "eksportas"
+        ],
+        "procentai": 100,
+        "riba": 1000,
+        "tekstas": "Parodos ir mugės, kai veikiate trumpiau nei metus"
+      }
+    ],
+    "trukmes": {
+      "sprendimas_men": 1,
+      "ismokejimas_men": 1
+    },
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [
+      "2027 m. kvietimo data ir biudžetas",
+      "Ar 2027 m. tvarka liks tokia pati: prie 2026 m. kvietimo pridėtas aprašas dar mini 2023–2025 m. planą"
+    ]
+  },
+  {
+    "id": "svv-kupiskio-r",
+    "pavadinimas": "Smulkiojo ir vidutinio verslo rėmimas",
+    "skelbia": "Kupiškio rajono savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 2500,
+      "tekstas": "įrangai, įrankiams ir baldams iki 2 500 €, nuomai iki 1 500 € pirmais metais ir iki 750 € vėliau, projektų dokumentams iki 1 500 €, paskolos palūkanoms iki 1 000 €, el. parduotuvei, parodoms ar verslo planui po 500 €, steigimui iki 250 €"
+    },
+    "intensyvumas": {
+      "max": 80,
+      "tekstas": "steigimui ir nuomai iki 80 %, kitoms išlaidoms iki 50 %"
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Priėmimo datų oficialiame puslapyje nėra, pasitikslinkite savivaldybėje"
+    },
+    "tikslai": [
+      "steigimas",
+      "iranga",
+      "patalpos",
+      "skaitmeninimas",
+      "eksportas"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kupiškio r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kupiškio r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "individuali_veikla",
+          "verslo_liudijimas",
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Mažai ar vidutinei įmonei arba verslu besiverčiančiam žmogui"
+      }
+    ],
+    "rankines_salygos": [
+      "Remiama el. parduotuvė, paprasta svetainė sąraše neminima",
+      "Parodose turite pristatyti savo gaminamą produkciją",
+      "Nuomojamos patalpos ar žemė turi būti Kupiškio rajone",
+      "ES ar kito fondo projekto nuosavam įnašui galima gauti iki 1 000 €"
+    ],
+    "pirma_diena": [
+      "Paskambinkite +370 459 35 500 ir paklauskite, ar priima paraiškas ir iki kada",
+      "Susirinkite sąskaitas ir mokėjimo įrodymus už paskutinius 18 mėnesių"
+    ],
+    "atmetimo_rizika": "Išlaidos senesnės nei 18 mėnesių iki paraiškos dienos.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Globalus Kupiškis, Kupiškio rajono savivaldybė",
+        "url": "https://globalus.kupiskis.lt/dirbti/",
+        "oficialus": true
+      },
+      {
+        "pavadinimas": "Kurk Lietuvai: Kupiškio rajono analizė (2026 m.)",
+        "url": "https://data.kurklt.lt/wp-content/uploads/2026/04/Kupiskio-rajono-esamos-situacijos-analize.pdf",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 50 proc. patirtų išlaidų, bet ne daugiau kaip 2500 eurų",
+        "url": "https://globalus.kupiskis.lt/dirbti/"
+      }
+    ],
+    "kontaktai": "savivaldybe@kupiskis.lt, +370 459 35 500",
+    "konkurencija": "2025 m. paramą gavo 17 verslų, iš viso beveik 30 000 €",
+    "avansas": 0,
+    "tvarka": "pirma_pirkti",
+    "saskaita": {
+      "men": 18
+    },
+    "pakopos": [
+      {
+        "tikslai": [
+          "iranga"
+        ],
+        "procentai": 50,
+        "riba": 2500,
+        "tekstas": "Įranga, įrankiai, baldai ir kitos prekės veiklai pradėti ar plėsti"
+      },
+      {
+        "tikslai": [
+          "patalpos"
+        ],
+        "procentai": 80,
+        "riba": 1500,
+        "tekstas": "Patalpų, žemės ar įrangos nuoma pirmais įmonės metais",
+        "salygos": [
+          {
+            "laukas": "veiklos_men",
+            "op": "ne_daugiau",
+            "reiksme": 12,
+            "jei_ne": "netinka",
+            "tekstas": "Pirmi įmonės veiklos metai"
+          }
+        ]
+      },
+      {
+        "tikslai": [
+          "patalpos"
+        ],
+        "procentai": 80,
+        "riba": 750,
+        "tekstas": "Patalpų, žemės ar įrangos nuoma nuo antrų metų"
+      },
+      {
+        "tikslai": [
+          "steigimas"
+        ],
+        "procentai": 80,
+        "riba": 250,
+        "tekstas": "Registracija, notaras ir kitos steigimo išlaidos"
+      },
+      {
+        "tikslai": [
+          "skaitmeninimas"
+        ],
+        "procentai": 50,
+        "riba": 500,
+        "tekstas": "El. parduotuvės kūrimas ar atnaujinimas"
+      },
+      {
+        "tikslai": [
+          "eksportas"
+        ],
+        "procentai": 50,
+        "riba": 500,
+        "tekstas": "Parodos Lietuvoje ir užsienyje"
+      }
+    ],
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Kada priimamos paraiškos",
+      "Ar sumos nepasikeitė: puslapis be datos, o pačių nuostatų (e-tar.lt) atverti nepavyko",
+      "Ar galima gauti kelias paramos rūšis kartu ir kokia didžiausia bendra suma",
+      "Ar įmonė turi būti registruota Kupiškio rajone, ar užtenka ten veikti",
+      "Kiek verslų paramą gavo 2025 m.: analizėje rašoma 17, savivaldybės puslapyje – 27"
+    ]
+  },
+  {
+    "id": "svv-kupiskio-darbo-vieta",
+    "pavadinimas": "Įranga naujai darbo vietai",
+    "skelbia": "Kupiškio rajono savivaldybė",
+    "tipas": "dotacija",
+    "statusas": "planuojamas",
+    "suma": {
+      "min": null,
+      "max": 6000,
+      "tekstas": "iki 3 000 € už vieną naują darbo vietą, vienai įmonei iki 6 000 € per metus"
+    },
+    "intensyvumas": {
+      "max": null,
+      "tekstas": null
+    },
+    "terminas": {
+      "nuo": null,
+      "iki": null,
+      "tekstas": "Priėmimo datų oficialiame puslapyje nėra, pasitikslinkite savivaldybėje"
+    },
+    "tikslai": [
+      "idarbinimas",
+      "iranga"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Kupiškio r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Kupiškio r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "mb",
+          "uab",
+          "ii",
+          "kooperatyvas"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Tik įmonei: labai mažai, mažai ar vidutinei"
+      }
+    ],
+    "rankines_salygos": [
+      "Priimate žmogų visu etatu, jis registruotas Kupiškio rajone",
+      "Darbo vietą išlaikote bent 36 mėnesius, o darbuotojų tuo metu nemažėja",
+      "Įranga nauja, brangesnė nei 500 € ir reikalinga tai darbo vietai"
+    ],
+    "pirma_diena": [
+      "Paskambinkite +370 459 35 500 ir paklauskite, ar parama dar teikiama ir ką daryti pirma: pirkti ar prašyti",
+      "Pagalvokite, ar tikrai išlaikysite darbo vietą 3 metus"
+    ],
+    "atmetimo_rizika": "Darbo vieta neišlaikyta 36 mėnesius arba sumažėjo darbuotojų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Globalus Kupiškis, Kupiškio rajono savivaldybė",
+        "url": "https://globalus.kupiskis.lt/dirbti/",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 3000 eurų už vieną įsteigtą darbo vietą",
+        "url": "https://globalus.kupiskis.lt/dirbti/"
+      },
+      {
+        "laukas": "suma",
+        "citata": "ne daugiau kaip 6000 eurų vienai įmonei per kalendorinius metus",
+        "url": "https://globalus.kupiskis.lt/dirbti/"
+      }
+    ],
+    "kontaktai": "savivaldybe@kupiskis.lt, +370 459 35 500",
+    "avansas": 0,
+    "dalys": {
+      "idarbinimas": {
+        "iki": null,
+        "riba": 3000
+      },
+      "iranga": {
+        "iki": null,
+        "riba": 3000
+      }
+    },
+    "patikrinta": "2026-12-28",
+    "patikimumas": "dalinai",
+    "ko_nezinom": [
+      "Ar parama dar teikiama: puslapis be datos, o pačios tvarkos perskaityti nepavyko",
+      "Kada priimamos paraiškos",
+      "Kokią išlaidų dalį grąžina: rašoma tik, kad iš dalies",
+      "Ar pirkti galima prieš teikiant paraišką"
+    ]
+  },
+  {
+    "id": "vvg-salcininku-socialinis",
+    "pavadinimas": "Socialinis verslas kaimo vietovėse (LEADER)",
+    "skelbia": "Šalčininkų rajono vietos veiklos grupė",
+    "tipas": "dotacija",
+    "statusas": "atviras",
+    "suma": {
+      "min": null,
+      "max": 120000,
+      "tekstas": "iki 120 000 €; tiek skirta ir visam kvietimui"
+    },
+    "intensyvumas": {
+      "max": 95,
+      "tekstas": "iki 95 %"
+    },
+    "terminas": {
+      "nuo": "2026-11-30",
+      "iki": "2027-01-20",
+      "tekstas": "2026 m. lapkričio 30 – 2027 m. sausio 20 d."
+    },
+    "tikslai": [
+      "bendruomenes_veikla",
+      "iranga",
+      "patalpos",
+      "skaitmeninimas",
+      "energetika"
+    ],
+    "salygos": [
+      {
+        "laukas": "savivaldybe",
+        "op": "lygu",
+        "reiksme": "Šalčininkų r.",
+        "jei_ne": "netinka",
+        "tekstas": "Veikla turi būti Šalčininkų r. savivaldybėje"
+      },
+      {
+        "laukas": "formos",
+        "op": "bent_viena",
+        "reiksme": [
+          "vsi",
+          "asociacija",
+          "bendruomene"
+        ],
+        "jei_ne": "netinka",
+        "tekstas": "Tik viešajai įstaigai arba asociacijai"
+      },
+      {
+        "laukas": "kaimo_vietove",
+        "op": "lygu",
+        "reiksme": true,
+        "jei_ne": "netinka",
+        "tekstas": "Rajone, bet ne Šalčininkų mieste"
+      }
+    ],
+    "rankines_salygos": [
+      "Reikia sukurti bent vieną darbo vietą",
+      "Verslo planas privalomas",
+      "Paraiška turi surinkti bent 40 balų iš 100",
+      "Projektas turi pagerinti paslaugas bent 100 kaimo gyventojų, o socialinės įtraukties veikla pasiekti bent 40 žmonių",
+      "Tinka infrastruktūros pritaikymas, įranga, paslaugos, atsinaujinanti energija ir skaitmeniniai sprendimai"
+    ],
+    "pirma_diena": [
+      "Atsisiųskite paraiškos ir verslo plano formas, atnaujintas 2026 m. gruodžio 2 d.: senos netinka",
+      "Paskambinkite +370 608 98930 ir paklauskite, ar pinigų dar užtenka: visas kvietimas – 120 000 €",
+      "Pasitikrinkite, ar galite prisijungti prie zumis.lt: paraiška teikiama tik ten"
+    ],
+    "atmetimo_rizika": "Pateikta sena forma arba surinkta mažiau nei 40 balų.",
+    "saltiniai": [
+      {
+        "pavadinimas": "Šalčininkų rajono VVG, kvietimas Nr. 8",
+        "url": "https://www.salcininkuvvg.lt/lt/soninis-meniu/product/59/kvietimas-nr-8/",
+        "oficialus": true
+      }
+    ],
+    "irodymai": [
+      {
+        "laukas": "suma",
+        "citata": "iki 120 000,00 Eur",
+        "url": "https://www.salcininkuvvg.lt/lt/soninis-meniu/product/59/kvietimas-nr-8/"
+      },
+      {
+        "laukas": "terminas",
+        "citata": "galioja nuo 2026 m. lapkričio 30 d. iki 2027 m. sausio 20 d.",
+        "url": "https://www.salcininkuvvg.lt/lt/soninis-meniu/product/59/kvietimas-nr-8/"
+      }
+    ],
+    "tik_jei": "kuriate socialinį verslą su nauja darbo vieta",
+    "dokumentai": [
+      "Vietos projekto paraiška (Excel)",
+      "Verslo planas (Excel)",
+      "Smulkiojo ar vidutinio verslo subjekto statuso deklaracija",
+      "Jungtinės veiklos sutartis (jei turite partnerių)"
+    ],
+    "kontaktai": "vvg@salcininkai.lt, +370 608 98930",
+    "konkurencija": "Kvietimui skirta 120 000 €: gali užtekti vienam projektui",
+    "patikrinta": "2026-12-28",
+    "patikimumas": "patvirtinta",
+    "ko_nezinom": [
+      "Kiek paraiškų jau pateikta",
+      "Ar iki paraiškos reikia turėti socialinio verslo statusą"
+    ]
   }
 ]
