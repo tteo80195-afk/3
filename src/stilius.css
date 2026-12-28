@@ -429,3 +429,4 @@ main { overflow-wrap: break-word; } .priemone p, .priemone li, .kontaktai, .k-tu
 .tikriname p { margin: 0 0 6px; } .tikriname a { display: inline-block; padding: 9px 0; }
 @media (max-width: 899px) { .tikriname { margin-top: -28px; } }
 .senumas { margin: 0 0 14px; }
+.mygtukai + .pastaba-pilka { margin-top: 10px; } .klientas .trumpos p > .mygtukas { margin: 6px 0 14px; }

@@ -90,7 +90,7 @@ export function laiskasKlientui(s: KlientoSarasas, klausimas1: string | null = n
   const p = s.siulyti.filter((x) => (!x.e.p.tik_jei || x.e.tiketina) && !galSvetima(x)).slice(0, 3); const nes = s.k.nesuprasta ?? {};
   // Ko nesupratome lentelėje, tą buhalterė žino: skaičių ir datų kliento neklausiame iš naujo.
   const klausti = [...new Set([...(s.siulyti.some(galSvetima) ? ['savivaldybe' as Laukas] : []), ...p.flatMap((x) => x.truksta), ...(s.k.atsakymai.tikslai?.length ? [] : ['tikslai' as Laukas])])].filter((l) => !nes[l] || ['formos', 'savivaldybe', 'tikslai'].includes(l));
-  const eil = p.map((x, i) => { const z = pirmasZingsnis(x.e.p); return `${i + 1}. ${x.e.p.pavadinimas} (${x.e.p.skelbia}). ${beTasko(didzioji(kiekDuotu(x.e)))}. ${galiButi(x.e) ? `${galiButi(x.e)}. ` : ''}${beTasko(kadaTekstas(x))}. ${pirkimoTvarka(x.e.p)}.${z ? ` Pirmas žingsnis: ${z}.` : ''}`; });
+  const eil = p.map((x, i) => { const z = pirmasZingsnis(x.e.p); return `${i + 1}. ${x.e.p.pavadinimas.replace(/\(LEADER[^)]*\)/, '– ES parama kaimo vietovėms')} (${x.e.p.skelbia}). ${beTasko(didzioji(kiekDuotu(x.e)))}. ${galiButi(x.e) ? `${galiButi(x.e)}. ` : ''}${beTasko(kadaTekstas(x)).replace('Atvira, be termino', 'Priima dabar, termino nėra')}. ${pirkimoTvarka(x.e.p)}.${z ? ` Pirmas žingsnis: ${z}.` : ''}`; });
   const klausia = !!klausimas1 || klausti.length > 0;
   return [
     'Laba diena,',

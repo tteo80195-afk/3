@@ -37,7 +37,7 @@ function Pradzia() {
       <h2>Jūsų klientai</h2>
       <Ikelimas />
       <h2>Kaip atrodo lentelė</h2>
-      <p>Būtini stulpeliai – „Forma“ ir „Savivaldybė“, bet be „Ko reikia“ gausite tik klausimus. „Ko reikia“ – ką klientas nori pirkti ar daryti. Kuo daugiau užpildyta, tuo daugiau pasiūlymų. Tuščią langelį laikome „nežinau“.</p>
+      <p>Būtini stulpeliai – „Forma“ ir „Savivaldybė“, bet be „Ko reikia“ gausite tik klausimus. „Ko reikia“ – ką klientas nori pirkti ar daryti. Kuo daugiau užpildyta, tuo daugiau pasiūlymų. „Registruotas UžT“ – ar žmogus registruotas Užimtumo tarnyboje. Tuščią langelį laikome „nežinau“.</p>
       <ul class="stulpeliu-sarasas">{STULPELIAI.map((x) => <li key={x.id}>{x.pav}</li>)}</ul>
       <p class="mygtukai"><button type="button" class="mygtukas antras" onClick={() => atsisiusti(csv([STULPELIAI.filter((x) => x.id !== 'veiklos_men').map((x) => x.pav), ...pavyzdys.trim().split('\n').slice(1, 3).map((e) => { const v = e.split(';'); return STULPELIAI.filter((x) => x.id !== 'veiklos_men').map((x) => v[ANTRASTE.indexOf(x.pav)] ?? ''); })]), 'klientu-sablonas.csv', 'text/csv;charset=utf-8')}>Atsisiųsti šabloną</button></p>
     </div>
@@ -64,7 +64,7 @@ function Ikelimas({ baigta }: { baigta?: () => void }) {
   return (
     <div class="ikelimas">
       <p class="mygtukai">
-        <label class="mygtukas">Įkelti „Excel“ arba CSV failą<input class="tik-skaitytuvui" type="file" accept=".xlsx,.xls,.csv,.txt,.tsv,text/csv,text/plain" onChange={async (e) => { const f = e.currentTarget.files?.[0]; e.currentTarget.value = ''; if (!f) return; if (f.size > 5e6) { setKlaida('Failas per didelis. Daugiausia – 5 MB.'); return; } const d = new Uint8Array(await f.arrayBuffer());
+        <label class="mygtukas antras">Įkelti „Excel“ arba CSV failą<input class="tik-skaitytuvui" type="file" accept=".xlsx,.xls,.csv,.txt,.tsv,text/csv,text/plain" onChange={async (e) => { const f = e.currentTarget.files?.[0]; e.currentTarget.value = ''; if (!f) return; if (f.size > 5e6) { setKlaida('Failas per didelis. Daugiausia – 5 MB.'); return; } const d = new Uint8Array(await f.arrayBuffer());
           if (arSenasXls(d)) { setR(null); setKlaida('Tai senas „Excel“ formatas (.xls) arba slaptažodžiu apsaugotas failas. Įrašykite jį kaip .xlsx be slaptažodžio arba nukopijuokite lentelę ir įklijuokite.'); return; }
           if (!arXlsx(d)) { imk(isBaitu(d)); return; } try { imk(await skaitykXlsx(d, turiAntraste)); } catch { setR(null); setKlaida('Šio „Excel“ failo perskaityti nepavyko. Nukopijuokite lentelę ir įklijuokite.'); } }} /></label>
       </p>
@@ -72,7 +72,7 @@ function Ikelimas({ baigta }: { baigta?: () => void }) {
         <TekstoLaukas etikete="Lentelė su antrašte" reiksme={t} keisti={setT} eilutes={6} />
         <p><button type="button" class="mygtukas antras" disabled={!t.trim()} onClick={() => imk(t)}>Skaityti lentelę</button></p>
       </details>
-      <p class="pastaba">Vardų nebūtina: užtenka savo kodo, pvz., „K-014“. Sąrašas lieka tik šioje naršyklėje, mes jo nematome. El. pašto, telefono ir kitų nežinomų stulpelių neįrašome.</p>
+      <p class="pastaba-pilka">Vardų nebūtina: užtenka savo kodo, pvz., „K-014“. Sąrašas lieka tik šioje naršyklėje, mes jo nematome. El. pašto, telefono ir kitų nežinomų stulpelių neįrašome.</p>
       {klaida && <p class="klaida" role="alert">{klaida}</p>}
       {r && (
         <section class="ispejimas" role="status">
@@ -125,7 +125,7 @@ function Sarasas({ s, siandien }: { s: KlientoSarasas[]; siandien: string }) {
         <button type="button" class="mygtukas antras" onClick={() => window.print()}>Spausdinti</button>
         <button type="button" class="mygtukas antras" aria-expanded={ikelti} onClick={() => setIkelti(!ikelti)}>Keisti klientus</button>
       </div>
-      {iv.length > 0 && <p class="pastaba nespausdinti">Kalendorius primins likus 30, 14 ir 5 dienoms iki kiekvieno termino.</p>}
+      {iv.length > 0 && <p class="pastaba-pilka nespausdinti">Kalendorius primins likus 30, 14 ir 5 dienoms iki kiekvieno termino.</p>}
       {ikelti && <section class="nespausdinti"><Ikelimas baigta={() => setIkelti(false)} />
         {trinti ? <div class="ispejimas"><p>Bus ištrinti visi klientai ir pažymėjimai. Atkurti nepavyks.</p><p class="mygtukai"><button type="button" class="mygtukas pavojus" onClick={istrinkKlientus}>Ištrinti klientus</button><button type="button" class="mygtukas antras" onClick={() => setTrinti(false)}>Palikti</button></p></div>
           : <p><button type="button" class="nuoroda" onClick={() => setTrinti(true)}>Ištrinti klientų sąrašą…</button></p>}</section>}

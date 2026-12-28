@@ -181,7 +181,7 @@ Taip pat ištaisyti trijų bandymų radiniai (išgalvoti žmonės, skubanti buha
 
 **Nepataisyta:** Akmenės, Jonavos, Biržų ir Kazlų Rūdos verslo kvietimuose nenurodyta, ar tinka vien įrangos pirkimas, todėl norinčiam tik įrangos juos rodome „Kitose galimybėse“.
 
-Patikrinta: 349 variklio ir 157 naršyklės testai. Per vieną iš keturių pilnų paleidimų vienas naršyklės testas krito ir nepasikartojo; tikėtina priežastis – per trumpas laukimas, testas dabar laukia ilgiau.
+Per vieną iš keturių pilnų paleidimų vienas naršyklės testas krito ir nepasikartojo; tikėtina priežastis – per trumpas laukimas, testas dabar laukia ilgiau.
 
 ## Patikra 16:55 ir užduotis „kad buhalterei būtų gėda nesinaudoti“
 
@@ -222,7 +222,7 @@ Patikrinta: 349 variklio ir 157 naršyklės testai. Per vieną iš keturių piln
 | 40. Duomenų suliejimas | Jūsų priimtos pataisos išimtos iš `pataisos.json`; liko naujos, rastos per dvigubą patikrą. Jurbarko r. žemėlapyje – „sąlygas patikrinome“ | `npm run duomenys` be klaidų | |
 | 41. Laiškas ir CSV | Prie kiekvienos priemonės – kada pirkti; tas pats CSV stulpelyje „Pirkimo tvarka“ | testas visoms trims reikšmėms | |
 | 42. Pradžia | Viena eilutė „Tikriname N galimybių“, sąrašas tik po pirmo atsakymo | e2e: ne daugiau 1 400 px (390 px pločio telefone, be poraštės) | |
-| 43. Švari pabaiga | README, šis failas | švari kopija, žr. žemiau | |
+| 43. Švari pabaiga | README, šis failas, darbo medis švarus | švari kopija: `npm ci`, `npm run build`, 365 variklio ir 159 naršyklės testai praeina | |
 
 **Iš antro bandymo su išgalvotais žmonėmis ištaisyta:** miesto verslui nebesiūlomi kaimo kvietimai, per jauna veikla įvardijama, pinigų ekranas ima tuos pačius savus pinigus kaip skaičiuoklė, formoje neleidžiama prašyti daugiau, nei kainuoja.
 

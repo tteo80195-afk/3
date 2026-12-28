@@ -103,6 +103,15 @@ Tikslas: per 3 minutes žmogus sužino, kokius pinigus realiai gali gauti, kiek 
 ## 15. Vadovo 31–37 užduotys
 - [x] 31–37, žr. `EIGA.md`
 
+## 16. Patikra 16:55, naujausia užduotis ir 38–43
+- [x] Kvietimo biudžetas projektais, veikimas be interneto, pasiruošimo laikas, priminimai prieš 30, 14 ir 5 dienas
+- [x] 28 atviri kvietimai: du nepriklausomi tikrintojai
+- [x] Parodomasis kelias be „o kas čia?“
+- [x] Savaitės vadovas `ATNAUJINIMAS.md`
+- [x] Vadovo 38–43
+- [ ] 15 savivaldybių verslo programų sąlygos: reikia žmogaus su naršykle (403)
+- [ ] Pokalbis su tikra buhaltere
+
 ## Nuolat
 - [ ] Po kiekvieno gabalo: testai, nuotraukos 390x844 ir 1440x900, commit, push, `git fetch` (šaka `uzduotys`)
 - [x] Tikrų duomenų įkėlimas iš `DUOMENYS/`: `npm run duomenys` sulieja, `npm run nuorodos` patikrina citatas
