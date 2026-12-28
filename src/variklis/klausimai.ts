@@ -174,7 +174,7 @@ export function atsakymoTekstas(l: Laukas, p: Profilis, n: Nezinau = {}): string
   if (v === undefined || v === null || (Array.isArray(v) && !v.length)) return n[l] ? 'nežinau' : 'neatsakyta';
   if (l === 'regionas' || l === 'savivaldybe') return String(l === 'regionas' ? (v === 'sostines' ? 'Sostinės regionas' : 'Vidurio ir vakarų Lietuva') : v);
   const k = klausimas(l);
-  if (Array.isArray(v)) return sujungti(v.map((x) => k.variantai.find((o) => o.reiksme === x)?.tekstas ?? x));
+  if (Array.isArray(v)) { const t = v.map((x) => String(k.variantai.find((o) => o.reiksme === x)?.tekstas ?? x)); return t.some((x) => x.includes(' ir ')) ? t.join(', ') : sujungti(t); }
   if (k.tipas === 'skaicius') {
     if (l === 'veiklos_men' && v === 0) return 'dar neveikia';
     if (l === 'darbuotojai' && v === 0) return 'nė vieno';

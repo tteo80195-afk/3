@@ -108,9 +108,9 @@ function pagalEvrk(t: string): string | undefined {
 }
 /** Vienam pirkiniui gali tikti du tikslai: aviliai – ir įranga, ir ūkio technika. */
 const TIKSLU: [RegExp, string][] = [
-  [/steig|prade(ti|da)\b.*(veikl|versl)|pradzi|naujas verslas/, 'steigimas'], [/ukio (technik|modern)|traktor|kombain/, 'ukio_modernizavimas'], [/sejam|melzim|avili|aptvar|ganykl/, 'ukio_modernizavimas iranga'], [/mokym|kursai|kvalifik/, 'mokymai'], [/skaitmen|svetain|(\be|el|elektronin\w*|internetin\w*) parduotuv|program|automatiz|\b(crm|erp)\b/, 'skaitmeninimas'],
-  [/silumos siurbl|siltinim/, 'energetika'], [/irang|iranki|stakl|masin|technik|gamybos linij|krosn|keltuv|robot|aparat|baldai|baldu|kedes|kompiuter|server|ekskavator|krautuv|saldytuv|prietais|kompresor|generator/, 'iranga'],
-  [/patalp|statyb|remont|renovac|sandel|pirti|angar|garaz|pastat/, 'patalpos'], [/energ|saul/, 'energetika'], [/transport|automobil|autobus|elektromobil|vilkik|furgon|sunkvezim|priekab/, 'transportas'],
+  [/steig|prade(ti|da)\b.*(veikl|versl)|pradzi|naujas verslas/, 'steigimas'], [/ukio (technik|modern)|traktor|kombain/, 'ukio_modernizavimas'], [/sejam|melzim|avili|aptvar|ganykl/, 'ukio_modernizavimas iranga'], [/mokym|mokyti|kursai|kvalifik/, 'mokymai'], [/skaitmen|svetain|(\be|el|elektronin\w*|internetin\w*) parduotuv|program|automatiz|\b(crm|erp)\b/, 'skaitmeninimas'],
+  [/silumos siurbl|siltinim/, 'energetika'], [/irang|iranki|stakl|(?<!auto)masin|technik|gamybos linij|krosn|keltuv|robot|aparat|baldai|baldu|\bked(e|es|ziu)\b|plautuv|kompiuter|server|ekskavator|krautuv|saldytuv|prietais|kompresor|generator/, 'iranga'],
+  [/patalp|statyb|remont|renovac|sandel|pirti|angar|garaz|pastat/, 'patalpos'], [/energ|saul/, 'energetika'], [/transport|automobil|automasin|autobus|elektromobil|vilkik|furgon|sunkvezim|priekab/, 'transportas'],
   [/idarbin|darbuotoj|samdy|darbo viet/, 'idarbinimas'], [/apyvartin|zaliav/, 'apyvartines'], [/dirbtinis|\bdi\b/, 'di'], [/reklam|rinkodar/, 'rinkodara'], [/eksport|parod|uzsien/, 'eksportas'],
   [/bendruomen|rengin/, 'bendruomenes_veikla'], [/tyrim|mtep|naujo gamin/, 'mtep'], [/patent|zenkl|dizain/, 'intelektine_nuosavybe'],
 ];

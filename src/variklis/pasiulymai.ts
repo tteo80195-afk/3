@@ -87,9 +87,10 @@ export const galiButi = (e: Eilute): string | null => (e.gali ?? e.dalis.gali ? 
 
 /** Paruoštas laiškas klientui: ką siūlome, kada ir ko dar reikia paklausti. */
 export function laiskasKlientui(s: KlientoSarasas, klausimas1: string | null = null): string {
-  const p = s.siulyti.filter((x) => (!x.e.p.tik_jei || x.e.tiketina) && !galSvetima(x)).slice(0, 3); const nes = s.k.nesuprasta ?? {};
+  // Kol nežinome, ko klientui reikia, tik klausiame: spėti pasiūlymai laiške atrodo kaip atsitiktinis sąrašas.
+  const p = s.k.atsakymai.tikslai?.length ? s.siulyti.filter((x) => (!x.e.p.tik_jei || x.e.tiketina) && !galSvetima(x)).slice(0, 3) : []; const nes = s.k.nesuprasta ?? {};
   // Ko nesupratome lentelėje, tą buhalterė žino: skaičių ir datų kliento neklausiame iš naujo.
-  const klausti = [...new Set([...(s.siulyti.some(galSvetima) ? ['savivaldybe' as Laukas] : []), ...p.flatMap((x) => x.truksta), ...(s.k.atsakymai.tikslai?.length ? [] : ['tikslai' as Laukas])])].filter((l) => !nes[l] || ['formos', 'savivaldybe', 'tikslai'].includes(l));
+  const klausti = [...new Set([...(s.siulyti.some(galSvetima) ? ['savivaldybe' as Laukas] : []), ...(p.length ? p : s.siulyti.filter((x) => !tikJei(x)).slice(0, 3)).flatMap((x) => x.truksta), ...(s.k.atsakymai.tikslai?.length ? [] : ['tikslai' as Laukas])])].filter((l) => !nes[l] || ['formos', 'savivaldybe', 'tikslai'].includes(l));
   const eil = p.map((x, i) => { const z = pirmasZingsnis(x.e.p); return `${i + 1}. ${x.e.p.pavadinimas.replace(/\(LEADER[^)]*\)/, '– ES parama kaimo vietovėms')} (${x.e.p.skelbia}). ${beTasko(didzioji(kiekDuotu(x.e)))}. ${galiButi(x.e) ? `${galiButi(x.e)}. ` : ''}${beTasko(kadaTekstas(x)).replace('Atvira, be termino', 'Priima dabar, termino nėra')}. ${pirkimoTvarka(x.e.p)}.${z ? ` Pirmas žingsnis: ${z}.` : ''}`; });
   const klausia = !!klausimas1 || klausti.length > 0;
   return [
@@ -104,7 +105,8 @@ export function laiskasKlientui(s: KlientoSarasas, klausimas1: string | null = n
   ].join('\n\n');
 }
 /** Nesupratę pirkinio, jo pavadinimą vis tiek turime: klausiame ne iš naujo, o ar teisingai suprantame. */
-export const klausimasKlientui = (k: Klientas, l: Laukas) => (l === 'tikslai' && k.nesuprasta?.tikslai ? `Ar teisingai suprantu, kad jums reikia: ${k.nesuprasta.tikslai}?` : klausimas(l).klausimas);
+export const klausimasKlientui = (k: Klientas, l: Laukas) => (l === 'tikslai' && k.nesuprasta?.tikslai ? `Ar teisingai suprantu, kad jums reikia: ${k.nesuprasta.tikslai}?` : l === 'formos' ? 'Kokia jūsų veiklos forma: UAB, MB, individuali veikla, verslo liudijimas ar kita?' : klausimas(l).klausimas);
+export const trumpaiKliento = (l: Laukas) => (l === 'formos' ? 'Veiklos forma' : klausimas(l).trumpai);
 
 /** Vienas įvykis kiekvienai datai, aprašyme – kuriems klientams siūlyti, o kurių pirma pasiklausti. */
 /** Prieš kiek dienų iki termino priminti buhalterei. */

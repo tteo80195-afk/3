@@ -5,7 +5,7 @@ import { istrinkKlientus, keiskKlientus, useKlientai } from '../klientuSaugykla'
 import { ics } from '../variklis/kalendorius';
 import { csv, importuok, importuokEilutes, isBaitu, STULPELIAI, sujunkKlientus, turiAntraste, type Bedos, type Importas } from '../variklis/klientai';
 import { arSenasXls, arXlsx, skaitykXlsx } from '../variklis/excel';
-import { BAIGIASI_PER, galiButi, kadaTekstas, kiekDuotu, klientuIvykiai, laiskasKlientui, nebespeja, PRASIDEDA_PER, pasitikslinti, skolosPastaba, suTasku, visiKlientai, type KlientoSarasas, type Pasiulymas } from '../variklis/pasiulymai';
+import { BAIGIASI_PER, galiButi, galSvetima, kadaTekstas, kiekDuotu, klientuIvykiai, laiskasKlientui, nebespeja, PRASIDEDA_PER, pasitikslinti, skolosPastaba, suTasku, visiKlientai, type KlientoSarasas, type Pasiulymas } from '../variklis/pasiulymai';
 import { ATSAKYMO, isViso, isVisoTekstas, KODEL, kodelNieko, neitraukta, type Kodel } from '../variklis/kodel';
 import { kliudo, pradekiteSiandien } from '../duomenys';
 import { pasiruosimoTekstas } from '../variklis/ivertis';
@@ -164,6 +164,7 @@ function Klientas({ s, siandien }: { s: KlientoSarasas; siandien: string }) {
   // Pataisytas laiškas lieka prie kliento; kol nepataisytas – visada pagal šios dienos sąrašą.
   const setT = (y: string | null) => keiskKlientus((x) => { const l = { ...x.laiskai }; if (y === null || y === laiskas) delete l[r]; else l[r] = y; return { laiskai: l }; });
   const at = KLAUSIMAI.filter((k) => atsakyta(k.id, s.k.atsakymai, {}));
+  const rodomi = s.siulyti.filter((p) => !galSvetima(p)); // nežinant savivaldybės, svetimų rajonų programos tik klaidintų
   return (
     <div class="klientas">
       <p><a href="#/klientai">Visi klientai</a></p>
@@ -171,7 +172,7 @@ function Klientas({ s, siandien }: { s: KlientoSarasas; siandien: string }) {
       <div class="par-dvi"><div>
         {kodel && <div class="kl-paaiskinimas"><p><b>{KODEL[kodel.rusis]}.</b> {kodel.kodel}{kodel.atsirastu && <> <a href={`#/priemone/${kodel.atsirastu.p.id}`}>Žiūrėti priemonę</a></>}</p><p><b>Sužinokite:</b> {kodel.suzinok}</p></div>}
         {skolosPastaba(s.k) && <p class="ispejimas">{skolosPastaba(s.k)}</p>}
-        {s.siulyti.length ? <ul class="trumpos">{s.siulyti.map((p) => <li key={p.e.p.id}><h2><a href={`#/priemone/${p.e.p.id}`}>{pavadinimas(p.e.p)}</a></h2><TipoZyma p={p.e.p} /><Skelbia p={p.e.p} />
+        {rodomi.length ? <ul class="trumpos">{rodomi.map((p) => <li key={p.e.p.id}><h2><a href={`#/priemone/${p.e.p.id}`}>{pavadinimas(p.e.p)}</a></h2><TipoZyma p={p.e.p} /><Skelbia p={p.e.p} />
           <p><b>{beTasko(kadaTekstas(p))}.</b> {didzioji(beTasko(kiekDuotu(p.e)))}. Pasiruošti reikia: {pasiruosimoTekstas(p.e.pasiruos)}.</p>{biudzetoTekstas(p.e.p) && <p>{biudzetoTekstas(p.e.p)}.</p>}{pradekiteSiandien(p.e) && <p class="pastaba">{pradekiteSiandien(p.e)}</p>}{galiButi(p.e) && <p class="pastaba">{galiButi(p.e)}.</p>}{formaPagal(p.e.p.id) && <p><a class="mygtukas antras" href={`#/forma/${p.e.p.id}/jus/${encodeURIComponent(s.k.id)}`}>Pildyti savivaldybės formą</a></p>}{p.e.p.tik_jei && <p class="pastaba">Tinka tik jei {p.e.p.tik_jei}.</p>}{p.truksta.length > 0 && <p class="pastaba">Kad žinotume tikrai, paklauskite: {truksta(p)}.</p>}
           {p.e.v.isvados.some((i) => i.rezultatas === 'TAIP' && i.salyga.jei_ne === 'netinka') && <ul class="varneles">{p.e.v.isvados.filter((i) => i.rezultatas === 'TAIP' && i.salyga.jei_ne === 'netinka').map((i) => <li key={i.salyga.tekstas}>{i.salyga.tekstas}</li>)}</ul>}{kliudo(p.e) && <p class="pastaba">Neatitinka: „{beTasko(kliudo(p.e)!)}“. Paklauskite skelbėjo.</p>}<Zyma k={s.k.id} p={p.e.p.id} kas={`${s.k.vardas}, ${p.e.p.pavadinimas}`} /></li>)}</ul>
           : <p class="ivadas">Šį mėnesį negrąžinamos paramos neradome.{s.paskolu > 0 && ` Tinka paskolų: ${s.paskolu}.`}</p>}

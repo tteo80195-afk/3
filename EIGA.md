@@ -222,9 +222,27 @@ Per vieną iš keturių pilnų paleidimų vienas naršyklės testas krito ir nep
 | 40. Duomenų suliejimas | Jūsų priimtos pataisos išimtos iš `pataisos.json`; liko naujos, rastos per dvigubą patikrą. Jurbarko r. žemėlapyje – „sąlygas patikrinome“ | `npm run duomenys` be klaidų | |
 | 41. Laiškas ir CSV | Prie kiekvienos priemonės – kada pirkti; tas pats CSV stulpelyje „Pirkimo tvarka“ | testas visoms trims reikšmėms | |
 | 42. Pradžia | Viena eilutė „Tikriname N galimybių“, sąrašas tik po pirmo atsakymo | e2e: ne daugiau 1 400 px (390 px pločio telefone, be poraštės) | |
-| 43. Švari pabaiga | README, šis failas, darbo medis švarus | švari kopija: `npm ci`, `npm run build`, 365 variklio ir 159 naršyklės testai praeina | |
+| 43. Švari pabaiga | README, šis failas, darbo medis švarus | švari kopija: `npm ci`, `npm run build`, 371 variklio ir 159 naršyklės testai praeina | |
 
 **Iš antro bandymo su išgalvotais žmonėmis ištaisyta:** miesto verslui nebesiūlomi kaimo kvietimai, per jauna veikla įvardijama, pinigų ekranas ima tuos pačius savus pinigus kaip skaičiuoklė, formoje neleidžiama prašyti daugiau, nei kainuoja.
+
+### Bandymas „skubanti buhalterė“ (17:25): 9 radiniai
+
+Pagalbininkas, nematęs kodo, perėjo visą kelią su savo išgalvota 12 klientų lentele.
+
+| Kas buvo negerai | Kaip dabar |
+|---|---|
+| „Automašina“ suprasta kaip įranga, „apmokyti darbuotojus“ – kaip įdarbinimas | Transportas ir mokymai |
+| Kliento puslapyje „tinka, baigiasi gruodžio 30 d.“, laiške „tinkamos paramos neradau“ | Laiške klausiama, ar dokumentai paruošti ir ar pirkinys gali palaukti |
+| Nesupratus, ko klientui reikia, laiške vis tiek siūlytos trys priemonės | Laiške tik klausimas |
+| Klientui laiške „Kas esate?“ | „Kokia jūsų veiklos forma: UAB, MB…?“ |
+| Ekrane „nieko“, CSV faile „Pasitikslinti“ | Sutampa |
+| Parašius „Šiaulių“ patarta rašyti „Kauno r.“, o kliento puslapyje rodytos svetimų rajonų programos | „Šiaulių m.“ arba „Šiaulių r.“; svetimos nerodomos |
+| Neatpažinta forma (ŽŪB) nutylėta | Pasakoma, kad jos neatpažinome |
+| „Savivaldybė nepatikrinta… ieškojome ir neradome“ ir kiti netikslūs sakiniai | Pataisyta |
+| Vilniaus r. formoje iš 6 darbuotojų 1 200 galėjo gyventi rajone | Klaida prie laukelio |
+
+Palikta: CSV stulpelyje „Pirkimo tvarka“ – tie patys žodžiai kaip laiške klientui („pasitarkite su manimi“), nes taip prašyta 41 užduotyje.
 
 **Dėl `svv-anyksciu-r`:** vienas pagalbininkas užblokuotą Anykščių puslapį buvo atvėręs per kopiją kitu adresu. To turinio nenaudojome: programoje rodomas jūsų pačių įrašas be mūsų pataisų.
 

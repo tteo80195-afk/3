@@ -12,7 +12,7 @@ import { isViso, isVisoTekstas, kodelNieko, neitraukta } from '../src/variklis/k
 import { galSvetima, kiekDuotu, klientuIvykiai, laiskasKlientui, pasitikslinti, pirmasZingsnis, skolosPastaba, visiKlientai, type KlientoSarasas } from '../src/variklis/pasiulymai';
 import { nuoAtlyginimo, skaiciuokPriemone } from '../src/variklis/pinigai';
 import { ikelk, tikrinkPriemones } from '../src/variklis/schema';
-import { pradinesReiksmes, PASVALIO_R, VILNIAUS_R } from '../src/variklis/formos';
+import { patikraForma, pradinesReiksmes, PASVALIO_R, TUSCIOS, VILNIAUS_R } from '../src/variklis/formos';
 
 const D = '2026-12-28'; const ATLYGINIMO = ['uzt-subsidija', 'uzt-pameistryste'];
 /** Lauką `pagrindas` duomenyse įrašo projekto vadovas; čia – kad testas nuo to nepriklausytų. */
@@ -102,4 +102,27 @@ it('formoje nežymime rūšies, kai tikslui jų kelios', () => {
   const pr = (...tikslai: string[]) => ({ formos: ['mb'], tikslai }) as never;
   expect(pradinesReiksmes(VILNIAUS_R, pr('skaitmeninimas'), 1400, null).rusys).toEqual({}); expect(pradinesReiksmes(VILNIAUS_R, pr('iranga', 'skaitmeninimas'), 12000, null).rusys).toEqual({ iranga: 0 }); expect(pradinesReiksmes(VILNIAUS_R, pr('iranga'), 2500, null).rusys).toEqual({ iranga: 2500 });
   expect(pradinesReiksmes(PASVALIO_R, pr('skaitmeninimas'), 1400, null).rusys).toEqual({});
+});
+
+describe('skubančios buhalterės bandymas', () => {
+  const vienas = (e: string) => { const x = sar(e)[0]!; const y = kodelNieko(x, D); return { x, y, l: laiskasKlientui(x, y?.klientui ?? null) }; };
+  it('automašina – transportas, darbuotojų apmokymas – mokymai, o ne įdarbinimas', () => {
+    const t = (ko: string) => vienas(`K-1;UAB;Kauno r.;gamyba;40;8;300000;45;${ko};20000;ne`).x.k.atsakymai.tikslai;
+    expect(t('automašina')).toEqual(['transportas']); expect(t('apmokyti darbuotojus')).toEqual(['mokymai']); expect(t('siuvimo mašina')).toContain('iranga');
+  });
+  it('laiškas nesako „neradau“, kai puslapyje parašyta „tinka“', () => {
+    for (const e of ['K-1;ūkininkas;Pasvalio r.;žemės ūkis;40;0;60000;45;naujas traktorius;70000;ne', 'K-2;UAB;Kauno r.;gamyba;60;12;900000;45;staklės;30000;ne']) { const { y, l } = vienas(e); if (y && /^Tinka/.test(y.kodel)) expect(l, e).not.toContain('Dabar nieko daryti nereikia'); }
+  });
+  it('nesupratus, ko reikia, laiške tik klausiame', () => {
+    const { l } = vienas('K-3;individuali veikla;Kaišiadorių r.;paslaugos;40;0;12000;35;stebuklingas daiktas;900;ne'); expect(l).not.toContain('Verta pasidomėti'); expect(l).toContain('jums reikia: stebuklingas daiktas?');
+  });
+  it('be formos ir su neaiškia savivaldybe klausiama taip, kad būtų aišku, ką atsakyti', () => {
+    expect(vienas('K-4;;Vilniaus r.;maistas;20;2;50000;40;įranga;9000;ne').l).not.toContain('Kas esate?');
+    const { y } = vienas('K-5;UAB;Šiaulių;gamyba;40;8;300000;45;įranga;20000;ne'); if (y?.kodel.includes('„Šiaulių“')) expect(y.suzinok).toMatch(/„Šiaulių m\.“ arba „Šiaulių r\.“/);
+    expect(vienas('K-6;ŽŪB;Pakruojo r.;žemės ūkis;90;5;200000;50;sėjamoji;40000;ne').y!.kodel).toContain('Formos „ŽŪB“ neatpažinome');
+  });
+  it('CSV būsena sutampa su ekrano skyriumi', () => {
+    for (const x of PVZ) { const y = kodelNieko(x, D); if (y && !['truksta', 'siaura', 'tikslas'].includes(y.rusis)) expect(klientuLentele([x], D, {})[1]![2], x.k.vardas).toBe('Nieko'); }
+  });
+  it('rajone negali gyventi daugiau darbuotojų, nei jų yra', () => { expect(patikraForma(VILNIAUS_R, { ...TUSCIOS, n: { darbuotojai: 6, vietiniai: 1200 } }, true).some((x) => x.klaida && x.tekstas.includes('Darbuotojų 6'))).toBe(true); });
 });
