@@ -193,8 +193,8 @@ function Skyrius({ pav, paaiskinimas, eil, pirma, pilnu = 2 }: { pav: string; pa
   const b = useBukle(); const salutine = (e: Eilute) => !e.v.neaisku.length && (e.perDidele || pakopa(e.p) > 0); const ne = (e: Eilute) => neTamTikslui(e.p, b.atsakymai.tikslai ?? []);
   // Svarbiausia – pirma, stipendija ne tam pirkiniui – tik eilute.
   const pilnos = [...eil.filter((e) => e.p.id === pirma), ...eil.filter((e) => e.p.id !== pirma && !salutine(e) && !ne(e)), ...eil.filter((e) => e.p.id !== pirma && salutine(e))].slice(0, pilnu);
-  // Pilnai verta rodyti tik tai, ką žmogus gali daryti: ne kvietimą, kurio nebespės, ir ne „tik jei“; iš paskolų – daugiausia vieną.
-  const verta = pilnos.filter((e, i) => e.p.id === pirma || (!nebespes(e) && !salygine(e) && !(i > 0 && salutine(e)))); pilnos.length = 0; pilnos.push(...verta);
+  // Pilnai verta rodyti tik tai, ką žmogus gali daryti: ne kvietimą, kurio nebespės, ne „tik jei“ ir ne būsimą, kurio sumos dar nėra; iš paskolų – daugiausia vieną.
+  const verta = pilnos.filter((e, i) => e.p.id === pirma || (!nebespes(e) && !salygine(e) && !(e.grupe === 'ruoskis' && e.dalis.riba === null) && !(i > 0 && salutine(e)))); pilnos.length = 0; pilnos.push(...verta);
   const eilutemis = eil.filter((e) => !pilnos.includes(e) && !salutine(e)); const kitos = eil.filter((e) => !pilnos.includes(e) && salutine(e));
   if (!eil.length) return null;
   return <section class="grupe"><h2>{pav} <span class="kiekis">{eil.length}</span></h2>{paaiskinimas && <p>{paaiskinimas}</p>}{pilnos.map((e) => <Kortele key={e.p.id} e={e} trumpai={e.p.id !== pirma} />)}
@@ -224,7 +224,7 @@ function Trumpa({ e }: { e: Eilute }) {
       <a href={`#/priemone/${e.p.id}`}>{pavadinimas(e.p)}</a> <TipoZyma p={e.p} /><Skelbia p={e.p} />
       {e.grupe === 'netinka'
         ? <ul class="kodel-ne">{e.v.netinkaDel.map((i) => <li key={i.salyga.tekstas}>Netinka, nes reikia: „{beTasko(i.salyga.tekstas)}“. Jūsų atsakymas: {beTasko(atsakymoTekstas(i.salyga.laukas, a, b.nezinau))}.</li>)}</ul>
-        : <p>{beTasko(terminoTekstas(e.p, e.v, siandien))}. {e.grupe === 'laukti' && e.v.neaisku.length === 0 && 'Sąlygas atitinkate.'}{e.grupe === 'permaza' && <b>Reikia didesnio projekto: bent {eurai(e.reikiaProjekto!)}.</b>}{e.grupe === 'kitam_tikslui' && (e.v.neaisku.length ? 'Kelių atsakymų dar trūksta.' : !e.p.tik_jei && 'Sąlygas atitinkate.')}{salygine(e) && ` Tinka tik jei ${beTasko(e.p.tik_jei!)}.`}{e.grupe === 'pirma_kita' && ` Tik jei jau gavote: ${beTasko(PRIEMONES.find((x) => x.id === e.p.reikia_pirma)?.pavadinimas ?? 'kitą paramą')}.`}</p>}
+        : <p>{beTasko(terminoTekstas(e.p, e.v, siandien))}. {e.grupe === 'laukti' && e.v.neaisku.length === 0 && 'Sąlygas atitinkate.'}{e.grupe === 'permaza' && <b>Reikia didesnio projekto: bent {eurai(e.reikiaProjekto!)}.</b>}{e.grupe === 'kitam_tikslui' && (e.dalis.neduoda ? e.dalis.neduoda : e.v.neaisku.length ? 'Kelių atsakymų dar trūksta.' : !e.p.tik_jei && 'Sąlygas atitinkate.')}{salygine(e) && ` Tinka tik jei ${beTasko(e.p.tik_jei!)}.`}{e.grupe === 'pirma_kita' && ` Tik jei jau gavote: ${beTasko(PRIEMONES.find((x) => x.id === e.p.reikia_pirma)?.pavadinimas ?? 'kitą paramą')}.`}</p>}
     </li>
   );
 }

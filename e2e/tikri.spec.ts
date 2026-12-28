@@ -228,7 +228,7 @@ const VP: { id: string; profilis: Record<string, unknown> }[] = (() => { const x
 const profilis = (id: string, kita = {}) => { const a = VP.find((x) => x.id === id)!.profilis; return { ...ZMONES.elektrikas, projektoSuma: null, planas: [], atsakymai: a, eile: Object.keys(a), ...kita }; };
 for (const x of VP) test(`rezultatai telefone neilgi: ${x.id}`, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 }); await atverk(page, profilis(x.id));
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(x.id === 'nezino' ? 2600 : 4000);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(x.id === 'nezino' ? 2600 : 4100);
   if (x.id === 'nezino') { const y = await page.locator('.dar-klausimas').boundingBox(); expect(y!.y + 200).toBeLessThan(700); await page.getByRole('button', { name: 'Rodyti visas' }).click(); expect(await page.locator('.viena').count()).toBeGreaterThan(20); }
   if (x.id === 'it-su-skola') { await expect(page.locator('main h1')).toHaveText('Pirma sutvarkykite skolą'); await expect(page.locator('main')).not.toContainText('Dabar galite kreiptis'); await expect(page.locator('.kortele .antspaudas').first()).toHaveText('Tiktų be skolos'); }
 });
