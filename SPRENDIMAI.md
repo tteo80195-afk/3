@@ -44,3 +44,18 @@
 - **Grynieji:** paskolų į juostą nededame, nes nežinome grąžinimo grafiko; rodome jas kaip tiltą. Palūkanų normą įrašo žmogus.
 - **Klientai:** saugomi atskirai nuo žmogaus atsakymų; nežinomų stulpelių (el. pašto, telefono) neįrašome. „Kauno“ be „m.“ ar „r.“ nespėjame – paprašome patikslinti, „Kaunas“ laikome miestu.
 - **Klientų sąraše** siauros paskirties priemonės rodomos atskirai ir į skaičių „siūlykite“ neįeina.
+
+## Patikra 15:30: nauji sprendimai
+- **Audito pataisos – atskirame faile**, taikomos paskutinės, bet tik kol vadovo įrašas nepakito: jo vėlesnis pakeitimas laimi.
+- **Kai šaltinis neatsivėrė, nieko nekeičiame** ir patikros datos neatnaujiname.
+- **Kai šaltinis nepasako, ar gali kooperatyvas**, jo nepridedame.
+- **Pakopos:** kol žmogus neatsakė apie daikto kainą, rodome mažesnę sumą..
+- **Pirkimo data:** jei sąskaitų galiojimo nežinome, perkama tik tais metais, kuriais teikiama.
+- **Klientų sąrašo suma** – po vieną didžiausią galimybę klientui; paskolų ir „tik jei“ neįtraukiame.
+- **Formų failai** – savivaldybės originalai; pašalinti tik autorių vardai iš failo savybių. Jei originalas puslapyje pasikeis, `npm run nuorodos` tai parodys.
+- **Kainos** iš programos išimtos, nes savininkas dėl jų nesprendė.
+
+| Abejonė | Ką darome |
+|---|---|
+| 34 įrašų nepavyko atverti iš naujo | Rodome su sena patikros data; po 45 d. atsiras įspėjimas |
+| Ar pirma pirkti Šiaulių r. | Vadovo įrašas sako taip; „ko nežinome“ rodo, kad tvarkos puslapis nepaaiškina. Todėl plane pirmas žingsnis – paklausti skelbėjo |

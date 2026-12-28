@@ -177,7 +177,7 @@ function Skyrius({ pav, paaiskinimas, eil, pirma, pilnu = 2 }: { pav: string; pa
   const eilutemis = eil.filter((e) => !pilnos.includes(e) && !salutine(e)); const kitos = eil.filter((e) => !pilnos.includes(e) && salutine(e));
   return <section class="grupe"><h2>{pav} <span class="kiekis">{eil.length}</span></h2>{paaiskinimas && <p>{paaiskinimas}</p>}{pilnos.map((e) => <Kortele key={e.p.id} e={e} trumpai={e.p.id !== pirma} />)}
     {eilutemis.length > 0 && <div class="vienos">{eilutemis.map((e) => <Viena key={e.p.id} e={e} />)}</div>}
-    {kitos.length > 0 && <details class="kitos"><summary>Dar {kiek(kitos.length, 'galimybė', 'galimybės', 'galimybių')}: {[...new Set(kitos.map((e) => (e.p.tipas === 'paslauga' ? 'nemokama pagalba' : pakopa(e.p) === 0 ? 'dideliems projektams' : 'paskolos ir garantijos')))].join(', ')}</summary><ul class="trumpos">{kitos.map((e) => <Trumpa key={e.p.id} e={e} />)}</ul></details>}</section>;
+    {kitos.length > 0 && <details class="kitos"><summary>{pilnos.length + eilutemis.length > 0 && 'Dar '}{kiek(kitos.length, 'galimybė', 'galimybės', 'galimybių')}: {[...new Set(kitos.map((e) => (e.p.tipas === 'paslauga' ? 'nemokama pagalba' : pakopa(e.p) === 0 ? 'dideliems projektams' : 'paskolos ir garantijos')))].join(', ')}</summary><ul class="trumpos">{kitos.map((e) => <Trumpa key={e.p.id} e={e} />)}</ul></details>}</section>;
 }
 /** Viena eilutė: pavadinimas, skelbėjas, suma, data. Paspaudus – visa kortelė. */
 function Viena({ e }: { e: Eilute }) {

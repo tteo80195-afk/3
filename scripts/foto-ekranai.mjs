@@ -76,6 +76,7 @@ const PAVYZDINIAI = async (p) => { await p.getByRole('button', { name: /Išbandy
 export const TIKRI = [
   { vardas: 't-pokyciai', kelias: 'pokyciai', busena: { ...ZMONES.elektrikas, matyta: MATYTA, planas: ['isgalvota', 'uzt-subsidija'] } },
   { vardas: 't-elektrikas', kelias: 'rezultatai', busena: ZMONES.elektrikas },
+  { vardas: 't-nezino', kelias: 'rezultatai', busena: { ...ZMONES.elektrikas, projektoSuma: null, planas: [], eile: ['formos', 'tikslai'], atsakymai: { formos: ['uab'], tikslai: ['iranga'] } } },
   { vardas: 't-kirpeja', kelias: 'rezultatai', busena: ZMONES.kirpeja },
   { vardas: 't-mb', kelias: 'rezultatai', busena: ZMONES.mb },
   { vardas: 't-skola', kelias: 'rezultatai', busena: ZMONES.itSkola },

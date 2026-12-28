@@ -27,7 +27,7 @@
 
 | Užduotis | Padaryta | Kaip patikrinta | Kas NEpadaryta |
 |---|---|---|---|
-| A. Tikros priemonės | 106 įrašai: 77 vadovo ir 29 mūsų; 105 patikrinti. Mūsų surinkti – `data/surinkta.json`, kiekvienas su citata iki 15 žodžių | `npm run saltiniai` iš naujo atsiunčia puslapius ir ieško citatų | `uzt-savarankiskas` neatvertas – „nepatikrinta“, be sumų. Kazlų Rūdos PDF skaitytas ranka, ne programa |
+| A. Tikros priemonės | 106 įrašai: 77 vadovo ir 29 mūsų; 105 patikrinti. Mūsų surinkti – `data/surinkta.json`, kiekvienas su citata iki 15 žodžių | `npm run nuorodos` iš naujo atsiunčia puslapius ir ieško citatų | `uzt-savarankiskas` neatvertas – „nepatikrinta“, be sumų. Kazlų Rūdos PDF skaitytas ranka, ne programa |
 | B. Profiliai | 13 vadovo profilių ir 10 mūsų su rankiniu atsakymu bei svarbiausia priemone | `testai/tikri.test.ts`, 100 % sutampa. Papildžius duomenis, dalį mūsų atsakymų peržiūrėjome iš naujo pagal naujų priemonių sąlygas | Mūsų atsakymus rašė ir tikrino tas pats autorius |
 | C. Niekas netinka | Artimiausia priemonė, ko trūksta, kiek laukti, kiti žingsniai | `testai/tikri.test.ts`, e2e, nuotraukos | „Artimumas“ – mūsų taisyklės, ne statistika |
 | D. Santrauka buhalterei | `#/santrauka/<id>`: suma, terminas, pinigai iš anksto, klausimai, dokumentai | e2e: 6 priemonės, kiekviena 1 A4 lapas | Tikram buhalteriui nerodyta |
@@ -69,7 +69,53 @@ Nepriklausoma naujo kodo peržiūra rado 10 klaidų (klientų lentelės skaityma
 | 21. Skelbėjas | Kortelėse, sąrašuose, terminuose, plane, pokyčiuose ir `.ics` pavadinime. Pradžioje: „Dar 23 priemonės uždarytos ir laukia kito kvietimo“ | e2e | |
 | 22. Savivaldybė | Jūsų `savivaldybes.json` parsiunčia `npm run duomenys`; jūsų statusas ir pastaba laimi. Kur jūs „netikrinta“, o mes pranešimą perskaitėme (Birštonas, Kalvarija, Pagėgiai, Prienai), rodome „yra, sąlygų nepatikrinome“ su šaltiniu. Papildomai – puslapis su šaltiniu ir paruoštu laišku savivaldybei | testas ir e2e: Kaunas, Utena, Visaginas – trys skirtingi sakiniai, Šiaulių r. – jokio | Beveik visų savivaldybių oficialūs puslapiai mums atsako 403 |
 
+## Patikra 15:30
+
+### Faktų audito klaidų dažnis
+
+Klaida – žmogui rodyta neteisinga suma, procentas, terminas arba kam skirta. „Nepilna“ – rodyta teisingai, bet trūko svarbios sąlygos.
+
+| | Tikrinta | Atsivėrė | Klaida | Nepilna | Gerai | Neatsivėrė |
+|---|---|---|---|---|---|---|
+| Atsitiktinė imtis | 25 | 16 | **5 (31 %)** | 7 | 4 | 9 |
+| Visi patikrinti įrašai | 105 | 71 | **33 (46 %)** | 25 | 13 | 34 |
+
+- Klaidų buvo daugiau nei 1, todėl tikrinti visi. **Pataisyta viskas, ką atvėrėme**; kiekviena pataisa su šaltiniu – `data/pataisos.json`.
+- Dauguma klaidų slypėjo nuostatuose (PDF), o ne puslapio santraukoje: atskirų pirkinių ribos, pajamų ir veiklos trukmės reikalavimai.
+- **34 įrašų iš naujo patikrinti nepavyko**: puslapiai mums atsako 403 (dažniausiai savivaldybės). Pagal klaidų dažnį kituose, juose taip pat greičiausiai yra klaidų. Reikia žmogaus su naršykle.
+- **Mano ankstesnio teiginio pataisymas.** Buvau parašęs, kad citatos palygintos visuose 105 įrašuose. Iš tikrųjų tikrinti tik 46, kurie turėjo citatą. Nauja komanda aiškiai išvardija, kas nepatikrinta.
+
+### Darbai
+
+| Darbas | Padaryta | Kaip patikrinta | Kas NEpadaryta |
+|---|---|---|---|
+| 1. Kiti klientai | Visi 15 iš 30 be pasiūlymo turi priežastį (trūksta duomenų, kitas tikslas, uždaryta, dar ne laikas, savivaldybė nepatikrinta) ir vieną klausimą; tas pats lentelėje ir laiške. Kur užtenka kliento atsakymo – atskira grupė | `testai/klientai.test.ts`, nuotraukos | |
+| 2. Rikiavimas | Pagal sumą ir laiką iki datos. Viršuje „Iš viso galima kreiptis dėl iki 161 400 €“ su paaiškinimu, kad tai ne laukiama suma. Iš kliento skaičiuojama viena – didžiausia – galimybė | testai, nuotraukos | Kaip sverti sumą prieš laiką – mūsų taisyklė |
+| 4. Senatis | Po 45 d. prie šaltinio: „Tikrinta prieš N d. Pasitikrinkite šaltinyje.“ Pasikeitus šaltiniui – įspėjimas iškart. `npm run nuorodos` šiandien: 72 sutampa, 0 pasikeitė, 7 atsiveria, bet be citatos, 26 neatsiveria (403) | `testai/patikra.test.ts` | Komandą kas savaitę turi paleisti žmogus ir po to surinkti programą iš naujo. 33 įrašų ji nepatvirtina |
+| 5. Tikra forma | `#/forma/svv-vilniaus-r` ir `#/forma/svv-pasvalio-r`: klausimai paprastai, atsakymai įrašomi į savivaldybės .docx, tikrinamos ribos, trūkstami laukai išvardijami. Asmens kodas ir sąskaita neišsaugomi | `testai/formos.test.ts`, e2e atsisiunčia ir patikrina failą, abi formos peržiūrėtos akimis | Nė viena forma tikrai savivaldybei neteikta. Vilniaus r. nuostatų e-seime atverti nepavyko, ribos – iš savivaldybės puslapio. Pasvalio r. priėmimą pasitikrinkite skambučiu |
+| 6. Pardavimas | `PARDAVIMAS.md`, vienas lapas | | Niekam nerodyta ir nesiųsta |
+
+### 23–30 užduotys
+
+| Užduotis | Padaryta | Kaip patikrinta | Kas NEpadaryta |
+|---|---|---|---|
+| 23. Pirkimas plane | Šiaulių r.: sausio 4 d. kainos, 12 d. nusipirkti ir apmokėti, 20 d. sąskaita ir išrašas, vasario 1 d. prašymas. Su sakiniu „Pirkite tik tai, ką pirktumėte ir be paramos“. Darbų savaitgaliais nėra. Nespėjus – teikti per savaitę po pirkimo | `testai/eiga.test.ts` visoms priemonėms 4 datomis, e2e, `.ics` | Diegimo laiko (pvz., šildymo katilo) neskaičiuojame |
+| 24. Pakopos | Elektrikas 5 000 €: neatsakius ir „ne“ – 1 500 €, „taip“ – 3 000 €; 2 000 € – 1 000 €; 30 mėn. veikla – 1 500 €. Kirpėjai – iki 50 % | testai, e2e | Klientų sąraše klausimo nėra, rodoma mažesnė suma |
+| 25. Skola | „Pirma sutvarkykite skolą“, „Sutvarkius realiausia: X“, ženklas „Tiktų be skolos“ | e2e `it-su-skola` | |
+| 26. Turėjo prasidėti | Atskira grupė „Pasitikrinkite šiandien“; sakiniai iki 14 žodžių | testas visiems profiliams, e2e 2027-01-12 | |
+| 27. Trumpi rezultatai | Ilgiausias profilis 3 918 px, `nezino` 2 441 px (buvo 57 457 px); viršuje vienas klausimas, kuris išspręstų daugiausia | e2e visiems 15 profilių | Matuota neįrašius projekto kainos |
+| 28. Kainos | Puslapis ištrintas, `#/kainos` atveria pradžią | e2e visuose ekranuose | |
+| 29. Duomenys | 106 įrašai, `nvo-kauno-m-*` išimti | `npm run duomenys` be perspėjimų | |
+| 30. Testas | Suskaidytas po vieną ekraną | `npm run e2e` tris kartus iš eilės dviem branduoliais: 143 iš 143 kiekvieną kartą | |
+
+### Pasiūlymas savininkui dėl kainų (programoje nerodoma)
+
+Paraiškos peržiūra – 149 € (tik kai parama nuo 1 500 €), klientų sąrašas buhalteriams – 29 € per mėnesį, priminimai – 4 € per mėnesį. Tai mūsų prielaidos, skaičiavimai – `VERSLAS.md`. Tokių paslaugų dar nėra; reikia jūsų sprendimo.
+
 ## Pranešimai vadovui
+- **Auditas paneigė tris jūsų rankinius atsakymus** (`testai/tikri.test.ts`, `PO_AUDITO`, su priežastimis): `it-su-skola` gali prašyti ir „Startuok“ paskolos (skola ten tik įspėjimas); `kooperatyvas` netinka Telšių VVG kvietimui, `sodyba-moletai` – Molėtų VVG pridėtinės vertės kvietimui. Prašome peržiūrėti.
+- **Jūsų įrašų pataisos** – `data/pataisos.json`. Jei įrašą pakeisite, mūsų pataisa jam nustoja galioti ir `npm run duomenys` tai pasako.
+- **`di-vystymas-2`:** nuostatai reikalauja bent 145 000 € pajamų kasmet, todėl mažesnei IT įmonei dabar rodome „netinka“.
 - **Užimtumo tarnybos subsidijos ir de minimis:** jūsų įrašuose `uzt-subsidija` ir `uzt-pameistryste` parašyta „Tai de minimis pagalba“. KOTIS registre visi keturi atversti Užimtumo tarnybos įrašai pažymėti „Valstybės pagalba“ ([pavyzdys](https://kotis.kt.gov.lt/paraiskos/view_item/id.2529128?export=pdf)), o tarnybos apraše minimi abu reglamentai. Prašome patikrinti. Kol kas skaitiklyje laikomės jūsų įrašo – tai atsargesnis variantas.
 - **Kelmės r.:** paieškos santrauka teigia, kad verslo rėmimo programa panaikinta 2025 m. balandžio 24 d. (T-155), o šaltinis – [savivaldybės 2025 m. veiklos ataskaita](https://www.kelme.lt/wp-content/uploads/2026/05/Is-vedejos-Direktoriaus-2025-m.-ataskaita-2026-04-16.pdf). Pats dokumentas mums neatsidarė (403), todėl žmogui to nerašome. Prašome patikrinti.
 - **„Iniciatyvos Kaunui“:** jūsų vienas įrašas ir mūsų du (socialinių paslaugų iki 80 %, kultūros iki 90 %) yra to paties kvietimo dalys. Palikome visus, jūsų rodomas pirmas.

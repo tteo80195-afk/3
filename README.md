@@ -29,7 +29,7 @@ npm run dev
 | `npm test` | variklio testai |
 | `npm run e2e` | naršyklės testai (reikia „Chromium“: `npx playwright install chromium`) |
 | `npm run duomenys` | parsiunčia vadovo duomenis iš `origin/uzduotys`, sulieja su mūsų, patikrina pagal schemą; klaida – nenulinis išėjimo kodas |
-| `npm run saltiniai` | iš naujo atsiunčia oficialius puslapius ir patikrina, ar citatos dar ten |
+| `npm run nuorodos` | **leisti kas savaitę**: atveria visus šaltinius, patikrina, ar citatos ir formos nepasikeitė, įrašo `data/patikra.json`. Trunka apie minutę. Po to surinkti iš naujo |
 | `npm run build` | tipų patikra ir surinkimas į `dist/` |
 | `npm run foto` | po surinkimo nufotografuoja visus ekranus 390x844 ir 1440x900 |
 

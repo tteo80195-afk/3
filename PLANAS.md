@@ -75,6 +75,24 @@ Tikslas: per 3 minutes žmogus sužino, kokius pinigus realiai gali gauti, kiek 
 - [x] 21. Skelbėjas prie pavadinimo, uždarytų skaičius pradžioje
 - [x] 22. Ką žinome apie žmogaus savivaldybę
 
+## 12. Patikra 15:30
+- [x] 1. Klientams be pasiūlymo – kodėl ir ką vieną dalyką sužinoti
+- [x] 2. Rikiavimas pagal pinigus ir laiką, „iš viso galima kreiptis dėl iki X €“
+- [x] 3. Faktų auditas: visi 105 įrašai, pataisos `data/pataisos.json`
+- [x] 4. Senatis 45 d. ir savaitinė `npm run nuorodos`
+- [x] 5. Tikrų formų vedlys: Vilniaus r. ir Pasvalio r.
+- [x] 6. `PARDAVIMAS.md`
+
+## 13. Vadovo 23–30 užduotys
+- [x] 23. Pirkimo žingsnis, kai pirma perkama
+- [x] 24. Procento pakopos ir klausimas apie daikto kainą
+- [x] 25. Skola antraštėje
+- [x] 26. „Pasitikrinkite šiandien“
+- [x] 27. Rezultatai ≤ 4 000 px, `nezino` ≤ 2 500 px
+- [x] 28. Kainų puslapis išimtas
+- [x] 29. Nauji duomenys
+- [x] 30. Naršyklės testas suskaidytas pagal ekranus
+
 ## Nuolat
 - [ ] Po kiekvieno gabalo: testai, nuotraukos 390x844 ir 1440x900, commit, push, `git fetch` (šaka `uzduotys`)
-- [x] Tikrų duomenų įkėlimas iš `DUOMENYS/`: `npm run duomenys` sulieja, `npm run saltiniai` patikrina citatas
+- [x] Tikrų duomenų įkėlimas iš `DUOMENYS/`: `npm run duomenys` sulieja, `npm run nuorodos` patikrina citatas

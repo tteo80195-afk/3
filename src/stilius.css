@@ -170,7 +170,7 @@ label.variantas { flex-wrap: nowrap; }
   .kortele { grid-template-columns: 160px minmax(0, 1fr); padding: 24px; }
 }
 @media (min-width: 960px) {
-  .k-dvi { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  .k-dvi { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; } .k-dvi:has(> div:empty) { grid-template-columns: 1fr; } .k-dvi > div:empty { display: none; }
   main { padding: 48px 16px 72px; }
   .anketa { grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: 64px; }
 }

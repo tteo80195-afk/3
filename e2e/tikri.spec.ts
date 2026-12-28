@@ -73,11 +73,8 @@ test('santrauka buhalterei telpa į vieną A4 lapą', async ({ page }) => {
     expect([...pdf.matchAll(/\/Type\s*\/Page[^s]/g)].length, id).toBe(1); await p.close();
   }
 });
-test('nė viename ekrane nėra DEMO nei tikimybės procentų', async ({ page }) => {
-  for (const e of TIKRI) {
-    const p = await page.context().newPage(); await atverk(p, e.busena, e.kelias);
-    const t = await p.locator('body').innerText(); expect(t, e.vardas).not.toMatch(/demo|tikimybė/i); await p.close();
-  }
+for (const e of TIKRI) test(`be DEMO ir tikimybės procentų: ${e.vardas}`, async ({ page }) => {
+  await atverk(page, e.busena, e.kelias); expect(await page.locator('body').innerText()).not.toMatch(/demo|tikimybė|149\s€|svarstoma kaina/i); await expect(page.locator('a[href="#/kainos"]')).toHaveCount(0);
 });
 
 const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
@@ -134,6 +131,7 @@ test('skelbėjas matomas terminuose ir kalendoriaus faile', async ({ page }) => 
   expect(readFileSync((await f.path())!, 'utf8').replace(/\r\n /g, '')).toMatch(/SUMMARY:[^\r]*Šiaulių rajono savivaldybė/);
 });
 for (const rusis of ['priemone', 'santrauka']) test(`visi puslapiai „${rusis}“ 360 px: telpa, be „undefined“, „NaN“ ir „null“`, async ({ page }) => {
+  test.setTimeout(60_000);
   await page.setViewportSize({ width: 360, height: 780 }); await atverk(page, ZMONES.elektrikas, 'priemone/svv-siauliu-r');
   const id = (createRequire(import.meta.url)('../data/priemones.json') as { id: string }[]).map((p) => p.id); expect(id.length).toBeGreaterThan(100);
   const blogi = await page.evaluate(async ([visi, k]) => {
