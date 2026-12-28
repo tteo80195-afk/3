@@ -12,12 +12,13 @@ import { Pirkimai } from './ekranai/Pirkimai';
 import { PasiulymoVedlys } from './ekranai/Pasiulymas';
 import { Kainos } from './ekranai/Kainos';
 import { Pokyciai } from './ekranai/Pokyciai';
+import { Zemelapis } from './ekranai/Zemelapis';
 import { Savivaldybe } from './ekranai/Savivaldybe';
 import { Apsauga } from './ekranai/Apsauga';
 import { ManoDuomenys } from './ekranai/ManoDuomenys';
 
 const MENIU = [
-  { kelias: '', tekstas: 'Patikra', aktyvus: ['', 'anketa', 'formos', 'rezultatai', 'priemone', 'santrauka', 'savivaldybe', 'pokyciai'] },
+  { kelias: '', tekstas: 'Patikra', aktyvus: ['', 'anketa', 'formos', 'rezultatai', 'priemone', 'santrauka', 'savivaldybe', 'pokyciai', 'zemelapis'] },
   { kelias: 'paraiskos', tekstas: 'Paraiškos', aktyvus: ['paraiskos', 'paraiska'] },
   { kelias: 'pirkimai', tekstas: 'Pirkimai', aktyvus: ['pirkimai', 'pasiulymas'] },
   { kelias: 'terminai', tekstas: 'Terminai', aktyvus: ['terminai'] },
@@ -49,7 +50,7 @@ export function App() {
       </main>
       <footer class="apacia">
         <p>Atsakymai lieka jūsų įrenginyje. Sprendimą dėl paramos priima tik skelbėjas.</p>
-        <p><a href="#/apsauga">Kaip atpažinti sukčius</a> <a href="#/kainos">Kainos</a> <a href="#/duomenys">Mano duomenys</a></p>
+        <p><a href="#/zemelapis">Savivaldybių žemėlapis</a> <a href="#/apsauga">Kaip atpažinti sukčius</a> <a href="#/kainos">Kainos</a> <a href="#/duomenys">Mano duomenys</a></p>
       </footer>
     </>
   );
@@ -71,6 +72,7 @@ function Ekranas({ pirmas, antras, trecias }: { pirmas: string; antras?: string;
     case 'santrauka': return <Santrauka id={antras ?? ''} />;
     case 'kainos': return <Kainos />;
     case 'pokyciai': return <Pokyciai />;
+    case 'zemelapis': return <Zemelapis sav={antras} />;
     case 'savivaldybe': return <Savivaldybe />;
     case 'apsauga': return <Apsauga />;
     case 'duomenys': return <ManoDuomenys />;

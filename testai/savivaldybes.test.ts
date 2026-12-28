@@ -1,4 +1,7 @@
 import { expect, it } from 'vitest';
+import ribos from '../data/zemelapis.json';
+import { vietines } from '../src/ekranai/Zemelapis';
+import { ikelk } from '../src/variklis/schema';
 import zinios from '../data/savivaldybiu-zinios.json';
 import suma from '../data/savivaldybes.json';
 import P from '../data/priemones.json';
@@ -33,4 +36,10 @@ it('laiškas – iš atsakymų, be „undefined“', () => {
   const t = laiskasSavivaldybei('Utenos r.', { formos: ['individuali_veikla'], tikslai: ['iranga'] }, 5000);
   expect(t).toContain('Utenos r. savivaldybė. Planuoju pirkti įrangą ar įrankius, tai kainuotų apie 5\u00a0000\u00a0€.'); expect(t).toContain('individual');
   const n = laiskasSavivaldybei('Utenos r.', { formos: ['gyventojas'], tikslai: [] }, null); expect(n).toContain('Planuojamos veiklos vieta'); expect(n).not.toMatch(/undefined|null|dirbu/);
+});
+it('žemėlapyje visos 60, ribos – paprasti keliai, vietinės priemonės randamos', () => {
+  expect(ribos.map((r) => r.savivaldybe).sort()).toEqual([...SAVIVALDYBES].sort());
+  for (const r of ribos) { expect(r.d).toMatch(/^M[-\d. LMZ]+Z$/); expect(r.x).toBeGreaterThan(0); }
+  expect(vietines('Šiaulių m.', ikelk(P)).length).toBeGreaterThanOrEqual(6);
+  for (const s of S) for (const id of s.priemones) if (/^(svv|siauliu)-/.test(id)) expect(vietines(s.savivaldybe, ikelk(P)).map((p) => p.id), s.savivaldybe).toContain(id);
 });

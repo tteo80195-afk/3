@@ -133,18 +133,24 @@ test('skelbėjas matomas terminuose ir kalendoriaus faile', async ({ page }) => 
   const { readFileSync } = await import('node:fs');
   expect(readFileSync((await f.path())!, 'utf8').replace(/\r\n /g, '')).toMatch(/SUMMARY:[^\r]*Šiaulių rajono savivaldybė/);
 });
-test('visų priemonių puslapiai 360 px: telpa, be „undefined“, „NaN“ ir „null“', async ({ page }) => {
+for (const rusis of ['priemone', 'santrauka']) test(`visi puslapiai „${rusis}“ 360 px: telpa, be „undefined“, „NaN“ ir „null“`, async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 }); await atverk(page, ZMONES.elektrikas, 'priemone/svv-siauliu-r');
   const id = (createRequire(import.meta.url)('../data/priemones.json') as { id: string }[]).map((p) => p.id); expect(id.length).toBeGreaterThan(100);
-  const blogi = await page.evaluate(async (visi) => {
+  const blogi = await page.evaluate(async ([visi, k]) => {
     const r: string[] = [];
-    for (const x of visi) for (const k of ['priemone', 'santrauka']) {
+    for (const x of visi) {
       location.hash = `#/${k}/${x}`; await new Promise((t) => { requestAnimationFrame(() => requestAnimationFrame(t)); });
       document.querySelectorAll('details').forEach((d) => { d.open = true; });
       const w = document.documentElement.scrollWidth; const t = document.body.innerText;
       if (w > 360) r.push(`${k}/${x}: ${w} px`); if (/undefined|NaN|\bnull\b/.test(t)) r.push(`${k}/${x}: ${/.{0,30}(undefined|NaN|\bnull\b).{0,30}/.exec(t)![0]}`); if (!document.querySelector('main h1')) r.push(`${k}/${x}: tuščia`);
     }
     return r;
-  }, id);
+  }, [id, rusis] as const);
   expect(blogi).toEqual([]);
+});
+test('žemėlapis: paspaudus rajoną matyti jo programa, kur neturime – pasakyta, pasirinkus įrašoma į anketą', async ({ page }) => {
+  await atverk(page, ZMONES.elektrikas, 'zemelapis'); await expect(page.getByRole('heading', { level: 2 })).toHaveText('Šiaulių r. savivaldybė'); await expect(page.locator('.z-rajonas .antspaudas')).toHaveText('Ruoškitės');
+  await page.locator('path[data-sav="Raseinių r."]').click({ position: { x: 20, y: 15 } }); await expect(page.getByRole('heading', { level: 2 })).toHaveText('Raseinių r. savivaldybė'); await expect(page.locator('.z-rajonas li').first()).toBeVisible();
+  await page.getByLabel(/pasirinkite iš sąrašo/).selectOption('Šalčininkų r.'); await expect(page.locator('.z-rajonas')).toContainText('dar nepatikrinome');
+  await page.getByRole('button', { name: /Dirbu čia/ }).click(); await expect(page).toHaveURL(/rezultatai/); await expect(page.locator('.sav-zinia')).toContainText('Šalčininkų r.');
 });

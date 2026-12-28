@@ -82,6 +82,8 @@ export const TIKRI = [
   { vardas: 't-terminai', kelias: 'terminai', busena: ZMONES.elektrikas },
   { vardas: 't-planas', kelias: 'planas', busena: { ...ZMONES.elektrikas, planas: ['svv-siauliu-r', 'sme-fund-2027', 'uzt-subsidija'] } },
   { vardas: 't-sodyba', kelias: 'rezultatai', busena: ZMONES.sodyba },
+  { vardas: 't-zemelapis', kelias: 'zemelapis', busena: ZMONES.elektrikas },
+  { vardas: 't-zemelapis-utena', kelias: 'zemelapis/Visagino', busena: TUSCIA },
   { vardas: 't-savivaldybe', kelias: 'savivaldybe', busena: ZMONES.jurbarkas },
   { vardas: 't-pirkimai', kelias: 'pirkimai', busena: { ...ZMONES.elektrikas, pirkimai: { nustatymai: { amatas: 'elektra' } } } },
 ];

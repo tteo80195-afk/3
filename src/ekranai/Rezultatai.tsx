@@ -73,6 +73,7 @@ export function Rezultatai() {
       <Suskleista pav="Laukti – dabar uždaryta" eil={g('laukti')} paaiskinimas="Dalis kvietimų kartojasi. Verta žinoti, kam ruoštis." />
       <Suskleista pav="Nepatikrinta" eil={g('nepatikrinta')} paaiskinimas="Neturime patikrinto oficialaus šaltinio, todėl šių galimybių nerodome kaip atvirų." />
       <Suskleista pav="Netinka" eil={g('netinka')} />
+      <p><a href="#/zemelapis">Kas yra jūsų ir kitose savivaldybėse</a></p>
       <SukciuIspejimas trumpas />
     </div>
   );

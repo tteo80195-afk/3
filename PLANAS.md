@@ -66,7 +66,7 @@ Tikslas: per 3 minutes žmogus sužino, kokius pinigus realiai gali gauti, kiek 
 - [x] A. Kas pasikeitė nuo praėjusio karto
 - [ ] B. Deriniai ir de minimis skaitiklis
 - [ ] C. Grynieji: kada išleidžiu, kada grįžta, tiltas
-- [ ] D. Savivaldybių žemėlapis
+- [x] D. Savivaldybių žemėlapis
 - [ ] E. Konsultanto režimas: 30 klientų iš CSV per 2 min.
 
 ## 11. Vadovo 19–22 užduotys
