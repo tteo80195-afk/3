@@ -16,4 +16,4 @@ createServer((q, a) => {
   if (!f || !existsSync(f) || statSync(f).isDirectory()) { a.writeHead(404).end(); return; }
   a.writeHead(200, { 'content-type': TIPAI[extname(f)] ?? 'application/octet-stream' });
   createReadStream(f).pipe(a);
-}).listen(4188);
+}).listen(Number(process.env.PRIEVADAS ?? 4188));

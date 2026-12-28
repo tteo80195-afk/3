@@ -29,6 +29,8 @@ function Pradzia() {
     <div class="siauras platesnis">
       <h1 tabIndex={-1}>Kam iš klientų šį mėnesį siūlyti paramą</h1>
       <p class="ivadas">Buhalteriams ir konsultantams. Įkelkite klientų lentelę – pamatysite, kam ką siūlyti, iki kada ir ko dar paklausti.</p>
+      <p class="mygtukai"><a class="mygtukas" href="#/pavyzdys">Pažiūrėkite su 10 pavyzdinių klientų</a></p>
+      <h2>Jūsų klientai</h2>
       <Ikelimas />
       <h2>Kaip atrodo lentelė</h2>
       <p>Būtini stulpeliai – „Forma“ ir „Savivaldybė“. Kuo daugiau užpildyta, tuo tikslesnis atsakymas. Tuščią langelį laikome „nežinau“.</p>
@@ -39,7 +41,7 @@ function Pradzia() {
 }
 const ANTRASTE = pavyzdys.split('\n', 1)[0]!.trim().split(';');
 
-/** Failas, įklijuota lentelė arba išgalvotas pavyzdys – tas pats kelias. */
+/** Failas arba įklijuota lentelė – tas pats kelias. */
 function Ikelimas({ baigta }: { baigta?: () => void }) {
   const b = useKlientai(); const [t, setT] = useState(''); const [klaida, setKlaida] = useState(''); const [r, setR] = useState<Importas | null>(null);
   const imk = (lentele: string | string[][]) => { const x = typeof lentele === 'string' ? importuok(lentele) : importuokEilutes(lentele); setKlaida(x.klaida ?? ''); if (x.klaida) { setR(null); return; } if (x.bedos.length || x.nepanaudoti.length || b.klientai.length) setR(x); else irasyk(x, false); };
@@ -56,7 +58,6 @@ function Ikelimas({ baigta }: { baigta?: () => void }) {
         <label class="mygtukas">Įkelti „Excel“ arba CSV failą<input class="tik-skaitytuvui" type="file" accept=".xlsx,.xls,.csv,.txt,.tsv,text/csv,text/plain" onChange={async (e) => { const f = e.currentTarget.files?.[0]; e.currentTarget.value = ''; if (!f) return; if (f.size > 5e6) { setKlaida('Failas per didelis. Daugiausia – 5 MB.'); return; } const d = new Uint8Array(await f.arrayBuffer());
           if (arSenasXls(d)) { setR(null); setKlaida('Tai senas „Excel“ formatas (.xls) arba slaptažodžiu apsaugotas failas. Įrašykite jį kaip .xlsx be slaptažodžio arba nukopijuokite lentelę ir įklijuokite.'); return; }
           if (!arXlsx(d)) { imk(isBaitu(d)); return; } try { imk(await skaitykXlsx(d)); } catch { setR(null); setKlaida('Šio „Excel“ failo perskaityti nepavyko. Nukopijuokite lentelę ir įklijuokite.'); } }} /></label>
-        {!b.klientai.length && <button type="button" class="mygtukas antras" onClick={() => imk(pavyzdys)}>Išbandyti su 30 išgalvotų klientų</button>}
       </p>
       <details><summary>Arba nukopijuokite lentelę iš „Excel“ ir įklijuokite</summary>
         <TekstoLaukas etikete="Lentelė su antrašte" reiksme={t} keisti={setT} eilutes={6} />

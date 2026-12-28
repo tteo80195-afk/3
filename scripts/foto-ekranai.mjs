@@ -72,7 +72,7 @@ const FORMA = { ...zmogus({ formos: ['individuali_veikla'], savivaldybe: 'Vilnia
   'svv-vilniaus-r': { t: { vardas: 'Vardenis Pavardenis', pazyma: 'IV-000', adresas: 'Pavyzdžio g. 1, Nemenčinė', veiklosAdresas: 'Pavyzdžio g. 1, Nemenčinė', telefonas: '+370 600 00000', pastas: 'vardenis@example.lt', evrk: 'Elektros instaliacijos įrengimas, 43.21', problema: 'Senas matavimo prietaisas klysta.', vieta: 'Nemenčinė' }, n: { darbuotojai: 0, pajamos: 22000 }, b: {}, rusys: { iranga: 2600 }, priedai: { saskaitos: 2, apmokejimas: 1 }, samata: [] },
   'svv-pasvalio-r': { t: { vardas: 'Vardenis Pavardenis', aprasymas: 'Montuoju elektrą Pasvalio rajone. Prašau dalies įrankių kainos.' }, n: { amzius: 34, prasoma: 3400 }, b: { nauja: true, vmi: true, sodra: true, gavo: true }, rusys: { vietos: 0 }, priedai: { pasiulymai: 1 }, samata: [{ pav: 'Kabelių klojimo įrankiai', suma: 2100 }, { pav: 'Matavimo prietaisas', suma: 900 }] },
 } };
-const PAVYZDINIAI = async (p) => { await p.getByRole('button', { name: /Išbandyti su 30/ }).click(); await p.waitForSelector('.klientai h1 mark'); };
+const PAVYZDINIAI = async (p) => { await p.locator('input[type=file]').setInputFiles('data/klientai-pavyzdys.csv'); await p.waitForSelector('.klientai h1 mark'); };
 export const TIKRI = [
   { vardas: 't-pokyciai', kelias: 'pokyciai', busena: { ...ZMONES.elektrikas, matyta: MATYTA, planas: ['isgalvota', 'uzt-subsidija'] } },
   { vardas: 't-elektrikas', kelias: 'rezultatai', busena: ZMONES.elektrikas },
@@ -101,6 +101,7 @@ export const TIKRI = [
   { vardas: 't-forma-samata', kelias: 'forma/svv-pasvalio-r/parama', busena: FORMA },
   { vardas: 't-forma-failas', kelias: 'forma/svv-vilniaus-r/failas', busena: FORMA },
   { vardas: 't-klientai-tuscia', kelias: 'klientai', busena: TUSCIA },
+  { vardas: 't-pavyzdys', kelias: 'pavyzdys', busena: TUSCIA, veiksmas: async (p) => { await p.waitForSelector('.formos-vaizdas mark'); } },
   { vardas: 't-klientai', kelias: 'klientai', busena: TUSCIA, veiksmas: PAVYZDINIAI },
   { vardas: 't-klientai-priemones', kelias: 'klientai', busena: TUSCIA, veiksmas: async (p) => { await PAVYZDINIAI(p); await p.getByRole('button', { name: 'Pagal priemonę' }).click(); } },
   { vardas: 't-klientas', kelias: 'klientai', busena: TUSCIA, veiksmas: async (p) => { await PAVYZDINIAI(p); await p.getByRole('link', { name: 'Pvz. 08 metalo gaminiai' }).first().click(); await p.waitForSelector('.klientas'); } },

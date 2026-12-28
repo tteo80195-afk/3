@@ -191,7 +191,7 @@ test('klientai iš „Excel“ failo naršyklėje', async ({ page }) => {
   await page.getByRole('button', { name: 'Keisti klientus' }).click(); await page.locator('input[type=file]').setInputFiles({ name: 'k.xlsx', mimeType: 'application/zip', buffer: Buffer.from('PK\u0003\u0004sugadinta') }); await expect(page.getByRole('alert')).toContainText('perskaityti nepavyko');
 });
 test('kopija: klientai atsisiunčiami ir atkuriami kartu', async ({ page }) => {
-  await atverk(page, ZMONES.elektrikas, 'klientai'); await page.getByRole('button', { name: /Išbandyti su 30/ }).click(); await page.locator('.kl-eilutes input').first().check(); await page.goto(`${T}#/duomenys`);
+  await atverk(page, ZMONES.elektrikas, 'klientai'); await page.locator('input[type=file]').setInputFiles('data/klientai-pavyzdys.csv'); await page.locator('.kl-eilutes input').first().check(); await page.goto(`${T}#/duomenys`);
   const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Atsisiųsti kopiją' }).click()]); const kelias = await f.path();
   await page.getByRole('button', { name: /Ištrinti mano duomenis/ }).click(); await expect(page.locator('main')).toContainText('klientų sąrašas (30)'); await page.getByRole('button', { name: 'Ištrinti viską' }).click();
   await page.locator('input[type=file]').setInputFiles(kelias); await expect(page.locator('main')).toContainText('Kopija įkelta'); await page.goto(`${T}#/klientai`); await expect(page.locator('.ivadas')).toContainText('Jau pasiūlyta: 1');
@@ -235,7 +235,7 @@ test('daikto kaina: neatsakius 1 500 €, „Taip“ – 3 000 €, „Ne“ –
 });
 
 test('buhalterė pildo formą už klientą: duomenys iš lentelės, savi atsakymai nepaliesti, ištrynus klientus dingsta', async ({ page }) => {
-  await atverk(page, ZMONES.elektrikas, 'klientai'); await page.getByRole('button', { name: 'Išbandyti su 30 išgalvotų klientų' }).click(); await page.getByRole('link', { name: 'Pvz. 08 metalo gaminiai' }).click();
+  await atverk(page, ZMONES.elektrikas, 'klientai'); await page.locator('input[type=file]').setInputFiles('data/klientai-pavyzdys.csv'); await page.getByRole('link', { name: 'Pvz. 08 metalo gaminiai' }).click();
   await page.getByRole('link', { name: 'Pildyti savivaldybės formą' }).click(); await expect(page.locator('main')).toContainText('Pildote klientui Pvz. 08 metalo gaminiai');
   await page.getByLabel('Kas teikia prašymą?').fill('UAB Pavyzdys'); await page.getByRole('navigation', { name: 'Formos dalys' }).getByRole('link', { name: 'Priedai ir failas' }).click(); await expect(page.locator('main')).toContainText('Pvz. 08 metalo gaminiai');
   const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Atsisiųsti nebaigtą formą/ }).click()]); expect(f.suggestedFilename()).toBe('paraiska-vilniaus-r-pvz-08-metalo-gaminiai.docx'); expect(readFileSync(await f.path()).toString('utf8')).toContain('UAB Pavyzdys');
@@ -271,4 +271,18 @@ test('žemėlapis telefone: pasirinkus puslapis nuslenka prie atsakymo', async (
 test('pirmam vaizdui nereikia nei priemonių sąrašo, nei PDF kroviklių', async ({ page }) => {
   await page.route(/duomenys-|pdfmake|vfs_fonts/, () => new Promise(() => {})); await page.goto(T);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('realiai'); await expect(page.getByRole('button', { name: 'Turiu MB' })).toBeVisible();
+});
+test('parodomasis kelias: nuo buhalterių puslapio iki tikros užpildytos formos, savo sąrašas nepaliestas', async ({ page }) => {
+  await atverk(page, {}, 'klientai'); await page.getByRole('link', { name: 'Pažiūrėkite su 10 pavyzdinių klientų' }).click();
+  await expect(h1(page)).toContainText('iš 10 klientų'); await expect(page.locator('.pvz-juosta')).toContainText('PAVYZDYS'); await expect(page.locator('.pvz-klientai li')).toHaveCount(10);
+  // Forma: savivaldybės tekstas ir mūsų įrašai jos vietose.
+  const forma = page.getByRole('region', { name: /Užpildyta forma/ }); await expect(forma).toContainText('PARAIŠKA SKIRTI PARAMĄ IŠ VILNIAUS RAJONO SAVIVALDYBĖS'); await expect(forma.locator('tr', { hasText: 'Pareiškėjo pavadinimas' }).locator('mark')).toContainText('PAVYZDYS');
+  const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Atsisiųsti pavyzdį' }).click()]); expect(f.suggestedFilename()).toBe('PAVYZDYS-vilniaus-r.docx');
+  await page.getByRole('button', { name: /09 keramikė/ }).click(); await expect(page.getByRole('heading', { name: '2. Laiškas: Pvz. 09 keramikė' })).toBeInViewport(); await expect(page.locator('.pvz-laiskas')).toContainText('Varėnos');
+  await page.getByRole('button', { name: /28 vežėjas/ }).click(); await expect(page.locator('.kl-paaiskinimas')).toContainText('Sužinokite');
+  expect(await page.evaluate(() => localStorage.getItem('paramu-radaras-klientai'))).toBeNull();
+});
+test('klientų lentelė įkeliama išjungus internetą', async ({ page, context }) => {
+  await atverk(page, {}, 'pavyzdys'); await expect(page.locator('.formos-vaizdas mark').first()).toBeVisible(); await page.waitForLoadState('networkidle'); await context.setOffline(true);
+  await page.getByRole('link', { name: 'Įkelti savo lentelę' }).click(); await page.locator('input[type=file]').setInputFiles('data/klientai-pavyzdys.csv'); await expect(h1(page)).toContainText('iš 30 klientų');
 });

@@ -16,6 +16,13 @@ export async function uzpildyta(f: Forma, r: Reiksmes, imone: boolean, siandien:
   const url = (await FAILAI[f.failas]!()).default; const { pildykDocx } = await import('../variklis/docxforma');
   return pildykDocx(Uint8Array.from(atob(url.slice(url.indexOf(',') + 1)), (c) => c.charCodeAt(0)), formosIrasai(f, r, imone, siandien), f.zenklai);
 }
+/** Ta pati užpildyta forma ekranui, mūsų įrašai pažymėti. */
+export async function formosVaizdas(f: Forma, r: Reiksmes, imone: boolean, siandien: string) {
+  const url = (await FAILAI[f.failas]!()).default; const { pildykXml } = await import('../variklis/docxforma'); const { zipFailai } = await import('../variklis/zip'); const { docxVaizdas, NUO, IKI } = await import('../variklis/docxvaizdas');
+  const xml = new TextDecoder().decode(await zipFailai(Uint8Array.from(atob(url.slice(url.indexOf(',') + 1)), (c) => c.charCodeAt(0))).get('word/document.xml')!());
+  const zymeti = (t: string) => t.trim().split(/\r?\n/).map((x) => (x.trim() ? NUO + x + IKI : x)).join('\n');
+  return docxVaizdas(pildykXml(xml, formosIrasai(f, r, imone, siandien).map((i) => ('tekstas' in i && i.tekstas.trim() ? { ...i, tekstas: zymeti(i.tekstas) } : i)), f.zenklai));
+}
 const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
 /** `klientas` – buhalterė pildo už klientą: duomenys iš jos lentelės, atsakymai laikomi prie to kliento. */

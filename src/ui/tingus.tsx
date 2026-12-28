@@ -13,7 +13,8 @@ export function tingiai<T>(is: () => Promise<T>): Tingus<T> {
 /** Dalykas arba `null`, kol dar keliauja; `klaida` – nepavyko atsisiųsti. */
 export function useTingus<T>(t: Tingus<T>): { x: T | null; klaida: boolean } {
   const [, set] = useState(0); const [klaida, setKlaida] = useState(false); const x = t.gauk();
-  useEffect(() => { let gyvas = true; if (!t.gauk()) t.krauk().then(() => gyvas && set((n) => n + 1), () => gyvas && setKlaida(true)); return () => { gyvas = false; }; }, []);
+  // Galėjo atkeliauti tarp piešimo ir šios vietos, todėl klausiame `x`, o ne `t.gauk()`.
+  useEffect(() => { let gyvas = true; if (!x) t.krauk().then(() => gyvas && set((n) => n + 1), () => gyvas && setKlaida(true)); return () => { gyvas = false; }; }, []);
   return { x, klaida };
 }
 export const DUOMENYS = tingiai(() => import('../duomenys'));

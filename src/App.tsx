@@ -19,12 +19,13 @@ const Pokyciai = tingusEkranas(() => import('./ekranai/Pokyciai').then((m) => m.
 const Deriniai = tingusEkranas(() => import('./ekranai/Deriniai').then((m) => m.Deriniai));
 const Grynieji = tingusEkranas(() => import('./ekranai/Grynieji').then((m) => m.Grynieji));
 const Klientai = tingusEkranas(() => import('./ekranai/Klientai').then((m) => m.Klientai));
+const Pavyzdys = tingusEkranas(() => import('./ekranai/Pavyzdys').then((m) => m.Pavyzdys));
 const FormosVedlys = tingusEkranas(() => import('./ekranai/Forma').then((m) => m.FormosVedlys));
 const Zemelapis = tingusEkranas(() => import('./ekranai/Zemelapis').then((m) => m.Zemelapis));
 const Savivaldybe = tingusEkranas(() => import('./ekranai/Savivaldybe').then((m) => m.Savivaldybe));
 const Apsauga = tingusEkranas(() => import('./ekranai/Apsauga').then((m) => m.Apsauga));
 const ManoDuomenys = tingusEkranas(() => import('./ekranai/ManoDuomenys').then((m) => m.ManoDuomenys));
-isAnksto([DUOMENYS, Rezultatai, PriemonesPuslapis, Santrauka, Terminai, Atidaryti, ManoPlanas, Paraiska, Paraiskos, Pirkimai, PasiulymoVedlys, Pokyciai, Deriniai, Grynieji, Klientai, FormosVedlys, Zemelapis, Savivaldybe, Apsauga, ManoDuomenys].map((x) => x.krauk));
+isAnksto([DUOMENYS, Rezultatai, PriemonesPuslapis, Santrauka, Terminai, Atidaryti, ManoPlanas, Paraiska, Paraiskos, Pirkimai, PasiulymoVedlys, Pokyciai, Deriniai, Grynieji, Klientai, Pavyzdys, FormosVedlys, Zemelapis, Savivaldybe, Apsauga, ManoDuomenys].map((x) => x.krauk));
 
 const MENIU = [
   { kelias: '', tekstas: 'Patikra', aktyvus: ['', 'anketa', 'formos', 'rezultatai', 'priemone', 'santrauka', 'savivaldybe', 'pokyciai', 'zemelapis'] },
@@ -70,6 +71,7 @@ function Ekranas({ pirmas, antras, trecias, ketvirtas }: { pirmas: string; antra
     case '': case 'kainos': case 'anketa': return <Anketa pradzia={pirmas !== 'anketa'} klausimoId={antras} />;
     case 'formos': return <KeliosFormos />;
     case 'paraiskos': return <Paraiskos />;
+    case 'pavyzdys': return <Pavyzdys />;
     case 'forma': return <FormosVedlys id={antras ?? ''} zingsnis={trecias} klientas={ketvirtas} />;
     case 'paraiska': return <Paraiska id={antras ?? ''} zingsnis={trecias} />;
     case 'pirkimai': return <Pirkimai skiltis={antras} />;

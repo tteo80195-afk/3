@@ -411,3 +411,17 @@ main { overflow-wrap: break-word; } .priemone p, .priemone li, .kontaktai, .k-tu
 .viena > .kortele { margin: 4px 0 16px; }
 .gali-daugiau { border-left: 4px solid var(--gintaras); padding: 2px 0 2px 12px; margin: 12px 0; } .gali-daugiau p { margin: 4px 0; } .gali-daugiau fieldset { border: 0; padding: 0; margin: 8px 0 4px; } .gali-daugiau legend { font-weight: 700; padding: 0; margin-bottom: 6px; } .gali-daugiau .mygtukas { min-width: 88px; }
 .dar-klausimas h2 { margin-top: 0; }
+
+/* Parodomasis kelias buhalterei */
+.pvz-juosta { position: sticky; top: 0; z-index: 3; background: var(--zymeklis); color: var(--rasalas); padding: 8px 12px; margin: 0 0 20px; } .pvz-juosta b { margin-right: 6px; }
+.pvz-faktai { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 8px; } .pvz-faktai li { border-left: 4px solid var(--melyna); padding-left: 12px; max-width: 60ch; }
+.pvz-klientai { list-style: none; padding: 0; margin: 10px 0 24px; background: var(--lapas); border: 1px solid var(--linija); } .pvz-klientai li + li { border-top: 1px solid var(--linija); }
+.pvz-klientai button { width: 100%; min-height: 60px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; text-align: left; padding: 9px 14px; background: none; border: 0; border-left: 5px solid transparent; color: var(--rasalas); font: inherit; cursor: pointer; }
+.pvz-klientai button > span:last-child { grid-column: 1 / -1; color: var(--rasalas-2); } .pvz-klientai .pvz-suma { font-weight: 700; white-space: nowrap; }
+.pvz-klientai button:hover { background: var(--melyna-s); } .pvz-klientai button[aria-pressed="true"] { background: var(--melyna-s); border-left-color: var(--melyna); }
+.pavyzdys h2 { scroll-margin-top: 56px; } .pavyzdys section + section { margin-top: 36px; } .pavyzdys .varneles { margin: 6px 0; } .pavyzdys .varneles li { border: 0; padding-top: 0; padding-bottom: 2px; } .formos-vaizdas + .mygtukai { margin-top: 16px; } .pvz-abejones, .pvz-toliau { margin-top: 32px; }
+.pvz-laiskas { margin: 16px 0 0; padding: 16px; background: var(--lapas); border: 1px solid var(--linija); max-width: 70ch; } .pvz-laiskas figcaption { color: var(--rasalas-2); font-size: .92rem; margin-bottom: 10px; } .pvz-laiskas p { white-space: pre-line; margin: 0 0 12px; overflow-wrap: anywhere; }
+@media (min-width: 960px) { .pvz-dvi { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 0 40px; align-items: start; } .pvz-dvi h2:first-child { margin-top: 0; } .pvz-faktai { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+.formos-vaizdas { background: #fff; color: #1c1c1c; border: 1px solid var(--linija); padding: 14px; max-height: 560px; overflow: auto; font-size: .84rem; line-height: 1.35; } .formos-vaizdas p { margin: 0 0 6px; white-space: pre-line; max-width: none; overflow-wrap: anywhere; } .formos-vaizdas .centre { text-align: center; } .formos-vaizdas .stora { font-weight: 700; }
+.formos-vaizdas table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; } .formos-vaizdas td, .formos-vaizdas td:last-child { text-align: left; white-space: normal; padding: 4px 6px; } .formos-vaizdas td { border: 1px solid #9a9a9a; padding: 4px 6px; vertical-align: top; } .formos-vaizdas mark { background: var(--zymeklis); color: inherit; padding: 0 2px; box-shadow: none; }
+.formos-vaizdas .fv-zyma { position: sticky; top: -14px; left: 0; margin: -14px -14px 12px; padding: 8px 14px; background: var(--raudona); color: #fff; font-weight: 700; }
