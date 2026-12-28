@@ -312,9 +312,9 @@ Būsenos: `NEATLIKTA`, `TIKRINAMA` (Code sako, kad baigė), `PRIIMTA` (vadovas p
 
 ---
 
-# Po 5 rato (12-28 17:15), tikrintas 3025b5c
+# Po 5 rato (12-28 17:07), tikrintas 3025b5c
 
-**Praėjo:** build, 349 testai, 157 naršyklės testai, antraštės 15 iš 15, 20 ekranų telefone be nė vieno prieinamumo pažeidimo (axe, WCAG 2.2 AA), išorinių užklausų nėra. Iš 7 atsitiktinių LEADER įrašų dviejų datas (Jonavos ir Zarasų) patvirtinau oficialiuose puslapiuose, kitų penkių patikrinti nespėjau.
+**Praėjo:** build, 349 testai, 157 naršyklės testai, antraštės 15 iš 15, 20 ekranų telefone be nė vieno prieinamumo pažeidimo (axe, WCAG 2.2 AA), išorinių užklausų nėra. Iš 7 atsitiktinių LEADER įrašų dviejų datas (Jonavos ir Zarasų) patvirtinau oficialiuose puslapiuose, kitų penkių patikrinti nespėjau. Tavo Kupiškio r. sumos ir Visagino terminas sutampa su oficialiais puslapiais.
 
 **NUO DABAR TIK TAISYMAI. Naujų ekranų, priemonių ir funkcijų nepradėk. Paskutinis įkėlimas iki 17:35, kad spėčiau patikrinti.** Eilė: 38, 39, 40, 41, 43, 42.
 
