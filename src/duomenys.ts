@@ -47,11 +47,11 @@ const virsutine = (s: Profilis['apyvarta']): number | null => (s === null || s =
 export function eilute(p: Priemone, b: Bukle, siandien: string): Eilute {
   const profilis: Profilis = papildyk(b.atsakymai);
   const v = vertink(profilis, p, siandien);
-  const grupe: Grupe = v.verdiktas === 'netinka' ? 'netinka' : nepatikrinta(p) ? 'nepatikrinta' : v.verdiktas === 'laukti' ? 'laukti' : v.tikslasSutampa === false ? 'kitam_tikslui' : p.reikia_pirma ? 'pirma_kita' : v.verdiktas;
   const projektas = b.skaiciuokles[p.id]?.projektas ?? (v.tikslasSutampa === false ? null : b.projektoSuma);
   const tada = busimasProfilis(profilis, p, siandien).profilis; // pakopos pagal veiklos trukmę – priėmimo pradžiai, kaip ir sąlygos
-  const { parama, srautas, savi, maziausiai, gali } = duodaPinigu(p) ? skaiciuokPriemone(p, projektas ?? 0, atsargiai(profilis.nuosavos_lesos), b.skaiciuokles[p.id], b.atsakymai.tikslai ?? [], tada) : { parama: null, srautas: null, savi: undefined, maziausiai: null, gali: null };
   const dalis = tiksloDalis(p, b.atsakymai.tikslai ?? [], { profilis: tada, projektas, mano: b.skaiciuokles[p.id] });
+  const grupe: Grupe = v.verdiktas === 'netinka' ? 'netinka' : nepatikrinta(p) ? 'nepatikrinta' : v.verdiktas === 'laukti' ? 'laukti' : v.tikslasSutampa === false || dalis.neduoda ? 'kitam_tikslui' : p.reikia_pirma ? 'pirma_kita' : v.verdiktas;
+  const { parama, srautas, savi, maziausiai, gali } = duodaPinigu(p) ? skaiciuokPriemone(p, projektas ?? 0, atsargiai(profilis.nuosavos_lesos), b.skaiciuokles[p.id], b.atsakymai.tikslai ?? [], tada) : { parama: null, srautas: null, savi: undefined, maziausiai: null, gali: null };
   const aplinkybes: Aplinkybes = { patirtis: b.patirtis, turimi: new Set(b.turimiDokumentai), trukstaPinigu: savi !== undefined && !!srautas && srautas.truksta > 0 };
   return { p, v, grupe, parama, srautas, maziausiai, dalis, gali, projektas, turejoPrasideti: turejoPrasideti(p, siandien), aplinkybes, sansai: grupe === 'nepatikrinta' ? null : sansai(p, v, profilis, aplinkybes), valandos: darboValandos(p, profilis, aplinkybes), perDidele: perDidele(p, virsutine(profilis.apyvarta)), tiketina: !!p.tiketina?.includes(profilis.sektorius ?? '') };
 }
