@@ -40,9 +40,9 @@ describe('kodo peržiūros radiniai', () => {
     expect(iskoduok(koduok({ ...TUSCIA, planas: ['a'] }))?.planas).toEqual(['a']);
     expect(iskoduok(koduok(TUSCIA))).toBeNull();
   });
-  it('nepatikrintam įrašui tikimybės nerodo', () => {
+  it('nepatikrintam įrašui šansų nerodo', () => {
     const e = eilute(priemone({ patikrinta: null }), TUSCIA, SIANDIEN);
-    expect(e.grupe).toBe('nepatikrinta'); expect(e.tikimybe).toBeNull();
+    expect(e.grupe).toBe('nepatikrinta'); expect(e.sansai).toBeNull();
   });
   it('skaičiuoklės pataisymai galioja visur', () => {
     const p = priemone({ tipas: 'dotacija', intensyvumas: { max: 50, tekstas: null }, suma: { min: null, max: null, tekstas: null } });

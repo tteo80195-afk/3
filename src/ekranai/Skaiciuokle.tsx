@@ -22,7 +22,7 @@ export function Skaiciuokle({ p }: { p: Priemone }) {
     <div class="skaiciuokle">
       <div class="sk-laukai">
         <SkaiciausLaukas etikete="Viso projekto kaina" vienetas="€" max={1e9} vietoj="pvz., 10 000" reiksme={b.projektoSuma ?? undefined} keisti={(n) => keisk(() => ({ projektoSuma: n && n > 0 ? n : null }))} />
-        <SkaiciausLaukas etikete="Kiek savų pinigų turite" vienetas="€" max={1e9} vietoj="0" reiksme={savi} keisti={set('savi')}
+        <SkaiciausLaukas etikete="Savų pinigų turite" vienetas="€" max={1e9} vietoj="0" reiksme={savi} keisti={set('savi')}
           pagalba={mano.savi === undefined && typeof b.atsakymai.nuosavos_lesos === 'object' && b.atsakymai.nuosavos_lesos ? `Anketoje nurodėte ${atsakymoTekstas('nuosavos_lesos', b.atsakymai)}. Skaičiuojame nuo mažesnės sumos.` : undefined} />
         <SkaiciausLaukas etikete={paskola ? 'Kokią dalį dengia paskola' : 'Paramos dalis'} vienetas="%" max={100} reiksme={procentai ?? undefined} keisti={set('procentai')}
           pagalba={p.intensyvumas.max === null ? 'Šaltinyje nenurodyta. Įrašykite tik jei sužinojote iš skelbėjo.' : mano.procentai !== undefined && mano.procentai !== p.intensyvumas.max ? `Šaltinyje: ${p.intensyvumas.max} %` : p.intensyvumas.tekstas ?? undefined} />
@@ -47,13 +47,13 @@ export function Skaiciuokle({ p }: { p: Priemone }) {
                   <div><dt>Sumokėti iš anksto</dt><dd>{eurai(s.isAnksto)}</dd></div>
                   <div><dt>{paskola ? 'Pinigai jūsų sąskaitoje' : 'Pinigai grįš'}</dt><dd>po {menesiuKilm(s.grizimoMen)}</dd></div>
                 </dl>
-                {r.apribota && <p>Pritaikyta didžiausia suma – {eurai(riba!)}. Brangesniam projektui ši {zodis} nebedidėja.</p>}
+                {r.apribota && <p>Daugiau nei {eurai(riba!)} neduotų ir brangesniam projektui.</p>}
                 {p.suma.min !== null && r.parama < p.suma.min && <p class="pastaba">Mažiausia galima suma – {eurai(p.suma.min)}. Tokiam projektui ši galimybė netiks.</p>}
                 {paskola && <p class="pastaba">Šiuos pinigus reikės grąžinti su palūkanomis.</p>}
                 {savi === undefined ? <p class="pastaba">Nenurodėte, kiek turite savų pinigų, todėl skaičiuojame nuo nulio.</p>
-                  : s.truksta > 0 ? <p class="ispejimas"><strong>Pinigų pritrūks {s.trukstaNuoMen} mėnesį: trūks {eurai(s.truksta)}.</strong> Prieš teikdami paraišką nuspręskite, iš kur juos gausite: sumažinkite projektą, susitarkite su tiekėju mokėti dalimis arba pasitarkite su banku.</p>
+                  : s.truksta > 0 ? <p class="ispejimas"><strong>Pinigų pritrūks {s.trukstaNuoMen} mėnesį: trūks {eurai(s.truksta)}.</strong> Sumažinkite projektą, susitarkite su tiekėju mokėti dalimis arba pasitarkite su banku.</p>
                     : <p class="gerai">Savų pinigų užtenka visam laikotarpiui.</p>}
-                <SrautoGrafikas s={s} />
+                <details><summary>Pinigai kiekvieną mėnesį</summary><SrautoGrafikas s={s} /></details>
               </>
             )}
       </div>

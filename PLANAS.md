@@ -39,9 +39,18 @@ Tikslas: per 3 minutes žmogus sužino, kokius pinigus realiai gali gauti, kiek 
 ## 7. Tikri duomenys (vadovo užduotis 13:50)
 - [x] A. Bent 20 tikrų priemonių su citata, nuoroda ir data; sulieta su vadovo failu (jo įrašai laimi)
 - [x] B. 10 profilių su rankiniu atsakymu ir svarbiausia priemone
-- [ ] C. Kai niekas netinka – ko trūksta iki artimiausios ir ką daryti
-- [ ] D. Vieno puslapio santrauka buhalterei
-- [ ] Nuotraukos ir e2e su tikrais duomenimis
+- [x] C. Kai niekas netinka – ko trūksta iki artimiausios ir ką daryti
+- [x] D. Vieno puslapio santrauka buhalterei
+- [x] Nuotraukos ir e2e su tikrais duomenimis
+
+## 8. Vadovo 7–13 užduotys (po 1 rato)
+- [x] 7. Būsimi kvietimai vertinami pagal jų pradžios dieną
+- [x] 8. Pirma negrąžinami pinigai, tada paskolos ir garantijos; antraštė – vienas aiškus sakinys
+- [x] 9. Tikimybės procentų nebėra, vietoj jų – kas šansus didina ir mažina
+- [x] 10. Skolos įspėjimas viršuje
+- [x] 11. Priemonės puslapis: pirma veiksmai, tada sąlygos
+- [x] 12. Laukai `kontaktai`, `dokumentai`, `avansas`, `trukmes`, `konkurencija`
+- [x] 13. Neskelbiamos apklausos riba 15 000 € be PVM
 
 ## Nuolat
 - [ ] Po kiekvieno gabalo: testai, nuotraukos 390x844 ir 1440x900, commit, push, `git fetch` (šaka `uzduotys`)

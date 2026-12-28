@@ -3,7 +3,7 @@ import { useEffect, useId, useState } from 'preact/hooks';
 import type { Verdiktas, Vertinimas } from '../variklis/vertink';
 import type { Priemone, Tipas } from '../tipai';
 import { dataZodziais, dienu } from '../variklis/datos';
-import { eurai, skaicius, skaitytiSkaiciu } from '../variklis/formatai';
+import { didzioji, eurai, skaicius, skaitytiSkaiciu } from '../variklis/formatai';
 import { grazinama } from '../variklis/pinigai';
 import { patikrintaPries, SENA_PO } from '../duomenys';
 
@@ -46,7 +46,7 @@ export function terminoTekstas(p: Priemone, v: Vertinimas, siandien: string): st
 const liko = (n: number) => `liko ${dienu(n)}`;
 
 export function sumosTekstas(p: Priemone): string {
-  const { min, max, tekstas } = p.suma;
+  const { min, max, tekstas: t } = p.suma; const tekstas = t && didzioji(t);
   if (max !== null) return `${min ? `${skaicius(min)}–` : 'iki '}${eurai(max)}`;
   return tekstas ?? 'šaltinyje nenurodyta';
 }
@@ -149,3 +149,16 @@ export function atsisiusti(turinys: Blob | string, vardas: string, tipas = 'text
 }
 /** Failo vardas be lietuviškų raidžių ir tarpų. */
 export const failoVardas = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'failas';
+
+/** Savivaldybių programos vadinasi beveik vienodai, todėl šalia rašome, kurios jos. */
+export function pavadinimas(p: Priemone): string {
+  const s = p.salygos.find((x) => x.laukas === 'savivaldybe' && x.jei_ne === 'netinka'); const v = s && String([s.reiksme].flat()[0]);
+  return v && !p.pavadinimas.includes(v.slice(0, 5)) ? `${p.pavadinimas} (${v.replace(' ', '\u00a0')})` : p.pavadinimas;
+}
+
+/** Telefonas ir el. paštas – paspaudžiami. */
+export function Kontaktai({ t }: { t: string }) {
+  return <>{t.split(/((?:\+370|8|\(?0)[\d\s()]{6,}\d|[\w.-]+@[\w-]+(?:\.[\w-]+)+)/).map((d, i) => (i % 2 === 0 ? d
+    : d.includes('@') ? <a key={d} href={`mailto:${d}`}>{d}</a> : <a key={d} class="tel" href={`tel:${telefonas(d)}`}>{d.trim()}</a>))}</>;
+}
+export const telefonas = (t: string) => { const n = t.replace(/[^\d+]/g, ''); return n.startsWith('+') ? n : `+370${n.replace(/^[08]/, '')}`; };

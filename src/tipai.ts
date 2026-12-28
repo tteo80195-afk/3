@@ -65,8 +65,12 @@ export interface Priemone {
   /** Nebūtini laukai, kuriuos prideda projekto vadovas. */
   dokumentai?: string[];
   kontaktai?: string;
+  /** Tikri skaičiai iš šaltinio, pvz. „2026 m. gautos 568 paraiškos“. */
+  konkurencija?: string;
   /** Kiek procentų paramos išmokama iš anksto. */
   avansas?: number;
+  /** Id priemonės, kurią būtina jau turėti (pvz., kompensacija tik gavusiems tam tikrą paskolą). */
+  reikia_pirma?: string;
   trukmes?: { sprendimas_men: number | null; ismokejimas_men: number | null };
   patikrinta: string | null;
   patikimumas: 'patvirtinta' | 'dalinai';

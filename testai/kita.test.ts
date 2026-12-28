@@ -6,7 +6,7 @@ import { arData, dataZodziais, dienu, momentas, pridetiDienu, vilniausData } fro
 import { anketosKlausimai, atsakymoTekstas, DAUGIAUSIA_KLAUSIMU, KLAUSIMAI } from '../src/variklis/klausimai';
 import { piniguSrautas, skaiciuokParama, SRAUTO_PRIELAIDOS } from '../src/variklis/pinigai';
 import { grafikas, ics, priemonesIvykiai } from '../src/variklis/kalendorius';
-import { darboValandos, tikimybe } from '../src/variklis/ivertis';
+import { darboTrukme, darboValandos, sansai } from '../src/variklis/ivertis';
 import { ieskokSavivaldybes } from '../src/variklis/savivaldybes';
 import { vertink } from '../src/variklis/vertink';
 import { iskoduok, koduok, suderink, TUSCIA, type Bukle } from '../src/saugykla';
@@ -90,19 +90,18 @@ describe('pinigai', () => {
 describe('įvertis', () => {
   const a = { patirtis: null, trukstaPinigu: false, turimi: new Set<string>() };
   const p = priemone(); const v = vertink(mb, p, SIANDIEN);
-  const vid = (x: { trukstaPinigu?: boolean; patirtis?: 'pirma' | 'gavo' }) => { const t = tikimybe(p, v, mb, { ...a, ...x })!; return t.nuo + t.iki; };
-  it('kiekviena dedamoji matoma, nieko nežada', () => {
-    const t = tikimybe(p, v, mb, { ...a, patirtis: 'gavo' })!;
-    expect(t.iki).toBeLessThanOrEqual(85);
-    expect(t.sudetis.reduce((s, x) => s + x.pokytis, 0)).toBe((t.nuo + t.iki) / 2);
+  it('šansai – tik žodžiais, be skaičių ir procentų', () => {
+    const t = sansai(p, v, mb, { ...a, trukstaPinigu: true, patirtis: 'gavo' })!;
+    expect(t.didina.join()).toMatch(/Jau esate gavę/); expect(t.mazina.join()).toMatch(/savų pinigų/);
+    expect(JSON.stringify(t)).not.toContain('%');
   });
-  it('kryptys teisingos', () => {
-    expect(vid({ trukstaPinigu: true })).toBeLessThan(vid({}));
-    expect(vid({ patirtis: 'gavo' })).toBeGreaterThan(vid({ patirtis: 'pirma' }));
+  it('darbo laikas – dienomis', () => {
+    const d = (nuo: number, iki: number) => darboTrukme({ nuo, iki, sudetis: [] });
+    expect([d(2, 4), d(6, 10), d(9, 17), d(20, 40), d(60, 90)]).toEqual(['kelios valandos', 'apie 1 dieną', 'apie 1–2 dienas', 'apie 3–5 dienas', 'apie 8–11 dienų']);
     expect(darboValandos(p, mb, { ...a, patirtis: 'pirma' }).iki).toBeGreaterThan(darboValandos(p, mb, a).iki);
     expect(darboValandos(p, mb, { ...a, turimi: new Set(['pasiulymai']) }).iki).toBeLessThan(darboValandos(p, mb, a).iki);
   });
-  it('netinkamoms tikimybės nerodo', () => { expect(tikimybe(p, vertink({ ...mb, formos: ['ukininkas'] }, p, SIANDIEN), mb, a)).toBeNull(); });
+  it('netinkamoms šansų nerodo', () => { expect(sansai(p, vertink({ ...mb, formos: ['ukininkas'] }, p, SIANDIEN), mb, a)).toBeNull(); });
 });
 
 describe('kalendorius', () => {

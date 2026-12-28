@@ -67,4 +67,6 @@ export function kiek(n: number, viena: string, kelios: string, daug: string): st
 }
 export const dienu = (n: number) => kiek(n, 'diena', 'dienos', 'dienų');
 export const valandu = (n: number) => kiek(n, 'valanda', 'valandos', 'valandų');
+/** Kiek laiko laukti: „4 mėnesius“, „12 mėnesių“. */
+export const menesius = (n: number) => kiek(n, 'mėnesį', 'mėnesius', 'mėnesių');
 export const menesiu = (n: number) => kiek(n, 'mėnuo', 'mėnesiai', 'mėnesių');

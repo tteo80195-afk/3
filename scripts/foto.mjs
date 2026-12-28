@@ -9,11 +9,11 @@ let pw; try { pw = require('playwright'); } catch { pw = require(`${execSync('np
 const [aplankas = 'nuotraukos', tik] = process.argv.slice(2);
 if (!existsSync('dist/index.html')) { console.error('Pirma paleiskite: npm run build'); process.exit(1); }
 mkdirSync(aplankas, { recursive: true });
-const { EKRANAI, BUSENA } = await import('./foto-ekranai.mjs');
+const { EKRANAI, TIKRI, BUSENA } = await import('./foto-ekranai.mjs');
 const s = await preview({ preview: { port: 4199, strictPort: true }, logLevel: 'error' });
 const n = await pw.chromium.launch();
 let bloga = 0;
-const darbai = [[390, 844], [1440, 900]].flatMap(([w, h]) => EKRANAI.filter((e) => !tik || tik.split(',').includes(e.vardas)).map((e) => [w, h, e]));
+const darbai = [[390, 844], [1440, 900]].flatMap(([w, h]) => [...EKRANAI.filter((e) => !e.kelias.startsWith('priemone/')), ...TIKRI].filter((e) => !tik || tik.split(',').includes(e.vardas)).map((e) => [w, h, e]));
 async function viena([w, h, e]) {
   const c = await n.newContext({ viewport: { width: w, height: h }, locale: 'lt-LT', timezoneId: 'Europe/Vilnius', reducedMotion: 'reduce' });
   c.setDefaultTimeout(8000);

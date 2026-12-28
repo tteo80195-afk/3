@@ -48,3 +48,26 @@ export const EKRANAI = [
   { vardas: 'apsauga', kelias: 'apsauga' },
   { vardas: 'duomenys', kelias: 'duomenys' },
 ];
+
+/* ---------- Tikri duomenys ---------- */
+const BENDRA = { kaimo_vietove: false, uzt_registruotas: false, skolos: false, de_minimis_3m: 0, nuosavos_lesos: 3000 };
+const zmogus = (atsakymai, kita = {}) => ({ ...TUSCIA, atsakymai: { ...BENDRA, ...atsakymai }, eile: Object.keys(atsakymai), ...kita });
+export const ZMONES = {
+  elektrikas: zmogus({ formos: ['individuali_veikla'], savivaldybe: 'Šiaulių r.', veiklos_men: 18, darbuotojai: 0, apyvarta: 22000, amzius: 34, sektorius: 'statyba', tikslai: ['iranga'] }, { projektoSuma: 5000 }),
+  kirpeja: zmogus({ formos: ['verslo_liudijimas'], savivaldybe: 'Radviliškio r.', veiklos_men: 4, darbuotojai: 0, apyvarta: 5000, amzius: 29, sektorius: 'paslaugos', tikslai: ['iranga'] }),
+  mb: zmogus({ formos: ['mb'], savivaldybe: 'Kauno m.', veiklos_men: 24, darbuotojai: 3, apyvarta: 90000, amzius: 36, sektorius: 'paslaugos', tikslai: ['iranga'] }),
+  itSkola: zmogus({ formos: ['uab'], savivaldybe: 'Kauno r.', veiklos_men: 30, darbuotojai: 5, apyvarta: 150000, amzius: 33, sektorius: 'it', tikslai: ['di'], skolos: true }),
+  niekas: zmogus({ formos: ['gyventojas'], savivaldybe: 'Vilniaus m.', amzius: 40, sektorius: 'paslaugos', tikslai: ['patalpos'] }),
+};
+export const TIKRI = [
+  { vardas: 't-elektrikas', kelias: 'rezultatai', busena: ZMONES.elektrikas },
+  { vardas: 't-kirpeja', kelias: 'rezultatai', busena: ZMONES.kirpeja },
+  { vardas: 't-mb', kelias: 'rezultatai', busena: ZMONES.mb },
+  { vardas: 't-skola', kelias: 'rezultatai', busena: ZMONES.itSkola },
+  { vardas: 't-niekas', kelias: 'rezultatai', busena: ZMONES.niekas },
+  { vardas: 't-priemone', kelias: 'priemone/svv-siauliu-r', busena: ZMONES.elektrikas },
+  { vardas: 't-santrauka', kelias: 'santrauka/svv-siauliu-r', busena: ZMONES.elektrikas },
+  { vardas: 't-terminai', kelias: 'terminai', busena: ZMONES.elektrikas },
+  { vardas: 't-planas', kelias: 'planas', busena: { ...ZMONES.elektrikas, planas: ['svv-siauliu-r', 'ilte-startuok'] } },
+  { vardas: 't-pirkimai', kelias: 'pirkimai', busena: { ...ZMONES.elektrikas, pirkimai: { nustatymai: { amatas: 'elektra' } } } },
+];

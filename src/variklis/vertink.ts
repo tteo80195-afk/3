@@ -105,13 +105,27 @@ function busimasProfilis(p: Profilis, priemone: Priemone, siandien: string): { p
   return { prideta, profilis: { ...p, veiklos_men: typeof v === 'number' ? v + prideta : { nuo: v!.nuo + prideta, iki: v!.iki === null ? null : v!.iki + prideta } } };
 }
 
+/** Gimtadienio nežinome: jei iki pradžios žmogus gali peržengti amžiaus ribą, tik įspėjame. */
+function amziausPastaba(s: Salyga, p: Profilis, priemone: Priemone, siandien: string, r: Trireiksme): string | undefined {
+  const { nuo } = priemone.terminas;
+  if (!nuo || nuo <= siandien || p.amzius == null || typeof s.reiksme !== 'number') return undefined;
+  const metai = Math.ceil(dienuSkirtumas(siandien, nuo) / 365); const [maziausias, didziausias] = ribos(p.amzius);
+  if (r === 'TAIP' && s.op === 'ne_daugiau' && didziausias + metai > s.reiksme) return `Jei iki kvietimo pradžios jums sukaks ${s.reiksme + 1}, nebetiksite.`;
+  if (r === 'NE' && s.op === 'ne_maziau' && maziausias + metai >= s.reiksme) return `Jei iki kvietimo pradžios jums sukaks ${s.reiksme}, amžius jau tiks.`;
+  return undefined;
+}
+
 /** `siandien` – kalendorinė data YYYY-MM-DD (Vilniaus laiku). */
 export function vertink(profilis: Profilis, priemone: Priemone, siandien: string): Vertinimas {
   const { profilis: tada, prideta } = busimasProfilis(profilis, priemone, siandien);
   const isvados = priemone.salygos.map((salyga): SalygosIsvada => {
     const rezultatas = tikrinkSalyga(salyga, tada);
-    const kitaip = prideta > 0 && salyga.laukas === 'veiklos_men' && rezultatas !== tikrinkSalyga(salyga, profilis);
-    return { salyga, rezultatas, ...(kitaip ? { pastaba: `Skaičiuojame priėmimo pradžiai: iki jos praeis dar ${prideta} mėn.` } : {}) };
+    const pastaba = salyga.laukas === 'veiklos_men' && prideta > 0 && rezultatas !== tikrinkSalyga(salyga, profilis)
+      ? rezultatas === 'TAIP' && salyga.op === 'ne_maziau' ? 'Dabar per anksti, bet kvietimo pradžioje jau tiks.'
+        : rezultatas === 'NE' && salyga.op === 'ne_daugiau' ? 'Dabar tiktų, bet iki kvietimo pradžios peraugsite ribą.'
+          : `Skaičiuojame kvietimo pradžiai: iki jos praeis dar ${prideta} mėn.`
+      : salyga.laukas === 'amzius' ? amziausPastaba(salyga, profilis, priemone, siandien, rezultatas) : undefined;
+    return { salyga, rezultatas, ...(pastaba ? { pastaba } : {}) };
   });
   const kietos = isvados.filter((i) => i.salyga.jei_ne === 'netinka');
   const netinkaDel = kietos.filter((i) => i.rezultatas === 'NE');

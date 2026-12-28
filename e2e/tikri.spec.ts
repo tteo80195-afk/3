@@ -1,0 +1,61 @@
+import { createRequire } from 'node:module';
+import { expect, test } from './bendra';
+import { TIKRI, ZMONES } from '../scripts/foto-ekranai.mjs';
+import type { Page } from '@playwright/test';
+
+// Tikri duomenys, tikrinami jų patikrinimo dieną.
+const T = '/tikri/';
+const atverk = async (page: Page, busena: object, kelias = 'rezultatai') => {
+  await page.clock.setFixedTime(new Date('2026-12-28T12:00:00+02:00'));
+  await page.addInitScript((b) => { localStorage.setItem('paramu-radaras', JSON.stringify(b)); }, busena);
+  await page.goto(`${T}#/${kelias}`); await expect(page.locator('main h1')).toBeVisible();
+};
+const h1 = (page: Page) => page.getByRole('heading', { level: 1 });
+
+test('elektrikui pirmas sakinys – savo rajono dotacija ir data, ne paskola', async ({ page }) => {
+  await atverk(page, ZMONES.elektrikas);
+  await expect(h1(page)).toContainText('vasario 1 d.'); await expect(h1(page)).toContainText(/Šiaulių\sr\./);
+  await expect(page.locator('.kortele').first()).toHaveAttribute('data-id', 'svv-siauliu-r');
+});
+test('kirpėjai – Radviliškio programa', async ({ page }) => { await atverk(page, ZMONES.kirpeja); await expect(h1(page)).toContainText(/Radviliškio\sr\./); });
+test('kai yra tik paskolos, taip ir sakome', async ({ page }) => { await atverk(page, ZMONES.mb); await expect(h1(page)).toHaveText('Negrąžinamos paramos dabar neradome. Yra paskolos.'); });
+test('skolos įspėjimas matomas nepaslinkus', async ({ page }) => {
+  await atverk(page, ZMONES.itSkola); await expect(page.getByText('Pirma sutvarkykite skolą.')).toBeInViewport({ ratio: 1 });
+});
+test('kai niekas netinka – artimiausia, ko trūksta ir ką daryti', async ({ page }) => {
+  await atverk(page, ZMONES.niekas);
+  await expect(h1(page)).toHaveText('Dabar tinkamų galimybių neradome');
+  const a = page.locator('.artima'); await expect(a).toHaveCount(1); await expect(a).toContainText('Ko trūksta'); await expect(a).toContainText('Įregistruokite veiklą');
+  expect(await page.locator('.toliau > li').count()).toBeGreaterThanOrEqual(3);
+  await page.getByRole('link', { name: /Pakeisti, kam reikia/ }).click(); await expect(page).toHaveURL(/anketa\/tikslai/);
+});
+test('priemonės puslapis: pirmas žingsnis netoli, telefonas paspaudžiamas, puslapis neilgas', async ({ page }) => {
+  await atverk(page, ZMONES.elektrikas, 'priemone/svv-siauliu-r');
+  const y = (await page.locator('.pirma-diena li').first().boundingBox())!.y; expect(y).toBeLessThan(844 * 1.5);
+  await expect(page.locator('.kontaktai .tel')).toHaveAttribute('href', 'tel:+37041596668');
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(3000);
+  await page.getByText('Dokumentai, kurių prašo skelbėjas (6)').click();
+  await expect(page.locator('.sk-rezultatas dl')).toContainText(/Sumokėti iš anksto5\s000\s€/);
+});
+test('santrauka buhalterei telpa į vieną A4 lapą', async ({ page }) => {
+  for (const [z, id] of [['elektrikas', 'svv-siauliu-r'], ['kirpeja', 'svv-radviliskio-r'], ['itSkola', 'di-vystymas-2'], ['mb', 'ilte-startuok'], ['mb', 'zaliasis-eksperimentas'], ['elektrikas', 'svv-druskininku']] as const) {
+    const p = await page.context().newPage(); await atverk(p, ZMONES[z], `santrauka/${id}`);
+    await expect(p.getByRole('heading', { name: 'Klausimai jums' })).toBeVisible();
+    const pdf = (await p.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1');
+    expect([...pdf.matchAll(/\/Type\s*\/Page[^s]/g)].length, id).toBe(1); await p.close();
+  }
+});
+test('nė viename ekrane nėra DEMO nei tikimybės procentų', async ({ page }) => {
+  for (const e of TIKRI) {
+    const p = await page.context().newPage(); await atverk(p, e.busena, e.kelias);
+    const t = await p.locator('body').innerText(); expect(t, e.vardas).not.toMatch(/demo|tikimybė/i); await p.close();
+  }
+});
+
+const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
+for (const e of TIKRI) test(`prieinamumas, tikri duomenys: ${e.vardas}`, async ({ page }) => {
+  await atverk(page, e.busena, e.kelias); await page.addScriptTag({ path: axe });
+  const r = await page.evaluate(async () => (await (window as unknown as { axe: { run: (d: Document, o: object) => Promise<{ violations: { id: string; nodes: { target: unknown }[] }[] }> } }).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((v) => `${v.id} ${JSON.stringify(v.nodes[0]!.target)}`));
+  expect(r).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

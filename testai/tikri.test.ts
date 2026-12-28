@@ -7,6 +7,7 @@ import { priemone } from './profiliai';
 import { eilutes, svarbiausia } from '../src/duomenys';
 import { TUSCIA } from '../src/saugykla';
 import { ikelk, nepatikrinta, tikrinkPriemones } from '../src/variklis/schema';
+import { artimiausios } from '../src/variklis/artimiausia';
 import { suliek } from '../src/variklis/suliejimas';
 import { menesiuSkirtumas, vertink } from '../src/variklis/vertink';
 import type { Profilis } from '../src/tipai';
@@ -49,7 +50,30 @@ describe('10 mūsų profilių per visą sąrašą', () => {
     const g = (k: string) => eil.filter((e) => e.grupe === k).map((e) => e.p.id).sort();
     expect(g('gali_dabar')).toEqual([...x.dabar].sort());
     expect(g('ruoskis')).toEqual([...x.ruostis].sort());
-    expect(svarbiausia(eil, b)?.p.id).toBe(x.svarbiausia);
+    expect(svarbiausia(eil)?.p.id).toBe(x.svarbiausia);
+  });
+});
+
+describe('kai niekas netinka', () => {
+  const D: Profilis = { kaimo_vietove: false, uzt_registruotas: false, skolos: false, de_minimis_3m: 0, nuosavos_lesos: 1000 };
+  const a = (pr: Profilis) => artimiausios(eilutes({ ...TUSCIA, atsakymai: { ...D, ...pr } }, DIENA, P), { ...D, ...pr }, DIENA);
+  it('veikiančiai per trumpai – sako, kiek laukti ir iki kada', () => {
+    const p = priemone({ id: 'x', saltiniai: [{ pavadinimas: 'x', url: 'https://x.lt', oficialus: true }], patikrinta: DIENA, tipas: 'dotacija', tikslai: ['iranga'], salygos: [
+      { laukas: 'formos', op: 'bent_viena', reiksme: ['mb'], jei_ne: 'netinka', tekstas: 'Tik MB' }, { laukas: 'veiklos_men', op: 'ne_maziau', reiksme: 12, jei_ne: 'netinka', tekstas: 'Bent 1 metai' }] });
+    const pr: Profilis = { formos: ['mb'], veiklos_men: 8, tikslai: ['iranga'] };
+    const r = artimiausios([{ p, v: vertink(pr, p, DIENA) }], pr, DIENA);
+    expect(r[0]).toMatchObject({ atitinka: 1, isViso: 2 }); expect(r[0]!.truksta).toEqual([{ salyga: 'Bent 1 metai', zingsnis: 'Palaukite dar 4 mėnesius: atitiksite apie 2027 m. balandžio mėnesį.' }]);
+  });
+  it('bedarbiui Šiauliuose artimiausia negrąžinama – savo miesto, tereikia įregistruoti veiklą', () => {
+    const r = a(PAVYZDZIAI.find((x) => x.id === 'bedarbis')!.profilis).filter((x) => x.p.tipas !== 'paskola')[0]!;
+    expect(r.p.id).toMatch(/^siauliu-m-/); expect(r.truksta).toHaveLength(1); expect(r.truksta[0]!.zingsnis).toMatch(/^Įregistruokite veiklą/);
+  });
+  it('gyventojui pirmas žingsnis – įregistruoti veiklą', () => {
+    const r = a({ formos: ['gyventojas'], savivaldybe: 'Alytaus m.', amzius: 40, sektorius: 'paslaugos', tikslai: ['patalpos'] });
+    expect(r[0]!.truksta[0]!.zingsnis).toMatch(/^Įregistruokite veiklą/);
+  });
+  it('amžiaus ir jau tinkamų nesiūlo; „pirma reikia kitos“ – irgi ne', () => {
+    for (const x of PAVYZDZIAI) for (const y of a(x.profilis)) { expect(x.dabar).not.toContain(y.p.id); expect(y.p.reikia_pirma).toBeUndefined(); expect(y.truksta.map((t) => t.zingsnis).join()).not.toMatch(/Amžiaus riba/); }
   });
 });
 
@@ -57,10 +81,19 @@ describe('veiklos trukmė būsimam priėmimui', () => {
   const p = priemone({ statusas: 'planuojamas', terminas: { nuo: '2027-09-01', iki: '2027-09-30', tekstas: null }, salygos: [{ laukas: 'veiklos_men', op: 'ne_maziau', reiksme: 12, jei_ne: 'netinka', tekstas: 'Bent 1 metai' }] });
   it('10 mėnesių šiandien – 18 rugsėjį, todėl tinka ir paaiškinama', () => {
     const v = vertink({ veiklos_men: 10 }, p, DIENA);
-    expect(v.verdiktas).toBe('ruoskis'); expect(v.isvados[0]!.pastaba).toMatch(/dar 8 mėn/);
+    expect(v.verdiktas).toBe('ruoskis'); expect(v.isvados[0]!.pastaba).toBe('Dabar per anksti, bet kvietimo pradžioje jau tiks.');
   });
   it('dar nepradėtai veiklai mėnesių neprideda', () => { expect(vertink({ veiklos_men: 0 }, p, DIENA).verdiktas).toBe('netinka'); });
   it('intervalas pasislenka visas', () => { expect(vertink({ veiklos_men: { nuo: 0, iki: 5 } }, p, DIENA).verdiktas).toBe('patikslink'); });
+  it('šiandien tinka, bet peraugs ribą', () => {
+    const v = vertink({ veiklos_men: 10 }, { ...p, salygos: [{ laukas: 'veiklos_men', op: 'ne_daugiau', reiksme: 12, jei_ne: 'netinka', tekstas: 'Iki 1 metų' }] }, DIENA);
+    expect(v.verdiktas).toBe('netinka'); expect(v.isvados[0]!.pastaba).toMatch(/peraugsite ribą/);
+  });
+  it('amžiaus nekeičiame, tik įspėjame apie gimtadienį', () => {
+    const a = { ...p, salygos: [{ laukas: 'amzius' as const, op: 'ne_daugiau' as const, reiksme: 40, jei_ne: 'netinka' as const, tekstas: 'Iki 40 m.' }] };
+    expect(vertink({ amzius: 40 }, a, DIENA)).toMatchObject({ verdiktas: 'ruoskis', isvados: [{ pastaba: 'Jei iki kvietimo pradžios jums sukaks 41, nebetiksite.' }] });
+    expect(vertink({ amzius: 39 }, a, DIENA).isvados[0]!.pastaba).toBeUndefined();
+  });
   it('mėnesiai skaičiuojami pilni', () => { expect([menesiuSkirtumas('2026-12-28', '2027-01-02'), menesiuSkirtumas('2026-12-28', '2027-01-28'), menesiuSkirtumas('2027-02-01', '2027-01-01')]).toEqual([0, 1, 0]); });
 });
 

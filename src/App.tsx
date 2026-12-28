@@ -4,6 +4,7 @@ import { saugojimasVeikia, useBukle } from './saugykla';
 import { Anketa, KeliosFormos } from './ekranai/Anketa';
 import { Rezultatai } from './ekranai/Rezultatai';
 import { PriemonesPuslapis } from './ekranai/Priemone';
+import { Santrauka } from './ekranai/Santrauka';
 import { Terminai } from './ekranai/Terminai';
 import { Atidaryti, ManoPlanas } from './ekranai/Planas';
 import { Paraiska, Paraiskos } from './ekranai/Paraiskos';
@@ -14,7 +15,7 @@ import { Apsauga } from './ekranai/Apsauga';
 import { ManoDuomenys } from './ekranai/ManoDuomenys';
 
 const MENIU = [
-  { kelias: '', tekstas: 'Patikra', aktyvus: ['', 'anketa', 'formos', 'rezultatai', 'priemone'] },
+  { kelias: '', tekstas: 'Patikra', aktyvus: ['', 'anketa', 'formos', 'rezultatai', 'priemone', 'santrauka'] },
   { kelias: 'paraiskos', tekstas: 'Paraiškos', aktyvus: ['paraiskos', 'paraiska'] },
   { kelias: 'pirkimai', tekstas: 'Pirkimai', aktyvus: ['pirkimai', 'pasiulymas'] },
   { kelias: 'terminai', tekstas: 'Terminai', aktyvus: ['terminai'] },
@@ -65,6 +66,7 @@ function Ekranas({ pirmas, antras, trecias }: { pirmas: string; antras?: string;
     case 'atidaryti': return <Atidaryti key={antras} kodas={antras ?? ''} />;
     case 'rezultatai': return <Rezultatai />;
     case 'priemone': return <PriemonesPuslapis key={antras} id={antras ?? ''} />;
+    case 'santrauka': return <Santrauka id={antras ?? ''} />;
     case 'kainos': return <Kainos />;
     case 'apsauga': return <Apsauga />;
     case 'duomenys': return <ManoDuomenys />;

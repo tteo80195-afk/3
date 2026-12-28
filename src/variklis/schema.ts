@@ -19,7 +19,7 @@ const BUTINI = ['id', 'pavadinimas', 'skelbia', 'tipas', 'statusas', 'suma', 'in
   'pirma_diena', 'atmetimo_rizika', 'saltiniai', 'patikrinta', 'patikimumas', 'ko_nezinom'];
 
 /** Laukai, kurių gali nebūti. `demo` – tik bandomiesiems įrašams. */
-const NEBUTINI = ['demo', 'irodymai', 'dokumentai', 'kontaktai', 'avansas', 'trukmes'];
+const NEBUTINI = ['demo', 'irodymai', 'dokumentai', 'kontaktai', 'avansas', 'trukmes', 'reikia_pirma', 'konkurencija'];
 
 /** Failas gali būti sąrašas arba objektas su lauku `priemones`. */
 export function sarasas(duomenys: unknown): unknown {
@@ -81,6 +81,8 @@ function viena(p: unknown, k: K, persp: K) {
     if (typeof o.oficialus !== 'boolean') k(`saltiniai[${i}].oficialus turi būti true arba false`);
     if (!arNuoroda(o.url)) k(`saltiniai[${i}].url nėra nuoroda`);
   });
+  if (p.konkurencija !== undefined && !tekstas(p.konkurencija)) k('konkurencija turi būti tekstas');
+  if (p.reikia_pirma !== undefined && !tekstas(p.reikia_pirma)) k('reikia_pirma turi būti priemonės id');
   if (p.dokumentai !== undefined && !(Array.isArray(p.dokumentai) && p.dokumentai.every(tekstas))) k('dokumentai turi būti tekstų sąrašas');
   if (p.kontaktai !== undefined && typeof p.kontaktai !== 'string') k('kontaktai turi būti tekstas');
   if (p.avansas !== undefined) skArNull(p.avansas, 'avansas', 100, k);

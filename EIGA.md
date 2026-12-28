@@ -4,12 +4,12 @@
 
 | Užduotis | Padaryta | Kaip patikrinta | Kas NEpadaryta |
 |---|---|---|---|
-| 1. Karkasas | Vite + TypeScript, santykiniai keliai, `dev`, `build`, `test`, `e2e`, `duomenys`, README | `npm run build`, `npm test`; `npm run e2e` veikia iš poaplankio `/3/` ir krenta nuo bet kokios 404 ar išorinės užklausos; `testai/schema.test.ts` ištrina kiekvieną privalomą lauką ir tikrina, kad klaidoje būtų `id` | Šakoje dar nėra `DUOMENYS/priemones.json`, todėl rodomi 12 DEMO įrašų |
-| 2. Variklis | `src/variklis/vertink.ts`: trireikšmė logika, 5 verdiktai, visos priežastys | `testai/vertink.test.ts` | `DUOMENYS/profiliai.json` dar nėra, rankinio palyginimo nedaryta |
+| 1. Karkasas | Vite + TypeScript, santykiniai keliai, `dev`, `build`, `test`, `e2e`, `duomenys`, README | `npm run build`, `npm test`; `npm run e2e` veikia iš poaplankio `/3/` ir krenta nuo bet kokios 404 ar išorinės užklausos; `testai/schema.test.ts` ištrina kiekvieną privalomą lauką ir tikrina, kad klaidoje būtų `id` | DEMO įrašai liko tik e2e testams, į surinktą programą nepatenka |
+| 2. Variklis | `src/variklis/vertink.ts`: trireikšmė logika, 5 verdiktai, visos priežastys | `testai/vertink.test.ts` |  |
 | 3. Klausimynas | Iki 10 klausimų; rodomi tik tie, kurių atsakymas dar gali pakeisti verdiktą; „Nežinau“, „Atgal“, savivaldybių paieška | e2e 390x844 ir 360 px, klaviatūra, ≤ 14 paspaudimų, perkrovimas | |
-| 4. Rezultatai | Grupės, atsakymas kortelėje, paskola visur vadinama paskola, `ko_nezinom` matomas | e2e + nuotraukos | Su tikrais šaltiniais dar nematyta |
+| 4. Rezultatai | Grupės, atsakymas kortelėje, paskola visur vadinama paskola, `ko_nezinom` matomas | e2e + nuotraukos |  |
 | 5. Skaičiuotuvas | Riba, sava dalis, išankstinis mokėjimas, mėnesių grafikas ir lentelė | `testai/kita.test.ts` (jūsų trys pavyzdžiai), e2e | Vertinimo ir išmokėjimo trukmės – mūsų prielaidos (3, 3 ir 2 mėn.), nes schemoje jų nėra |
-| 6. Mano planas | Spausdinimas, `.ics`, nuoroda su atsakymais po `#` | e2e: PDF ≤ 2 lapai su 3 priemonėmis, `.ics` struktūra, nuoroda naujame lange duoda tą patį | `.ics` neįkeltas į tikrą „Google“ ar „Apple“ kalendorių. Kontaktų lauko schemoje nėra – rodomas skelbėjas ir nuoroda |
+| 6. Mano planas | Spausdinimas, `.ics`, nuoroda su atsakymais po `#` | e2e: PDF ≤ 2 lapai su 3 priemonėmis, `.ics` struktūra, nuoroda naujame lange duoda tą patį | `.ics` neįkeltas į tikrą „Google“ ar „Apple“ kalendorių.  |
 
 ## Papildomai iš pirminės užduoties (`PLANAS.md`)
 
@@ -23,7 +23,26 @@
 | Vieno failo versija | `VIENAS=1 npx vite build` → `dist-vienas/index.html` (2,5 MB), atsidaro be interneto ir serverio | Atverta per `file://`: anketa, `.docx`, PDF, jokių išorinių užklausų | Tikrame telefone nebandyta |
 | Verslo modelis | `VERSLAS.md` | skaičiai perskaičiuoti | Visos prielaidos nepatikrintos su klientais |
 
-## Prašymas vadovui
-- Gal galite ranka atverti [mažos vertės pirkimų tvarkos aprašą](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/a5a0b8525d0611e7a53b83ca0142260e/asr) ir atsiųsti neskelbiamos apklausos ribas su punktais? Tada jas parodysime meistrams.
+## Tikri duomenys ir 7–13 užduotys
 
-Jei įmanoma, į schemą pridėkite nebūtinus laukus: `kontaktai`, `dokumentai`, `trukmes` (sprendimo ir išmokėjimo mėnesiai), `avansas` (procentais). Dabar vietoj jų rodomas bendras sąrašas ir aiškiai pažymėtos prielaidos.
+| Užduotis | Padaryta | Kaip patikrinta | Kas NEpadaryta |
+|---|---|---|---|
+| A. Tikros priemonės | 81 įrašas: 48 vadovo ir 33 mūsų; 80 patikrinti. Mūsų surinkti – `data/surinkta.json`, kiekvienas su citata iki 15 žodžių | `npm run saltiniai` iš naujo atsiunčia puslapius ir ieško citatų | `uzt-savarankiskas` neatvertas – „nepatikrinta“, be sumų. Kazlų Rūdos PDF skaitytas ranka, ne programa |
+| B. Profiliai | 11 vadovo profilių ir 10 mūsų su rankiniu atsakymu bei svarbiausia priemone | `testai/tikri.test.ts`, 100 % sutampa. Papildžius duomenis, 6 mūsų atsakymus peržiūrėjome iš naujo pagal naujų priemonių sąlygas | Mūsų atsakymus rašė ir tikrino tas pats autorius |
+| C. Niekas netinka | Artimiausia priemonė, ko trūksta, kiek laukti, kiti žingsniai | `testai/tikri.test.ts`, e2e, nuotraukos | „Artimumas“ – mūsų taisyklės, ne statistika |
+| D. Santrauka buhalterei | `#/santrauka/<id>`: suma, terminas, pinigai iš anksto, klausimai, dokumentai | e2e: 6 priemonės, kiekviena 1 A4 lapas | Tikram buhalteriui nerodyta |
+| 7. Pradžios diena | Veiklos mėnesiai skaičiuojami kvietimo pradžiai, paaiškinama; dėl amžiaus įspėjame | testai | |
+| 8. Realiausia | Antraštė: „Dabar galite kreiptis: X“, „Realiausi pinigai atsidaro vasario 1 d.: X“ arba „Negrąžinamos paramos dabar neradome. Yra paskolos.“ | e2e: elektrikas, kirpėja, MB | Vietinė prieš bendrą – ne besąlygiškai, žr. 18 sprendimą |
+| 9. Tikimybė | Procentų nėra, darbas – dienomis | e2e tikrina visų tikrų duomenų ekranų tekstą | Darbo dienos – mūsų spėjimas, taip ir parašyta |
+| 10. Skola | Blokas viršuje, pastaba prie kortelių | e2e: matomas nepaslinkus 390x844 | |
+| 11. Priemonės puslapis | Pirma diena, pinigai, kodėl tinka; kita suskleista | e2e: ≤ 3 000 px, žingsnis ≤ 1,5 ekrano (Šiaulių r. įrašas) | Ilgesnio aprašo priemonės gali viršyti 3 000 px |
+| 12. Nauji laukai | Visi penki rodomi, telefonas paspaudžiamas | e2e su Šiaulių r. | |
+| 13. 15 000 € riba | Pirkimų puslapyje ir laiške, su šaltiniu | nuotrauka | Iš šios aplinkos VPT puslapis neatsidarė (403), remiamės vadovo patikra |
+
+## Pranešimai vadovui
+- **Šiaulių m. konkursas vyresniems nei 45 m.:** gali dalyvauti ir dar neturintys veiklos. [Savivaldybės puslapyje](https://www.siauliai.lt/list/view/verslo-remimas) parašyta: „jei jis dalyvavo kaip fizinis asmuo, iki paramos teikimo sutarties pasirašymo dienos, turi įsteigti įmonę“. Jūsų įraše `gyventojas` neįtrauktas, todėl bedarbiui rodome „netinka“. Prašome pasitikrinti.
+- **`invest-mtep`:** jūsų riba 1 500 000 €, esinvesticijos.lt puslapyje radome ir „1 800 000,00 €“. Palikta jūsų.
+- **`di-vystymas-2`:** oficialiai pagrindinė veikla turi būti IT ir įmonė – mažoji ar vidutinė. Rodome kaip „pasitikrinkite patys“.
+- **`zaliasis-eksperimentas`:** oficialiai dar reikia 3 metų veiklos, vidutinių pajamų nuo 145 000 € ir 51 % pajamų iš savo produkcijos.
+- **`ilte-verslumas3`:** [oficialus puslapis](https://ilte.lt/visi-finansavimo-sprendimai/paskolos-verslumo-skatinimas-3-199) atsidaro, suma ir terminas patvirtinti – galima keisti iš „dalinai“.
+- **`jaunuju-ukininku-paskola`:** ILTE nurodo sutartis iki 2029-12-31, jūsų kvietimo pabaiga 2027-05-28. Palikta jūsų.

@@ -4,7 +4,7 @@ import { expect, test } from './bendra';
 test('juodraštis: nuo priemonės iki .docx ir PDF, tekstas lieka perkrovus', async ({ page }) => {
   await page.goto('./'); await page.getByRole('button', { name: 'Turiu MB' }).click();
   await page.goto('./#/priemone/demo-iranga-kaimo-meistrams');
-  await page.getByRole('button', { name: 'Rengti paraiškos juodraštį' }).click();
+  await page.getByRole('button', { name: 'Rengti paraišką' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kas esate');
   await page.getByLabel('Ką darote ir kam?').fill('gaminu baldus pagal užsakymą gyventojams ,daugiausia stalus ir virtuves mažiems butams');
   await expect(page.locator('.popierius')).toContainText('Gaminu baldus pagal užsakymą gyventojams, daugiausia');

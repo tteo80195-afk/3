@@ -107,7 +107,8 @@ function Neskelbiami({ a, sav, n, set }: { a: Amatas; sav: string; n: Nustatymai
   return (
     <section class="per-visa">
       <h2>Kai pirkimo niekas neskelbia</h2>
-      <p class="ivadas">Smulkiems darbams pirkėjas gali apklausti kelis tiekėjus be skelbimo. Kad paklaustų ir jūsų, jis turi žinoti, kad esate.</p>
+      <p class="ivadas">Kai numatoma sutarties vertė neviršija <b>15{'\u00a0'}000{'\u00a0'}€ be PVM</b>, įstaiga paprastai gali pirkti be skelbimo ir kreiptis net į vieną tiekėją. Kad paklaustų jūsų, ji turi žinoti, kad esate.</p>
+      <p>Atsakyti ar pirkti įstaiga neprivalo, bet laiškas nieko nekainuoja. <span class="saltinis">Šaltinis: <N s={S.neskelbiama} />. Tikrinta {dataZodziais(S.tikrinta)}</span></p>
       <div class="par-dvi">
         <div>
           <div class="laukas"><label for="pirk-sav">Kur dirbate</label><select id="pirk-sav" value={sav} onChange={(e) => set({ savivaldybe: e.currentTarget.value })}><option value="">Pasirinkite savivaldybę</option>{SAVIVALDYBES.map((s) => <option key={s} value={s}>{s}</option>)}</select></div>

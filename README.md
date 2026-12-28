@@ -4,7 +4,7 @@ Atsako mažoms įmonėms, meistrams, ūkininkams ir bendruomenėms: kokia parama
 
 Visi atsakymai lieka naršyklėje. Serverio, paskyrų ir mokėjimų nėra.
 
-Tikri duomenys ateina iš šakos `uzduotys` (`DUOMENYS/priemones.json`) į `data/priemones.json`. **Kol jų nėra, programa rodo bandomuosius įrašus, pažymėtus DEMO. Tokių paramų nėra.**
+Duomenys – `data/priemones.json`. Jie suliejami iš dviejų vietų: projekto vadovo šakos `uzduotys` (`DUOMENYS/priemones.json`, šie laimi) ir mūsų surinktų `data/surinkta.json`, kur prie sumos ir termino pridėta šaltinio citata. Bandomieji įrašai (`data/demo.json`) naudojami tik testams.
 
 ## Paleidimas
 
@@ -21,7 +21,8 @@ npm run dev
 |---|---|
 | `npm test` | variklio testai |
 | `npm run e2e` | naršyklės testai (reikia „Chromium“: `npx playwright install chromium`) |
-| `npm run duomenys` | parsiunčia `priemones.json` iš `origin/uzduotys`, patikrina pagal schemą; klaida – nenulinis išėjimo kodas |
+| `npm run duomenys` | parsiunčia vadovo duomenis iš `origin/uzduotys`, sulieja su mūsų, patikrina pagal schemą; klaida – nenulinis išėjimo kodas |
+| `npm run saltiniai` | iš naujo atsiunčia oficialius puslapius ir patikrina, ar citatos dar ten |
 | `npm run build` | tipų patikra ir surinkimas į `dist/` |
 | `npm run foto` | po surinkimo nufotografuoja visus ekranus 390x844 ir 1440x900 |
 

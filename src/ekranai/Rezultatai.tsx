@@ -1,13 +1,15 @@
 import { useMemo, useState } from 'preact/hooks';
 import { atsakyk, keisk, perjunk, useBukle, useSiandien } from '../saugykla';
-import { DEMO, eilutes, type Eilute, type Grupe } from '../duomenys';
+import { DEMO, eilutes, nebespes, pakopa, skirtaBendra, svarbiausia, type Eilute, type Grupe } from '../duomenys';
+import { artimiausios, DAR_ARTIMA, type Artima } from '../variklis/artimiausia';
+import { beSav, dienuSkirtumas } from '../variklis/vertink';
 import { atsakyta, atsakymoTekstas, klausimas, papildyk } from '../variklis/klausimai';
-import { beTasko, eurai, sujungti } from '../variklis/formatai';
-import { kiek, valandu } from '../variklis/datos';
+import { beTasko, didzioji, eurai, sujungti } from '../variklis/formatai';
+import { dataZodziais, kiek } from '../variklis/datos';
+import { darboTrukme } from '../variklis/ivertis';
 import { duodaPinigu, grazinama } from '../variklis/pinigai';
-import { Antspaudas, DemoZyma, Saltinis, SkaiciausLaukas, SukciuIspejimas, sumosTekstas, terminoTekstas, TipoZyma } from '../ui/bendri';
+import { Antspaudas, DemoZyma, pavadinimas, Saltinis, SkaiciausLaukas, SukciuIspejimas, sumosTekstas, terminoTekstas, TipoZyma } from '../ui/bendri';
 import { Atsakymas } from '../ui/Atsakymas';
-import type { Laukas } from '../tipai';
 
 export function Rezultatai() {
   const b = useBukle();
@@ -25,14 +27,25 @@ export function Rezultatai() {
   }
   const g = (x: Grupe) => eil.filter((e) => e.grupe === x);
   const dabar = g('gali_dabar'); const ruoskis = g('ruoskis'); const patikslink = g('patikslink');
-  const realiausia = dabar[0] ?? ruoskis[0];
+  const niekas = !dabar.length && !ruoskis.length && !patikslink.length;
+  const pradeti = svarbiausia(eil); const kolLaukiate = pradeti?.grupe === 'ruoskis' ? dabar.find((e) => !nebespes(e) && pakopa(e.p) < 2) : undefined;
+  const tinka = [...dabar, ...ruoskis]; const negrazinamu = tinka.filter((e) => duodaPinigu(e.p) && !grazinama(e.p)).length;
+  const artimos = niekas || !negrazinamu ? artimiausios(niekas ? eil : eil.filter((e) => !grazinama(e.p) && e.v.tikslasSutampa !== false), papildyk(b.atsakymai), siandien) : [];
+  const sav = b.atsakymai.savivaldybe; const savYra = !sav || eil.some((e) => e.p.salygos.some((s) => s.laukas === 'savivaldybe' && [s.reiksme].flat().some((x) => beSav(String(x)) === beSav(sav))));
+
+  // Pirma ta grupė, kurioje yra svarbiausia galimybė.
+  const sk = { dabar: <Skyrius key="d" pav="Gali dabar" eil={dabar} />, ruoskis: <Skyrius key="r" pav="Ruoškitės" paaiskinimas="Sąlygas atitinkate, bet paraiškų dar nepriima." eil={ruoskis} /> };
 
   return (
     <div class="rezultatai">
       <header class="rez-virsus">
-        <h1 tabIndex={-1}>{dabar.length ? `Dabar jums tinka ${kiek(dabar.length, 'galimybė', 'galimybės', 'galimybių')}` : ruoskis.length ? 'Dabar nieko, bet verta ruoštis' : patikslink.length ? 'Reikia dar kelių atsakymų' : 'Dabar tinkamų galimybių neradome'}</h1>
-        {realiausia && <p class="ivadas">Realiausia – <a href={`#/priemone/${realiausia.p.id}`}>{realiausia.p.pavadinimas}</a>: {kodelRealiausia(realiausia)}.</p>}
-        {!dabar.length && !ruoskis.length && !patikslink.length && <TusciasPatarimas eil={eil} />}
+        <h1 tabIndex={-1}>{pradeti ? antraste(pradeti, siandien) : patikslink.length ? 'Reikia dar kelių atsakymų' : 'Dabar tinkamų galimybių neradome'}</h1>
+        {b.atsakymai.skolos === true && <p class="ispejimas"><strong>Pirma sutvarkykite skolą.</strong> Su skola VMI ar „Sodrai“ dauguma skelbėjų paraišką atmeta. Dėl mokėjimo dalimis kreipkitės į VMI ar „Sodrą“.</p>}
+        {pradeti && <p class="ivadas">{pakopa(pradeti.p) > 0 && 'Realiausia: '}<a href={`#/priemone/${pradeti.p.id}`}>{pakopa(pradeti.p) > 0 ? pavadinimas(pradeti.p) : 'Ką daryti pirmą dieną'}</a>. {didzioji(kodelRealiausia(pradeti))}.</p>}
+        {kolLaukiate && <p>Kol laukiate, jau dabar galite kreiptis: <a href={`#/priemone/${kolLaukiate.p.id}`}>{pavadinimas(kolLaukiate.p)}</a>{pakopa(kolLaukiate.p) === 1 && ' (paskola)'}.</p>}
+        {tinka.length > 1 && <p>{sudetis(tinka)}</p>}
+        {niekas && <NiekasNetinka eil={eil} artimos={artimos} />}
+        {pradeti && <p><a href={`#/santrauka/${pradeti.p.id}`}>Vieno puslapio santrauka buhalterei</a></p>}
         {DEMO && <p class="demo-juosta">Čia rodomi bandomieji įrašai, pažymėti DEMO. Tokių paramų nėra – jie tik parodo, kaip veikia patikra.</p>}
         <div class="projektas">
           <SkaiciausLaukas etikete="Kiek iš viso kainuotų tai, ką planuojate?" vienetas="€" max={1e9} vietoj="pvz., 10 000" reiksme={b.projektoSuma ?? undefined} keisti={(n) => keisk(() => ({ projektoSuma: n && n > 0 ? n : null }))}
@@ -40,50 +53,94 @@ export function Rezultatai() {
         </div>
       </header>
 
-      <Skyrius pav="Gali dabar" eil={dabar} />
-      <Skyrius pav="Ruoškitės" paaiskinimas="Sąlygas atitinkate, bet paraiškų dar nepriima." eil={ruoskis} />
+      {pradeti?.grupe === 'ruoskis' ? <>{sk.ruoskis}{sk.dabar}</> : <>{sk.dabar}{sk.ruoskis}</>}
+      {!niekas && !negrazinamu && (
+        <section class="grupe"><h2>Negrąžinamos paramos šiam tikslui neradome</h2>
+          {artimos[0] && artimos[0].kaina < DAR_ARTIMA ? <><p>Artimiausia, kurios grąžinti nereikėtų:</p><ArtimosKortele a={artimos[0]} /></> : <p>Mūsų sąraše jos nėra nei dabar, nei artimiausiu metu. <a href="#/anketa/tikslai">Pabandyti kitą tikslą</a></p>}
+        </section>
+      )}
       <Skyrius pav="Trūksta atsakymo" paaiskinimas="Atsakykite čia pat – rezultatas pasikeis iškart." eil={patikslink} />
       <Suskleista pav="Tinka jums, bet kitam tikslui" eil={g('kitam_tikslui')} />
+      <Suskleista pav="Pirma reikia gauti kitą paramą" eil={g('pirma_kita')} paaiskinimas="Šios skirtos tik tiems, kas jau pasinaudojo kita priemone." />
       <Suskleista pav="Laukti – dabar uždaryta" eil={g('laukti')} paaiskinimas="Dalis kvietimų kartojasi. Verta žinoti, kam ruoštis." />
       <Suskleista pav="Nepatikrinta" eil={g('nepatikrinta')} paaiskinimas="Neturime patikrinto oficialaus šaltinio, todėl šių galimybių nerodome kaip atvirų." />
-      <Suskleista pav="Netinka" eil={g('netinka')} atverta={!dabar.length && !ruoskis.length && !patikslink.length} />
+      <Suskleista pav="Netinka" eil={g('netinka')} />
+      {!savYra && <p class="pastaba">{sav} savivaldybės verslo rėmimo programos mūsų sąraše dar nėra. Tai nereiškia, kad jos nėra – paklauskite savivaldybės.</p>}
       <SukciuIspejimas trumpas />
     </div>
   );
+}
+
+/** Pirmas sakinys – vienas aiškus atsakymas. Skaičiaus nerašome: dotacijų su garantijomis nesudedame. */
+function antraste({ p, v }: Eilute, siandien: string): string {
+  if (pakopa(p) > 0) return `Negrąžinamos paramos dabar neradome. Yra ${{ 1: 'paskolos', 2: 'garantijos', 3: 'nemokama pagalba' }[pakopa(p) as 1 | 2 | 3]}.`;
+  if (v.verdiktas !== 'ruoskis') return `Dabar galite kreiptis: ${pavadinimas(p)}`;
+  return p.terminas.nuo && p.terminas.nuo > siandien ? `Realiausi pinigai atsidaro ${dataZodziais(p.terminas.nuo, dienuSkirtumas(siandien, p.terminas.nuo) > 300)}: ${pavadinimas(p)}` : `Realiausi pinigai dar neatsidarė: ${pavadinimas(p)}`;
 }
 
 function kodelRealiausia(e: Eilute): string {
   const r: string[] = [];
   if (e.v.verdiktas === 'ruoskis') r.push('visas patikrinamas sąlygas atitinkate, liko sulaukti pradžios');
   else r.push('atitinkate visas patikrinamas sąlygas');
+  if (skirtaBendra(e) >= 2) r.push('ji skirta būtent tokiems kaip jūs');
   if (!e.v.ispejimai.length && e.v.isvados.some((i) => i.salyga.jei_ne === 'ispeja')) r.push('nėra įspėjimų');
   if (duodaPinigu(e.p) && !grazinama(e.p)) r.push('pinigų grąžinti nereikia');
-  r.push(`darbo – apie ${e.valandos.nuo}–${valandu(e.valandos.iki)}`);
+  r.push(`paraiškai reikės ${darboTrukme(e.valandos) === 'kelios valandos' ? 'kelių valandų' : darboTrukme(e.valandos).replace('apie', 'maždaug')}`);
   return sujungti(r);
 }
 
-function TusciasPatarimas({ eil }: { eil: Eilute[] }) {
-  // Kuri viena sąlyga dažniausiai sustabdo – ją ir pasiūlome persvarstyti.
-  const del = new Map<Laukas, number>();
-  for (const e of eil) if (e.grupe === 'netinka' && e.v.netinkaDel.length === 1) { const l = e.v.netinkaDel[0]!.salyga.laukas; del.set(l, (del.get(l) ?? 0) + 1); }
-  const top = [...del.entries()].filter(([l]) => l !== 'regionas').sort((x, y) => y[1] - x[1])[0];
-  const kitam = eil.filter((e) => e.grupe === 'kitam_tikslui').length;
+/** Dotacijų, paskolų ir paslaugų nesudedame į vieną skaičių – jis klaidintų. */
+function sudetis(t: Eilute[]): string {
+  const n = (f: (e: Eilute) => boolean) => t.filter(f).length;
+  const pask = n((e) => grazinama(e.p)); const pasl = n((e) => e.p.tipas === 'paslauga'); const neg = t.length - pask - pasl;
+  const d = [neg && `negrąžinama parama (${neg})`, pask && `paskolos ir garantijos (${pask})`, pasl && `nemokama pagalba (${pasl})`].filter(Boolean) as string[];
+  return `Jums tinka: ${sujungti(d)}.`;
+}
+
+function NiekasNetinka({ eil, artimos }: { eil: Eilute[]; artimos: Artima[] }) {
+  const b = useBukle();
+  const kitam = eil.filter((e) => e.grupe === 'kitam_tikslui');
+  const pagalba = kitam.filter((e) => e.p.tipas === 'paslauga').slice(0, 2); const kitiPinigai = kitam.filter((e) => e.p.tipas !== 'paslauga').length;
+  const artima = artimos[0] && artimos[0].kaina < DAR_ARTIMA ? artimos[0] : null; const kitos = artima ? artimos.slice(1, 3).filter((a) => a.kaina < DAR_ARTIMA) : [];
   return (
-    <>
-      <p>Ką galite padaryti dabar:</p>
-      <ul>
-        {kitam > 0 && <li>Yra {kiek(kitam, 'galimybė', 'galimybės', 'galimybių')} kitam tikslui. <a href="#/anketa/tikslai">Pakeisti, kam reikia pinigų</a></li>}
-        {top && <li>{kiek(top[1], 'galimybė netinka', 'galimybės netinka', 'galimybių netinka')} tik dėl vieno atsakymo – „{klausimas(top[0]).trumpai}“. <a href={`#/anketa/${top[0]}`}>Pasitikrinti atsakymą</a></li>}
-        <li>Peržiūrėkite uždarytas ir netinkamas žemiau: prie kiekvienos parašyta kodėl.</li>
-        <li><a href="#/terminai">Įsidėkite būsimų kvietimų datas į kalendorių.</a></li>
-      </ul>
-    </>
+    <div class="niekas">
+      {artima ? <><h2>Artimiausia jums</h2><ArtimosKortele a={artima} /></>
+        : <p>Artimų irgi neradome: likusios skirtos kitoms savivaldybėms, sritims ar kitokio amžiaus žmonėms.</p>}
+      {kitos.length > 0 && <><h3>Taip pat netoli</h3><ul class="trumpos">{kitos.map((a) => <li key={a.p.id}><a href={`#/priemone/${a.p.id}`}>{pavadinimas(a.p)}</a> <TipoZyma p={a.p} /><p>{a.truksta.length && a.truksta[0]!.zingsnis.slice(0, 22) === artima!.truksta[0]?.zingsnis.slice(0, 22) && a.truksta.length === 1 ? 'Reikia to paties.' : koTruksta(a)}</p></li>)}</ul></>}
+      <h2>Ką daryti toliau</h2>
+      <ol class="toliau">
+        {artima && <li>{artima.truksta[0]?.zingsnis ?? (artima.uzdaryta ? <>Įsidėkite priminimą: priėmimas dabar uždarytas. <a href="#/terminai">Terminai</a></> : 'Apsvarstykite, ar jums aktualus kitas tikslas.')}</li>}
+        {kitiPinigai > 0 && <li>Yra {kiek(kitiPinigai, 'galimybė', 'galimybės', 'galimybių')} kitam tikslui. <a href="#/anketa/tikslai">Pakeisti, kam reikia pinigų</a></li>}
+        {pagalba.length > 0 && <li>Pasinaudokite nemokama pagalba: {pagalba.map((e, i) => <>{i > 0 && ', '}<a key={e.p.id} href={`#/priemone/${e.p.id}`}>{e.p.pavadinimas}</a></>)}.</li>}
+        <li>Paklauskite savo savivaldybės{b.atsakymai.savivaldybe ? ` (${b.atsakymai.savivaldybe})` : ''}, ar ji turi verslo arba bendruomenių rėmimo programą.</li>
+        <li>Kai pasikeis veiklos trukmė, pajamos ar forma, pasitikrinkite iš naujo – atsakymai lieka išsaugoti.</li>
+      </ol>
+    </div>
+  );
+}
+
+const koTruksta = (a: Artima) => (a.truksta.length ? a.truksta.map((t) => t.zingsnis).join(' ') : a.uzdaryta ? 'Sąlygas atitinkate, bet priėmimas uždarytas.' : 'Sąlygas atitinkate, bet pinigai skirti kitam tikslui.');
+
+function ArtimosKortele({ a }: { a: Artima }) {
+  return (
+    <div class="artima" data-id={a.p.id}>
+      <h3><a href={`#/priemone/${a.p.id}`}>{pavadinimas(a.p)}</a></h3>
+      <p class="zymos"><TipoZyma p={a.p} /><span>{sumosTekstas(a.p)}</span></p>
+      <p>Atitinkate {a.atitinka} iš {a.isViso} privalomų sąlygų.</p>
+      {a.truksta.length > 0 && <><h4>Ko trūksta</h4><ul>{a.truksta.map((t) => <li key={t.salyga}><b>{t.salyga}.</b> {t.zingsnis}</li>)}</ul></>}
+      {a.kitasTikslas && <p>Pinigai skirti kitam tikslui: {sujungti(a.p.tikslai.map((t) => klausimas('tikslai').variantai.find((v) => v.reiksme === t)?.tekstas.toLowerCase() ?? t))}. <a href="#/anketa/tikslai">Keisti tikslą</a></p>}
+      {a.uzdaryta && <p>Priėmimas dabar uždarytas. Savivaldybės ir fondai kvietimus dažnai kartoja – pasitikrinkite šaltinyje.</p>}
+    </div>
   );
 }
 
 function Skyrius({ pav, paaiskinimas, eil }: { pav: string; paaiskinimas?: string; eil: Eilute[] }) {
   if (!eil.length) return null;
-  return <section class="grupe"><h2>{pav} <span class="kiekis">{eil.length}</span></h2>{paaiskinimas && <p>{paaiskinimas}</p>}{eil.map((e) => <Kortele key={e.p.id} e={e} />)}</section>;
+  // Visos negrąžinamos – kortelėmis; iš paskolų, garantijų ir paslaugų – tik po vieną geriausią, kad sąrašas nebūtų begalinis.
+  const tik = new Set<number>(); const pilnos = eil.filter((e) => { const k = pakopa(e.p); if (k === 0 || e.v.neaisku.length) return true; if (tik.has(k)) return false; tik.add(k); return true; });
+  const kitos = eil.filter((e) => !pilnos.includes(e));
+  return <section class="grupe"><h2>{pav} <span class="kiekis">{eil.length}</span></h2>{paaiskinimas && <p>{paaiskinimas}</p>}{pilnos.map((e) => <Kortele key={e.p.id} e={e} />)}
+    {kitos.length > 0 && <details class="kitos"><summary>Dar {kiek(kitos.length, 'galimybė', 'galimybės', 'galimybių')}: {[...new Set(kitos.map((e) => (e.p.tipas === 'paslauga' ? 'nemokama pagalba' : 'paskolos ir garantijos')))].join(', ')}</summary><ul class="trumpos">{kitos.map((e) => <Trumpa key={e.p.id} e={e} />)}</ul></details>}</section>;
 }
 function Suskleista({ pav, paaiskinimas, eil, atverta }: { pav: string; paaiskinimas?: string; eil: Eilute[]; atverta?: boolean }) {
   if (!eil.length) return null;
@@ -100,7 +157,7 @@ function Trumpa({ e }: { e: Eilute }) {
   const b = useBukle(); const siandien = useSiandien(); const a = papildyk(b.atsakymai);
   return (
     <li>
-      <a href={`#/priemone/${e.p.id}`}>{e.p.pavadinimas}</a> <TipoZyma p={e.p} />
+      <a href={`#/priemone/${e.p.id}`}>{pavadinimas(e.p)}</a> <TipoZyma p={e.p} />
       {e.grupe === 'netinka'
         ? <ul class="kodel-ne">{e.v.netinkaDel.map((i) => <li key={i.salyga.tekstas}>Netinka, nes reikia: „{beTasko(i.salyga.tekstas)}“. Jūsų atsakymas: {atsakymoTekstas(i.salyga.laukas, a, b.nezinau)}.</li>)}</ul>
         : <p>{beTasko(terminoTekstas(e.p, e.v, siandien))}. {e.grupe === 'laukti' && e.v.neaisku.length === 0 && 'Sąlygas atitinkate.'}{e.grupe === 'kitam_tikslui' && (e.v.neaisku.length ? 'Kelių atsakymų dar trūksta.' : 'Sąlygas atitinkate.')}</p>}
@@ -111,21 +168,24 @@ function Trumpa({ e }: { e: Eilute }) {
 function Kortele({ e }: { e: Eilute }) {
   const b = useBukle(); const siandien = useSiandien();
   const { p, v } = e;
-  const tenkina = v.isvados.filter((i) => i.rezultatas === 'TAIP');
+  // Pageidavimų tekstai dažnai aprašo išimtis („ilgiau veikiantiems tinka tik…“), varnelė prie jų klaidintų.
+  const tenkina = v.isvados.filter((i) => i.rezultatas === 'TAIP' && i.salyga.jei_ne === 'netinka');
   const itraukta = b.planas.includes(p.id);
   return (
     <article class="kortele" data-id={p.id} data-verdiktas={v.verdiktas}>
       <div class="k-antspaudas"><Antspaudas v={v.verdiktas} /></div>
       <div class="k-turinys">
-        <h3><a href={`#/priemone/${p.id}`}>{p.pavadinimas}</a></h3>
+        <h3><a href={`#/priemone/${p.id}`}>{pavadinimas(p)}</a></h3>
         <p class="zymos">{p.demo && <DemoZyma />}<TipoZyma p={p} /><span>{terminoTekstas(p, v, siandien)}</span></p>
         {v.laikas && <p class="pastaba">{v.laikas}</p>}
+        {nebespes(e) && <p class="pastaba">Paraiškai nuo nulio laiko beveik nebeliko. Teikite tik jei dokumentai jau paruošti.</p>}
         {v.neaisku.length > 0 && <Patikslinimas e={e} />}
         <Skaiciai e={e} />
+        {b.atsakymai.skolos === true && v.verdiktas === 'gali_dabar' && !p.salygos.some((x) => x.laukas === 'skolos') && <p class="pastaba">Ar skola leidžiama, pasitikslinkite.</p>}
         <div class="k-dvi"><div>
         <Dalinai p={p} />
-        {tenkina.length > 0 && <ul class="varneles" aria-label="Kodėl tinka">{tenkina.map((i) => <li key={i.salyga.tekstas}>{i.salyga.tekstas}</li>)}</ul>}
-        {v.ispejimai.length > 0 && <ul class="saukteliai" aria-label="Įspėjimai">{v.ispejimai.map((i) => <li key={i.salyga.tekstas}>Neatitinkate pageidavimo: {i.salyga.tekstas}</li>)}</ul>}
+        {tenkina.length > 0 && <ul class="varneles" aria-label="Kodėl tinka">{tenkina.map((i) => <li key={i.salyga.tekstas}>{i.salyga.tekstas}{i.pastaba && <small>{i.pastaba}</small>}</li>)}</ul>}
+        {v.ispejimai.length > 0 && <ul class="saukteliai" aria-label="Įspėjimai">{v.ispejimai.map((i) => <li key={i.salyga.tekstas}>{i.salyga.tekstas}</li>)}</ul>}
         </div><div>
         {p.pirma_diena[0] && <p class="pirmas"><b>Pirmas žingsnis.</b> {p.pirma_diena[0]}</p>}
         {(p.rankines_salygos.length > 0 || p.pirma_diena.length > 1) && (
@@ -146,11 +206,11 @@ function Kortele({ e }: { e: Eilute }) {
 
 export function Dalinai({ p }: { p: Eilute['p'] }) {
   if (p.patikimumas !== 'dalinai' && !p.ko_nezinom.length) return null;
-  return <div class="dalinai"><b>Patikrinta tik iš dalies.</b>{p.ko_nezinom.length > 0 && <> Ko nežinome:<ul>{p.ko_nezinom.map((x) => <li key={x}>{x}</li>)}</ul></>}</div>;
+  return <div class="dalinai"><b>{p.patikimumas === 'dalinai' ? 'Patikrinta tik iš dalies.' : 'Ko dar nežinome'}</b>{p.ko_nezinom.length > 0 && <>{p.patikimumas === 'dalinai' && ' Ko nežinome:'}<ul>{p.ko_nezinom.map((x) => <li key={x}>{x}</li>)}</ul></>}</div>;
 }
 
 export function Skaiciai({ e }: { e: Eilute }) {
-  const { p, parama, srautas, tikimybe: t, valandos } = e; const b = useBukle();
+  const { p, parama, srautas, valandos } = e; const b = useBukle();
   const paskola = p.tipas === 'paskola';
   const permaza = parama && p.suma.min !== null && parama.parama < p.suma.min;
   return (
@@ -161,13 +221,15 @@ export function Skaiciai({ e }: { e: Eilute }) {
           <div><dt>Jūsų dalis</dt><dd>{eurai(parama.savi)}</dd></div>
           <div><dt>Sumokėti iš anksto</dt><dd class={e.aplinkybes.trukstaPinigu ? 'blogai' : ''}>{eurai(srautas!.isAnksto)}</dd></div>
         </> : <>
-          <div><dt>Suma</dt><dd>{duodaPinigu(p) || p.suma.max !== null ? sumosTekstas(p) : 'pinigų neduoda'}</dd></div>
+          <div><dt>Suma</dt><dd class={grazinama(p) || (p.suma.tekstas?.length ?? 0) > 24 ? 'paprasta' : ''}>{duodaPinigu(p) || p.suma.max !== null ? sumosTekstas(p) : 'pinigų neduoda'}</dd></div>
           {duodaPinigu(p) && <div><dt>{paskola ? 'Dengia' : 'Paramos dalis'}</dt><dd>{p.intensyvumas.max !== null ? `iki ${p.intensyvumas.max} %` : 'šaltinyje nenurodyta'}</dd></div>}
         </>}
-        <div><dt>Darbas (mūsų įvertis)</dt><dd>{valandos.nuo}–{valandu(valandos.iki)}</dd></div>
-        {t && <div><dt>Tikimybė (mūsų įvertis)</dt><dd>{t.lygis}, {t.nuo}–{t.iki} %</dd></div>}
+        <div><dt>Darbas paraiškai</dt><dd>{darboTrukme(valandos)}</dd></div>
       </dl>
+      {p.konkurencija && <p>Konkurencija: {p.konkurencija}.</p>}
+      {!parama && p.avansas === 0 && duodaPinigu(p) && <p class="pastaba">Pinigai grąžinami tik po išlaidų: iš anksto sumokėti teks {b.projektoSuma ? <>visą projekto sumą – {eurai(b.projektoSuma)}</> : 'patiems viską'}.</p>}
       {b.projektoSuma && !parama && duodaPinigu(p) && <p class="pastaba">Kiek duotų jūsų projektui, pasakyti negalime: paramos dalis šaltinyje nenurodyta.</p>}
+      {e.perDidele && !parama && <p class="pastaba">Ši galimybė skirta gerokai didesniems projektams, nei įprasta jūsų pajamų dydžio verslui.</p>}
       {permaza && <p class="pastaba">Mažiausia galima suma – {eurai(p.suma.min!)}. Jūsų projektas šiai galimybei per mažas.</p>}
       {e.aplinkybes.trukstaPinigu && <p class="klaida">Savų pinigų neužteks: laukiant išmokos trūks apie {eurai(srautas!.truksta)}.</p>}
     </>

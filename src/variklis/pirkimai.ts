@@ -9,6 +9,7 @@ import type { Blokas, Dokumentas0 } from './dokumentas';
 const CVPIS = 'https://viesiejipirkimai.lt/epps';
 /** Šaltiniai atverti ir perskaityti nurodytą dieną. Ko perskaityti nepavyko, čia nėra. */
 export const PIRKIMU_SALTINIAI = {
+  neskelbiama: { pav: 'Viešųjų pirkimų tarnybos konsultacija apie neskelbiamą apklausą', url: 'https://klausk.vpt.lt/hc/lt/articles/115005398229' },
   tikrinta: '2026-12-28',
   registracija: { pav: 'Registracijos CVP IS tvarkos aprašas', url: `${CVPIS}/cft/downloadInfoItem.do?documentId=1053` },
   vadovas: { pav: 'CVP IS vadovas tiekėjams (anglų k.)', url: `${CVPIS}/cft/downloadInfoItem.do?documentId=1153` },
@@ -203,7 +204,7 @@ export function prisistatymas(a: Amatas, vieta: string, vardas: string, patirtis
   return [
     'Laba diena,',
     `esu ${vardas.trim() || '[jūsų vardas]'}. Siūlau ${a.darau}${vieta ? `, dirbu ${vieta} savivaldybėje` : ''}. ${patirtis.trim() ? `${didzioji(beTasko(patirtis))}.` : '[Vienas sakinys apie patirtį: kiek metų, kokie darbai.]'}`,
-    'Jei planuojate smulkių darbų ir renkate kelis kainos pasiūlymus, parašykite ir man. Kainą atsiųsiu raštu.',
+    'Galiu pateikti kainą darbams iki 15 000 € be PVM. Jei tokių planuojate, parašykite – kainą atsiųsiu raštu.',
     `${kontaktai.trim() || '[telefonas, el. paštas]'}`,
   ].join('\n\n');
 }

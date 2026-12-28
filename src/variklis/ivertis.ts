@@ -1,44 +1,40 @@
 import type { Priemone, Profilis } from '../tipai';
 import { dokumentai } from './dokumentai';
+import { kiek } from './datos';
 import type { Vertinimas } from './vertink';
 
 /**
- * Tikimybės ir darbo valandų įvertis. Tai MŪSŲ prielaidos, ne statistika:
- * kiekviena dedamoji parodoma, o verdikto (tinka / netinka) jis niekada nekeičia.
+ * Šansai ir darbo laikas. Tikimybės procentų nerodome: tikrų duomenų jiems neturime.
+ * Sakome tik tai, ką žinome – kas šansus didina ir kas mažina. Verdikto (tinka / netinka) tai nekeičia.
  */
 export type Patirtis = 'pirma' | 'teike' | 'gavo';
-export interface Dedamoji { tekstas: string; pokytis: number }
-export interface Tikimybe { nuo: number; iki: number; lygis: 'maža' | 'vidutinė' | 'didesnė'; sudetis: Dedamoji[] }
-
-const PRADINE: Record<Priemone['tipas'], [number, string]> = {
-  dotacija: [30, 'dotacijoms dažnai rengiami konkursai'],
-  subsidija: [40, 'subsidijos dažniau skiriamos pagal aiškias sąlygas'],
-  paskola: [45, 'paskolai svarbiausia, ar gebėsite grąžinti'],
-  garantija: [45, 'sprendžia bankas kartu su garantijos davėju'],
-  investicija: [10, 'investuotojai atsirenka nedaug įmonių'],
-  ismoka: [55, 'išmokos dažniau skiriamos visiems atitinkantiems'],
-  paslauga: [65, 'paslaugoms atranka dažniausiai švelni'],
-};
+export interface Sansai { didina: string[]; mazina: string[] }
 
 export interface Aplinkybes { patirtis: Patirtis | null; trukstaPinigu: boolean; turimi: ReadonlySet<string> }
 
-export function tikimybe(p: Priemone, v: Vertinimas, pr: Profilis, a: Aplinkybes): Tikimybe | null {
+export function sansai(p: Priemone, v: Vertinimas, pr: Profilis, a: Aplinkybes): Sansai | null {
   if (v.verdiktas === 'netinka' || v.verdiktas === 'laukti') return null;
-  const [pradzia, kodel] = PRADINE[p.tipas];
-  let t = pradzia;
-  const sudetis: Dedamoji[] = [{ tekstas: `Pradžia: ${kodel}`, pokytis: pradzia }];
-  const pridek = (tekstas: string, pokytis: number) => { t += pokytis; sudetis.push({ tekstas, pokytis }); };
-  for (const i of v.ispejimai) pridek(`Netenkinate pageidavimo: ${i.salyga.tekstas}`, -10);
-  for (const i of v.isvados) if (i.salyga.jei_ne === 'ispeja' && i.rezultatas === 'TAIP') pridek(`Tenkinate pageidavimą: ${i.salyga.tekstas}`, 5);
-  if (v.neaisku.length) pridek('Dar ne viską atsakėte', -5);
-  if (a.patirtis === 'pirma') pridek('Pirma jūsų paraiška', -5);
-  if (a.patirtis === 'gavo') pridek('Jau esate gavę paramą', 10);
-  if (a.trukstaPinigu) pridek('Neužtenka savų pinigų laukiant išmokos', -10);
-  if (v.verdiktas === 'gali_dabar' && v.likoDienu !== null && v.likoDienu < 14) pridek(`Liko mažai laiko (${v.likoDienu} d.)`, -10);
+  const didina: string[] = []; const mazina: string[] = [];
+  if (vietine(p) && !v.neaisku.length) didina.push('Kreiptis gali tik jūsų savivaldybės žmonės');
+  if (a.patirtis === 'gavo') didina.push('Jau esate gavę paramą, žinote tvarką');
   const dok = dokumentai(p, pr);
-  if (dok.length && dok.every((d) => a.turimi.has(d.id))) pridek('Turite visus dažniausiai prašomus dokumentus', 5);
-  t = Math.min(75, Math.max(5, t));
-  return { nuo: Math.max(1, t - 15), iki: Math.min(85, t + 15), lygis: t < 25 ? 'maža' : t < 50 ? 'vidutinė' : 'didesnė', sudetis };
+  if (dok.length && dok.every((d) => a.turimi.has(d.id))) didina.push('Turite visus dažniausiai prašomus dokumentus');
+  if (pr.skolos === false && p.tipas !== 'paslauga') didina.push('Neturite skolų VMI ir „Sodrai“');
+  if (pr.skolos === true) mazina.push('Turite skolą VMI ar „Sodrai“');
+  for (const i of v.ispejimai) mazina.push(i.salyga.tekstas);
+  if (v.neaisku.length) mazina.push('Dar ne viską atsakėte');
+  if (a.trukstaPinigu) mazina.push('Neužtenka savų pinigų, kol laukiate išmokos');
+  if (v.verdiktas === 'gali_dabar' && v.likoDienu !== null && v.likoDienu < 14) mazina.push('Iki termino liko mažai laiko');
+  if (a.patirtis === 'pirma') mazina.push('Pirma jūsų paraiška: duokite kam nors ją perskaityti');
+  return { didina, mazina };
+}
+export const vietine = (p: Priemone) => p.salygos.some((s) => s.laukas === 'savivaldybe' && s.jei_ne === 'netinka');
+
+/** „apie 1–2 dienas“ – tikslesnis skaičius būtų netikras. */
+export function darboTrukme(v: Valandos): string {
+  if (v.iki <= 4) return 'kelios valandos';
+  const n = Math.max(1, Math.round(v.nuo / 8)); const m = Math.max(n, Math.round(v.iki / 8));
+  return `apie ${n === m ? '' : `${n}–`}${kiek(m, 'dieną', 'dienas', 'dienų')}`;
 }
 
 export interface Valandos { nuo: number; iki: number; sudetis: { tekstas: string; nuo: number; iki: number }[] }

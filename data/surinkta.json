@@ -1523,7 +1523,8 @@
     ],
     "patikrinta": "2026-12-28",
     "patikimumas": "patvirtinta",
-    "ko_nezinom": []
+    "ko_nezinom": [],
+    "reikia_pirma": "ilte-verslumas3"
   },
   {
     "id": "invest-mtep",
@@ -2484,7 +2485,7 @@
     "ko_nezinom": []
   },
   {
-    "id": "svv-siauliu-m-iranga",
+    "id": "siauliu-m-iranga",
     "pavadinimas": "Šiauliai: įrangos ir įrankių išlaidų dalinis padengimas",
     "skelbia": "Šiaulių miesto savivaldybė",
     "tipas": "subsidija",
@@ -2601,7 +2602,7 @@
     "ko_nezinom": []
   },
   {
-    "id": "svv-siauliu-m-rinkodara",
+    "id": "siauliu-m-reklama",
     "pavadinimas": "Šiauliai: reklamos ir svetainės išlaidų kompensavimas",
     "skelbia": "Šiaulių miesto savivaldybė",
     "tipas": "subsidija",
@@ -2717,7 +2718,7 @@
     "ko_nezinom": []
   },
   {
-    "id": "svv-siauliu-m-nuoma",
+    "id": "siauliu-m-nuoma",
     "pavadinimas": "Šiauliai: patalpų nuomos centre išlaidų dalinis padengimas",
     "skelbia": "Šiaulių miesto savivaldybė",
     "tipas": "subsidija",
@@ -2830,7 +2831,7 @@
     "ko_nezinom": []
   },
   {
-    "id": "svv-siauliu-m-45-plius",
+    "id": "siauliu-m-konkursas-45",
     "pavadinimas": "Šiauliai: verslo projektų konkursas vyresniems nei 45 m.",
     "skelbia": "Šiaulių miesto savivaldybė",
     "tipas": "dotacija",
@@ -2958,7 +2959,7 @@
     "ko_nezinom": []
   },
   {
-    "id": "svv-siauliu-m-inovatyvus",
+    "id": "siauliu-m-inovatyvus",
     "pavadinimas": "Šiauliai: verslo projektų konkursas „Parama inovatyviam verslui“",
     "skelbia": "Šiaulių miesto savivaldybė",
     "tipas": "dotacija",

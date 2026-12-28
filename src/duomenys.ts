@@ -4,15 +4,17 @@ import { ikelk, nepatikrinta } from './variklis/schema';
 import { vertink, type Vertinimas } from './variklis/vertink';
 import { papildyk } from './variklis/klausimai';
 import { atsargiai } from './variklis/formatai';
-import { darboValandos, tikimybe, type Aplinkybes, type Tikimybe, type Valandos } from './variklis/ivertis';
-import { duodaPinigu, grazinama, skaiciuokPriemone, type Parama, type Srautas } from './variklis/pinigai';
+import { darboValandos, sansai, vietine, type Aplinkybes, type Sansai, type Valandos } from './variklis/ivertis';
+import { duodaPinigu, skaiciuokPriemone, type Parama, type Srautas } from './variklis/pinigai';
 import { dienuSkirtumas } from './variklis/vertink';
 import type { Bukle } from './saugykla';
 
-export const PRIEMONES = ikelk(zali);
+/** „3 000 €“ ir „50 %“ eilutės gale neskaidomi. */
+const nelauzyk = (x: unknown): unknown => JSON.parse(JSON.stringify(x).replace(/(\d) (?=\d{3}(?!\d)|[€%])/g, '$1\u00a0'));
+export const PRIEMONES = ikelk(nelauzyk(zali));
 export const DEMO = PRIEMONES.some((p) => p.demo);
 
-export type Grupe = 'gali_dabar' | 'ruoskis' | 'patikslink' | 'kitam_tikslui' | 'laukti' | 'nepatikrinta' | 'netinka';
+export type Grupe = 'gali_dabar' | 'ruoskis' | 'patikslink' | 'kitam_tikslui' | 'pirma_kita' | 'laukti' | 'nepatikrinta' | 'netinka';
 
 export interface Eilute {
   p: Priemone;
@@ -21,7 +23,7 @@ export interface Eilute {
   parama: Parama | null;
   srautas: Srautas | null;
   aplinkybes: Aplinkybes;
-  tikimybe: Tikimybe | null;
+  sansai: Sansai | null;
   valandos: Valandos;
   perDidele: boolean;
 }
@@ -31,10 +33,10 @@ const virsutine = (s: Profilis['apyvarta']): number | null => (s === null || s =
 export function eilute(p: Priemone, b: Bukle, siandien: string): Eilute {
   const profilis: Profilis = papildyk(b.atsakymai);
   const v = vertink(profilis, p, siandien);
-  const grupe: Grupe = v.verdiktas === 'netinka' ? 'netinka' : nepatikrinta(p) ? 'nepatikrinta' : v.verdiktas === 'laukti' ? 'laukti' : v.tikslasSutampa === false ? 'kitam_tikslui' : v.verdiktas;
+  const grupe: Grupe = v.verdiktas === 'netinka' ? 'netinka' : nepatikrinta(p) ? 'nepatikrinta' : v.verdiktas === 'laukti' ? 'laukti' : v.tikslasSutampa === false ? 'kitam_tikslui' : p.reikia_pirma ? 'pirma_kita' : v.verdiktas;
   const { parama, srautas, savi } = duodaPinigu(p) ? skaiciuokPriemone(p, b.projektoSuma ?? 0, atsargiai(profilis.nuosavos_lesos), b.skaiciuokles[p.id]) : { parama: null, srautas: null, savi: undefined };
   const aplinkybes: Aplinkybes = { patirtis: b.patirtis, turimi: new Set(b.turimiDokumentai), trukstaPinigu: savi !== undefined && !!srautas && srautas.truksta > 0 };
-  return { p, v, grupe, parama, srautas, aplinkybes, tikimybe: grupe === 'nepatikrinta' ? null : tikimybe(p, v, profilis, aplinkybes), valandos: darboValandos(p, profilis, aplinkybes), perDidele: perDidele(p, virsutine(profilis.apyvarta)) };
+  return { p, v, grupe, parama, srautas, aplinkybes, sansai: grupe === 'nepatikrinta' ? null : sansai(p, v, profilis, aplinkybes), valandos: darboValandos(p, profilis, aplinkybes), perDidele: perDidele(p, virsutine(profilis.apyvarta)) };
 }
 
 /** Kiek siaurai skirta: tenkinamos kietos sąlygos be formos ir be „visos sritys, išskyrus vieną“. Kuo siauriau, tuo mažiau konkurentų. */
@@ -46,33 +48,36 @@ export function perDidele(p: Priemone, pajamos: number | null): boolean {
   if (p.suma.min !== null && p.suma.min > pajamos) return true;
   return p.tipas === 'dotacija' && (p.suma.max ?? 0) > 5 * pajamos;
 }
-/** Realiausia pirma: patikrintos sąlygos, be įspėjimų, negrąžinama, siaurai skirta tokiems žmonėms, įveikiamo dydžio, mažiau darbo. */
-export function realumas(e: Eilute): number {
-  const t = e.tikimybe ? (e.tikimybe.nuo + e.tikimybe.iki) / 2 : 0;
-  return t - (grazinama(e.p) ? 20 : 0) - (e.p.patikimumas === 'dalinai' ? 5 : 0) - (e.p.tipas === 'paslauga' ? 50 : e.p.tipas === 'garantija' ? 15 : 0) - Math.min(15, e.valandos.iki / 4)
-    + Math.min(15, skirtaBendra(e) * 5) - (e.perDidele ? 25 : 0);
-}
 /** Tiek dienų iki termino dotacijos paraiškai nuo nulio praktiškai nebeužtenka. */
 export const NEBESPESITE = 7;
 export const nebespes = (e: Eilute) => e.v.likoDienu !== null && e.v.likoDienu < NEBESPESITE && e.v.verdiktas === 'gali_dabar' && (e.p.tipas === 'dotacija' || e.p.tipas === 'subsidija');
 
+/** Pakopos: 0 – pinigai, kurių grąžinti nereikia, 1 – paskolos ir investicijos, 2 – garantijos, 3 – paslaugos. */
+export const pakopa = (p: Priemone) => ({ dotacija: 0, subsidija: 0, ismoka: 0, paskola: 1, investicija: 1, garantija: 2, paslauga: 3 })[p.tipas];
+
 /**
- * Viena svarbiausia galimybė. Pirmenybė – pinigams, kurių grąžinti nereikia: suma (ne didesnė nei penkerių metų pajamos)
- * × tikimybė × kiek žmogaus tikslų dengia × kiek siaurai skirta. Jei tokių nėra – realiausia paskola, tik tada paslauga.
+ * Kiek priemonė verta būtent šiam žmogui – tik rikiavimui, ekrane nerodoma. Suma (ne didesnė nei penkerių metų pajamos),
+ * padauginta iš to, kiek tikslų dengia, ar vietinė, kiek siaurai skirta, ar dydis ir laikas įveikiami, kiek yra įspėjimų.
  */
-export function svarbiausia(eil: Eilute[], b: Pick<Bukle, 'atsakymai' | 'projektoSuma'>): Eilute | null {
-  const tinka = eil.filter((e) => (e.grupe === 'gali_dabar' || e.grupe === 'ruoskis') && !nebespes(e));
-  const tikslai = b.atsakymai.tikslai ?? []; const pajamos = virsutine(papildyk(b.atsakymai).apyvarta);
-  const nauda = (e: Eilute) => {
-    const riba = Math.min(e.p.suma.max ?? 1000, e.parama?.parama ?? Infinity, b.projektoSuma ?? Infinity, Math.max(5000, 5 * (pajamos ?? 1000)));
-    const dalis = tikslai.length ? tikslai.filter((t) => e.p.tikslai.includes(t)).length / tikslai.length : 1;
-    return riba * dalis ** 0.75 * (e.tikimybe ? (e.tikimybe.nuo + e.tikimybe.iki) / 2 : 1) * (1 + skirtaBendra(e) * 0.5) * (e.p.intensyvumas.max === null ? 1 : 1.2) * (e.perDidele ? 0.2 : 1);
-  };
-  const negrazinami = tinka.filter((e) => duodaPinigu(e.p) && !grazinama(e.p) && e.p.tipas !== 'investicija').sort((x, y) => nauda(y) - nauda(x));
-  return negrazinami[0] ?? tinka.find((e) => duodaPinigu(e.p)) ?? tinka[0] ?? null;
+function nauda(e: Eilute, b: Pick<Bukle, 'atsakymai' | 'projektoSuma'>): number {
+  const { p } = e; const tikslai = b.atsakymai.tikslai ?? []; const pajamos = virsutine(papildyk(b.atsakymai).apyvarta);
+  const suma = Math.min(p.suma.max ?? 1000, e.parama?.parama ?? Infinity, b.projektoSuma ?? Infinity, Math.max(5000, 5 * (pajamos ?? 1000)));
+  const dalis = tikslai.length ? tikslai.filter((t) => p.tikslai.includes(t)).length / tikslai.length : 1;
+  const mastas = b.projektoSuma ?? pajamos; const netinkamasMastas = mastas !== null && (p.suma.max ?? 0) > 20 * mastas;
+  return suma * dalis ** 0.75 * (vietine(p) ? 2 : 1) * (1 + skirtaBendra(e) * 0.5) * (p.intensyvumas.max === null ? 1 : 1.2)
+    * (e.perDidele ? 0.2 : netinkamasMastas ? (pakopa(p) ? 0.7 : 0.2) : 1) * (nebespes(e) ? 0.05 : 1) * 0.8 ** (e.sansai?.mazina.length ?? 0) * (p.patikimumas === 'dalinai' ? 0.95 : 1);
 }
+
+/** Viena svarbiausia galimybė: aukščiausia pakopa, joje – vertingiausia. Priemonės, kurios nebespėtų, nesiūlome. */
+export const svarbiausia = (eil: Eilute[]): Eilute | null => eil.find((e) => (e.grupe === 'gali_dabar' || e.grupe === 'ruoskis') && !nebespes(e)) ?? null;
+
+/** Visos priemonės, surikiuotos: pirma negrąžinami pinigai, tada paskolos, garantijos, paslaugos. */
 export function eilutes(b: Bukle, siandien: string, priemones = PRIEMONES): Eilute[] {
-  return priemones.map((p) => eilute(p, b, siandien)).sort((x, y) => realumas(y) - realumas(x) || x.p.pavadinimas.localeCompare(y.p.pavadinimas, 'lt'));
+  const tikslai = b.atsakymai.tikslai ?? [];
+  // Stipendija kelionei nėra pinigai įrankiams: jei išmoka dengia ne visus tikslus, ji eina po paskolų.
+  const laiptas = ({ p }: Eilute) => (p.tipas === 'ismoka' && tikslai.some((t) => !p.tikslai.includes(t)) ? 1.5 : pakopa(p));
+  return priemones.map((p) => eilute(p, b, siandien)).map((e) => ({ e, n: nauda(e, b) }))
+    .sort((x, y) => laiptas(x.e) - laiptas(y.e) || y.n - x.n || x.e.p.pavadinimas.localeCompare(y.e.p.pavadinimas, 'lt')).map((x) => x.e);
 }
 
 /** Kiek dienų praėjo nuo patikrinimo; po 30 d. prašome pasitikrinti. */

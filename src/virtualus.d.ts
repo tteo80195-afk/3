@@ -1,2 +1,2 @@
 declare module 'virtual:priemones' { const p: unknown; export default p; }
-declare module '*/foto-ekranai.mjs' { export const JUODRASTIS: unknown; export const BUSENA: unknown; export const EKRANAI: { vardas: string; kelias: string; busena?: unknown }[] }
+declare module '*/foto-ekranai.mjs' { export const JUODRASTIS: unknown; export const BUSENA: unknown; export const EKRANAI: { vardas: string; kelias: string; busena?: unknown }[]; export const TIKRI: { vardas: string; kelias: string; busena: object }[]; export const ZMONES: Record<'elektrikas' | 'kirpeja' | 'mb' | 'itSkola' | 'niekas', object> }

@@ -33,7 +33,7 @@ async function elektrikas(p: Page) {
 test('elektrikas pasiekia rezultatą per ≤ 14 paspaudimų, atsakymai lieka perkrovus', async ({ page }) => {
   await elektrikas(page);
   expect(spaudimai).toBeLessThanOrEqual(14);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Dabar jums tinka');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Dabar galite kreiptis');
   await expect(page.locator('[data-id="demo-mokymai-meistrams"]')).toHaveAttribute('data-verdiktas', 'gali_dabar');
   await page.reload();
   await expect(page.locator('[data-id="demo-mokymai-meistrams"]')).toBeVisible();
@@ -111,7 +111,7 @@ test('skaičiuotuvas: riba, savų pinigų trūkumas, grafikas', async ({ page })
   await page.getByLabel('Viso projekto kaina').fill('100 000');
   await expect(page.locator('.sk-rezultatas .skaiciai')).toContainText('40 000');
   await expect(page.locator('.sk-rezultatas')).toContainText('Pinigų pritrūks');
-  await page.getByLabel('Kiek savų pinigų turite').fill('100000');
+  await page.getByLabel('Savų pinigų turite').fill('100000');
   await expect(page.locator('.sk-rezultatas')).toContainText('Savų pinigų užtenka');
   await page.goto('./#/priemone/demo-jaunasis-ukininkas');
   await expect(page.locator('.sk-rezultatas')).toContainText('šaltinyje nenurodyta');

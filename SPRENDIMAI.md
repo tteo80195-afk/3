@@ -17,6 +17,13 @@
 | 13 | Pranešimams siūlome tik viršutinius kodus (45000000, ne 45310000) | CVP IS vadovas 3.9.2: skirtingi tos pačios šakos kodai tarpusavyje nesutampa, laiškas neateitų |
 | 14 | Pirkėjui pasiūlyme savikainos, atsargos ir pelno nerodome | Tai tik meistro žinios |
 | 15 | Kainos: patikra 0 €, paraiškos peržiūra 149 €, priminimai 4 € per mėnesį, visur pažymėta „svarstoma“ | Spėjimas pokalbiui su klientais, ne rinkos duomenys |
+| 16 | Suliejant duomenis vadovo įrašas laimi visada; iš mūsų prijungiama tik citata, kurios reikšmė sutampa, trūkstama nuoroda ir oficialiai rasta papildoma sąlyga | Vadovo duomenys patikrinti ranka, o citata leidžia patikrinti per minutę |
+| 17 | Savivaldybių darbuotojų vardinių el. paštų nerodome, paliekame bendrus ir telefonus | Repozicija vieša |
+| 18 | Vietinė priemonė rikiuojant gauna dvigubą svorį, bet ne besąlygišką pirmenybę | Jaunam ūkininkui 60 000 € dotacija svarbesnė už 3 000 € rajono paramą; ši rodoma eilute „Kol laukiate“ |
+| 19 | Išmoka, dengianti ne visus tikslus (pvz., stažuotė užsienyje), rikiuojama po paskolų | Stipendija kelionei nėra pinigai įrankiams |
+| 20 | Dotacija, kuriai liko mažiau nei 7 dienos, nesiūloma pirma | Paraiškos nuo nulio nebespėtų |
+| 21 | Priemonė, kuriai būtina jau turėti kitą (`reikia_pirma`), rodoma atskirai, ne kaip „Tinka“ | Kitaip atlyginimų kompensaciją žadėtume visiems darbdaviams |
+| 22 | Sąraše kortelėmis rodomos visos dotacijos, bet tik po vieną geriausią paskolą, garantiją ir paslaugą, kitos suskleistos | Telefone sąrašas buvo 7 400 px |
 
 ## Abejonės
 - Ribos, nuo kurių pirkimą privaloma skelbti, nepatvirtintos (žr. `EIGA.md`), todėl programoje jų nėra.
