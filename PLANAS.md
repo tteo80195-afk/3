@@ -98,7 +98,7 @@ Tikslas: per 3 minutes žmogus sužino, kokius pinigus realiai gali gauti, kiek 
 - [x] Parodomasis kelias buhalterei `#/pavyzdys`
 - [x] Dar trys tikros formos: Kauno r. ir dvi Kaišiadorių r.
 - [x] Savivaldybės be sąlygų: 8 naujos programos ir 91 LEADER kvietimas
-- [ ] 13 savivaldybių verslo programų sąlygos: reikia žmogaus su naršykle (403)
+- [ ] 16 savivaldybių verslo programų sąlygos: reikia žmogaus su naršykle (403)
 
 ## 15. Vadovo 31–37 užduotys
 - [x] 31–37, žr. `EIGA.md`
