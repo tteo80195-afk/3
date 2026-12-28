@@ -18,7 +18,9 @@ export function klientoSarasas(k: Klientas, siandien: string, visos = PRIEMONES)
   const siulyti: Pasiulymas[] = []; const veliau: Eilute[] = [];
   for (const e of tinka) {
     if (pakopa(e.p) !== 0) continue;
-    const { nuo, iki } = e.p.terminas; const truksta = e.v.trukstaLauku;
+    const { nuo, iki } = e.p.terminas; 
+    // Nežinodami, kam reikia pinigų, nesakome „siūlykite“ – pirma tegul paklausia.
+    const truksta: Laukas[] = [...(k.atsakymai.tikslai?.length ? [] : ['tikslai' as Laukas]), ...e.v.trukstaLauku.filter((l) => l !== 'tikslai')];
     if (nuo && nuo > siandien) { if (nuo <= pridetiDienu(siandien, PRASIDEDA_PER)) siulyti.push({ e, kada: 'prasideda', data: nuo, truksta }); else veliau.push(e); } else if (e.turejoPrasideti) siulyti.push({ e, kada: 'baigiasi', data: iki, truksta });
     else if (e.p.statusas === 'planuojamas' || e.p.statusas === 'uzdarytas' || e.p.statusas === 'sustabdytas' || (iki && iki < siandien)) { if (e.p.statusas === 'planuojamas') veliau.push(e); } else if (nebespes({ ...e, v: { ...e.v, verdiktas: 'gali_dabar' } })) continue;
     else siulyti.push({ e, kada: iki && iki <= pridetiDienu(siandien, BAIGIASI_PER) ? 'baigiasi' : 'atvira', data: iki, truksta });
@@ -36,6 +38,8 @@ export function visiKlientai(kl: Klientas[], siandien: string, visos = PRIEMONES
 
 /** Siauros paskirties priemonė, kuri šiai sričiai neįprasta: jos nesiūlome, tik primename pasitikslinti. */
 export const tikJei = (p: Pasiulymas) => !!p.e.p.tik_jei && !p.e.tiketina;
+/** Prieš siūlant reikia ko nors paklausti: trūksta atsakymų arba paskirtis siaura. */
+export const pasitikslinti = (p: Pasiulymas) => tikJei(p) || p.truksta.length > 0;
 export const suTasku = (t: string) => (/ d$/.test(t) ? `${t}.` : t.replace(/\u00a0d$/, '\u00a0d.'));
 export const kadaTekstas = (p: Pasiulymas): string => { const d = p.data && beTasko(dataZodziais(p.data, false)); return p.e.turejoPrasideti ? 'Turėjo prasidėti, pasitikrinkite skelbimą' : p.kada === 'prasideda' ? `Prasideda ${d}` : p.kada === 'baigiasi' ? `Baigiasi ${d}` : d ? `Atvira iki ${d}` : 'Atvira, be termino'; };
 export const kiekDuotu = (e: Eilute): string => (e.parama ? `iki ${eurai(e.parama.parama)}` : e.p.suma.max !== null ? `iki ${eurai(e.p.suma.max)}` : didzioji(e.p.suma.tekstas ?? 'suma nenurodyta'));

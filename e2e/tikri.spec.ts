@@ -169,7 +169,7 @@ test('klientų CSV su klaidomis: eilutė įvardijama, nežinomi stulpeliai neįr
   const ikelk = (t: string) => page.locator('input[type=file]').setInputFiles({ name: 'k.csv', mimeType: 'text/csv', buffer: Buffer.from(t) });
   await ikelk('a;b\n1;2'); await expect(page.getByRole('alert')).toContainText('Neradome stulpelių');
   await ikelk('Klientas;Forma;Savivaldybė;El. paštas\nK-1;MB;Vilniaus;x@y.lt\nK-2;UAB;Trakų r.;'); await expect(page.locator('.ikelimas')).toContainText('2 eilutė, K-1'); await expect(page.locator('.ikelimas')).toContainText('El. paštas');
-  await page.getByRole('button', { name: 'Tęsti' }).click(); await expect(h1(page)).not.toContainText('Kam iš klientų');
+  await page.getByRole('button', { name: 'Tęsti' }).click(); await expect(h1(page)).toContainText('Pirma pasitikslinkite'); await expect(page.locator('.kl-eilutes > li').first()).toContainText('Paklauskite');
   expect(await page.evaluate(() => localStorage.getItem('paramu-radaras-klientai'))).not.toContain('x@y.lt');
   await page.getByRole('button', { name: 'Keisti klientus' }).click(); await page.getByRole('button', { name: /Ištrinti klientų sąrašą/ }).click(); await page.getByRole('button', { name: 'Ištrinti klientus' }).click(); await expect(h1(page)).toContainText('Kam iš klientų');
 });

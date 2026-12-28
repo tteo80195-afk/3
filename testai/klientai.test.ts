@@ -78,3 +78,7 @@ describe('„Excel“ failas', () => {
   it('klaidos eilutė sutampa su „Excel“ eilute', async () => { const e = await skaitykXlsx(b); e[15]![1] = 'kažkas'; expect(importuokEilutes(e, D).bedos.map((x) => x.eilute)).toEqual([16]); });
   it('sugadintas ar ne tas failas – klaida, o ne pakibimas', async () => { await expect(skaitykXlsx(b.slice(0, 2000))).rejects.toThrow(); expect(arXlsx(new TextEncoder().encode('Forma;'))).toBe(false); expect(arSenasXls(new Uint8Array([0xd0, 0xcf, 0x11, 0xe0]))).toBe(true); });
 });
+it('kai žinoma tik forma ir savivaldybė – pirma klausiame, o ne siūlome', () => {
+  const s = visiKlientai(importuok('Klientas;Forma;Savivaldybė\nA;MB;Marijampolės\nB;UAB;Trakų r.', D).klientai, D, P);
+  for (const x of s) for (const p of x.siulyti) expect(p.truksta).toContain('tikslai'); expect(laiskasKlientui(s[0]!)).toContain('Kam reikia pinigų');
+});

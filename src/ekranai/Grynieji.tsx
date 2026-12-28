@@ -29,6 +29,7 @@ export function Grynieji() {
             {yra && <div class="laukai-dvi"><SkaiciausLaukas etikete="Kiek kainuos pirkinys" vienetas="€" reiksme={e.projektas ?? undefined} keisti={(n) => irasyk(e.p.id, 'projektas', n)} max={1e9} />
               <div class="laukas"><label for={`pr-${e.p.id}`}>Kada teiksite</label><select id={`pr-${e.p.id}`} value={pradzia(e)} onChange={(x) => irasyk(e.p.id, 'pradzia', Number(x.currentTarget.value.replace('-', '')))}>{Array.from({ length: 24 }, (_, i) => pridekMenesiu(siandien.slice(0, 7), i)).map((m) => <option key={m} value={m}>{menesioVardas(m)}</option>)}</select></div></div>}
             {yra && !e.srautas && <p class="pastaba">{e.projektas ? <>Šaltinyje neparašyta, kokią dalį dengia. <a href={`#/priemone/${e.p.id}`}>Įrašykite ją skaičiuoklėje</a>.</> : 'Įrašykite, kiek kainuos pirkinys.'}</p>}
+            {yra && (e.p.statusas === 'uzdarytas' || e.p.statusas === 'sustabdytas') && <p class="pastaba">Dabar uždaryta. Mėnesį, kai vėl priims, įrašykite patys.</p>}
             {yra && !e.p.terminas.nuo && e.p.statusas === 'planuojamas' && <p class="pastaba">Priėmimo pradžia nepaskelbta. Mėnesį pakeiskite patys.</p>}</li>); })}</ul>
         {mano.length > 1 && <p class="pastaba-pilka">Skaičiuojame atskirus pirkinius. To paties pirkinio dviem paramoms neteikite. <a href="#/deriniai">Ką galima kartu</a></p>}
       </section><section>{j ? <Atsakymas j={j} savi={savi} mano={mano} eil={eil} /> : <p>Pažymėkite bent vieną paramą ir įrašykite pirkinio kainą.</p>}</section></div>
