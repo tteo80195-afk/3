@@ -1,7 +1,7 @@
 import { ikelk } from '../src/variklis/schema';
 import { describe, expect, it } from 'vitest';
 import type { Laukas, Priemone, Profilis } from '../src/tipai';
-import demo from '../data/demo.json';
+import demo from './demo.json';
 import { arData, dataZodziais, dienu, momentas, pridetiDienu, vilniausData } from '../src/variklis/datos';
 import { anketosKlausimai, atsakymoTekstas, DAUGIAUSIA_KLAUSIMU, KLAUSIMAI } from '../src/variklis/klausimai';
 import { piniguSrautas, skaiciuokParama, SRAUTO_PRIELAIDOS } from '../src/variklis/pinigai';

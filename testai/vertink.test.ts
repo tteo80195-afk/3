@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import demo from '../data/demo.json';
+import demo from './demo.json';
 import type { Priemone, Profilis } from '../src/tipai';
 import { regionas, tikrinkSalyga, vertink } from '../src/variklis/vertink';
 import { SAVIVALDYBES } from '../src/variklis/savivaldybes';

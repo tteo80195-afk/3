@@ -31,7 +31,7 @@ export const TIPU_PAV: Record<Tipas, string> = {
 export function Antspaudas({ v, didelis }: { v: Verdiktas; didelis?: boolean }) {
   return <span class={`antspaudas a-${v}${didelis ? ' didelis' : ''}`}>{VERDIKTAI[v]}</span>;
 }
-export const DemoZyma = () => <span class="demo">DEMO – tokios paramos nėra</span>;
+export const DemoZyma = () => <span class="bandomasis">DEMO – tokios paramos nėra</span>;
 export const TipoZyma = ({ p }: { p: Priemone }) => <span class={`tipas${grazinama(p) ? ' grazinama' : ''}`}>{TIPU_PAV[p.tipas]}</span>;
 
 /** Kai data paimta ne iš skelbėjo, tai parašome prie pačios datos, o ne puslapio apačioje. */
@@ -57,7 +57,7 @@ export function sumosTekstas(p: Priemone): string {
 }
 
 export function Saltinis({ p, siandien }: { p: Priemone; siandien: string }) {
-  if (p.demo) return <p class="saltinis">Šaltinio nėra: tai bandomasis įrašas.</p>;
+  if (__BANDOMIEJI__ && p.demo) return <p class="saltinis">Šaltinio nėra: tai bandomasis įrašas.</p>;
   const pries = patikrintaPries(p, siandien);
   return (
     <p class="saltinis">
@@ -160,6 +160,9 @@ export function pavadinimas(p: Priemone): string {
   const s = p.salygos.find((x) => x.laukas === 'savivaldybe' && x.jei_ne === 'netinka'); const v = s ? [s.reiksme].flat().map(String) : [];
   return v.length && !p.pavadinimas.includes(v[0]!.slice(0, 5)) ? `${p.pavadinimas} (${v.map((x) => x.replace(' ', '\u00a0')).join(', ')})` : p.pavadinimas;
 }
+
+/** Kieno programa: dešimtys savivaldybių programų vadinasi beveik vienodai. */
+export const Skelbia = ({ p }: { p: Priemone }) => <span class="skelbia">{p.skelbia}</span>;
 
 /** Telefonas ir el. paštas – paspaudžiami. */
 export function Kontaktai({ t }: { t: string }) {

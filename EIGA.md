@@ -27,7 +27,7 @@
 
 | Užduotis | Padaryta | Kaip patikrinta | Kas NEpadaryta |
 |---|---|---|---|
-| A. Tikros priemonės | 100 įrašų: 69 vadovo ir 31 mūsų; 99 patikrinti. Mūsų surinkti – `data/surinkta.json`, kiekvienas su citata iki 15 žodžių | `npm run saltiniai` iš naujo atsiunčia puslapius ir ieško citatų | `uzt-savarankiskas` neatvertas – „nepatikrinta“, be sumų. Kazlų Rūdos PDF skaitytas ranka, ne programa |
+| A. Tikros priemonės | 106 įrašai: 77 vadovo ir 29 mūsų; 105 patikrinti. Mūsų surinkti – `data/surinkta.json`, kiekvienas su citata iki 15 žodžių | `npm run saltiniai` iš naujo atsiunčia puslapius ir ieško citatų | `uzt-savarankiskas` neatvertas – „nepatikrinta“, be sumų. Kazlų Rūdos PDF skaitytas ranka, ne programa |
 | B. Profiliai | 13 vadovo profilių ir 10 mūsų su rankiniu atsakymu bei svarbiausia priemone | `testai/tikri.test.ts`, 100 % sutampa. Papildžius duomenis, dalį mūsų atsakymų peržiūrėjome iš naujo pagal naujų priemonių sąlygas | Mūsų atsakymus rašė ir tikrino tas pats autorius |
 | C. Niekas netinka | Artimiausia priemonė, ko trūksta, kiek laukti, kiti žingsniai | `testai/tikri.test.ts`, e2e, nuotraukos | „Artimumas“ – mūsų taisyklės, ne statistika |
 | D. Santrauka buhalterei | `#/santrauka/<id>`: suma, terminas, pinigai iš anksto, klausimai, dokumentai | e2e: 6 priemonės, kiekviena 1 A4 lapas | Tikram buhalteriui nerodyta |
@@ -52,11 +52,23 @@
 | 1. ILTE ribos | 1 000 000 € grupei – prie sąlygų; 50 % vidutinių metinių pajamų – taip pat. 300 000 € riba – prie „ko nežinome“ | ILTE puslapis perskaitytas iš naujo | Puslapis nepaaiškina, kam 300 000 € galioja, kai vienai paskolai leidžiama 500 000 €. Reikia paklausti ILTE |
 | 2. Statusas ir datos | Naujas statusas `patvirtintas`: datos paskelbtos, priėmimas dar neprasidėjo. `npm run duomenys` jūsų „atviras“ su būsima pradžia pervadina pats; schema tokio prieštaravimo neįleidžia | `testai/tikri.test.ts` | Jūsų `SCHEMA.md` jo dar neturi, žr. pranešimą |
 | 3. Neoficiali data | Prie datos parašyta „(data iš pienoukis.lt, neoficialu)“ – kortelėje, plane, santraukoje, terminuose, kalendoriaus faile; 8 priemonės | testai, e2e | |
-| Savivaldybės be patikrintos programos | 30 savivaldybių: ką radome, šaltinis, nuoroda į savivaldybę, paruoštas laiškas. Kaip „tinkamų“ nerodome | testas: kiekviena iš 60 savivaldybių turi arba programą, arba žinią | Beveik visų oficialūs puslapiai mums atsako 403 |
+| A. Kas pasikeitė | Pirmą kartą pamačius rezultatus įsimenama, kokios buvo datos, sumos ir statusai. Grįžus kitą dieną ar vėliau pradžioje ir rezultatuose – viena eilutė, `#/pokyciai` – tik žmogui tinkamos: naujos, artėja ar prasidėjo, pasikeitė, baigėsi. Jei sąrašo nuo to laiko neatnaujinome, taip ir parašyta | `testai/pokyciai.test.ts`, e2e: gruodžio 28 → vasario 3 d., nuotrauka | Pranešimo žmogus negauna, turi pats atsidaryti programą: serverio nėra |
+
+## 19–22 užduotys
+
+| Užduotis | Padaryta | Kaip patikrinta | Kas NEpadaryta |
+|---|---|---|---|
+| 19. Antraštė | 15 iš 15 jūsų profilių. Kvietimas be datos nebeaplenkia dabar atviro; siauros paskirties priemonė antraštėje tik ten, kur ji įprasta (`tiketina`), ir su „Tinka tik jei“; kai laiko mažiau nei darbo – „Liko 2 dienos, greičiausiai nebespėsite“ | `testai/tikri.test.ts` lygina su `pirmoji` | |
+| 20. Tikri duomenys | DEMO įrašai – `testai/demo.json`, jų kodas į surinktą programą nepatenka. Naršyklės testas atveria visų 106 priemonių puslapį ir santrauką 360 px pločiu | e2e: 0 perpildymų, nėra `undefined`, `NaN`, `null` | `grep -ri demo dist/` randa vieną vietą: raides „DEMO“ koduotoje eilutėje iš `.docx` bibliotekos, ne mūsų tekste |
+| 21. Skelbėjas | Kortelėse, sąrašuose, terminuose, plane, pokyčiuose ir `.ics` pavadinime. Pradžioje: „Dar 23 priemonės uždarytos ir laukia kito kvietimo“ | e2e | |
+| 22. Savivaldybė | Jūsų `savivaldybes.json` parsiunčia `npm run duomenys`; jūsų statusas ir pastaba laimi. Kur jūs „netikrinta“, o mes pranešimą perskaitėme (Birštonas, Kalvarija, Pagėgiai, Prienai), rodome „yra, sąlygų nepatikrinome“ su šaltiniu. Papildomai – puslapis su šaltiniu ir paruoštu laišku savivaldybei | testas ir e2e: Kaunas, Utena, Visaginas – trys skirtingi sakiniai, Šiaulių r. – jokio | Beveik visų savivaldybių oficialūs puslapiai mums atsako 403 |
 
 ## Pranešimai vadovui
+- **Kelmės r.:** paieškos santrauka teigia, kad verslo rėmimo programa panaikinta 2025 m. balandžio 24 d. (T-155), o šaltinis – [savivaldybės 2025 m. veiklos ataskaita](https://www.kelme.lt/wp-content/uploads/2026/05/Is-vedejos-Direktoriaus-2025-m.-ataskaita-2026-04-16.pdf). Pats dokumentas mums neatsidarė (403), todėl žmogui to nerašome. Prašome patikrinti.
+- **„Iniciatyvos Kaunui“:** jūsų vienas įrašas ir mūsų du (socialinių paslaugų iki 80 %, kultūros iki 90 %) yra to paties kvietimo dalys. Palikome visus, jūsų rodomas pirmas.
+- **Kaišiadorys:** mūsų du įrašus išėmėme, palikome jūsų.
 - **Vienas statuso pavadinimas:** siūlau `patvirtintas` – „datos paskelbtos, priėmimas dar neprasidėjo“. Jei pakeisite `SCHEMA.md` ir savo failą, sulieti nieko perrašyti nereikės; jei ne – pervadinsime patys, kaip dabar.
-- **Savivaldybės, kurių programos yra, bet oficialaus puslapio neperskaitėme:** Jurbarko, Ignalinos, Joniškio, Rokiškio, Pakruojo, Šakių, Prienų, Pagėgių, Kalvarijos, Elektrėnų, Birštono. Nuorodos ir ištraukos – `data/savivaldybes.json`. Atvėrę oficialų puslapį naršyklėje galėtumėte jas paversti tikrais įrašais.
+- **Savivaldybės, kurių programos yra, bet oficialaus puslapio neperskaitėme:** Jurbarko, Ignalinos, Joniškio, Rokiškio, Pakruojo, Šakių, Prienų, Pagėgių, Kalvarijos, Elektrėnų, Birštono. Nuorodos ir ištraukos – `data/savivaldybiu-zinios.json`. Atvėrę oficialų puslapį naršyklėje galėtumėte jas paversti tikrais įrašais.
 - **Pirkimų tyrimas:** pirkimai.lt rašo, kad mažos vertės pirkime 30 % „neįprastai mažos kainos“ riba pirkėjui neprivaloma. Jūsų sąraše to nėra; programoje 30 % nerodome. Tas pats puslapis patvirtina, kad 70 000 ir 174 000 € ribos galioja ir 2027 m.
 - **`tvarka`:** jos neturite, bet šaltinis pasako aiškiai: Raseiniai („išlaidoms, patirtoms per einamuosius ir už vienerius ankstesnius metus iki prašymo pateikimo“), Molėtai („patirtos vieneri metai iki paraiškos pateikimo dienos“), Radviliškis ir Šilutė (jūsų pačių sąlygos apie 12 mėnesių senumo išlaidas). Pažymėjome „pirma pirkti“. Jei nesutinkate – parašykite `pirma_teikti` arba pasakykite išimti.
 - **Šiaulių r.:** jūsų `atmetimo_rizika` sako „grąžinami tik už tais pačiais metais jau sumokėtas išlaidas“. Panašu į „pirma pirkti“, bet pagal 16 užduotį rodome „paklauskite“.

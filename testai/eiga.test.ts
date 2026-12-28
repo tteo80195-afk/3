@@ -104,6 +104,6 @@ describe('suma – tik tam, kam priemonė skirta', () => {
 it('planuotas kvietimas, kurio pradžia atėjo, – pačiame viršuje', () => {
   const x = { ...TUSCIA, atsakymai: PROF['sodyba-moletai']! } as Bukle;
   const r = eilutes(x, '2027-01-12', P); expect(r[0]!.p.id).toBe('vvg-moletu-turizmas');
-  expect(r[0]).toMatchObject({ grupe: 'ruoskis', turejoPrasideti: true }); expect(r[0]!.v.laikas).toMatch(/^Turėjo prasidėti sausio 11\sd\. Pasitikrinkite šiandien\.$/); expect(svarbiausia(r)!.p.id).toBe('vvg-moletu-turizmas');
+  expect(r[0]).toMatchObject({ grupe: 'ruoskis', turejoPrasideti: true }); expect(r[0]!.v.laikas).toMatch(/^Turėjo prasidėti sausio 11\sd\. Pasitikrinkite šiandien\.$/); expect(svarbiausia(r, '2027-01-12')!.p.id).toBe('vvg-moletu-turizmas');
   expect(eilutes(x, D, P)[0]!.turejoPrasideti).toBe(false); expect(eilutes(x, '2027-02-23', P).find((e) => e.p.id === 'vvg-moletu-turizmas')!.grupe).toBe('laukti');
 });

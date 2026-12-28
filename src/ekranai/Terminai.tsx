@@ -8,7 +8,7 @@ import { dienuSkirtumas } from '../variklis/vertink';
 import { pasiulymoIvykis } from '../variklis/pirkimai';
 import { visiPasiulymai } from './Pirkimai';
 import { Turejo } from './Rezultatai';
-import { atsisiusti, pavadinimas, terminoIs, DemoZyma, TipoZyma } from '../ui/bendri';
+import { atsisiusti, pavadinimas, terminoIs, DemoZyma, Skelbia, TipoZyma } from '../ui/bendri';
 
 interface Irasas { data: string; rusis: 'iki' | 'nuo'; id: string; kelias: string; pav: string; e?: Eilute }
 
@@ -29,7 +29,7 @@ export function Terminai() {
   return (
     <div class="terminai">
       <h1 tabIndex={-1}>Terminai</h1>
-      {turejo.length > 0 && <section><h2>Pasitikrinkite šiandien</h2>{turejo.map((e) => <div key={e.p.id}><h3><a href={`#/priemone/${e.p.id}`}>{pavadinimas(e.p)}</a></h3><Turejo e={e} /></div>)}</section>}
+      {turejo.length > 0 && <section><h2>Pasitikrinkite šiandien</h2>{turejo.map((e) => <div key={e.p.id}><h3><a href={`#/priemone/${e.p.id}`}>{pavadinimas(e.p)}</a></h3><Skelbia p={e.p} /><Turejo e={e} /></div>)}</section>}
       {irasai.length ? (
         <>
           <p class="ivadas">Datos galimybių, kurių jūsų atsakymai neatmetė. Netinkamų čia nerodome.{pasiulymai.length > 0 && ' Kartu – jūsų pasiūlymai viešiesiems pirkimams.'}</p>
@@ -45,8 +45,8 @@ export function Terminai() {
                       <time dateTime={i.data}>{Number(i.data.slice(8))}</time>
                       <div>
                         <p>{i.rusis === 'iki' ? 'Paskutinė diena' : 'Pradeda priimti'} – {liko === 0 ? 'šiandien' : `po ${dienuKilm(liko)}`}{i.e && terminoIs(i.e.p)}</p>
-                        <a href={`#/${i.kelias}`}>{i.pav}</a>
-                        {i.e ? <p class="zymos">{i.e.p.demo && <DemoZyma />}<TipoZyma p={i.e.p} />{i.e.grupe === 'kitam_tikslui' && <span>Kitam tikslui</span>}{i.e.grupe === 'patikslink' && <span>Trūksta jūsų atsakymo</span>}</p> : <p class="zymos"><span>Mano pasiūlymas viešajam pirkimui</span></p>}
+                        <a href={`#/${i.kelias}`}>{i.pav}</a>{i.e && <Skelbia p={i.e.p} />}
+                        {i.e ? <p class="zymos">{__BANDOMIEJI__ && i.e.p.demo && <DemoZyma />}<TipoZyma p={i.e.p} />{i.e.grupe === 'kitam_tikslui' && <span>Kitam tikslui</span>}{i.e.grupe === 'patikslink' && <span>Trūksta jūsų atsakymo</span>}</p> : <p class="zymos"><span>Mano pasiūlymas viešajam pirkimui</span></p>}
                       </div>
                     </li>
                   );
@@ -56,7 +56,7 @@ export function Terminai() {
           ))}
         </>
       ) : <p class="ivadas">Artimiausių terminų nėra. <a href="#/">Patikrinkite, kas jums tinka</a></p>}
-      {nuolat.length > 0 && <section class="nuolat"><h2>Be paskutinės dienos</h2><ul class="trumpos">{nuolat.map((e) => <li key={e.p.id}><a href={`#/priemone/${e.p.id}`}>{pavadinimas(e.p)}</a><p>{e.p.terminas.tekstas ?? 'Terminas šaltinyje nenurodytas'}{terminoIs(e.p)}</p></li>)}</ul></section>}
+      {nuolat.length > 0 && <section class="nuolat"><h2>Be paskutinės dienos</h2><ul class="trumpos">{nuolat.map((e) => <li key={e.p.id}><a href={`#/priemone/${e.p.id}`}>{pavadinimas(e.p)}</a><Skelbia p={e.p} /><p>{e.p.terminas.tekstas ?? 'Terminas šaltinyje nenurodytas'}{terminoIs(e.p)}</p></li>)}</ul></section>}
     </div>
   );
 }

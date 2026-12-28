@@ -4,7 +4,8 @@ import surinkta from '../data/surinkta.json';
 import vadovo from './vadovo-profiliai.json';
 import { PAVYZDZIAI } from './profiliai-mano';
 import { priemone } from './profiliai';
-import { eilutes, svarbiausia } from '../src/duomenys';
+import { antraste } from '../src/ekranai/Rezultatai';
+import { eilutes, pakopa, svarbiausia } from '../src/duomenys';
 import { TUSCIA } from '../src/saugykla';
 import { ikelk, nepatikrinta, tikrinkPriemones } from '../src/variklis/schema';
 import { artimiausios } from '../src/variklis/artimiausia';
@@ -51,7 +52,7 @@ describe('10 mūsų profilių per visą sąrašą', () => {
     const g = (k: string) => eil.filter((e) => e.grupe === k).map((e) => e.p.id).sort();
     expect(g('gali_dabar')).toEqual([...x.dabar].sort());
     expect(g('ruoskis')).toEqual([...x.ruostis].sort());
-    expect(svarbiausia(eil)?.p.id).toBe(x.svarbiausia);
+    expect(svarbiausia(eil, DIENA)?.p.id).toBe(x.svarbiausia);
   });
 });
 
@@ -140,5 +141,14 @@ describe('statusas ir datos nesikerta', () => {
     const p = P.find((x) => x.id === 'labai-smulkiu-ukiu')!;
     expect(terminoTekstas(p, vertink({}, p, '2026-12-28'), '2026-12-28')).toContain('(data iš pienoukis.lt, neoficialu)');
     for (const x of P) if (x.saltiniai.some((s) => s.url.includes('kalendorius'))) expect(x.terminas_is, x.id).toBeTruthy();
+  });
+});
+
+describe('antraštė visiems vadovo profiliams', () => {
+  for (const x of vadovo.profiliai) it(x.id, () => {
+    const eil = eilutes({ ...TUSCIA, atsakymai: x.profilis as Profilis }, DIENA, P); const s = svarbiausia(eil, DIENA);
+    if (x.pirmoji) { expect(s?.p.id).toBe(x.pirmoji); return; }
+    const t = s ? antraste(s, DIENA, false, eil.some((e) => e.grupe === 'patikslink' && pakopa(e.p) === 0)) : 'Dabar tinkamų galimybių neradome';
+    expect(t).toMatch(/neradome|kelių atsakymų/);
   });
 });

@@ -7,7 +7,7 @@ import { beTasko, eurai, euruTarpas } from '../variklis/formatai';
 import { dokumentai } from '../variklis/dokumentai';
 import { papildyk } from '../variklis/klausimai';
 import { kasPirma } from '../variklis/eiga';
-import { atsisiusti, pavadinimas, sumosTekstas, terminoTekstas, TIPU_PAV } from '../ui/bendri';
+import { atsisiusti, pavadinimas, Skelbia, sumosTekstas, terminoTekstas, TIPU_PAV } from '../ui/bendri';
 
 export function ManoPlanas() {
   const b = useBukle(); const siandien = useSiandien();
@@ -42,7 +42,7 @@ export function ManoPlanas() {
       {siulomos.length > 0 && (
         <section class="nespausdinti">
           <h2>{mano.length ? 'Galite pridėti' : 'Jums tinka'}</h2>
-          <ul class="trumpos">{siulomos.map((e) => <li key={e.p.id} class="su-mygtuku"><span><a href={`#/priemone/${e.p.id}`}>{e.p.pavadinimas}</a><p>{terminoTekstas(e.p, e.v, siandien)}</p></span><button type="button" class="mygtukas antras" onClick={() => perjunk('planas', e.p.id)} aria-label={`Įtraukti: ${e.p.pavadinimas}`}>Įtraukti</button></li>)}</ul>
+          <ul class="trumpos">{siulomos.map((e) => <li key={e.p.id} class="su-mygtuku"><span><a href={`#/priemone/${e.p.id}`}>{e.p.pavadinimas}</a><Skelbia p={e.p} /><p>{terminoTekstas(e.p, e.v, siandien)}</p></span><button type="button" class="mygtukas antras" onClick={() => perjunk('planas', e.p.id)} aria-label={`Įtraukti: ${e.p.pavadinimas}`}>Įtraukti</button></li>)}</ul>
         </section>
       )}
       {!mano.length && !siulomos.length && <p><a class="mygtukas" href="#/">Patikrinti, kas tinka</a></p>}
@@ -62,7 +62,7 @@ function PlanoDalis({ e, siandien }: { e: Eilute; siandien: string }) {
   const { p, v, parama, srautas, maziausiai: m } = e; const pirma = p.reikia_pirma ? null : kasPirma(p); const g = grafikas(p, siandien); const s = p.saltiniai.find((x) => x.oficialus);
   return (
     <section class="pl-dalis">
-      <div class="pl-pav"><h2><a href={`#/priemone/${p.id}`}>{pavadinimas(p)}</a></h2><button type="button" class="nuoroda nespausdinti" onClick={() => perjunk('planas', p.id)} aria-label={`Išimti: ${p.pavadinimas}`}>Išimti</button></div>
+      <div class="pl-pav"><h2><a href={`#/priemone/${p.id}`}>{pavadinimas(p)}</a></h2><button type="button" class="nuoroda nespausdinti" onClick={() => perjunk('planas', p.id)} aria-label={`Išimti: ${p.pavadinimas}`}>Išimti</button></div><Skelbia p={p} />
       <p class="pl-faktai">{TIPU_PAV[p.tipas]}. {beTasko(terminoTekstas(p, v, siandien))}. {parama ? <>{p.tipas === 'paskola' ? 'Paskola iki' : 'Duotų iki'} {euruTarpas((m ?? parama).parama, parama.parama)}, jūsų dalis {euruTarpas(parama.savi, (m ?? parama).savi)}, sumokėti iš anksto {eurai(srautas!.isAnksto)}.</> : <>Suma: {beTasko(sumosTekstas(p))}.{v.tikslasSutampa === false && ' Šiai priemonei reikia atskiro projekto.'}</>}{e.turejoPrasideti && <> <b>{v.laikas}</b></>}{pirma && <> <b>{pirma.antraste}.</b> {pirma.tekstas}</>}{p.tik_jei && <> Tinka tik jei {p.tik_jei}.</>}</p>
       <div class="pl-stulpeliai">
         <div><h3>Pirma diena</h3><ol>{p.pirma_diena.map((d) => <li key={d}>{d}</li>)}</ol>

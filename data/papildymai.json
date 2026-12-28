@@ -3,7 +3,10 @@
   "tik_jei": "kuriate ar gaminate gynybos technologijas"
  },
  "tautinis-paveldas": {
-  "tik_jei": "jūsų gaminiai turi tautinio paveldo sertifikatą (A arba B kategorijos)"
+  "tik_jei": "jūsų gaminiai turi tautinio paveldo sertifikatą (A arba B kategorijos)",
+  "tiketina": [
+   "kultura"
+  ]
  },
  "eic-accelerator": {
   "tik_jei": "turite proveržio technologiją su jau išbandytu prototipu",
@@ -473,26 +476,6 @@
    }
   }
  },
- "svv-kaisiadoriu-r-islaidos": {
-  "dalys": {
-   "steigimas": {
-    "iki": 100,
-    "riba": 150
-   },
-   "mokymai": {
-    "iki": 100,
-    "riba": 200
-   },
-   "eksportas": {
-    "iki": 50,
-    "riba": 200
-   },
-   "rinkodara": {
-    "iki": 50,
-    "riba": 200
-   }
-  }
- },
  "kaimo-bendruomenes": {
   "dalys": {
    "bendruomenes_veikla": {
@@ -540,5 +523,11 @@
  },
  "labai-smulkiu-ukiu": {
   "terminas_is": "https://pienoukis.lt/2027-paramos-paraisku-kalendorius/"
+ },
+ "nvo-kauno-m-paslaugos": {
+  "dalis_is": "iniciatyvos-kaunui"
+ },
+ "nvo-kauno-m-kultura": {
+  "dalis_is": "iniciatyvos-kaunui"
  }
 }

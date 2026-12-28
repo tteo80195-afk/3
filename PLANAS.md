@@ -63,11 +63,17 @@ Tikslas: per 3 minutes žmogus sužino, kokius pinigus realiai gali gauti, kiek 
 - [x] ILTE žemės ūkio apyvartinių paskolų 1 000 000 € grupės riba ir 300 000 € bendra riba
 - [x] Statusas „patvirtintas“ ir testas, kad statusas ir datos nesikirstų
 - [x] Neoficiali data pažymėta prie paties termino
-- [ ] A. Kas pasikeitė nuo praėjusio karto
+- [x] A. Kas pasikeitė nuo praėjusio karto
 - [ ] B. Deriniai ir de minimis skaitiklis
 - [ ] C. Grynieji: kada išleidžiu, kada grįžta, tiltas
 - [ ] D. Savivaldybių žemėlapis
 - [ ] E. Konsultanto režimas: 30 klientų iš CSV per 2 min.
+
+## 11. Vadovo 19–22 užduotys
+- [x] 19. Antraštė visiems 15 vadovo profilių
+- [x] 20. DEMO tik testuose, visi priemonių puslapiai 360 px
+- [x] 21. Skelbėjas prie pavadinimo, uždarytų skaičius pradžioje
+- [x] 22. Ką žinome apie žmogaus savivaldybę
 
 ## Nuolat
 - [ ] Po kiekvieno gabalo: testai, nuotraukos 390x844 ir 1440x900, commit, push, `git fetch` (šaka `uzduotys`)

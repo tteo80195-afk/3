@@ -4,7 +4,7 @@ import { eilutes, PRIEMONES, type Eilute } from '../duomenys';
 import { pokyciai, uzfiksuok, type Pokyciai as P, type Pokytis, type Rusis } from '../variklis/pokyciai';
 import { dataZodziais, kiek } from '../variklis/datos';
 import { eurai } from '../variklis/formatai';
-import { pavadinimas, TipoZyma } from '../ui/bendri';
+import { pavadinimas, Skelbia, TipoZyma } from '../ui/bendri';
 
 /** Pokyčiai tik iš to, kas tinka: privalomos sąlygos tenkinamos, tikslas tas, suma įveikiama. Plane esančios – visada. */
 export function manoPokyciai(b: Bukle, eil: Eilute[], siandien: string): P | null {
@@ -65,7 +65,7 @@ export function Pokyciai() {
       {!p.atnaujinta && <p class="pastaba">Nuo to laiko priemonių sąrašo neatnaujinome. Naujų kvietimų čia gali trūkti.</p>}
       {GRUPES.map((x, i) => g[i]!.length > 0 && (
         <section key={x.pav}><h2>{x.pav} <span class="kiekis">{g[i]!.length}</span></h2>
-          <ul class="trumpos">{g[i]!.map((y) => <li key={y.p.id}><a href={`#/priemone/${y.p.id}`}>{pavadinimas(y.p)}</a> <TipoZyma p={y.p} />{b.planas.includes(y.p.id) && <span class="tipas">Jūsų plane</span>}<p>{kas(y)}{y.p.tik_jei && ` Tinka tik jei ${y.p.tik_jei}.`}</p></li>)}</ul>
+          <ul class="trumpos">{g[i]!.map((y) => <li key={y.p.id}><a href={`#/priemone/${y.p.id}`}>{pavadinimas(y.p)}</a> <TipoZyma p={y.p} />{b.planas.includes(y.p.id) && <span class="tipas">Jūsų plane</span>}<Skelbia p={y.p} /><p>{kas(y)}{y.p.tik_jei && ` Tinka tik jei ${y.p.tik_jei}.`}</p></li>)}</ul>
         </section>
       ))}
       {p.dingo.length > 0 && <section><h2>Sąraše nebėra</h2><ul class="trumpos">{p.dingo.map((d) => <li key={d.id}>{d.pav}<p>Buvo jūsų plane. Pasitikrinkite pas skelbėją, ar kvietimas dar galioja.</p></li>)}</ul></section>}

@@ -2,8 +2,8 @@ import type { Profilis } from '../tipai';
 import { eurai } from './formatai';
 import { atsakymoTekstas } from './klausimai';
 
-/** Ką žinome apie savivaldybę, kurios verslo rėmimo programos tarp priemonių dar neturime. */
-export interface SavZinia {
+/** Mūsų radinys apie savivaldybę (data/savivaldybiu-zinios.json). */
+export interface SavivaldybesZinia {
   savivaldybe: string;
   /** `skaityta` – radome ir perskaitėme pranešimą; `puslapis` – radome tik nuorodą, puslapis mums neatsidarė; `neradome` – ieškojome be rezultato. */
   lygis: 'skaityta' | 'puslapis' | 'neradome';
@@ -11,6 +11,21 @@ export interface SavZinia {
   saltinis?: { pavadinimas: string; url: string; oficialus: boolean };
   /** Trumpa ištrauka, pagal kurią galima pasitikrinti. */
   citata?: string; patikrinta: string;
+}
+/** Vadovo sąrašas (DUOMENYS/savivaldybes.json). */
+export type Programa = 'yra' | 'yra_be_salygu' | 'nerasta' | 'netikrinta';
+export interface VadovoSavivaldybes { patikrinta: string; savivaldybes: Record<string, { verslo_programa: Programa; priemones: string[]; pastaba?: string }> }
+/** Abu kartu (data/savivaldybes.json) – tai rodo programa. */
+export interface Savivaldybe { savivaldybe: string; verslo_programa: Programa; priemones: string[]; pastaba?: string; patikrinta: string; zinia?: Omit<SavivaldybesZinia, 'savivaldybe'> }
+
+/** Vadovo statusas ir pastaba laimi. Išimtis viena: jis netikrino, o mes pranešimą apie programą perskaitėme. */
+export function suliekSavivaldybes(v: VadovoSavivaldybes, mano: SavivaldybesZinia[]): Savivaldybe[] {
+  return Object.entries(v.savivaldybes).map(([savivaldybe, x]) => {
+    const m = x.verslo_programa === 'yra' ? undefined : mano.find((y) => y.savivaldybe === savivaldybe);
+    const radome = x.verslo_programa === 'netikrinta' && m?.lygis === 'skaityta';
+    const { savivaldybe: _, ...zinia } = m ?? {} as SavivaldybesZinia;
+    return { savivaldybe, verslo_programa: radome ? 'yra_be_salygu' as const : x.verslo_programa, priemones: x.priemones, ...(x.pastaba && !radome ? { pastaba: x.pastaba } : {}), patikrinta: v.patikrinta, ...(m ? { zinia } : {}) };
+  });
 }
 
 const PLANUOJU: Partial<Record<string, string>> = {

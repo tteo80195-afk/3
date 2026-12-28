@@ -100,7 +100,7 @@ test('pirkimai: pretenzijos data ir patikros sąrašas išlieka', async ({ page 
 });
 test('savivaldybė be patikrintos programos: ką žinome, šaltinis ir laiškas', async ({ page }) => {
   await atverk(page, ZMONES.jurbarkas);
-  await expect(page.locator('.sav-zinia')).toContainText('dar nepatikrinome'); await page.locator('.sav-zinia a').click();
+  await expect(page.locator('.sav-zinia')).toContainText('turi programą verslui, bet jos sąlygų dar nepatikrinome'); await page.locator('.sav-zinia a').click();
   await expect(h1(page)).toHaveText('Jurbarko r. savivaldybės parama verslui');
   await expect(page.locator('main')).toContainText('(neoficialus)'); await expect(page.locator('.laiskas')).toContainText('pirkti įrangą ar įrankius');
   await expect(page.getByRole('link', { name: 'Atverti savivaldybės puslapį' })).toHaveAttribute('href', 'https://www.jurbarkas.lt/parama-verslui/');
@@ -118,4 +118,33 @@ test('kas pasikeitė: po mėnesio – tik elektrikui tinkamos naujienos, perži�
   await expect(p2.locator('.pokyciai')).toContainText('Šiaulių r.'); await expect(p2.locator('.pokyciai')).toContainText('Jau priima paraiškas'); await expect(p2.locator('.pokyciai')).not.toContainText('Marijampolės');
   await expect(p2.locator('.pokyciai')).toContainText('sąrašo neatnaujinome');
   await p2.getByRole('button', { name: /Peržiūrėjau/ }).click(); await expect(p2).toHaveURL(/rezultatai/); await expect(p2.locator('.pokyciu-juosta')).toHaveCount(0);
+});
+test('trims savivaldybėms – trys skirtingi sakiniai, savo rajono programą turinčiam – jokio', async ({ page }) => {
+  const s: string[] = [];
+  for (const sav of ['Kauno m.', 'Utenos r.', 'Visagino']) {
+    const p = await page.context().newPage(); await atverk(p, { ...ZMONES.mb, atsakymai: { ...(ZMONES.mb as { atsakymai: object }).atsakymai, savivaldybe: sav } }); s.push(await p.locator('.sav-zinia').innerText()); await p.close();
+  }
+  expect(new Set(s).size).toBe(3);
+  await atverk(page, ZMONES.elektrikas); await expect(page.locator('.sav-zinia')).toHaveCount(0);
+});
+test('skelbėjas matomas terminuose ir kalendoriaus faile', async ({ page }) => {
+  await atverk(page, ZMONES.elektrikas, 'terminai'); await expect(page.locator('main')).toContainText('Šiaulių rajono savivaldybė');
+  const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Įsidėti visas datas/ }).click()]);
+  const { readFileSync } = await import('node:fs');
+  expect(readFileSync((await f.path())!, 'utf8').replace(/\r\n /g, '')).toMatch(/SUMMARY:[^\r]*Šiaulių rajono savivaldybė/);
+});
+test('visų priemonių puslapiai 360 px: telpa, be „undefined“, „NaN“ ir „null“', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 }); await atverk(page, ZMONES.elektrikas, 'priemone/svv-siauliu-r');
+  const id = (createRequire(import.meta.url)('../data/priemones.json') as { id: string }[]).map((p) => p.id); expect(id.length).toBeGreaterThan(100);
+  const blogi = await page.evaluate(async (visi) => {
+    const r: string[] = [];
+    for (const x of visi) for (const k of ['priemone', 'santrauka']) {
+      location.hash = `#/${k}/${x}`; await new Promise((t) => { requestAnimationFrame(() => requestAnimationFrame(t)); });
+      document.querySelectorAll('details').forEach((d) => { d.open = true; });
+      const w = document.documentElement.scrollWidth; const t = document.body.innerText;
+      if (w > 360) r.push(`${k}/${x}: ${w} px`); if (/undefined|NaN|\bnull\b/.test(t)) r.push(`${k}/${x}: ${/.{0,30}(undefined|NaN|\bnull\b).{0,30}/.exec(t)![0]}`); if (!document.querySelector('main h1')) r.push(`${k}/${x}: tuščia`);
+    }
+    return r;
+  }, id);
+  expect(blogi).toEqual([]);
 });

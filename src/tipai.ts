@@ -77,6 +77,10 @@ export interface Priemone {
   reikia_pirma?: string;
   /** Siaura paskirtis, kurios anketa nepatikrina: „tinka tik jei …“. Tokia priemonė niekada nesiūloma pirma. */
   tik_jei?: string;
+  /** Sritys, kuriose `tik_jei` tikėtina (sertifikatą dažniausiai turi amatininkai): ten priemonė gali būti ir antraštėje. */
+  tiketina?: string[];
+  /** Didesnio kvietimo dalis – id įrašo, kuris aprašo visą kvietimą. Rikiuojama po jo. */
+  dalis_is?: string;
   /** Kas pirma: pirkti ir prašyti kompensacijos ar teikti ir laukti atsakymo. Nėra lauko – šaltinyje neradome. */
   tvarka?: 'pirma_pirkti' | 'pirma_teikti';
   /** Kiek mėnesių nuo sąskaitos dar galima prašyti, kita sąskaitų sąlyga. */
@@ -91,6 +95,6 @@ export interface Priemone {
   patikrinta: string | null;
   patikimumas: 'patvirtinta' | 'dalinai';
   ko_nezinom: string[];
-  /** Tik bandomiesiems įrašams (data/demo.json). */
+  /** Tik bandomiesiems įrašams (testai/demo.json). */
   demo?: true;
 }

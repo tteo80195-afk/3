@@ -29,7 +29,7 @@ export function PriemonesPuslapis({ id }: { id: string }) {
       <header class="p-virsus">
         <p><a href="#/rezultatai">Visi rezultatai</a></p>
         <div class="p-pav"><h1 tabIndex={-1}>{pavadinimas(p)}</h1>{e.grupe === 'nepatikrinta' ? <span class="antspaudas didelis a-laukti">Nepatikrinta</span> : <Antspaudas v={v.verdiktas} didelis />}</div>
-        <p class="zymos">{p.demo && <DemoZyma />}<TipoZyma p={p} /><span>{terminoTekstas(p, v, siandien)}</span></p>
+        <p class="zymos">{__BANDOMIEJI__ && p.demo && <DemoZyma />}<TipoZyma p={p} /><span>{terminoTekstas(p, v, siandien)}</span></p>
         <p>Skelbia: {p.skelbia}{p.suma.tekstas && `. ${didzioji(p.suma.tekstas)}`}</p>
         {e.grupe === 'nepatikrinta' && <p class="ispejimas">Neturime patikrinto oficialaus šaltinio, todėl nežinome, ar šis kvietimas tikrai vyksta. Prieš ką nors darydami paklauskite skelbėjo.</p>}
         {p.reikia_pirma && v.verdiktas !== 'netinka' && <p class="ispejimas">Tinka tik tiems, kas jau gavo kitą paramą: <a href={`#/priemone/${p.reikia_pirma}`}>{PRIEMONES.find((x) => x.id === p.reikia_pirma)?.pavadinimas ?? p.reikia_pirma}</a>. Jei jos neturite, pradėkite nuo jos.</p>}

@@ -12,6 +12,7 @@ import { suderinkStatusa, suliek } from '../src/variklis/suliejimas';
 import { laikoVerdiktas } from '../src/variklis/vertink';
 import { vilniausData } from '../src/variklis/datos';
 import type { Priemone } from '../src/tipai';
+import { suliekSavivaldybes, type VadovoSavivaldybes, type SavivaldybesZinia } from '../src/variklis/savivaldybe';
 
 const VIETA = 'data/priemones.json';
 const SURINKTA = 'data/surinkta.json';
@@ -48,6 +49,11 @@ else {
 }
 // Vadovo profiliai su rankiniu atsakymu – testams (testai/tikri.test.ts).
 if (!failas && git('ls-tree', '--name-only', 'FETCH_HEAD', 'DUOMENYS/profiliai.json').trim()) writeFileSync('testai/vadovo-profiliai.json', git('show', 'FETCH_HEAD:DUOMENYS/profiliai.json'));
+// Kas žinoma apie kiekvieną savivaldybę: vadovo sąrašas laimi, mūsų – tik papildo šaltiniu.
+if (!failas && git('ls-tree', '--name-only', 'FETCH_HEAD', 'DUOMENYS/savivaldybes.json').trim()) {
+  const v = JSON.parse(git('show', 'FETCH_HEAD:DUOMENYS/savivaldybes.json')) as VadovoSavivaldybes;
+  writeFileSync('data/savivaldybes.json', `${JSON.stringify(suliekSavivaldybes(v, JSON.parse(readFileSync('data/savivaldybiu-zinios.json', 'utf8')) as SavivaldybesZinia[]), null, 1)}\n`);
+}
 const siandien = vilniausData(new Date());
 for (const p of s) console.log(`✓ ${p.id.padEnd(36)} ${p.statusas.padEnd(12)} → ${nepatikrinta(p) ? 'nepatikrinta' : laikoVerdiktas(p, siandien).verdiktas}`);
 console.log(`Įrašų: ${s.length}, iš jų patikrintų: ${s.filter((p) => !nepatikrinta(p)).length}.`);

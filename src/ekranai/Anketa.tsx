@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { Laukas, Profilis } from '../tipai';
 import { atsakyk, gauk, useBukle, useSiandien } from '../saugykla';
 import { anketosKlausimai, atsakymoTekstas, atsakyta, klausimas, KLAUSIMAI, type Klausimas } from '../variklis/klausimai';
+import { kiek } from '../variklis/datos';
 import type { Verdiktas } from '../variklis/vertink';
 import { eilutes, PRIEMONES, type Eilute } from '../duomenys';
 import { eiti, SukciuIspejimas } from '../ui/bendri';
@@ -94,13 +95,13 @@ export function KeliosFormos() {
 
 function dar(e: Eilute[]) {
   const visos = e.filter((x) => x.grupe !== 'nepatikrinta' && !['uzdarytas', 'sustabdytas'].includes(x.p.statusas) && x.v.laikas !== 'Terminas pasibaigė.');
-  return { visos, lieka: visos.filter((x) => x.grupe !== 'netinka' && x.grupe !== 'kitam_tikslui') };
+  return { visos, uzdarytos: e.length - visos.length, lieka: visos.filter((x) => x.grupe !== 'netinka' && x.grupe !== 'kitam_tikslui') };
 }
 
 /** Gyvas lapas: kurios galimybės dar lieka ir ką atsakėte. */
 function Lapas({ klausimai, dabar, eil, a }: { klausimai: Klausimas[]; dabar: Laukas; eil: Eilute[]; a: Profilis }) {
   const b = useBukle();
-  const { visos, lieka } = dar(eil);
+  const { visos, lieka, uzdarytos } = dar(eil);
   const zenklas = (e: Eilute): [Verdiktas | 'kitam', string] => (e.grupe === 'netinka' ? ['netinka', 'netinka'] : e.grupe === 'kitam_tikslui' ? ['kitam', 'kitam tikslui']
     : e.v.verdiktas === 'patikslink' ? ['patikslink', 'dar tikriname'] : e.v.verdiktas === 'ruoskis' ? ['ruoskis', 'ruoškitės'] : ['gali_dabar', 'tinka']);
   // Kai priemonių daug, rodome pirmiausia dar galimas, kad lapas nevirstų sąrašu.
@@ -109,6 +110,7 @@ function Lapas({ klausimai, dabar, eil, a }: { klausimai: Klausimas[]; dabar: La
   return (
     <aside class="lapas" aria-label="Kas lieka po jūsų atsakymų">
       <p class="lieka" aria-live="polite"><b>{lieka.length}</b><span>iš {visos.length} galimybių dar gali tikti</span></p>
+      {uzdarytos > 0 && <p class="uzdarytos">Dar {kiek(uzdarytos, 'priemonė uždaryta ir laukia', 'priemonės uždarytos ir laukia', 'priemonių uždaryta ir laukia')} kito kvietimo.</p>}
       <ul class="radaras">
         {tvarka.map((e) => { const [kl, t] = zenklas(e); return <li key={e.p.id} class={`r-${kl}`}><span>{e.p.pavadinimas}</span><em>{t}</em></li>; })}
         {visos.length > tvarka.length && <li><span>ir dar {visos.length - tvarka.length}</span></li>}

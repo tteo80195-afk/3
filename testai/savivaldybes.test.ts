@@ -1,24 +1,33 @@
 import { expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import zinios from '../data/savivaldybiu-zinios.json';
+import suma from '../data/savivaldybes.json';
+import P from '../data/priemones.json';
 import { SAVIVALDYBES } from '../src/variklis/savivaldybes';
-import { laiskasSavivaldybei, type SavZinia } from '../src/variklis/savivaldybe';
-import type { Priemone } from '../src/tipai';
+import { laiskasSavivaldybei, suliekSavivaldybes, type Savivaldybe, type SavivaldybesZinia } from '../src/variklis/savivaldybe';
+import { savSakinys, savZinia } from '../src/ekranai/Savivaldybe';
 
-const Z = JSON.parse(readFileSync('data/savivaldybes.json', 'utf8')) as SavZinia[];
-const P = JSON.parse(readFileSync('data/priemones.json', 'utf8')) as Priemone[];
-const savos = (p: Priemone) => p.salygos.filter((s) => s.laukas === 'savivaldybe').flatMap((s) => [s.reiksme].flat() as string[]);
-/** Turi savo verslo paramą tarp priemonių (Užimtumo tarnybos ir vietos veiklos grupių neskaičiuojame). */
-const turi = (sav: string) => P.some((p) => /^(svv|siauliu-m)-/.test(p.id) && savos(p).includes(sav));
+const S = suma as Savivaldybe[]; const Z = zinios as SavivaldybesZinia[];
 
-it('kiekviena savivaldybė arba turi priemonę, arba žinią – ir ne abi', () => {
-  for (const s of SAVIVALDYBES) expect(turi(s) !== Z.some((z) => z.savivaldybe === s), s).toBe(true);
-  expect(new Set(Z.map((z) => z.savivaldybe)).size).toBe(Z.length);
+it('visos 60 savivaldybių; „yra“ reiškia tikrą priemonę sąraše', () => {
+  expect(S.map((x) => x.savivaldybe).sort()).toEqual([...SAVIVALDYBES].sort());
+  const id = new Set(P.map((p) => p.id));
+  for (const s of S) { if (s.verslo_programa === 'yra') expect(s.priemones.length, s.savivaldybe).toBeGreaterThan(0); for (const p of s.priemones) expect(id.has(p), `${s.savivaldybe}: ${p}`).toBe(true); }
 });
 it('perskaityta žinia turi šaltinį ir ištrauką iki 15 žodžių', () => {
   for (const z of Z) {
     expect(z.puslapis).toMatch(/^https:\/\//); expect(!!z.kas).toBe(z.lygis === 'skaityta');
     if (z.lygis === 'skaityta') { expect(z.saltinis!.url).toMatch(/^https:/); expect(z.citata!.split(' ').length, z.savivaldybe).toBeLessThanOrEqual(15); } else expect(z.saltinis).toBeUndefined();
   }
+});
+it('Kaunas, Utena ir Visaginas – trys skirtingi sakiniai, Šiaulių rajonui – nieko', () => {
+  const t = ['Kauno m.', 'Utenos r.', 'Visagino'].map((s) => savSakinys(savZinia(s, ['mb'])!));
+  expect(new Set(t).size).toBe(3); expect(t[0]).toContain('neradome'); expect(t[1]).toContain('turi programą'); expect(t[2]).toContain('nežinome');
+  expect(savZinia('Šiaulių r.', ['mb'])).toBeUndefined(); expect(savZinia('Kauno m.', ['bendruomene'])).toBeUndefined();
+});
+it('suliejant vadovas laimi, nebent netikrino, o mes perskaitėme', () => {
+  const m = (savivaldybe: string): SavivaldybesZinia => ({ savivaldybe, lygis: 'skaityta', puslapis: 'https://x.lt', kas: 'K', saltinis: { pavadinimas: 'S', url: 'https://y.lt', oficialus: false }, citata: 'c', patikrinta: '2026-12-28' });
+  const r = suliekSavivaldybes({ patikrinta: '2026-12-28', savivaldybes: { A: { verslo_programa: 'nerasta', priemones: [], pastaba: 'V' }, B: { verslo_programa: 'netikrinta', priemones: [], pastaba: 'V' }, C: { verslo_programa: 'yra', priemones: ['x'] } } }, [m('A'), m('B'), m('C')]);
+  expect(r.map((x) => [x.verslo_programa, x.pastaba, !!x.zinia])).toEqual([['nerasta', 'V', true], ['yra_be_salygu', undefined, true], ['yra', undefined, false]]);
 });
 it('laiškas – iš atsakymų, be „undefined“', () => {
   const t = laiskasSavivaldybei('Utenos r.', { formos: ['individuali_veikla'], tikslai: ['iranga'] }, 5000);
