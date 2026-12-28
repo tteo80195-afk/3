@@ -90,7 +90,7 @@ function Ikelimas({ baigta }: { baigta?: () => void }) {
 function BeduSarasas({ bedos }: { bedos: Bedos[] }) {
   if (bedos.length <= 12) return <ul>{bedos.map((x) => <li key={x.eilute}>{x.eilute} eilutė, {x.vardas}: {x.tekstas}</li>)}</ul>;
   const m = new Map<string, { x: Bedos; radome: string }[]>(); for (const x of bedos) for (const y of x.sarasas) m.set(y.kas, [...(m.get(y.kas) ?? []), { x, radome: y.radome }]);
-  return <div class="bedu-grupes">{[...m].sort((a, b) => b[1].length - a[1].length).map(([kas, e]) => <details key={kas}><summary>{didzioji(beTasko(kas.replace(/:$/, '')))} – {kiek(e.length, 'eilutė', 'eilutės', 'eilučių')}</summary><ul>{e.map(({ x, radome }) => <li key={x.eilute}>{x.eilute} eilutė, {x.vardas}{radome && `: ${radome}`}</li>)}</ul></details>)}</div>;
+  return <div class="bedu-grupes">{[...m].sort((a, b) => b[1].length - a[1].length).map(([kas, e]) => <details key={kas}><summary>{didzioji(beTasko(kas.replace(/([,.] radome|:)$/i, '')))} – {kiek(e.length, 'eilutė', 'eilutės', 'eilučių')}</summary><ul>{e.map(({ x, radome }) => <li key={x.eilute}>{x.eilute} eilutė, {x.vardas}{radome && `: ${radome}`}</li>)}</ul></details>)}</div>;
 }
 
 const truksta = (p: Pasiulymas) => sujungti(p.truksta.map((l) => klausimas(l).trumpai.toLowerCase()));
