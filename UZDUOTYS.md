@@ -118,7 +118,7 @@ Būsenos: `NEATLIKTA`, `TIKRINAMA` (Code sako, kad baigė), `PRIIMTA` (vadovas p
 
 # Tarp 1 ir 2 rato (12-28 14:25)
 
-**Duomenys atnaujinti:** `priemones.json` dabar 69 įrašai, 29 savivaldybės; `profiliai.json` 13 profilių, variklis sutampa 896 iš 897 (likęs – 7 užduotis). Paleisk `npm run duomenys`. Nauja medžiaga: `VIESIEJI-PIRKIMAI.md`, `ATMETIMO-PRIEZASTYS.md`, `KONKURENTAI.md`, `NEITRAUKTA.md`.
+**Duomenys atnaujinti:** `priemones.json` dabar 77 įrašai, 33 savivaldybės; `profiliai.json` 15 profilių, variklis sutampa 1154 iš 1155 (likęs – 7 užduotis). Paleisk `npm run duomenys`. Nauja medžiaga: `VIESIEJI-PIRKIMAI.md`, `ATMETIMO-PRIEZASTYS.md`, `KONKURENTAI.md`, `NEITRAUKTA.md`.
 
 ## 14. Plano datos: teikti pradžioje, o ne paskutinę savaitę
 - **Kodėl svarbu:** elektriko plane parašyta „rugsėjo 25 d. Pateikti paraišką“, nors savivaldybės priėmimas prasideda vasario 1 d. ir pinigai gali baigtis anksčiau. Telšiuose 2026 m. jie baigėsi balandžio 15 d. Žmogus, paklausęs mūsų plano, liks be pinigų. Tai žalingas patarimas.
@@ -161,10 +161,10 @@ Būsenos: `NEATLIKTA`, `TIKRINAMA` (Code sako, kad baigė), `PRIIMTA` (vadovas p
 
 **Naujo kodo nuo 13:49 nėra, todėl tikrinau tą patį 960b4be su tikrais duomenimis.** Praėjo: build, 103 testai, 38 naršyklės testai, 69 priemonių puslapiai be klaidų konsolėje. Perpildytas vienas (20 užduotis). Eilė: 7, 8, 14, 15, 16, 9, 10, 19, 20, tada kita.
 
-## 19. Antraštė visiems 13 profilių
+## 19. Antraštė visiems profiliams
 - **Kodėl svarbu:** patikrinau antraštę visiems profiliams. Kirpėjai, bedarbei kepėjai ir sodybos kūrėjui „realiausia“ yra „Erasmus jauniesiems verslininkams“ (stažuotė užsienyje), nors jie nori įrangos. Ūkininkui siūlomas kvietimas, kuriam liko 2 dienos ir reikia partnerių. Teisinga antraštė buvo tik 2 profiliams iš 13.
 - **Ką padaryti:** papildyti 8 užduoties rikiavimą: 1) tikslas turi sutapti, kitaip priemonė niekada nebūna antraštėje; 2) jei iki termino liko mažiau dienų nei mūsų pačių vertinamas darbas (arba mažiau nei 7), į antraštę netinka, kortelėje „Liko 2 dienos, greičiausiai nebespėsite“; 3) `ruoskis` dotacija, prasidedanti per 6 mėnesius ir tinkanti tikslui, yra prieš `gali_dabar` paskolą; 4) jei nėra nieko – sąžiningas sakinys, o ne artimiausias atsitiktinis variantas.
-- **Kaip tikrinsiu:** `profiliai.json` naujas laukas `pirmoji`: 13 iš 13 sutampa; `null` reiškia, kad antraštėje pasakyta, jog negrąžinamų pinigų šiam tikslui neradome arba trūksta atsakymo. Įdėk tai į `npm test`.
+- **Kaip tikrinsiu:** `profiliai.json` naujas laukas `pirmoji`: 15 iš 15 sutampa; `null` reiškia, kad antraštėje pasakyta, jog negrąžinamų pinigų šiam tikslui neradome arba trūksta atsakymo. Įdėk tai į `npm test`.
 - **Svarba:** A
 - **Būsena:** NEATLIKTA
 
@@ -180,4 +180,11 @@ Būsenos: `NEATLIKTA`, `TIKRINAMA` (Code sako, kad baigė), `PRIIMTA` (vadovas p
 - **Ką padaryti:** po pavadinimu visur rodyti `skelbia`. Pradžios ekrane „53 iš 53 galimybių“ paaiškinti: kiek dar priemonių yra uždarytos ir laukia kito kvietimo.
 - **Kaip tikrinsiu:** terminų puslapyje `elektrikas`: matoma „Šiaulių rajono savivaldybė“; `.ics` įvykio pavadinime taip pat.
 - **Svarba:** B
+- **Būsena:** NEATLIKTA
+
+## 22. Pasakyti, ką žinome apie žmogaus savivaldybę
+- **Kodėl svarbu:** vilnietis ar panevėžietis dabar negauna jokio ženklo, ar jo savivaldybė nieko neduoda, ar mes jos nepatikrinome. Tyla čia yra melas: Vilniuje, Kaune, Klaipėdoje ir Panevėžyje gyvena didelė dalis vartotojų.
+- **Ką padaryti:** naujas failas `DUOMENYS/savivaldybes.json` (aprašas `SCHEMA.md`). Rezultatuose viena eilutė pagal `verslo_programa`: `yra` – nieko papildomo; `yra_be_salygu` – „Jūsų savivaldybė turi programą, bet sąlygų dar nepatikrinome“ ir `pastaba`; `nerasta` – `pastaba`; `netikrinta` – sąžiningai pasakyti. `npm run duomenys` parsiunčia ir šį failą.
+- **Kaip tikrinsiu:** `mb-3-zmones` (Kaunas), `bedarbis-pradeda` (Utena) ir Visaginas: trys skirtingi sakiniai; `elektrikas`: eilutės nėra.
+- **Svarba:** A
 - **Būsena:** NEATLIKTA

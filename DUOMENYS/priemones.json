@@ -5568,5 +5568,598 @@
   "ko_nezinom": [
    "2028 m. stipendijų datos"
   ]
+ },
+ {
+  "id": "vvg-varenos-pradzia",
+  "pavadinimas": "Ne žemės ūkio verslo pradžia kaime (LEADER, Nr. 9)",
+  "skelbia": "Varėnos krašto vietos veiklos grupė",
+  "tipas": "dotacija",
+  "statusas": "atviras",
+  "suma": {
+   "min": null,
+   "max": 65000,
+   "tekstas": "iki 65 000 €"
+  },
+  "intensyvumas": {
+   "max": 65,
+   "tekstas": "iki 65 %"
+  },
+  "terminas": {
+   "nuo": "2026-12-17",
+   "iki": "2027-01-27",
+   "tekstas": "2026 m. gruodžio 17 – 2027 m. sausio 27 d."
+  },
+  "tikslai": [
+   "steigimas",
+   "iranga",
+   "patalpos",
+   "idarbinimas"
+  ],
+  "salygos": [
+   {
+    "laukas": "savivaldybe",
+    "op": "lygu",
+    "reiksme": "Varėnos r.",
+    "jei_ne": "netinka",
+    "tekstas": "Veikla turi būti Varėnos r. savivaldybėje"
+   },
+   {
+    "laukas": "formos",
+    "op": "bent_viena",
+    "reiksme": [
+     "individuali_veikla",
+     "verslo_liudijimas",
+     "mb",
+     "uab",
+     "ii",
+     "gyventojas",
+     "ukininkas"
+    ],
+    "jei_ne": "netinka",
+    "tekstas": "Žmogui, ūkininkui arba labai mažai ar mažai įmonei"
+   },
+   {
+    "laukas": "kaimo_vietove",
+    "op": "lygu",
+    "reiksme": true,
+    "jei_ne": "netinka",
+    "tekstas": "Rajone, bet ne Varėnos mieste"
+   }
+  ],
+  "rankines_salygos": [
+   "Skirta tik naujai veiklai pradėti, ne esamai plėsti",
+   "Reikia verslo plano; partnerių būti negali"
+  ],
+  "pirma_diena": [
+   "Šiandien paskambinkite +370 699 91 184: iki termino liko mėnuo",
+   "Atsisiųskite verslo plano formą iš grupės puslapio",
+   "Paklauskite, ar jūsų veikla laikoma nauja, jei jau dirbate"
+  ],
+  "atmetimo_rizika": "Prašoma pinigų veiklai, kuri jau vykdoma.",
+  "saltiniai": [
+   {
+    "pavadinimas": "Varėnos krašto VVG: kvietimai",
+    "url": "https://varenosvvg.lt/vvg-kvietimai-vvg/",
+    "oficialus": true
+   },
+   {
+    "pavadinimas": "Suma ir pareiškėjai",
+    "url": "https://fundmap.lt/kvietimai/varenos-rajono-savivaldybe",
+    "oficialus": false
+   }
+  ],
+  "patikrinta": "2026-12-28",
+  "patikimumas": "dalinai",
+  "ko_nezinom": [
+   "Suma, procentas ir pareiškėjų sąrašas paimti iš antrinio puslapio, pasitikrinkite kvietimo tekste"
+  ],
+  "kontaktai": "info@varenosvvg.lt, +370 699 91 184",
+  "konkurencija": "Kvietimui skirta 130 000 €: užteks maždaug dviem didžiausiems projektams"
+ },
+ {
+  "id": "vvg-varenos-bendruomenes",
+  "pavadinimas": "Bendruomenių ir NVO projektai (LEADER)",
+  "skelbia": "Varėnos krašto vietos veiklos grupė",
+  "tipas": "dotacija",
+  "statusas": "planuojamas",
+  "suma": {
+   "min": null,
+   "max": null,
+   "tekstas": "suma bus kvietimo dokumente"
+  },
+  "intensyvumas": {
+   "max": null,
+   "tekstas": null
+  },
+  "terminas": {
+   "nuo": "2027-02-15",
+   "iki": null,
+   "tekstas": "nuo 2027 m. vasario 15 d. (preliminaru), maždaug iki kovo pabaigos"
+  },
+  "tikslai": [
+   "bendruomenes_veikla"
+  ],
+  "salygos": [
+   {
+    "laukas": "savivaldybe",
+    "op": "lygu",
+    "reiksme": "Varėnos r.",
+    "jei_ne": "netinka",
+    "tekstas": "Veikla turi būti Varėnos r. savivaldybėje"
+   },
+   {
+    "laukas": "formos",
+    "op": "bent_viena",
+    "reiksme": [
+     "bendruomene",
+     "asociacija",
+     "vsi"
+    ],
+    "jei_ne": "netinka",
+    "tekstas": "Bendruomenėms ir nevyriausybinėms organizacijoms"
+   }
+  ],
+  "rankines_salygos": [
+   "Laisvalaikiui ir įtraukčiai skirtiems projektams"
+  ],
+  "pirma_diena": [
+   "Parašykite info@varenosvvg.lt ir paprašykite ankstesnio kvietimo Nr. 7 dokumentų"
+  ],
+  "atmetimo_rizika": "Pavėluotai pradėta rengti paraiška.",
+  "saltiniai": [
+   {
+    "pavadinimas": "Varėnos krašto VVG: kvietimai",
+    "url": "https://varenosvvg.lt/vvg-kvietimai-vvg/",
+    "oficialus": true
+   }
+  ],
+  "patikrinta": "2026-12-28",
+  "patikimumas": "dalinai",
+  "ko_nezinom": [
+   "Suma ir procentas",
+   "Pabaigos data: puslapyje klaidingai parašyta 2026 m. kovo 30 d."
+  ],
+  "kontaktai": "info@varenosvvg.lt, +370 699 91 184"
+ },
+ {
+  "id": "svv-varenos-r",
+  "pavadinimas": "Smulkaus ir vidutinio verslo rėmimas",
+  "skelbia": "Varėnos rajono savivaldybė",
+  "tipas": "dotacija",
+  "statusas": "nuolatinis",
+  "suma": {
+   "min": null,
+   "max": 6000,
+   "tekstas": "iki 6 000 € per metus: reklamai iki 3 000 €, patalpų atnaujinimui 2 400 €, įrankiams naujai darbo vietai 1 500 €, kasos aparatui ir el. parduotuvei po 1 000 €"
+  },
+  "intensyvumas": {
+   "max": 100,
+   "tekstas": "reklamai ir įrankiams iki 100 %, el. parduotuvei ir kasos aparatui 80 %, nuomai 50 %"
+  },
+  "terminas": {
+   "nuo": null,
+   "iki": null,
+   "tekstas": "Puslapyje terminas nenurodytas"
+  },
+  "tikslai": [
+   "steigimas",
+   "iranga",
+   "idarbinimas",
+   "rinkodara",
+   "skaitmeninimas",
+   "patalpos",
+   "energetika"
+  ],
+  "salygos": [
+   {
+    "laukas": "savivaldybe",
+    "op": "lygu",
+    "reiksme": "Varėnos r.",
+    "jei_ne": "netinka",
+    "tekstas": "Veikla turi būti Varėnos r. savivaldybėje"
+   },
+   {
+    "laukas": "formos",
+    "op": "bent_viena",
+    "reiksme": [
+     "individuali_veikla",
+     "verslo_liudijimas",
+     "mb",
+     "uab",
+     "ii"
+    ],
+    "jei_ne": "netinka",
+    "tekstas": "Mažai ar vidutinei įmonei arba verslu besiverčiančiam žmogui"
+   }
+  ],
+  "rankines_salygos": [
+   "Viena paraiška – ne daugiau kaip trys išlaidų rūšys",
+   "Išlaidos ne senesnės kaip 12 mėnesių, naujos darbo vietos – 18 mėnesių",
+   "Įrankiai remiami tik kuriant naują darbo vietą"
+  ],
+  "pirma_diena": [
+   "Paskambinkite +370 310 32 016 ir paklauskite, ar priimama sausį",
+   "Pasirinkite iki trijų išlaidų rūšių ir susidėkite sąskaitas"
+  ],
+  "atmetimo_rizika": "Įrankiai pirkti be naujos darbo vietos.",
+  "saltiniai": [
+   {
+    "pavadinimas": "Varėnos rajono savivaldybė",
+    "url": "https://varena.lt/naujienos/verslininkai-jau-gali-pasinaudoti-nauja-paramos-priemone-kompensuojama-dalis-islaidu-uz-ismaniuosius-kasos-aparatus/",
+    "oficialus": true
+   }
+  ],
+  "patikrinta": "2026-12-28",
+  "patikimumas": "patvirtinta",
+  "ko_nezinom": [
+   "Priėmimo terminas",
+   "Ar 2027 m. sumos nesikeis (puslapis 2025 m. lapkričio)"
+  ],
+  "kontaktai": "+370 310 32 016",
+  "avansas": 0,
+  "tvarka": "pirma_pirkti"
+ },
+ {
+  "id": "svv-kaisiadoriu-ideja",
+  "pavadinimas": "Subsidija verslo idėjai",
+  "skelbia": "Kaišiadorių rajono savivaldybė",
+  "tipas": "dotacija",
+  "statusas": "atviras",
+  "suma": {
+   "min": null,
+   "max": 3000,
+   "tekstas": "iki 3 000 €"
+  },
+  "intensyvumas": {
+   "max": null,
+   "tekstas": null
+  },
+  "terminas": {
+   "nuo": "2027-02-01",
+   "iki": "2027-03-31",
+   "tekstas": "kasmet vasario 1 – kovo 31 d."
+  },
+  "tikslai": [
+   "steigimas",
+   "iranga"
+  ],
+  "salygos": [
+   {
+    "laukas": "savivaldybe",
+    "op": "lygu",
+    "reiksme": "Kaišiadorių r.",
+    "jei_ne": "netinka",
+    "tekstas": "Veikla turi būti Kaišiadorių r. savivaldybėje"
+   },
+   {
+    "laukas": "formos",
+    "op": "bent_viena",
+    "reiksme": [
+     "individuali_veikla",
+     "verslo_liudijimas",
+     "mb",
+     "uab",
+     "ii"
+    ],
+    "jei_ne": "netinka",
+    "tekstas": "Smulkiojo verslo subjektui"
+   },
+   {
+    "laukas": "veiklos_men",
+    "op": "ne_daugiau",
+    "reiksme": 60,
+    "jei_ne": "netinka",
+    "tekstas": "Veikla ne ilgesnė kaip 5 metai"
+   }
+  ],
+  "rankines_salygos": [
+   "Ir registracija, ir pagrindinė veikla turi būti Kaišiadorių rajone"
+  ],
+  "pirma_diena": [
+   "Vienu puslapiu aprašykite idėją, kainą ir pajamas",
+   "Paskambinkite +370 346 20 450 ir paklauskite, ar tinka individuali veikla",
+   "Teikite vasario pradžioje"
+  ],
+  "atmetimo_rizika": "Veikla vykdoma kitoje savivaldybėje.",
+  "saltiniai": [
+   {
+    "pavadinimas": "Kaišiadorių rajono savivaldybė",
+    "url": "https://kaisiadorys.lt/verslininkams/parama-verslui/75",
+    "oficialus": true
+   }
+  ],
+  "patikrinta": "2026-12-28",
+  "patikimumas": "patvirtinta",
+  "ko_nezinom": [
+   "Ar tinka individuali veikla",
+   "Procentas (nuostatuose)"
+  ],
+  "kontaktai": "dokumentai@kaisiadorys.lt, +370 346 20 450"
+ },
+ {
+  "id": "svv-kaisiadoriu-islaidos",
+  "pavadinimas": "Steigimo, privalomų mokymų ir parodų išlaidos",
+  "skelbia": "Kaišiadorių rajono savivaldybė",
+  "tipas": "dotacija",
+  "statusas": "nuolatinis",
+  "suma": {
+   "min": null,
+   "max": 200,
+   "tekstas": "mokymams ir parodoms iki 200 €, steigimui iki 150 €"
+  },
+  "intensyvumas": {
+   "max": 100,
+   "tekstas": "steigimui ir mokymams 100 %, parodoms 50 %"
+  },
+  "terminas": {
+   "nuo": null,
+   "iki": null,
+   "tekstas": "Priimama ištisus metus"
+  },
+  "tikslai": [
+   "steigimas",
+   "mokymai",
+   "eksportas"
+  ],
+  "salygos": [
+   {
+    "laukas": "savivaldybe",
+    "op": "lygu",
+    "reiksme": "Kaišiadorių r.",
+    "jei_ne": "netinka",
+    "tekstas": "Veikla turi būti Kaišiadorių r. savivaldybėje"
+   },
+   {
+    "laukas": "formos",
+    "op": "bent_viena",
+    "reiksme": [
+     "individuali_veikla",
+     "verslo_liudijimas",
+     "mb",
+     "uab",
+     "ii"
+    ],
+    "jei_ne": "netinka",
+    "tekstas": "Smulkiojo verslo subjektui"
+   },
+   {
+    "laukas": "veiklos_men",
+    "op": "ne_daugiau",
+    "reiksme": 60,
+    "jei_ne": "netinka",
+    "tekstas": "Veikla ne ilgesnė kaip 5 metai"
+   }
+  ],
+  "rankines_salygos": [
+   "Mokymai tik privalomi: darbų sauga, priešgaisrinė sauga, apskaita"
+  ],
+  "pirma_diena": [
+   "Nusiųskite prašymą su sąskaita dokumentai@kaisiadorys.lt"
+  ],
+  "atmetimo_rizika": "Mokymai nėra iš privalomų sąrašo.",
+  "saltiniai": [
+   {
+    "pavadinimas": "Kaišiadorių rajono savivaldybė",
+    "url": "https://kaisiadorys.lt/verslininkams/parama-verslui/75",
+    "oficialus": true
+   }
+  ],
+  "patikrinta": "2026-12-28",
+  "patikimumas": "patvirtinta",
+  "ko_nezinom": [
+   "Ar tinka individuali veikla"
+  ],
+  "kontaktai": "dokumentai@kaisiadorys.lt, +370 346 20 450",
+  "avansas": 0,
+  "tvarka": "pirma_pirkti"
+ },
+ {
+  "id": "ukiai-taurages-r",
+  "pavadinimas": "Ūkininkų rėmimo programa",
+  "skelbia": "Tauragės rajono savivaldybė",
+  "tipas": "dotacija",
+  "statusas": "uzdarytas",
+  "suma": {
+   "min": null,
+   "max": 5000,
+   "tekstas": "melioracijos remontui iki 5 000 €, srutų tvarkymui iki 2 500 €, ekologiniam sertifikavimui iki 1 000 €, dirvožemio tyrimams iki 300 €"
+  },
+  "intensyvumas": {
+   "max": 80,
+   "tekstas": "tyrimams 80 %, srutoms 70 %, melioracijai 50–70 %"
+  },
+  "terminas": {
+   "nuo": null,
+   "iki": "2026-04-15",
+   "tekstas": "2026 m. priimta kovo 15 – balandžio 15 d., 2027 m. data nepaskelbta"
+  },
+  "tikslai": [
+   "ukio_modernizavimas"
+  ],
+  "salygos": [
+   {
+    "laukas": "savivaldybe",
+    "op": "lygu",
+    "reiksme": "Tauragės r.",
+    "jei_ne": "netinka",
+    "tekstas": "Veikla turi būti Tauragės r. savivaldybėje"
+   },
+   {
+    "laukas": "formos",
+    "op": "bent_viena",
+    "reiksme": [
+     "ukininkas",
+     "kooperatyvas",
+     "uab",
+     "mb"
+    ],
+    "jei_ne": "netinka",
+    "tekstas": "Registruotam ūkiui ar valdai"
+   },
+   {
+    "laukas": "sektorius",
+    "op": "lygu",
+    "reiksme": "zemes_ukis",
+    "jei_ne": "netinka",
+    "tekstas": "Veikla turi būti žemės ūkis"
+   }
+  ],
+  "rankines_salygos": [
+   "Technikos pirkimas neremiamas"
+  ],
+  "pirma_diena": [
+   "Pasižymėkite kalendoriuje kovo 15 d.",
+   "Paskambinkite +370 700 11 220 ir paklauskite 2027 m. sąlygų"
+  ],
+  "atmetimo_rizika": "Prašoma technikai, kurios programa neremia.",
+  "saltiniai": [
+   {
+    "pavadinimas": "Tauragės rajono savivaldybė",
+    "url": "https://taurage.lt/kvietimas-teikti-paraiskas-ukininku-remimo-programai-nuo-kovo-15-d-iki-balandzio-15-d/",
+    "oficialus": true
+   }
+  ],
+  "patikrinta": "2026-12-28",
+  "patikimumas": "patvirtinta",
+  "ko_nezinom": [
+   "2027 m. data"
+  ],
+  "kontaktai": "+370 700 11 220"
+ },
+ {
+  "id": "nvo-taurages-r",
+  "pavadinimas": "Nevyriausybinių organizacijų rėmimo programa",
+  "skelbia": "Tauragės rajono savivaldybė",
+  "tipas": "dotacija",
+  "statusas": "nuolatinis",
+  "suma": {
+   "min": null,
+   "max": null,
+   "tekstas": "suma tvarkos apraše"
+  },
+  "intensyvumas": {
+   "max": null,
+   "tekstas": null
+  },
+  "terminas": {
+   "nuo": null,
+   "iki": null,
+   "tekstas": "Kas ketvirtį: iki sausio 15, balandžio 15, liepos 15 ir spalio 15 d."
+  },
+  "tikslai": [
+   "bendruomenes_veikla"
+  ],
+  "salygos": [
+   {
+    "laukas": "savivaldybe",
+    "op": "lygu",
+    "reiksme": "Tauragės r.",
+    "jei_ne": "netinka",
+    "tekstas": "Veikla turi būti Tauragės r. savivaldybėje"
+   },
+   {
+    "laukas": "formos",
+    "op": "bent_viena",
+    "reiksme": [
+     "asociacija",
+     "bendruomene",
+     "vsi"
+    ],
+    "jei_ne": "netinka",
+    "tekstas": "Rajone veikiančioms nevyriausybinėms organizacijoms"
+   }
+  ],
+  "rankines_salygos": [
+   "Bendruomenėms yra ir atskira Bendruomenių rėmimo programa"
+  ],
+  "pirma_diena": [
+   "Atsisiųskite paraiškos formą ir pateikite iki sausio 15 d.",
+   "Pasitikrinkite, ar turite NVO žymą registre"
+  ],
+  "atmetimo_rizika": "Praleistas ketvirčio terminas.",
+  "saltiniai": [
+   {
+    "pavadinimas": "Tauragės rajono savivaldybė",
+    "url": "https://taurage.lt/veiklos-sritys/nevyriausybines-organizacijos/",
+    "oficialus": true
+   }
+  ],
+  "patikrinta": "2026-12-28",
+  "patikimumas": "dalinai",
+  "ko_nezinom": [
+   "Projekto suma ir procentas (apraše)"
+  ],
+  "kontaktai": "+370 700 11 220"
+ },
+ {
+  "id": "iniciatyvos-kaunui",
+  "pavadinimas": "„Iniciatyvos Kaunui“",
+  "skelbia": "Kauno miesto savivaldybė",
+  "tipas": "dotacija",
+  "statusas": "atviras",
+  "suma": {
+   "min": null,
+   "max": null,
+   "tekstas": "suma priklauso nuo kvietimo"
+  },
+  "intensyvumas": {
+   "max": null,
+   "tekstas": null
+  },
+  "terminas": {
+   "nuo": null,
+   "iki": "2027-01-11",
+   "tekstas": "iki 2027 m. sausio 11 d."
+  },
+  "tikslai": [
+   "bendruomenes_veikla"
+  ],
+  "salygos": [
+   {
+    "laukas": "savivaldybe",
+    "op": "lygu",
+    "reiksme": "Kauno m.",
+    "jei_ne": "netinka",
+    "tekstas": "Veikla turi būti Kauno m. savivaldybėje"
+   },
+   {
+    "laukas": "formos",
+    "op": "bent_viena",
+    "reiksme": [
+     "asociacija",
+     "bendruomene",
+     "vsi"
+    ],
+    "jei_ne": "netinka",
+    "tekstas": "Nevyriausybinėms organizacijoms, asociacijoms ir miesto bendruomenėms"
+   }
+  ],
+  "rankines_salygos": [
+   "Kultūra, socialinė gerovė, vaikų ir jaunimo užimtumas, sportas, miesto plėtra, vietos iniciatyvos",
+   "Kiekvienas iš aštuonių kvietimų turi savo sąlygas"
+  ],
+  "pirma_diena": [
+   "Šiandien išsirinkite vieną kvietimą iniciatyvos.kaunas.lt: liko dvi savaitės",
+   "Prisijunkite prie paraiskos.kaunas.lt ir pasitikrinkite, ar veikia organizacijos paskyra"
+  ],
+  "atmetimo_rizika": "Pasirinktas ne tos srities kvietimas.",
+  "saltiniai": [
+   {
+    "pavadinimas": "Kauno miesto savivaldybė",
+    "url": "https://www.kaunas.lt/2026/12/01/idejos-ir-veiklos-miestui-iniciatyvos-kaunui-priimama-projektu-paraiskas-2027-iesiems/",
+    "oficialus": true
+   },
+   {
+    "pavadinimas": "Sritys ir kontaktai",
+    "url": "https://kaunaspilnas.lt/straipsniai/idejos-ir-veiklos-miestui-iniciatyvos-kaunui-priimama-projektu-paraiskas-2027-iesiems",
+    "oficialus": false
+   }
+  ],
+  "patikrinta": "2026-12-28",
+  "patikimumas": "dalinai",
+  "ko_nezinom": [
+   "Projekto sumos (kiekviename kvietime atskirai)"
+  ],
+  "kontaktai": "iniciatyvos@kaunas.lt"
  }
 ]

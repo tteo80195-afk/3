@@ -72,3 +72,7 @@ Code jo netaiso ranka, o pasiima: `git fetch origin && git show origin/uzduotys:
 | `skolos` | skola VMI ar Sodrai |
 | `de_minimis_3m` | € gauta per 3 metus |
 | `nuosavos_lesos` | € kiek gali įdėti pats |
+
+## `savivaldybes.json`
+
+Visos 60 savivaldybių. `verslo_programa`: `yra` (sąlygos `priemones.json`), `yra_be_salygu` (programa yra, bet oficialių sąlygų neperskaitėme), `nerasta` (ieškojome ir neradome), `netikrinta`. `pastaba` rodoma žmogui, `priemones` – susijusių įrašų `id`.

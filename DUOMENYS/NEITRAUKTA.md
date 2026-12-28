@@ -4,7 +4,7 @@
 
 Jis sudarytas kitam tikslui: gynybos, DI ir žaidimų produktams. Šio radaro žmonėms (meistrams, ūkininkams, bendruomenėms) dauguma įrašų netinka.
 
-**Patikrinta iš naujo ir įtraukta (13):** savivaldybių parama (29 savivaldybės), vietos veiklos grupės (Širvintos, Molėtai, Telšiai), DI sprendimų vystymas II, Verslumo skatinimas 3, ILTE „Startuok“, INVEST MTEP, Eurostars 12, Žaliasis eksperimentas, EIC Accelerator, Erasmus jauniesiems verslininkams, EUIPO fondas, STEP defence, skaitmeninių inovacijų centrai. Kultūros tarybos stipendija taip pat įtraukta kaip pasibaigusi.
+**Patikrinta iš naujo ir įtraukta (13):** savivaldybių parama (33 savivaldybės), vietos veiklos grupės (Širvintos, Molėtai, Telšiai, Varėna), DI sprendimų vystymas II, Verslumo skatinimas 3, ILTE „Startuok“, INVEST MTEP, Eurostars 12, Žaliasis eksperimentas, EIC Accelerator, Erasmus jauniesiems verslininkams, EUIPO fondas, STEP defence, skaitmeninių inovacijų centrai. Kultūros tarybos stipendija taip pat įtraukta kaip pasibaigusi.
 
 **Patikrinta iš naujo ir neįtraukta:**
 
@@ -25,6 +25,10 @@ Jis sudarytas kitam tikslui: gynybos, DI ir žaidimų produktams. Šio radaro ž
 ## Savivaldybės be oficialaus puslapio
 
 Joniškio r., Rokiškio r., Ignalinos r. ir Kelmės r. (ūkiams) kvietimai rasti tik vietos portaluose. Reikalavimas buvo tik oficialūs šaltiniai, todėl jie išimti iš `priemones.json`.
+
+## Savivaldybės be patikrintos verslo programos
+
+Visas sąrašas su pastabomis – `savivaldybes.json`. Didžiuosiuose miestuose (Vilnius, Kaunas, Klaipėda, Panevėžys) dabartinės išlaidų grąžinimo programos neradome.
 
 ## Kita
 

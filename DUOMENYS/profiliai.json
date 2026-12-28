@@ -454,7 +454,11 @@
      "svv-kedainiu-r",
      "vvg-moletu-turizmas",
      "vvg-moletu-verte",
-     "vvg-telsiu-verslas"
+     "vvg-telsiu-verslas",
+     "svv-varenos-r",
+     "svv-kaisiadoriu-ideja",
+     "svv-kaisiadoriu-islaidos",
+     "vvg-varenos-pradzia"
     ],
     "laukti": []
    }
@@ -578,6 +582,80 @@
     "laukti": []
    },
    "pastaba": "Tinka 1 000 € už įrankius net su 7 metų veikla, bet pirma reikia sutvarkyti skolą."
+  },
+  {
+   "id": "varena-keramike",
+   "aprasymas": "Keramikė be įregistruotos veiklos, 33 m., Varėnos r. kaimas",
+   "profilis": {
+    "formos": [
+     "gyventojas"
+    ],
+    "veiklos_men": 0,
+    "darbuotojai": 0,
+    "apyvarta": 0,
+    "savivaldybe": "Varėnos r.",
+    "kaimo_vietove": true,
+    "amzius": 33,
+    "uzt_registruotas": false,
+    "sektorius": "kultura",
+    "tikslai": [
+     "steigimas",
+     "iranga"
+    ],
+    "skolos": false,
+    "de_minimis_3m": 0,
+    "nuosavos_lesos": 9000
+   },
+   "pirmoji": "vvg-varenos-pradzia",
+   "laukiama": {
+    "gali_dabar": [
+     "ilte-verslumas3",
+     "erasmus-verslininkams",
+     "vvg-varenos-pradzia"
+    ],
+    "ruoskis": [],
+    "patikslink": [],
+    "laukti": [
+     "kulturos-stipendija"
+    ]
+   },
+   "pastaba": "Kvietimas atviras dabar, liko 30 dienų. Tai turi būti pirmas sakinys."
+  },
+  {
+   "id": "kauno-asociacija",
+   "aprasymas": "Kvartalo asociacija Kaune, vaikų užimtumas",
+   "profilis": {
+    "formos": [
+     "asociacija"
+    ],
+    "veiklos_men": 40,
+    "darbuotojai": 0,
+    "apyvarta": 3000,
+    "savivaldybe": "Kauno m.",
+    "kaimo_vietove": false,
+    "amzius": null,
+    "uzt_registruotas": false,
+    "sektorius": "socialine",
+    "tikslai": [
+     "bendruomenes_veikla"
+    ],
+    "skolos": false,
+    "de_minimis_3m": 0,
+    "nuosavos_lesos": 300
+   },
+   "pirmoji": "iniciatyvos-kaunui",
+   "laukiama": {
+    "gali_dabar": [
+     "uzt-subsidija",
+     "kam-nvo-2027",
+     "iniciatyvos-kaunui"
+    ],
+    "ruoskis": [],
+    "patikslink": [],
+    "laukti": [
+     "bendruomenine-veikla"
+    ]
+   }
   }
  ]
 }

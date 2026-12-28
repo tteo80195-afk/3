@@ -1,0 +1,373 @@
+{
+ "patikrinta": "2026-12-28",
+ "savivaldybes": {
+  "Akmenės r.": {
+   "verslo_programa": "yra_be_salygu",
+   "priemones": [],
+   "pastaba": "Pagal antrinį šaltinį 2026 m. priėmimas baigėsi gegužės 25 d."
+  },
+  "Alytaus m.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-alytaus-m"
+   ]
+  },
+  "Alytaus r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-alytaus-r"
+   ]
+  },
+  "Anykščių r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-anyksciu-r",
+    "uzt-vui"
+   ]
+  },
+  "Birštono": {
+   "verslo_programa": "netikrinta",
+   "priemones": [],
+   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
+  },
+  "Biržų r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-birzu-r",
+    "uzt-vui"
+   ]
+  },
+  "Druskininkų": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-druskininku"
+   ]
+  },
+  "Elektrėnų": {
+   "verslo_programa": "yra_be_salygu",
+   "priemones": [],
+   "pastaba": "Programa yra, bet teisės akto atidaryti nepavyko."
+  },
+  "Ignalinos r.": {
+   "verslo_programa": "yra_be_salygu",
+   "priemones": [
+    "uzt-vui"
+   ],
+   "pastaba": "Paskutinis kvietimas baigėsi 2026 m. lapkričio 20 d. Skambinkite +370 386 39140."
+  },
+  "Jonavos r.": {
+   "verslo_programa": "yra_be_salygu",
+   "priemones": [],
+   "pastaba": "Fondas veikia, sumos tik nuostatuose. Rašykite administracija@jonava.lt."
+  },
+  "Joniškio r.": {
+   "verslo_programa": "yra_be_salygu",
+   "priemones": [],
+   "pastaba": "Priimta 2026 m. balandžio 1 – gegužės 1 d. Skambinkite +370 426 56 368."
+  },
+  "Jurbarko r.": {
+   "verslo_programa": "yra_be_salygu",
+   "priemones": [],
+   "pastaba": "Naujos taisyklės patvirtintos 2026 m. gegužės 28 d., vertinama kas ketvirtį. Sąlygų oficialiame puslapyje neperskaitėme."
+  },
+  "Kaišiadorių r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-kaisiadoriu-ideja",
+    "svv-kaisiadoriu-islaidos"
+   ]
+  },
+  "Kalvarijos": {
+   "verslo_programa": "netikrinta",
+   "priemones": [
+    "uzt-vui"
+   ],
+   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
+  },
+  "Kauno m.": {
+   "verslo_programa": "nerasta",
+   "priemones": [
+    "iniciatyvos-kaunui"
+   ],
+   "pastaba": "Smulkiojo verslo išlaidų programos neradome. Organizacijoms yra „Iniciatyvos Kaunui“."
+  },
+  "Kauno r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-kauno-r"
+   ]
+  },
+  "Kazlų Rūdos": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "uzt-vui",
+    "svv-kazlu-rudos"
+   ]
+  },
+  "Kelmės r.": {
+   "verslo_programa": "netikrinta",
+   "priemones": [
+    "uzt-vui"
+   ],
+   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
+  },
+  "Kėdainių r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-kedainiu-r"
+   ]
+  },
+  "Klaipėdos m.": {
+   "verslo_programa": "nerasta",
+   "priemones": [],
+   "pastaba": "Radome tik 2019 m. tvarką; nėra įrodymų, kad kvietimai vis dar skelbiami."
+  },
+  "Klaipėdos r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-klaipedos-r"
+   ]
+  },
+  "Kretingos r.": {
+   "verslo_programa": "yra_be_salygu",
+   "priemones": [],
+   "pastaba": "2026 m. biudžete numatyta 60,3 tūkst. € verslui, bet sąlygos rastos tik 2022 m."
+  },
+  "Kupiškio r.": {
+   "verslo_programa": "yra_be_salygu",
+   "priemones": [],
+   "pastaba": "Programa minima 2026 m. savivaldybės analizėje, sąlygų neperskaitėme."
+  },
+  "Lazdijų r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-lazdiju-r"
+   ]
+  },
+  "Marijampolės": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-marijampoles",
+    "svv-marijampoles-projektai"
+   ]
+  },
+  "Mažeikių r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-mazeikiu-r"
+   ]
+  },
+  "Molėtų r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-moletu-r",
+    "vvg-moletu-turizmas",
+    "vvg-moletu-verte"
+   ]
+  },
+  "Neringos": {
+   "verslo_programa": "netikrinta",
+   "priemones": [],
+   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
+  },
+  "Pagėgių": {
+   "verslo_programa": "netikrinta",
+   "priemones": [],
+   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
+  },
+  "Pakruojo r.": {
+   "verslo_programa": "yra_be_salygu",
+   "priemones": [],
+   "pastaba": "Programa veikia, sumos tik apraše. Skambinkite +370 616 10 765."
+  },
+  "Palangos m.": {
+   "verslo_programa": "netikrinta",
+   "priemones": [],
+   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
+  },
+  "Panevėžio m.": {
+   "verslo_programa": "nerasta",
+   "priemones": [],
+   "pastaba": "Radome tik konsultacijų programą „Verslo skrydis“, ne pinigus."
+  },
+  "Panevėžio r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-panevezio-r"
+   ]
+  },
+  "Pasvalio r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-pasvalio-r"
+   ]
+  },
+  "Plungės r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-plunges-r"
+   ]
+  },
+  "Prienų r.": {
+   "verslo_programa": "netikrinta",
+   "priemones": [],
+   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
+  },
+  "Radviliškio r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-radviliskio-r"
+   ]
+  },
+  "Raseinių r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-raseiniu-r",
+    "uzt-vui"
+   ]
+  },
+  "Rietavo": {
+   "verslo_programa": "netikrinta",
+   "priemones": [
+    "vvg-telsiu-verslas",
+    "vvg-telsiu-ukis"
+   ],
+   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
+  },
+  "Rokiškio r.": {
+   "verslo_programa": "yra_be_salygu",
+   "priemones": [],
+   "pastaba": "Priimta 2026 m. balandžio 7 – gegužės 7 d. Skambinkite +370 659 34153."
+  },
+  "Skuodo r.": {
+   "verslo_programa": "netikrinta",
+   "priemones": [],
+   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
+  },
+  "Šakių r.": {
+   "verslo_programa": "yra_be_salygu",
+   "priemones": [],
+   "pastaba": "2026 m. paraiškos rinktos balandį ir spalį. Sąlygų neperskaitėme."
+  },
+  "Šalčininkų r.": {
+   "verslo_programa": "netikrinta",
+   "priemones": [],
+   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
+  },
+  "Šiaulių m.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "siauliu-m-iranga",
+    "siauliu-m-reklama",
+    "siauliu-m-nuoma",
+    "siauliu-m-konkursas-18-29",
+    "siauliu-m-konkursas-45",
+    "siauliu-m-inovatyvus"
+   ]
+  },
+  "Šiaulių r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-siauliu-r"
+   ]
+  },
+  "Šilalės r.": {
+   "verslo_programa": "yra_be_salygu",
+   "priemones": [],
+   "pastaba": "2025 m. programa buvo atnaujinama, naujų sąlygų neradome."
+  },
+  "Šilutės r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-silutes-r"
+   ]
+  },
+  "Širvintų r.": {
+   "verslo_programa": "netikrinta",
+   "priemones": [
+    "vvg-sirvintu-verslas",
+    "vvg-sirvintu-bendruomenes"
+   ],
+   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
+  },
+  "Švenčionių r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-svencioniu-r"
+   ]
+  },
+  "Tauragės r.": {
+   "verslo_programa": "yra_be_salygu",
+   "priemones": [
+    "ukiai-taurages-r",
+    "nvo-taurages-r"
+   ],
+   "pastaba": "Verslo programa veikia (priėmimas balandį ir spalį), naujausių sąlygų neperskaitėme. Skambinkite +370 700 11 220."
+  },
+  "Telšių r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-telsiu-r",
+    "vvg-telsiu-verslas",
+    "vvg-telsiu-ukis"
+   ]
+  },
+  "Trakų r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-traku-r"
+   ]
+  },
+  "Ukmergės r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-ukmerges-r"
+   ]
+  },
+  "Utenos r.": {
+   "verslo_programa": "yra_be_salygu",
+   "priemones": [],
+   "pastaba": "Programa numatyta 2026–2028 m. plane, 2027 m. kvietimo neradome. Rašykite info@utena.lt."
+  },
+  "Varėnos r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "vvg-varenos-pradzia",
+    "vvg-varenos-bendruomenes",
+    "svv-varenos-r"
+   ]
+  },
+  "Vilkaviškio r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-vilkaviskio-darbo-vieta",
+    "svv-vilkaviskio-nuolatine"
+   ]
+  },
+  "Vilniaus m.": {
+   "verslo_programa": "nerasta",
+   "priemones": [],
+   "pastaba": "Miesto programos, grąžinančios smulkiojo verslo išlaidas, neradome. Žiūrėkite valstybės priemones."
+  },
+  "Vilniaus r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "svv-vilniaus-r"
+   ]
+  },
+  "Visagino": {
+   "verslo_programa": "netikrinta",
+   "priemones": [
+    "uzt-vui"
+   ],
+   "pastaba": "Dar nepatikrinome. Paskambinkite savivaldybei ir paklauskite apie smulkiojo verslo rėmimą."
+  },
+  "Zarasų r.": {
+   "verslo_programa": "yra",
+   "priemones": [
+    "uzt-vui",
+    "svv-zarasu-r"
+   ]
+  }
+ }
+}
