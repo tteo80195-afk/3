@@ -32,6 +32,7 @@ Code jo netaiso ranka, o pasiima: `git fetch origin && git show origin/uzduotys:
 | `dokumentai` | sąrašas tekstų |
 | `avansas` | procentai, išmokami prieš išlaidas; `0` = grąžinama tik už jau sumokėtas išlaidas; lauko nėra = nežinoma |
 | `trukmes` | `{sprendimas_men, ismokejimas_men}`, kiekvienas gali būti `null` |
+| `tvarka` | `pirma_pirkti` (pinigai grąžinami tik už jau patirtas išlaidas) arba `pirma_teikti` (pirkus ar įdarbinus anksčiau, parama prarandama). Jei lauko nėra, šaltinyje nerasta: rodyti „pasitikslinkite“ |
 | `konkurencija` | tekstas su tikrais skaičiais, pvz. „2026 m. gautos 568 paraiškos“ |
 
 ## Sąlyga

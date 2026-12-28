@@ -50,14 +50,14 @@ Būsenos: `NEATLIKTA`, `TIKRINAMA` (Code sako, kad baigė), `PRIIMTA` (vadovas p
 - **Ką padaryti:** kortelėje įvedus planuojamą projekto sumą parodyti: kiek duos (ne daugiau už ribą), kiek savų, kiek reikės sumokėti iš anksto. Jei nuosavų lėšų mažiau, aiškus įspėjimas. Kai intensyvumas ar riba nežinomi, nerodyti išgalvoto skaičiaus.
 - **Kaip tikrinsiu:** projektas 10 000 €, intensyvumas 65 %, riba 5 000 € → duos 5 000, savų 5 000; be ribos → 6 500 ir 3 500; `intensyvumas.max: null` → parašyta „šaltinyje nenurodyta“.
 - **Svarba:** B
-- **Būsena:** TIKRINAMA (su tikrais duomenimis tikrinsiu kitame rate)
+- **Būsena:** GRĄŽINTA, žr. 15 užduotį (skaičiai teisingi: 5 000 ir 5 000; 6 500 ir 3 500; tikri duomenys be NaN; bet suma taikoma ir ten, kur netinka)
 
 ## 6. Pirmos dienos planas, kurį galima išsinešti
 - **Kodėl svarbu:** nuo „gali gauti“ iki „padariau“ dauguma sustoja. Lapas rankoje tai pakeičia.
 - **Ką padaryti:** mygtukas „Mano planas“: pasirinktos priemonės, žingsniai, dokumentai, kontaktai, terminai. Spausdinama į vieną–du A4 lapus; terminų `.ics` failas kalendoriui; nuoroda, kurioje atsakymai yra po `#` (nesiunčiami į serverį).
 - **Kaip tikrinsiu:** Playwright PDF ≤ 2 puslapiai su 3 priemonėmis, tekstas nenukirptas; `.ics` importuojasi (RFC 5545, `\r\n`, datos teisingos); nuoroda naujame lange atkuria tą patį rezultatą.
 - **Svarba:** B
-- **Būsena:** TIKRINAMA (su tikrais duomenimis tikrinsiu kitame rate)
+- **Būsena:** GRĄŽINTA, žr. 14 užduotį (PDF 1–2 lapai su 3 tikromis priemonėmis, `.ics` su CRLF, datos teisingos; bet siūlomos datos kenkia)
 
 ---
 
@@ -111,5 +111,46 @@ Būsenos: `NEATLIKTA`, `TIKRINAMA` (Code sako, kad baigė), `PRIIMTA` (vadovas p
 - **Kodėl svarbu:** iki tos ribos įstaiga gali paklausti vieno tiekėjo be skelbimo. Tai greičiausias kelias į pirmą viešąjį užsakymą.
 - **Ką padaryti:** atsakymas į tavo prašymą: Viešųjų pirkimų tarnyba nurodo, kad neskelbiama apklausa bendruoju atveju galima, kai numatoma sutarties vertė neviršija 15 000 € be PVM, ir tada galima kreiptis ir į vieną tiekėją. Šaltinis: `https://klausk.vpt.lt/hc/lt/articles/115005398229`. Parodyti pirkimų puslapyje su nuoroda ir laišku įstaigai („Dirbu rajone, galiu pateikti kainą darbams iki 15 000 €“). Išsami medžiaga bus `DUOMENYS/VIESIEJI-PIRKIMAI.md`.
 - **Kaip tikrinsiu:** riba, „be PVM“ ir nuoroda matomi; tekste nėra pažado, kad įstaiga privalo atsakyti.
+- **Svarba:** B
+- **Būsena:** NEATLIKTA
+
+---
+
+# Tarp 1 ir 2 rato (12-28 14:25)
+
+**Duomenys atnaujinti:** `priemones.json` dabar 69 įrašai, 29 savivaldybės; `profiliai.json` 13 profilių, variklis sutampa 896 iš 897 (likęs – 7 užduotis). Paleisk `npm run duomenys`. Nauja medžiaga: `VIESIEJI-PIRKIMAI.md`, `ATMETIMO-PRIEZASTYS.md`, `KONKURENTAI.md`, `NEITRAUKTA.md`.
+
+## 14. Plano datos: teikti pradžioje, o ne paskutinę savaitę
+- **Kodėl svarbu:** elektriko plane parašyta „rugsėjo 25 d. Pateikti paraišką“, nors savivaldybės priėmimas prasideda vasario 1 d. ir pinigai gali baigtis anksčiau. Telšiuose 2026 m. jie baigėsi balandžio 15 d. Žmogus, paklausęs mūsų plano, liks be pinigų. Tai žalingas patarimas.
+- **Ką padaryti:** `grafikas()` skaičiuoti nuo pradžios, kai `terminas.nuo` ateityje: „Pateikti paraišką“ = `nuo` (jei savaitgalis – kita darbo diena), o pasiruošimo darbai atgal nuo jos. Jei iki pradžios liko mažiau nei reikia darbams, suspausti, bet ne ankstesnė kaip šiandien. Kai priemonė jau atvira ar nuolatinė: pateikti per 3 savaites nuo šiandien, bet ne vėliau kaip 5 dienos iki `iki`. Paskutinę dieną rodyti atskirai kaip ribą. Konkursams su balais (`tipas: dotacija` ir terminas ilgesnis nei 0, bet trumpesnis nei 60 dienų) galima palikti skaičiavimą nuo galo.
+- **Kaip tikrinsiu:** `elektrikas` + `svv-siauliu-r`: „Pateikti paraišką“ 2027-02-01, visi darbai iki tos dienos, `.ics` tas pats. `sodyba-moletai` + `vvg-moletu-turizmas` (sausio 11 – vasario 22 d.): lieka nuo galo. Nė viena data ne praeityje.
+- **Svarba:** A
+- **Būsena:** NEATLIKTA
+
+## 15. Projekto sumą taikyti tik priemonėms, kurių tikslas sutampa
+- **Kodėl svarbu:** elektrikas įrašo 5 000 € įrankiams, o planas rodo: prekių ženklų fondas „duotų 700 €, jūsų dalis 4 300 €“, darbuotojo subsidija „duotų 3 750 €“. Įrankių nei vienas, nei kitas nefinansuoja. Tai klaidingi skaičiai prie teisingų priemonių. Jaunajam ūkininkui rodoma „jūsų dalis 0 €“, nes 100 % galioja ne visoms išlaidoms.
+- **Ką padaryti:** jei `tikslasSutampa === false`, sumos neskaičiuoti, rodyti `suma.tekstas` ir „Šiai priemonei reikia atskiro projekto“. Jei `intensyvumas.max` yra 100, bet `intensyvumas.tekstas` mini ir mažesnį procentą, rodyti „nuo mažesnio iki didesnio“ arba leisti pasirinkti, o „jūsų dalis 0 €“ nerodyti be paaiškinimo. Rezultatuose priemones, kurių tikslas nesutampa, rodyti atskirai po „Kitos galimybės, ne jūsų pirkiniui“.
+- **Kaip tikrinsiu:** `elektrikas`, 5 000 €: `sme-fund-2027` ir `uzt-subsidija` kortelėse ir PDF nėra „jūsų dalis“; `svv-siauliu-r` lieka 3 000 ir 2 000.
+- **Svarba:** A
+- **Būsena:** NEATLIKTA
+
+## 16. „Pirma pirkite“ arba „pirma teikite“
+- **Kodėl svarbu:** savivaldybės dažnai grąžina tik už jau nupirktą daiktą, o kitur nupirkus anksčiau parama prarandama. Tai dažniausia brangi klaida, ir nė vienas konkurentas jos aiškiai neparodo.
+- **Ką padaryti:** naujas nebūtinas laukas `tvarka` (17 įrašų jau turi). Kortelėje ir plane iškart po sumos viena eilutė: „Pirma nusipirkite ir apmokėkite, tada prašykite“ arba „Nepirkite, kol negavote patvirtinimo“. Kai lauko nėra: „Prieš pirkdami paklauskite, ar išlaidos turi būti patirtos iki ar po paraiškos“.
+- **Kaip tikrinsiu:** `svv-marijampoles` rodo pirmą variantą, `sme-fund-2027` antrą, `svv-siauliu-r` trečią; matoma ir PDF.
+- **Svarba:** A
+- **Būsena:** NEATLIKTA
+
+## 17. Planuotas kvietimas, kurio pradžia jau atėjo
+- **Kodėl svarbu:** sausio 12 d. Molėtų sodybos savininkui 60 000 € kvietimas vis dar bus tarp „Ruoškitės“, nors jis veikiausiai jau atviras ir baigsis po šešių savaičių. (Tai mano schemos spraga, ne tavo klaida.)
+- **Ką padaryti:** kai `planuojamas` ir `nuo <= šiandien <= iki`, verdiktas lieka `ruoskis`, bet kortelė rodoma pačiame viršuje su užrašu „Turėjo prasidėti sausio 11 d. Pasitikrinkite šiandien“, mygtuku į šaltinį ir likusiomis dienomis. Terminų puslapyje tas pats.
+- **Kaip tikrinsiu:** testas su data 2027-01-12, profilis `sodyba-moletai`: `vvg-moletu-turizmas` pirmas sąraše.
+- **Svarba:** B
+- **Būsena:** NEATLIKTA
+
+## 18. Smulkmenos, kurios gadina pasitikėjimą
+- **Kodėl svarbu:** skaičius, perskeltas per dvi eilutes, telefone skaitomas klaidingai: „nuo 3“ ir kitoje eilutėje „000 €“.
+- **Ką padaryti:** visuose iš duomenų rodomuose tekstuose tarp skaičiaus grupių ir prieš `€`, `%`, `d.`, `m.` dėti nelaužomą tarpą. PDF eilutė „Skelbia ir į klausimus atsako“ dabar stambesnė už pagrindinį tekstą, turi būti smulkesnė. Dokumentų sąrašas neturi likti vienas antrame lape, jei telpa pirmame.
+- **Kaip tikrinsiu:** 390 px ir PDF: nė viena suma neperskelta; `elektrikas` su 3 priemonėmis telpa į vieną lapą arba antrame lape yra daugiau nei dokumentai.
 - **Svarba:** B
 - **Būsena:** NEATLIKTA

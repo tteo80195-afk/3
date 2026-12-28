@@ -541,7 +541,8 @@
    "„Vienos įmonės“ deklaracija",
    "De minimis klausimynas"
   ],
-  "avansas": 0
+  "avansas": 0,
+  "tvarka": "pirma_teikti"
  },
  {
   "id": "ilte-startuok",
@@ -1598,7 +1599,8 @@
    "Datas skelbia Austrijos patentų tarnyba, EUIPO puslapio neatidarėme",
    "Ar individualios veiklos pakanka: pasitikrinkite prieš teikdami"
   ],
-  "avansas": 0
+  "avansas": 0,
+  "tvarka": "pirma_teikti"
  },
  {
   "id": "svv-druskininku",
@@ -1778,7 +1780,8 @@
    "Ar statybos ir remonto darbai laikomi paslaugomis: pasitikrinkite telefonu"
   ],
   "kontaktai": "+370 41 596 277",
-  "avansas": 0
+  "avansas": 0,
+  "tvarka": "pirma_pirkti"
  },
  {
   "id": "siauliu-m-reklama",
@@ -1874,7 +1877,8 @@
    "Veiklos trukmės riba šiai priemonei puslapyje aiškiai nepakartota"
   ],
   "kontaktai": "+370 41 596 277",
-  "avansas": 0
+  "avansas": 0,
+  "tvarka": "pirma_pirkti"
  },
  {
   "id": "siauliu-m-nuoma",
@@ -1948,7 +1952,8 @@
   "patikimumas": "patvirtinta",
   "ko_nezinom": [],
   "kontaktai": "+370 41 596 277",
-  "avansas": 0
+  "avansas": 0,
+  "tvarka": "pirma_pirkti"
  },
  {
   "id": "siauliu-m-konkursas-18-29",
@@ -2548,7 +2553,8 @@
    "Prašymo forma",
    "„Vienos įmonės“ deklaracija",
    "Išlaidų dokumentai"
-  ]
+  ],
+  "tvarka": "pirma_pirkti"
  },
  {
   "id": "svv-telsiu-r",
@@ -2632,7 +2638,8 @@
   ],
   "kontaktai": "info@telsiai.lt, (0 444) 22 358",
   "avansas": 0,
-  "konkurencija": "Programai buvo skirta 179 438,82 €, priėmimas sustabdytas jau balandžio 15 d."
+  "konkurencija": "Programai buvo skirta 179 438,82 €, priėmimas sustabdytas jau balandžio 15 d.",
+  "tvarka": "pirma_pirkti"
  },
  {
   "id": "svv-birzu-r",
@@ -2706,7 +2713,8 @@
    "2027 m. kvietimo data"
   ],
   "kontaktai": "+370 682 53930",
-  "avansas": 0
+  "avansas": 0,
+  "tvarka": "pirma_pirkti"
  },
  {
   "id": "svv-raseiniu-r",
@@ -3076,7 +3084,8 @@
   ],
   "kontaktai": "+370 695 83560",
   "avansas": 0,
-  "konkurencija": "2025 m. gautos apie 23 paraiškos, paremta 16"
+  "konkurencija": "2025 m. gautos apie 23 paraiškos, paremta 16",
+  "tvarka": "pirma_pirkti"
  },
  {
   "id": "uzt-pameistryste",
@@ -3147,7 +3156,8 @@
    "De minimis klausimynas (51 priedas)",
    "SVV statuso deklaracija",
    "„Vienos įmonės“ deklaracija"
-  ]
+  ],
+  "tvarka": "pirma_teikti"
  },
  {
   "id": "uzt-vui",
@@ -4126,7 +4136,8 @@
    "2027 m. data"
   ],
   "avansas": 0,
-  "kontaktai": "savivaldybe@plunge.lt, (0 448) 73 145"
+  "kontaktai": "savivaldybe@plunge.lt, (0 448) 73 145",
+  "tvarka": "pirma_pirkti"
  },
  {
   "id": "svv-kazlu-rudos",
@@ -4275,7 +4286,8 @@
    "Kompensavimo procentai"
   ],
   "avansas": 0,
-  "kontaktai": "info@trakai.lt, 0 528 58 323"
+  "kontaktai": "info@trakai.lt, 0 528 58 323",
+  "tvarka": "pirma_pirkti"
  },
  {
   "id": "svv-vilkaviskio-darbo-vieta",
@@ -4347,7 +4359,8 @@
    "2027 m. kvietimo data"
   ],
   "avansas": 0,
-  "kontaktai": "+370 342 60 062"
+  "kontaktai": "+370 342 60 062",
+  "tvarka": "pirma_pirkti"
  },
  {
   "id": "svv-vilkaviskio-nuolatine",
@@ -4417,7 +4430,8 @@
   "patikimumas": "patvirtinta",
   "ko_nezinom": [],
   "avansas": 0,
-  "kontaktai": "+370 342 60 062"
+  "kontaktai": "+370 342 60 062",
+  "tvarka": "pirma_pirkti"
  },
  {
   "id": "svv-lazdiju-r",
@@ -4500,7 +4514,8 @@
    "Ar 2027 m. tvarka nesikeis (puslapis atnaujintas 2026 m. balandį)"
   ],
   "avansas": 0,
-  "kontaktai": "info@lazdijai.lt, +370 318 66 108"
+  "kontaktai": "info@lazdijai.lt, +370 318 66 108",
+  "tvarka": "pirma_pirkti"
  },
  {
   "id": "svv-ukmerges-r",
@@ -4663,7 +4678,8 @@
    "Nuostatai patvirtinti 2025 m. balandį; puslapis senesnis, todėl sumas pasitikslinkite"
   ],
   "avansas": 0,
-  "kontaktai": "paslauga@marijampole.lt, +370 343 90 011"
+  "kontaktai": "paslauga@marijampole.lt, +370 343 90 011",
+  "tvarka": "pirma_pirkti"
  },
  {
   "id": "svv-marijampoles-projektai",
@@ -4826,7 +4842,8 @@
   ],
   "avansas": 0,
   "kontaktai": "info@kedainiutvic.lt, +370 347 56 900",
-  "konkurencija": "2025 m. paramą gavo 9 verslai, iš viso 17 288 €"
+  "konkurencija": "2025 m. paramą gavo 9 verslai, iš viso 17 288 €",
+  "tvarka": "pirma_pirkti"
  },
  {
   "id": "vvg-moletu-turizmas",
