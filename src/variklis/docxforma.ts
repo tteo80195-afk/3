@@ -6,7 +6,7 @@ import { rasykZip, zipFailai } from './zip';
  * jei savivaldybė formą pakeis, pildymas sustos su klaida, o ne įrašys ne ten.
  */
 export interface Vieta { /** Kelinta pastraipa ar lentelė dokumente. */ b: number; e?: number; l?: number; /** Kelinta pastraipa langelyje. */ p?: number }
-export type Irasas = { v: Vieta; tekstas: string; /** Vietoj esamo teksto (pavyzdžio, brūkšnelių). */ vietoj?: boolean } | { v: Vieta; pazymek: true };
+export type Irasas = { v: Vieta; tekstas: string; /** Vietoj esamo teksto (pavyzdžio, brūkšnelių). */ vietoj?: boolean; /** Tuščio langelio šriftas formoje kitoks: rašome šio langelio šriftu. */ kaip?: Vieta } | { v: Vieta; pazymek: true };
 export interface Zenklas { v: Vieta; yra: string }
 
 interface Mazgas { z: string; a: number; va: number; vg: number; g: number; vaikai: Mazgas[] }
@@ -43,7 +43,7 @@ export function pildykXml(x: string, irasai: Irasas[], zenklai: Zenklas[]): stri
     const p = pastraipa(m, i.v.p ?? 0);
     // Tuščias atsakymas pavyzdžio vietoje: savivaldybės pavyzdį ištriname, kad neliktų žmogaus prašyme.
     if (!i.tekstas.trim()) { const pirmas = i.vietoj && p.vaikai.find((y) => y.z !== 'w:pPr'); if (pirmas) keitimai.push({ a: pirmas.a, g: p.vg, t: '' }); continue; }
-    const ppr = vaikai(p, 'w:pPr')[0]; const r0 = vaikai(p, 'w:r').find((r) => vaikai(r, 'w:t').length); const rpr = (r0 && vaikai(r0, 'w:rPr')[0]) ?? (ppr && vaikai(ppr, 'w:rPr')[0]);
+    const ppr = vaikai(p, 'w:pPr')[0]; const r0 = vaikai(i.kaip ? pastraipa(rask(kunas, i.kaip), i.kaip.p ?? 0) : p, 'w:r').find((r) => vaikai(r, 'w:t').length); const rpr = (r0 && vaikai(r0, 'w:rPr')[0]) ?? (ppr && vaikai(ppr, 'w:rPr')[0]);
     // Šriftas ir dydis – formos; pavyzdžio kursyvo ir „(data)“ pakėlimo neperimame.
     const stilius = rpr ? x.slice(rpr.va, rpr.vg).replace(/<w:(vertAlign|i|iCs|ins|del|lang)\b[^>]*\/>/g, '') : '';
     const [r, ...kitos] = i.tekstas.trim().split(/\r?\n/).map((t) => `<w:r>${stilius ? `<w:rPr>${stilius}</w:rPr>` : ''}${t.split('\t').map((y) => (y ? `<w:t xml:space="preserve">${saugus(y)}</w:t>` : '')).join('<w:tab/>')}</w:r>`) as [string, ...string[]];

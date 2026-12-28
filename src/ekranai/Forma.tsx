@@ -11,7 +11,7 @@ import { arImone, daugiausia, formaPagal, formosIrasai, klausimaiKam, patikraFor
 import { atsisiusti, failoVardas, SkaiciausLaukas, SukciuIspejimas, TekstoLaukas } from '../ui/bendri';
 
 /** Formos failai įdėti į programą: naršyklė jų iš niekur nesisiunčia, veikia ir be interneto. */
-const FAILAI: Record<string, () => Promise<{ default: string }>> = { 'vilniaus-r': () => import('../../data/formos/vilniaus-r.docx?inline'), 'pasvalio-r': () => import('../../data/formos/pasvalio-r.docx?inline'), 'kaisiadoriu-r': () => import('../../data/formos/kaisiadoriu-r.docx?inline'), 'kauno-r': () => import('../../data/formos/kauno-r.docx?inline') };
+const FAILAI: Record<string, () => Promise<{ default: string }>> = { 'vilniaus-r': () => import('../../data/formos/vilniaus-r.docx?inline'), 'pasvalio-r': () => import('../../data/formos/pasvalio-r.docx?inline'), 'kaisiadoriu-r': () => import('../../data/formos/kaisiadoriu-r.docx?inline'), 'kauno-r': () => import('../../data/formos/kauno-r.docx?inline'), 'kaisiadoriu-ideja': () => import('../../data/formos/kaisiadoriu-ideja.docx?inline') };
 export async function uzpildyta(f: Forma, r: Reiksmes, imone: boolean, siandien: string): Promise<Uint8Array> {
   const url = (await FAILAI[f.failas]!()).default; const { pildykDocx } = await import('../variklis/docxforma');
   return pildykDocx(Uint8Array.from(atob(url.slice(url.indexOf(',') + 1)), (c) => c.charCodeAt(0)), formosIrasai(f, r, imone, siandien), f.zenklai);
@@ -100,7 +100,7 @@ function Rusys({ f, r, set }: { f: Forma; r: Reiksmes; set: Set }) {
       <ul class="zymimi formos-rusys">{f.rusys.map((x) => (
         <li key={x.id}>
           <label class="zymimas be-remo"><input type="checkbox" checked={x.id in r.rusys} onChange={(e) => { const yra = e.currentTarget.checked; set((s) => { const m = { ...s.rusys }; if (yra) m[x.id] = 0; else delete m[x.id]; return { rusys: m }; }); }} /><span>{x.pav}<small>{x.procentai ? `${x.procentai} % išlaidų, ` : ''}iki {eurai(x.riba)}. {x.pastaba}</small></span></label>
-          {x.id in r.rusys && !f.samatosEiluciu && <SkaiciausLaukas etikete={`Kiek sumokėjote: ${x.pav.toLowerCase()}`} vienetas="€" max={1e8} reiksme={r.rusys[x.id] || undefined} keisti={(n) => set((s) => ({ rusys: { ...s.rusys, [x.id]: n ?? 0 } }))} />}
+          {x.id in r.rusys && !f.samatosEiluciu && <SkaiciausLaukas etikete={`${f.kiekEtikete ?? 'Kiek sumokėjote'}: ${x.pav.toLowerCase()}`} vienetas="€" max={1e8} reiksme={r.rusys[x.id] || undefined} keisti={(n) => set((s) => ({ rusys: { ...s.rusys, [x.id]: n ?? 0 } }))} />}
         </li>))}</ul>
       {f.samatosEiluciu > 0 && <>
         <h2>Išlaidos</h2><p>Sumos be PVM.</p>
@@ -109,7 +109,7 @@ function Rusys({ f, r, set }: { f: Forma; r: Reiksmes; set: Set }) {
             <button type="button" class="tylus" aria-label={`Pašalinti: Išlaida ${i + 1}`} onClick={() => set((s) => ({ samata: s.samata.filter((_, n) => n !== i) }))}>Pašalinti</button></fieldset>); })}
         {r.samata.length < f.samatosEiluciu ? <p><button type="button" class="mygtukas antras" onClick={() => set((s) => ({ samata: [...s.samata, { pav: '', suma: 0 }] }))}>Pridėti išlaidą</button></p> : <p>Formoje telpa {f.samatosEiluciu} eilutės. Panašias išlaidas sujunkite.</p>}
       </>}
-      {zymeta > 0 && viso > 0 && riba > 0 && <p class="gerai" role="status">Išlaidų {euraiCentais(viso)}. Pagal ribas galima prašyti iki <b>{eurai(riba)}</b>.</p>}
+      {zymeta > 0 && viso > 0 && riba > 0 && <p class="gerai" role="status">{f.kiekEtikete ? <>Formoje įrašysime <b>{eurai(riba)}</b>.</> : <>Išlaidų {euraiCentais(viso)}. Pagal ribas galima prašyti iki <b>{eurai(riba)}</b>.</>}</p>}
     </>
   );
 }
@@ -121,19 +121,20 @@ function Priedai({ f, r, set, imone }: { f: Forma; r: Reiksmes; set: Set; imone:
     return f.priedoLapai ? <li key={p.id}><SkaiciausLaukas etikete={p.pav} vienetas="lap." max={999} reiksme={r.priedai[p.id]} keisti={(n) => keisti(Math.round(n ?? 0))} /></li>
       : <li key={p.id}><label class="zymimas be-remo"><input type="checkbox" checked={!!r.priedai[p.id]} onChange={(e) => keisti(e.currentTarget.checked ? 1 : 0)} /><span>{p.pav}</span></label></li>;
   };
-  return <><h2>Ką pridedate</h2><p>{f.priedoLapai ? 'Įrašykite, kiek lapų. Ko nepridedate, palikite tuščią.' : 'Pažymėkite tik tai, ką tikrai pridėsite.'}</p><ul class={`priedai${f.priedoLapai ? ' lapai' : ''}`}>{reikia.map(eil)}</ul>{kiti.length > 0 && <details open={kiti.some((p) => r.priedai[p.id])}><summary>Kiti dokumentai, jei tinka</summary><ul class={`priedai${f.priedoLapai ? ' lapai' : ''}`}>{kiti.map(eil)}</ul></details>}</>;
+  return <><h2>Ką pridedate</h2>{reikia.length > 0 ? <><p>{f.priedoLapai ? 'Įrašykite, kiek lapų. Ko nepridedate, palikite tuščią.' : 'Pažymėkite tik tai, ką tikrai pridėsite.'}</p><ul class={`priedai${f.priedoLapai ? ' lapai' : ''}`}>{reikia.map(eil)}</ul></> : <p>Su šiomis formomis kitų dokumentų pridėti neprašo.</p>}{kiti.length > 0 && <details open={kiti.some((p) => r.priedai[p.id])}><summary>Kiti dokumentai, jei tinka</summary><ul class={`priedai${f.priedoLapai ? ' lapai' : ''}`}>{kiti.map(eil)}</ul></details>}</>;
 }
 
 function Failas({ f, r, imone, siandien, truksta, adresas, kam }: { f: Forma; r: Reiksmes; imone: boolean; siandien: string; truksta: Truksta[]; adresas: (z: string) => string; kam: string }) {
   const [b, setB] = useState<'' | 'dirba' | 'gerai' | 'klaida'>(''); const svarbu = truksta.filter((x) => x.svarbu); const kita = truksta.filter((x) => !x.svarbu);
   const raktas = JSON.stringify(r); useEffect(() => setB(''), [raktas]);
-  const gauti = async () => { setB('dirba'); try { atsisiusti(new Blob([await uzpildyta(f, r, imone, siandien) as BlobPart], { type: DOCX }), `paraiska-${f.failas}${kam && `-${kam}`}.docx`); setB('gerai'); } catch { setB('klaida'); } };
+  const gauti = async (x: Forma) => { setB('dirba'); try { atsisiusti(new Blob([await uzpildyta(x, r, imone, siandien) as BlobPart], { type: DOCX }), `paraiska-${x.failas}${kam && `-${kam}`}.docx`); setB('gerai'); } catch { setB('klaida'); } };
   const eil = (x: Truksta) => <li key={x.z + x.tekstas} class={x.svarbu ? 'svarbi' : ''}><b>{x.svarbu ? 'Trūksta' : 'Žinokite'}</b> {x.tekstas}{x.z !== 'failas' && <> <a href={adresas(x.z)}>Taisyti</a></>}</li>;
   return (
     <>
       <h2>Užpildyta forma</h2>
       {truksta.length > 0 && <ul class="pastabos">{[...svarbu, ...kita].map(eil)}</ul>}
-      <p><button type="button" class="mygtukas" disabled={b === 'dirba'} onClick={gauti}>{svarbu.length ? 'Atsisiųsti nebaigtą formą (.docx)' : 'Atsisiųsti užpildytą formą (.docx)'}</button></p>
+      {f.kartu && <p>Savivaldybė prašo dviejų formų. Užpildėme abi iš tų pačių atsakymų.</p>}
+      <p class="mygtukai">{(f.kartu ? [f.kartu, f] : [f]).map((x) => <button key={x.failas} type="button" class="mygtukas" disabled={b === 'dirba'} onClick={() => gauti(x)}>{svarbu.length ? 'Atsisiųsti nebaigtą formą' : 'Atsisiųsti užpildytą formą'}{f.kartu && `: ${x.trumpai}`} (.docx)</button>)}</p>
       <p role="status">{b === 'gerai' && 'Atsisiųsta. Atverkite, perskaitykite ir tik tada pasirašykite.'}{b === 'klaida' && 'Nepavyko užpildyti. Atsisiųskite tuščią formą iš savivaldybės ir perrašykite tekstus iš šio puslapio.'}</p>
       <h2>Tada</h2>
       <ol><li>Pasirašykite. Parašo vietą palikome tuščią.</li><li>{f.kurSiusti}</li>{f.zinotina.map((x) => <li key={x}>{x}</li>)}</ol>

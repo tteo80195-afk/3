@@ -26,6 +26,8 @@ export interface Forma {
   kurSiusti: string; didziausia: number; /** Kiek metų galioja bendra riba. */ ribaPer: string; daugiausiaRusiu?: { n: number; tekstas: string };
   /** Kai bendros ribos nėra: ką savivaldybė sako apie dažnumą ir sumas. */ ribosTekstas?: string;
   /** Į formą rašoma prašoma dalis (pagal procentus ir ribą), o ne visa sumokėta suma. */ prasoma?: 'centais' | 'eurais';
+  /** Kai pinigai dar neišleisti: „Kiek prašote“ vietoj „Kiek sumokėjote“. */ kiekEtikete?: string;
+  /** Kita to paties prašymo forma: pildoma iš tų pačių atsakymų, atsisiunčiama atskirai. */ kartu?: Forma; /** Kaip vadinti failą, kai jų du. */ trumpai?: string;
   rusys: Rusis[]; klausimai: Klausimas[]; priedai: Priedas[]; priedoLapai: boolean; samatosEiluciu: number; zinotina: string[];
   zenklai: Zenklas[]; irasai: (r: Reiksmes, siandien: string) => Irasas[];
 }
@@ -34,6 +36,7 @@ export const TUSCIOS: Reiksmes = { t: {}, n: {}, b: {}, rusys: {}, priedai: {}, 
 const tx = (v: Vieta, tekstas: string | undefined, vietoj = false): Irasas[] => (tekstas?.trim() ? [{ v, tekstas: tekstas.trim(), ...(vietoj ? { vietoj } : {}) }] : []);
 const sk = (n: number | undefined) => (n === undefined ? undefined : n.toLocaleString('lt-LT', { maximumFractionDigits: 2 }).replace(/\u00a0/g, ' '));
 const cen = (n: number) => euraiCentais(n).replace(/\s*€$/, '').replace(/\u00a0/g, ' ');
+const eur = (n: number | undefined) => (n === undefined ? undefined : `${Number.isInteger(n) ? sk(n) : cen(n)} Eur`);
 const ilgaData = (d: string) => { const [m, men, dd] = d.split('-'); return `${m} m. ${MENESIAI_KILM[Number(men) - 1]} ${Number(dd)} d.`; };
 const menData = (d: string) => { const [m, men, dd] = d.split('-'); return `${m} m. ${MENESIAI_KILM[Number(men) - 1]} mėn. ${Number(dd)} d.`; };
 /** Kiek už šią išlaidų rūšį galima prašyti: dalis nuo sumokėtos sumos, bet ne daugiau už ribą. */
@@ -163,8 +166,9 @@ const KS = 'https://kaisiadorys.lt/verslininkams/parama-verslui/75';
 const KS_SIUSTI = 'Siųskite el. paštu dokumentai@kaisiadorys.lt arba atneškite į Kaišiadorių rajono savivaldybės administraciją, 119 kab.';
 /** Buveinė ir veiklos vieta formoje – vienas langelis. */
 const dviVietos = (r: Reiksmes) => { const [a, v] = [r.t.adresas?.trim(), r.t.veiklosAdresas?.trim()]; return a && v && a !== v ? `${a}\nVeikla: ${v}` : a || v; };
+const SUBSIDIJA: Rusis = { id: 'subsidija', pav: 'Subsidija verslo idėjai', procentai: null, riba: 3000, tikslai: ['steigimas', 'iranga'], v: { b: 33 } };
 export const KAISIADORIU: Forma = {
-  priemone: 'svv-kaisiadoriu-islaidos', pav: 'Paraiška suteikti paramą. Kaišiadorių rajono savivaldybės smulkiojo verslo skatinimo nuostatų 1 priedas', failas: 'kaisiadoriu-r', puslapis: KS, tikrinta: '2026-12-28',
+  priemone: 'svv-kaisiadoriu-islaidos', pav: 'Paraiška suteikti paramą. Kaišiadorių rajono savivaldybės smulkiojo verslo skatinimo nuostatų 1 priedas', failas: 'kaisiadoriu-r', trumpai: 'bendra paraiška', puslapis: KS, tikrinta: '2026-12-28',
   failoUrl: 'https://kaisiadorys.lt/lt/doclib/cv49drsvmez5yjzx9uhwxn1cc9yts6x5', failoSha256: 'e084e0579a32099f17149e96f8e15152d52a4931a69897bec3837af09d322cea',
   kurSiusti: KS_SIUSTI, didziausia: 550, ribaPer: 'vienoje paraiškoje', ribosTekstas: 'Per metus mokymams duoda iki 200 €, parodoms iš viso iki 400 €. Sumas rašykite be PVM.', prasoma: 'centais',
   rusys: [
@@ -184,15 +188,51 @@ export const KAISIADORIU: Forma = {
   zinotina: ['Tinka išlaidos, patirtos ne anksčiau kaip prieš 12 mėnesių iki prašymo.', 'Veikla turi būti ne ilgesnė kaip 5 metai, o buveinė ir pagrindinė veikla – Kaišiadorių rajone.', 'Netinka, jei savivaldybei ar „Sodrai“ skolingi 10 € ar daugiau.', 'Pasirašydami patvirtinate, kad jums nėra bankroto bylos ir kad nepažeidėte kitos paramos sutarties.'],
   zenklai: [
     { v: { b: 6 }, yra: '____' }, { v: { b: 8 }, yra: '____' }, { v: { b: 10 }, yra: '____' }, { v: { b: 11 }, yra: 'Pareiškėjo pavadinimas, buveinės adresas, telefono numeris' }, { v: { b: 19 }, yra: 'mėn.' },
-    { v: { b: 24 }, yra: 'steigimo' }, { v: { b: 25 }, yra: 'Pageidaujama dengti išlaidų suma – ____' }, { v: { b: 27 }, yra: 'Kvalifikacijos' }, { v: { b: 28 }, yra: 'Pageidaujama dengti išlaidų suma – ____' }, { v: { b: 30 }, yra: 'parodose' }, { v: { b: 31 }, yra: 'Pageidaujama dengti išlaidų suma – ____' }, { v: { b: 33 }, yra: 'Subsidija' },
+    { v: { b: 24 }, yra: 'steigimo' }, { v: { b: 25 }, yra: 'Pageidaujama dengti išlaidų suma – ____' }, { v: { b: 27 }, yra: 'Kvalifikacijos' }, { v: { b: 28 }, yra: 'Pageidaujama dengti išlaidų suma – ____' }, { v: { b: 30 }, yra: 'parodose' }, { v: { b: 31 }, yra: 'Pageidaujama dengti išlaidų suma – ____' }, { v: { b: 33 }, yra: 'Subsidija' }, { v: { b: 34 }, yra: 'Pageidaujama gauti subsidijos suma – ____' },
     ...['Įmonės pavadinimas', 'asmens kodas', 'PVM', 'Atsiskaitomoji', 'buveinės', 'Telefonas', 'pradžia', 'Darbuotojų', 'apyvarta', 'turto', 'Pagrindinė vykdoma'].map((yra, e) => ({ v: c(36, e, 0), yra })), { v: c(44, 0, 0), yra: 'užpildymo data' }, { v: c(44, 0, 1), yra: 'mėn.' }, { v: c(46, 0, 0), yra: 'Vardas, pavardė' }, { v: c(48, 0, 0), yra: 'Pareigos' }, { v: c(50, 0, 0), yra: 'Parašas' },
   ],
   irasai: (r, siandien) => [
     ...tx({ b: 6 }, r.t.vardas, true), ...tx({ b: 8 }, r.t.adresas, true), ...tx({ b: 10 }, r.t.telefonas, true), ...tx({ b: 19 }, menData(siandien), true),
-    ...KAISIADORIU.rusys.filter((x) => x.id in r.rusys).flatMap((x): Irasas[] => [{ v: x.v, pazymek: true }, ...(r.rusys[x.id]! > 0 ? tx({ b: x.v.b + 1 }, `Pageidaujama dengti išlaidų suma – ${cen(prasomaDalis(KAISIADORIU, x, r.rusys[x.id]!))} Eur`, true) : [])]),
-    ...[r.t.vardas, r.t.kodas || r.t.asmensKodas, r.t.pvm, r.t.saskaita, dviVietos(r), [r.t.telefonas, r.t.pastas].filter(Boolean).join(', '), r.t.isteigta, sk(r.n.darbuotojai), r.n.pajamos === undefined ? undefined : `${sk(r.n.pajamos)} Eur`, r.n.turtas === undefined ? undefined : `${sk(r.n.turtas)} Eur`, r.t.evrk].flatMap((t, e) => tx(c(36, e), t)),
+    ...[...KAISIADORIU.rusys, SUBSIDIJA].filter((x) => x.id in r.rusys).flatMap((x): Irasas[] => [{ v: x.v, pazymek: true }, ...(r.rusys[x.id]! > 0 ? tx({ b: x.v.b + 1 }, `${x === SUBSIDIJA ? 'Pageidaujama gauti subsidijos' : 'Pageidaujama dengti išlaidų'} suma – ${cen(prasomaDalis(KAISIADORIU, x, r.rusys[x.id]!))} Eur`, true) : [])]),
+    ...[r.t.vardas, r.t.kodas || r.t.asmensKodas, r.t.pvm, r.t.saskaita, dviVietos(r), [r.t.telefonas, r.t.pastas].filter(Boolean).join(', '), r.t.isteigta, sk(r.n.darbuotojai), eur(r.n.pajamos), eur(r.n.turtas), r.t.evrk].flatMap((t, e) => tx(c(36, e), t)),
     ...tx(c(44, 0), menData(siandien), true), ...tx(c(46, 0), r.t.pasirasys), ...tx(c(48, 0), r.t.pareigos),
   ],
+};
+
+const ks = (id: string, klausimas: string, formoje: string, kita: Partial<Klausimas> = {}): Klausimas => ({ id, z: 'kodel', rusis: 'ilgas', klausimas, formoje, privaloma: true, ...kita });
+export const KAISIADORIU_IDEJA: Forma = {
+  priemone: 'svv-kaisiadoriu-ideja', pav: 'Paraiška gauti subsidiją verslo idėjai įgyvendinti. Kaišiadorių rajono savivaldybės smulkiojo verslo skatinimo nuostatų 1 ir 2 priedai', failas: 'kaisiadoriu-ideja', trumpai: 'verslo idėja', kartu: KAISIADORIU, puslapis: KS, tikrinta: '2026-12-28',
+  failoUrl: 'https://kaisiadorys.lt/lt/doclib/kx9a7b4aivfqw77tsgadsfr8wfuyqfkk', failoSha256: 'e4302b94ecf2d8afe4ded1e58b050e700087aa246b7d70f1eb2edfe405a2593b',
+  kurSiusti: `${KS_SIUSTI} Kartu reikia abiejų formų.`, didziausia: 3000, ribaPer: 'per dvejus metus', ribosTekstas: 'Iš viso iki 3 000 € per dvejus metus. Dar nieko nepirkite: tinka tik išlaidos po savivaldybės sprendimo.', prasoma: 'centais', kiekEtikete: 'Kiek prašote',
+  rusys: [SUBSIDIJA],
+  klausimai: [
+    ...KAISIADORIU.klausimai,
+    { id: 'bendraSuma', z: 'parama', rusis: 'skaicius', vienetas: '€', klausimas: 'Kiek iš viso kainuos įgyvendinti idėją?', formoje: 'Verslo idėjai įgyvendinti reikalinga bendra lėšų suma', privaloma: true },
+    ks('kamLesos', 'Kam išleisite prašomus pinigus?', 'Kam konkrečiai bus išleistos prašomos gauti subsidijos lėšos?', { z: 'parama', pagalba: 'Išvardykite pirkinius ir kainas.', pvz: 'Įrankių komplektas – 2 200 €, priekaba – 800 €.' }),
+    ks('kitiSaltiniai', 'Iš ko sumokėsite likusią dalį?', 'Kiti finansavimo šaltiniai', { z: 'parama', rusis: 'tekstas', pagalba: 'Jei subsidijos užteks viskam, parašykite „Nėra“.', pvz: 'Pvz., savos lėšos, 1 000 €' }), ks('kreditai', 'Ar turite paskolų ir kiek liko grąžinti?', 'Turimi kreditoriniai įsipareigojimai', { z: 'parama', rusis: 'tekstas', pagalba: 'Jei neturite, parašykite „Nėra“.' }),
+    ks('idejosPav', 'Kaip trumpai pavadintumėte savo idėją?', '(verslo idėjos pavadinimas)', { rusis: 'tekstas', pvz: 'Pvz., Baldų taisymas kliento namuose' }), ks('prekes', 'Ką parduosite ar kokias paslaugas teiksite?', '1. Kokias prekes ar paslaugas siūlysite?'), ks('kodelVeikla', 'Kodėl būtent tai?', '1. Kodėl imatės tokios veiklos?', { pvz: 'Rajone tokios paslaugos nėra, klientai baldus veža į Kauną.' }), ks('patirtis', 'Ką jau mokate ir kiek turite patirties?', '1. Kokius reikiamus įgūdžius ir patirtį turite?'),
+    ks('konkurentai', 'Kas dar siūlo tą patį?', '2. Įvardinkite ir apibūdinkite pagrindinius savo konkurentus'), ks('pranasumas', 'Kuo būsite geresni už juos?', '2. Nurodykite patį svarbiausią savo konkurencinį pranašumą', { pagalba: 'Vienas svarbiausias dalykas.' }),
+    ks('preke1', 'Pagrindinė prekė ar paslauga', '3. Paslaugos / prekės pavadinimas (1)', { rusis: 'tekstas' }), ks('sanaudos1', 'Kiek ji jums kainuos per mėnesį?', '3. Planuojamos sąnaudos per mėnesį (1)', { rusis: 'skaicius', vienetas: '€' }), ks('pajamos1', 'Kiek iš jos gausite per mėnesį?', '3. Planuojamos pajamos per mėnesį (1)', { rusis: 'skaicius', vienetas: '€' }),
+    ks('preke2', 'Antra prekė ar paslauga, jei bus', '3. Paslaugos / prekės pavadinimas (2)', { rusis: 'tekstas', privaloma: undefined }), ...([['sanaudos2', 'Kiek antroji kainuos per mėnesį?', 'sąnaudos'], ['pajamos2', 'Kiek iš antrosios gausite per mėnesį?', 'pajamos']] as const).map(([id, k, s]) => ks(id, k, `3. Planuojamos ${s} per mėnesį (2)`, { rusis: 'skaicius', vienetas: '€', jei: (r) => !!r.t.preke2?.trim() })),
+    ks('papildomai', 'Kiek žmonių dar įdarbinsite?', '4. Kiek darbuotojų planuojate įdarbinti papildomai?', { rusis: 'skaicius', vienetas: 'žm.' }), ks('turima', 'Kokius įrankius, patalpas ar transportą jau turite?', '4. Kokią įrangą ar turtą (patalpas, transportą) turite?'), ks('isigis', 'Ką dar pirksite ar nuomosite?', '4. Kokią įrangą ar turtą planuojate įsigyti / nuomoti?'),
+    ks('pasiruosimas', 'Ką reikia padaryti prieš pradedant?', '5. Kokie yra planuojami pasiruošiamieji darbai'), ks('siemet', 'Ką padarysite iki šių metų pabaigos?', '5. Kas bus padaryta einamaisiais metais?'),
+  ],
+  priedai: [{ id: 'pazyma', pav: 'Verslo liudijimo arba individualios veiklos pažymos kopija', kada: 'zmogus' }], priedoLapai: false, samatosEiluciu: 0,
+  zinotina: ['Prašymus priima nuo vasario 1 d. iki kovo 31 d., sprendžia iki birželio 30 d.', 'Dar nieko nepirkite: tinka tik išlaidos nuo sprendimo iki tų pačių metų gruodžio 31 d.', 'Netinka, jei savivaldybei ar „Sodrai“ skolingi 10 € ar daugiau arba jei per dvejus metus šią subsidiją gavo artimas žmogus.', 'Pasirašydami sutinkate pristatyti idėją komisijai, o gavę pinigų – kad apie ją rašytų savivaldybė.'],
+  zenklai: [
+    ...([[1, 'verslo idėjos pavadinimas'], [4, 'Kokias prekes'], [5, 'Kodėl imatės'], [6, 'įgūdžius'], [8, 'konkurentus'], [9, 'pranašumą'], [15, 'Viso'], [17, 'Kiek darbuotojų turite'], [18, 'papildomai'], [19, 'turite'], [20, 'įsigyti'], [22, 'pasiruošiamieji'], [23, 'einamaisiais metais'], [24, 'subsidijos lėšos'], [26, 'bendra lėšų suma'], [27, 'Prašoma Savivaldybės'], [28, 'Kiti finansavimo'], [29, 'kreditoriniai']] as const).map(([e, yra]) => ({ v: c(6, e, 0), yra })),
+    { v: c(6, 11, 1), yra: 'prekės pavadinimas' }, { v: c(6, 11, 2), yra: 'sąnaudos' }, { v: c(6, 11, 3), yra: 'pajamos' }, { v: c(6, 12, 0), yra: '1.' }, { v: c(6, 13, 0), yra: '2.' }, { v: c(13, 0, 0), yra: 'užpildymo data' }, { v: c(13, 0, 1), yra: 'mėn.' }, { v: c(15, 0, 0), yra: 'Vardas, pavardė' }, { v: c(17, 0, 0), yra: 'Pareigos' }, { v: c(19, 0, 0), yra: 'Parašas' },
+  ],
+  irasai: (r, siandien) => {
+    const suma = (a: number | undefined, b: number | undefined) => (a === undefined && b === undefined ? undefined : (a ?? 0) + (b ?? 0)); const prasoma = daugiausia(KAISIADORIU_IDEJA, r);
+    const l = (e: number, ...t: (string | undefined)[]) => t.flatMap((y, i) => tx(c(6, e, i + 1), y)); const k = (e: number, t: string | undefined): Irasas[] => (t?.trim() ? [{ v: c(6, e), tekstas: t.trim(), kaip: c(6, e, 0) }] : []);
+    return [
+      ...tx(c(6, 0, 0), r.t.idejosPav), ...k(4, r.t.prekes), ...k(5, r.t.kodelVeikla), ...k(6, r.t.patirtis), ...k(8, r.t.konkurentai), ...k(9, r.t.pranasumas),
+      ...l(12, r.t.preke1, eur(r.n.sanaudos1), eur(r.n.pajamos1)), ...l(13, r.t.preke2, eur(r.n.sanaudos2), eur(r.n.pajamos2)), ...l(15, eur(suma(r.n.sanaudos1, r.n.sanaudos2)), eur(suma(r.n.pajamos1, r.n.pajamos2))),
+      ...l(17, sk(r.n.darbuotojai)), ...l(18, sk(r.n.papildomai)), ...l(19, r.t.turima), ...l(20, r.t.isigis), ...l(22, r.t.pasiruosimas), ...l(23, r.t.siemet), ...l(24, r.t.kamLesos), ...l(26, eur(r.n.bendraSuma)), ...(prasoma > 0 ? l(27, eur(prasoma)) : []), ...l(28, r.t.kitiSaltiniai), ...l(29, r.t.kreditai),
+      ...tx(c(13, 0), menData(siandien), true), ...tx(c(15, 0), r.t.pasirasys), ...tx(c(17, 0), r.t.pareigos),
+    ];
+  },
 };
 
 /** Anksčiau gauta parama: viena eilutė – už ką, kada, kiek. Atsakius „Ne“ rašome „Negauta“, kad tuščia lentelė neatrodytų pamiršta. */
@@ -234,7 +274,7 @@ export const KAUNO_R: Forma = {
     const rusys = KAUNO_R.rusys.filter((x) => x.id in r.rusys); const viso = rusiuSuma(r); const suma = daugiausia(KAUNO_R, r); const eil = (...x: (string | undefined | false)[]) => x.map((y) => y && y.trim()).filter(Boolean).join('\n');
     return [
       ...tx({ b: 7 }, menData(siandien), true), ...[r.t.vardas, r.t.kodas || r.t.pazyma, r.t.adresas, r.t.veiklosAdresas, r.t.svetaine, [r.t.telefonas, r.t.pastas].filter(Boolean).join(', '), r.t.bankas, r.t.bankoKodas, r.t.saskaita].flatMap((t, e) => tx(c(12, e, 2), t)),
-      ...tx(c(16, 0, 0), eil(r.t.veikla, `${r.n.darbuotojai === undefined ? '' : `Darbuotojų skaičius: ${sk(r.n.darbuotojai)}. `}${r.n.pajamos === undefined ? '' : `Metinė apyvarta: ${sk(r.n.pajamos)} Eur.`}`), true), ...(suma > 0 ? tx(c(20, 0), sk(suma)) : []),
+      ...tx(c(16, 0, 0), eil(r.t.veikla, `${r.n.darbuotojai === undefined ? '' : `Darbuotojų skaičius: ${sk(r.n.darbuotojai)}. `}${r.n.pajamos === undefined ? '' : `Metinė apyvarta: ${eur(r.n.pajamos)}.`}`), true), ...(suma > 0 ? tx(c(20, 0), sk(suma)) : []),
       // Išlaidų rūšiai atskiro langelio formoje nėra: ją prašoma parašyti šio teksto pradžioje.
       ...tx(c(24, 0, 0), eil(rusys.length > 0 && `Paramos prašoma: ${rusys.map((x) => x.pav.charAt(0).toLowerCase() + x.pav.slice(1)).join(', ')}.${viso > 0 ? ` Išlaidos be PVM – ${cen(viso)} Eur.` : ''}`, r.t.problema, r.t.sprendimas), true), ...tx(c(28, 0, 0), r.t.nauda, true),
       ...gauta(32, r.b.gavo, r.t.gavoUz, r.t.gavoKada, r.n.gavoSuma), ...gauta(36, r.b.valstybes, r.t.valstybesUz, r.t.valstybesKada, r.n.valstybesSuma),
@@ -243,7 +283,7 @@ export const KAUNO_R: Forma = {
   },
 };
 
-export const FORMOS: Forma[] = [VILNIAUS_R, PASVALIO_R, KAISIADORIU, KAUNO_R];
+export const FORMOS: Forma[] = [VILNIAUS_R, PASVALIO_R, KAISIADORIU, KAISIADORIU_IDEJA, KAUNO_R];
 export const formaPagal = (priemone: string) => FORMOS.find((f) => f.priemone === priemone) ?? null;
 
 export const arImone = (pr: Profilis) => !!pr.formos?.some((f) => ['mb', 'uab', 'ii', 'kooperatyvas', 'vsi', 'asociacija', 'bendruomene'].includes(f));
@@ -291,12 +331,12 @@ export function patikraForma(f: Forma, r: Reiksmes, imone: boolean): Truksta[] {
   for (const k of klausimaiKam(f, imone, r)) { const yra = k.rusis === 'skaicius' ? r.n[k.id] !== undefined : k.rusis === 'taipne' ? r.b[k.id] !== undefined : k.rusis === 'patvirtinu' ? r.b[k.id] === true : !!r.t[k.id]?.trim(); if (k.privaloma && !yra) p(k.z, k.rusis === 'patvirtinu' ? `Nepatvirtinta: ${k.klausimas.charAt(0).toLowerCase()}${k.klausimas.slice(1)}` : k.klausimas); }
   const yra = f.rusys.filter((x) => x.id in r.rusys); if (!yra.length) p('parama', 'Pažymėkite, už ką prašote pinigų.');
   if (f.daugiausiaRusiu && yra.length > f.daugiausiaRusiu.n) p('parama', `Pažymėjote ${yra.length}. ${f.daugiausiaRusiu.tekstas}`, true, true);
-  if (!f.samatosEiluciu) for (const x of yra) if (!r.rusys[x.id]) p('parama', `Kiek sumokėjote: ${x.pav.toLowerCase()}?`);
+  if (!f.samatosEiluciu) for (const x of yra) if (!r.rusys[x.id]) p('parama', `${f.kiekEtikete ?? 'Kiek sumokėjote'}: ${x.pav.toLowerCase()}?`);
   if (f.samatosEiluciu) { const e = r.samata.filter((x) => x.pav.trim() && x.suma > 0); if (!e.length) p('parama', 'Surašykite bent vieną išlaidą su suma.'); r.samata.forEach((x, i) => { if (!!x.pav.trim() !== x.suma > 0) p('parama', x.suma > 0 ? `Išlaida ${i + 1}: parašykite, ką pirkote ar pirksite.` : `Išlaida ${i + 1}: įrašykite sumą.`); }); const m = daugiausia(f, r); if (r.n.prasoma && yra.length && r.n.prasoma > m) p('parama', `Prašote ${eurai(r.n.prasoma)}, o pagal ribas galima daugiausia ${eurai(m)}.`, true, true); }
   if (r.b.vmi === false || r.b.sodra === false || r.b.skolingas === true) p('kodel', 'Su skola prašymą greičiausiai atmes. Pirma sumokėkite.', true, true);
   const ispejimai = klausimaiKam(f, imone, r).filter((k) => k.ispeja && r.b[k.id] === k.ispeja.kai); for (const k of ispejimai) p(k.z, k.ispeja!.tekstas, false, true);
   if (r.b.gavo && !ispejimai.some((k) => k.id === 'gavo')) p('kodel', 'Parama duodama kartą per 2 metus. Pasitikrinkite, ar jau praėjo.', false, true);
-  if (!Object.values(r.priedai).some(Boolean)) p('failas', 'Pažymėkite, kokius dokumentus pridedate.');
+  if (!Object.values(r.priedai).some(Boolean) && f.priedai.some((x) => reikiaPriedo(x, r, imone))) p('failas', 'Pažymėkite, kokius dokumentus pridedate.');
   for (const k of f.klausimai.filter((q) => q.jautrus && (!q.kam || q.kam === (imone ? 'imone' : 'zmogus')))) if (!r.t[k.id]?.trim()) p('jus', `${k.klausimas}: liks tuščia, įrašysite ranka.`, false);
   return s;
 }
