@@ -111,8 +111,11 @@ function pagalPakopas(visos: Pakopa[], a: DaliesAplinkybes): { tikra: Pakopa | n
   return { tikra, gali: g ? { suma: pakopos1(projektas, g.x), tekstas: g.x.tekstas, vienetas: g.neaisku ? null : g.x.vienetas_nuo ?? null } : null };
 }
 
+/** Parama nuo darbuotojo atlyginimo: iš projekto kainos jos neskaičiuojame niekur, net jei žmogus įrašė procentą. */
+export const nuoAtlyginimo = (p: Priemone) => p.pagrindas === 'atlyginimas';
 /** Dalis ir riba būtent šiems tikslams: ta pati programa įrankiams dažnai duoda perpus mažiau nei steigimui. */
 export function tiksloDalis(p: Priemone, tikslai: readonly string[] = [], a: DaliesAplinkybes = {}): Dalis {
+  if (nuoAtlyginimo(p)) return { nuo: null, iki: null, riba: null };
   // „100 %“, prie kurių parašytas ir mažesnis procentas, galioja ne visoms išlaidoms.
   const maziausia = p.intensyvumas.max === 100 && !p.dalys && !p.pakopos ? Math.min(...[...(p.intensyvumas.tekstas ?? '').matchAll(/(\d{1,3})\s*%/g)].map((x) => Number(x[1])), 100) : 100;
   const bendra: Dalis = { nuo: maziausia < 100 ? maziausia : null, iki: p.fiksuota ? null : p.intensyvumas.max, riba: p.suma.max };
@@ -142,7 +145,7 @@ export function skaiciuokPriemone(p: Priemone, projektas: number, anketosSavi: n
   const savi = mano.savi ?? anketosSavi; const avansas = mano.avansas ?? p.avansas ?? (ismokamaIskart(p) ? 100 : 0);
   const laikas = { sprendimasMen: mano.sprendimasMen ?? p.trukmes?.sprendimas_men ?? SRAUTO_PRIELAIDOS.sprendimasMen, darbaiMen: mano.darbaiMen ?? (pirmaPirk ? 1 : SRAUTO_PRIELAIDOS.darbaiMen), ismokaMen: mano.ismokaMen ?? p.trukmes?.ismokejimas_men ?? SRAUTO_PRIELAIDOS.ismokaMen };
   // Fiksuota išmoka nuo kainos nepriklauso: žmogus įrašo sumą, o ne procentą.
-  const parama = p.fiksuota ? fiksuotaParama(projektas, mano.suma, riba) : skaiciuokParama(projektas, procentai, riba);
+  const parama = nuoAtlyginimo(p) ? null : p.fiksuota ? fiksuotaParama(projektas, mano.suma, riba) : skaiciuokParama(projektas, procentai, riba);
   const maziausiai = mano.procentai === undefined && parama && dalis.nuo ? skaiciuokParama(projektas, dalis.nuo, riba) : null;
   const gali = mano.procentai === undefined && mano.riba === undefined && dalis.gali && dalis.gali.suma > (parama?.parama ?? 0) ? dalis.gali : null;
   return { procentai, riba, gali, maziausiai: maziausiai && maziausiai.parama < parama!.parama ? maziausiai : null, savi, avansas, laikas, parama, srautas: parama && piniguSrautas({ projektas, parama: parama.parama, savi: savi ?? 0, avansas, ...laikas, pirmaPirk, laukiaMen }) };

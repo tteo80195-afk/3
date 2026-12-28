@@ -21,7 +21,7 @@ const BUTINI = ['id', 'pavadinimas', 'skelbia', 'tipas', 'statusas', 'suma', 'in
 /** Bandomieji įrašai leidžiami tik testams (`DEMO=1`, vitest). Duomenų scenarijus paleidžiamas be „Vite“, todėl kintamojo gali ir nebūti. */
 const BANDOMIEJI = typeof __BANDOMIEJI__ !== 'undefined' && __BANDOMIEJI__;
 /** Laukai, kurių gali nebūti. `demo` – tik bandomiesiems įrašams. */
-const NEBUTINI = [...(BANDOMIEJI ? ['demo'] : []), 'irodymai', 'dokumentai', 'kontaktai', 'avansas', 'trukmes', 'reikia_pirma', 'konkurencija', 'tik_jei', 'tvarka', 'saskaita', 'dalys', 'pakopos', 'fiksuota', 'terminas_is', 'tiketina', 'dalis_is'];
+const NEBUTINI = [...(BANDOMIEJI ? ['demo'] : []), 'irodymai', 'dokumentai', 'kontaktai', 'avansas', 'trukmes', 'reikia_pirma', 'konkurencija', 'tik_jei', 'tvarka', 'saskaita', 'dalys', 'pakopos', 'fiksuota', 'terminas_is', 'tiketina', 'dalis_is', 'pagrindas'];
 
 /** Failas gali būti sąrašas arba objektas su lauku `priemones`. */
 export function sarasas(duomenys: unknown): unknown {
@@ -56,6 +56,7 @@ function viena(p: unknown, k: K, persp: K) {
     skArNull(suma.min, 'suma.min', Infinity, k); skArNull(suma.max, 'suma.max', Infinity, k); tekArNull(suma.tekstas, 'suma.tekstas', k);
     if (typeof suma.min === 'number' && typeof suma.max === 'number' && suma.min > suma.max) k('suma.min didesnė už suma.max');
   }
+  if (p.pagrindas !== undefined && p.pagrindas !== 'atlyginimas') k('pagrindas gali būti tik „atlyginimas“');
   const int = objSu(p.intensyvumas, 'intensyvumas', ['max', 'tekstas'], k);
   if (int) {
     skArNull(int.max, 'intensyvumas.max', 100, k); tekArNull(int.tekstas, 'intensyvumas.tekstas', k);
