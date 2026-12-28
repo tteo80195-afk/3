@@ -252,3 +252,23 @@ test('pakeitus sąrašą klientais be vardų, sena forma nepereina kitam žmogui
   await page.getByRole('button', { name: 'Keisti klientus' }).click(); await imk([...eil].reverse()); await page.getByRole('button', { name: 'Pakeisti visą sąrašą' }).click();
   await expect.poll(() => page.evaluate(() => localStorage.getItem('paramu-radaras-klientai'))).not.toContain('UAB Senoji'); expect(await page.evaluate(() => JSON.parse(localStorage.getItem('paramu-radaras-klientai')!).pasiulyta)).toEqual({});
 });
+
+test('visi mygtukai visuose ekranuose bent 44×44 px', async ({ browser }) => {
+  test.setTimeout(60_000); const mazi: string[] = [];
+  await Promise.all([0, 1, 2, 3].map(async (n) => {
+    for (const e of TIKRI.filter((_, i) => i % 4 === n)) {
+      const c = await browser.newContext({ viewport: { width: 390, height: 844 } }); const p = await c.newPage(); await atverk(p, e.busena, e.kelias); await (e as { veiksmas?: (p: Page) => Promise<void> }).veiksmas?.(p);
+      mazi.push(...(await p.evaluate(() => [...document.querySelectorAll<HTMLElement>('main button, a.mygtukas, a.tylus')].filter((x) => x.checkVisibility()).map((x) => ({ r: x.getBoundingClientRect(), t: x.innerText })).filter(({ r }) => r.width && (r.height < 43.5 || r.width < 43.5)).map(({ r, t }) => `${t} ${Math.round(r.width)}×${Math.round(r.height)}`))).map((t) => `${e.vardas}: ${t}`)); await c.close();
+    }
+  }));
+  expect(mazi).toEqual([]);
+});
+test('žemėlapis telefone: pasirinkus puslapis nuslenka prie atsakymo', async ({ page }) => {
+  await atverk(page, {}, 'zemelapis'); await page.getByLabel('Arba pasirinkite iš sąrašo').selectOption('Varėnos r.');
+  await expect(page.getByRole('heading', { name: 'Varėnos r. savivaldybė' })).toBeInViewport();
+  await expect.poll(() => page.locator('.z-rajonas').evaluate((x) => Math.round(x.getBoundingClientRect().top))).toBeLessThan(200);
+});
+test('pirmam vaizdui nereikia nei priemonių sąrašo, nei PDF kroviklių', async ({ page }) => {
+  await page.route(/duomenys-|pdfmake|vfs_fonts/, () => new Promise(() => {})); await page.goto(T);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('realiai'); await expect(page.getByRole('button', { name: 'Turiu MB' })).toBeVisible();
+});

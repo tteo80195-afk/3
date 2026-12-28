@@ -1,4 +1,4 @@
-import { useMemo } from 'preact/hooks';
+import { useEffect, useMemo, useRef } from 'preact/hooks';
 import ribos from '../../data/zemelapis.json';
 import { atsakyk, useBukle, useSiandien } from '../saugykla';
 import { eilute, PRIEMONES } from '../duomenys';
@@ -21,7 +21,10 @@ export const vietines = (sav: string, visos = PRIEMONES): Priemone[] => visos.fi
 export function Zemelapis({ sav: is }: { sav?: string }) {
   const b = useBukle();
   const sav = SAVIVALDYBES.includes(is ?? '') ? is! : b.atsakymai.savivaldybe ?? null;
-  const rinktis = (s: string) => { if (s) location.replace(`#/zemelapis/${encodeURIComponent(s)}`); };
+  const atsakymas = useRef<HTMLElement>(null); const rinkosi = useRef(false);
+  const rinktis = (s: string) => { if (!s) return; if (s === sav) return rodyk(atsakymas.current); rinkosi.current = true; location.replace(`#/zemelapis/${encodeURIComponent(s)}`); };
+  // Telefone atsakymas yra po žemėlapiu, todėl pasirinkus nuslenkame prie jo. Kompiuteryje jis jau matomas šalia.
+  useEffect(() => { if (rinkosi.current) { rinkosi.current = false; requestAnimationFrame(() => rodyk(atsakymas.current)); } }, [sav]);
   return (
     <div class="zemelapis">
       <h1 tabIndex={-1}>Kas yra jūsų savivaldybėje</h1>
@@ -38,7 +41,7 @@ export function Zemelapis({ sav: is }: { sav?: string }) {
             {ribos.filter((r) => r.savivaldybe === sav).map((r) => (r.plotas < MAZA ? <circle key="p" cx={r.x} cy={r.y} r="17" class="z-pasirinkta" /> : <path key="p" d={r.d} class="z-pasirinkta" />))}
           </svg>
         </div>
-        <section class="z-rajonas" aria-live="polite">{sav ? <Rajonas key={sav} sav={sav} /> : <p>Pasirinkite savivaldybę.</p>}</section>
+        <section class="z-rajonas" aria-live="polite" ref={atsakymas}>{sav ? <Rajonas key={sav} sav={sav} /> : <p>Pasirinkite savivaldybę.</p>}</section>
         <div class="z-apacia">
           <ul class="z-legenda">{LEGENDA.map(([k, t]) => <li key={k}><svg viewBox="0 0 22 16" aria-hidden="true"><rect x="1" y="1" width="20" height="14" class={`z-${k}`} /></svg>{t} <b>{SAVIVALDYBIU_ZINIOS.filter((s) => s.verslo_programa === k).length}</b></li>)}</ul>
           <p class="saltinis">Savivaldybių ribos: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer noopener">© OpenStreetMap</a> (ODbL), per geoBoundaries, supaprastintos.</p>
@@ -46,6 +49,12 @@ export function Zemelapis({ sav: is }: { sav?: string }) {
       </div>
     </div>
   );
+}
+
+function rodyk(el: HTMLElement | null) {
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  if (r.top < 0 || r.top > innerHeight * 0.4) el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
 function Rajonas({ sav }: { sav: string }) {

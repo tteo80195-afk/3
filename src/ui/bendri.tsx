@@ -5,7 +5,8 @@ import type { Priemone, Tipas } from '../tipai';
 import { dataZodziais, dienu } from '../variklis/datos';
 import { didzioji, eurai, skaicius, skaitytiSkaiciu } from '../variklis/formatai';
 import { duodaPinigu, grazinama } from '../variklis/pinigai';
-import { PATIKRA, type Eilute } from '../duomenys';
+import type { Eilute } from '../duomenys';
+import { PATIKRA } from '../patikros-duomenys';
 import { patvirtinta, senatis } from '../variklis/patikra';
 import { useBukle, useSiandien } from '../saugykla';
 

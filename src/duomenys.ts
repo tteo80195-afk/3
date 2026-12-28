@@ -1,5 +1,3 @@
-import patikraJson from '../data/patikra.json';
-import type { Patikra } from './variklis/patikra';
 import zali from 'virtual:priemones';
 import type { Priemone, Profilis } from './tipai';
 import { ikelk, nepatikrinta } from './variklis/schema';
@@ -110,4 +108,4 @@ export function eilutes(b: Bukle, siandien: string, priemones = PRIEMONES): Eilu
     .sort((x, y) => Number(skubu(y.e)) - Number(skubu(x.e)) || laiptas(x.e) - laiptas(y.e) || siaura(x.e) - siaura(y.e) || y.n - x.n || x.e.p.pavadinimas.localeCompare(y.e.p.pavadinimas, 'lt')).map((x) => x.e);
 }
 
-export const PATIKRA = patikraJson as Patikra;
+export { PATIKRA } from './patikros-duomenys';

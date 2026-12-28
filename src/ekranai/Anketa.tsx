@@ -4,34 +4,42 @@ import { atsakyk, gauk, useBukle, useSiandien } from '../saugykla';
 import { anketosKlausimai, atsakymoTekstas, atsakyta, klausimas, KLAUSIMAI, type Klausimas } from '../variklis/klausimai';
 import { kiek } from '../variklis/datos';
 import type { Verdiktas } from '../variklis/vertink';
-import { eilutes, PRIEMONES, type Eilute } from '../duomenys';
+import type { Eilute } from '../duomenys';
+import { DUOMENYS, Kraunama, tingusEkranas, useTingus } from '../ui/tingus';
 import { eiti, SukciuIspejimas } from '../ui/bendri';
-import { PokyciuJuosta } from './Pokyciai';
 import { Atsakymas } from '../ui/Atsakymas';
 
-export function Anketa({ pradzia, klausimoId }: { pradzia: boolean; klausimoId?: string }) {
+const PokyciuJuosta = tingusEkranas(() => import('./Pokyciai').then((m) => m.PokyciuJuosta), true);
+
+/** Pradžia matoma iškart, o priemonių sąrašas atkeliauja, kol žmogus skaito pirmą klausimą. */
+export function Anketa(p: { pradzia: boolean; klausimoId?: string }) {
+  const { x: d, klaida } = useTingus(DUOMENYS);
+  return d || p.pradzia ? <Klausimynas {...p} d={d} /> : <Kraunama klaida={klaida} />;
+}
+
+function Klausimynas({ pradzia, klausimoId, d }: { pradzia: boolean; klausimoId?: string; d: typeof import('../duomenys') | null }) {
   const b = useBukle();
   const siandien = useSiandien();
   const { atsakymai: a, nezinau: n } = b;
   const klausimai = useMemo(() => {
-    const s = anketosKlausimai(a, n, b.eile, PRIEMONES, siandien);
+    const s = anketosKlausimai(a, n, b.eile, d?.PRIEMONES ?? [], siandien);
     // Iš priemonės puslapio galima ateiti prie klausimo, kurio trumpoje anketoje nėra – jį vis tiek rodome.
     const papildomas = !pradzia && !s.some((x) => x.id === klausimoId) && KLAUSIMAI.find((x) => x.id === klausimoId);
     return papildomas ? [...s, papildomas] : s;
-  }, [b, siandien, pradzia, klausimoId]);
-  const eil = useMemo(() => eilutes(b, siandien), [b, siandien]);
+  }, [b, siandien, pradzia, klausimoId, d]);
+  const eil = useMemo(() => d?.eilutes(b, siandien) ?? [], [b, siandien, d]);
   const rasta = klausimai.findIndex((k) => k.id === klausimoId);
   const nr = pradzia ? 0 : Math.max(0, rasta);
   const k = klausimai[nr]!;
   const [klaida, setKlaida] = useState('');
   const pirmasNeatsakytas = klausimai.find((x) => !atsakyta(x.id, a, n));
-  const pradeta = klausimai.some((x) => atsakyta(x.id, a, n));
+  const pradeta = !!d && klausimai.some((x) => atsakyta(x.id, a, n));
 
   useEffect(() => { setKlaida(''); if (!pradzia && rasta < 0) eiti(pirmasNeatsakytas ? `anketa/${pirmasNeatsakytas.id}` : 'rezultatai'); }, [klausimoId]);
 
   // Po atsakymo sąrašas gali pasikeisti, todėl kitą klausimą skaičiuojame iš ką tik įrašytos būklės.
-  const toliau = () => {
-    const g = gauk();
+  const toliau = async () => {
+    const { PRIEMONES } = d ?? await DUOMENYS.krauk(); const g = gauk();
     const nauji = anketosKlausimai(g.atsakymai, g.nezinau, g.eile, PRIEMONES, siandien);
     const i = nauji.findIndex((x) => x.id === k.id);
     const kitas = nauji[i + 1] && i >= 0 ? nauji[i + 1] : nauji.find((x) => !atsakyta(x.id, g.atsakymai, g.nezinau));
@@ -72,7 +80,7 @@ export function Anketa({ pradzia, klausimoId }: { pradzia: boolean; klausimoId?:
         </div>
         {pradzia && <SukciuIspejimas trumpas />}
       </section>
-      <Lapas klausimai={klausimai} dabar={k.id} eil={eil} a={a} />
+      {d ? <Lapas klausimai={klausimai} dabar={k.id} eil={eil} a={a} /> : <aside class="lapas" />}
     </div>
   );
 }

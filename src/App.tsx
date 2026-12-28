@@ -2,23 +2,29 @@ import { useLayoutEffect } from 'preact/hooks';
 import { useKelias } from './ui/bendri';
 import { saugojimasVeikia, useBukle } from './saugykla';
 import { Anketa, KeliosFormos } from './ekranai/Anketa';
-import { Rezultatai } from './ekranai/Rezultatai';
-import { PriemonesPuslapis } from './ekranai/Priemone';
-import { Santrauka } from './ekranai/Santrauka';
-import { Terminai } from './ekranai/Terminai';
-import { Atidaryti, ManoPlanas } from './ekranai/Planas';
-import { Paraiska, Paraiskos } from './ekranai/Paraiskos';
-import { Pirkimai } from './ekranai/Pirkimai';
-import { PasiulymoVedlys } from './ekranai/Pasiulymas';
-import { Pokyciai } from './ekranai/Pokyciai';
-import { Deriniai } from './ekranai/Deriniai';
-import { Grynieji } from './ekranai/Grynieji';
-import { Klientai } from './ekranai/Klientai';
-import { FormosVedlys } from './ekranai/Forma';
-import { Zemelapis } from './ekranai/Zemelapis';
-import { Savivaldybe } from './ekranai/Savivaldybe';
-import { Apsauga } from './ekranai/Apsauga';
-import { ManoDuomenys } from './ekranai/ManoDuomenys';
+import { DUOMENYS, isAnksto, tingusEkranas } from './ui/tingus';
+
+// Kiekvienas ekranas – atskiras failas: pirmam vaizdui jų nereikia.
+const Rezultatai = tingusEkranas(() => import('./ekranai/Rezultatai').then((m) => m.Rezultatai));
+const PriemonesPuslapis = tingusEkranas(() => import('./ekranai/Priemone').then((m) => m.PriemonesPuslapis));
+const Santrauka = tingusEkranas(() => import('./ekranai/Santrauka').then((m) => m.Santrauka));
+const Terminai = tingusEkranas(() => import('./ekranai/Terminai').then((m) => m.Terminai));
+const Atidaryti = tingusEkranas(() => import('./ekranai/Planas').then((m) => m.Atidaryti));
+const ManoPlanas = tingusEkranas(() => import('./ekranai/Planas').then((m) => m.ManoPlanas));
+const Paraiska = tingusEkranas(() => import('./ekranai/Paraiskos').then((m) => m.Paraiska));
+const Paraiskos = tingusEkranas(() => import('./ekranai/Paraiskos').then((m) => m.Paraiskos));
+const Pirkimai = tingusEkranas(() => import('./ekranai/Pirkimai').then((m) => m.Pirkimai));
+const PasiulymoVedlys = tingusEkranas(() => import('./ekranai/Pasiulymas').then((m) => m.PasiulymoVedlys));
+const Pokyciai = tingusEkranas(() => import('./ekranai/Pokyciai').then((m) => m.Pokyciai));
+const Deriniai = tingusEkranas(() => import('./ekranai/Deriniai').then((m) => m.Deriniai));
+const Grynieji = tingusEkranas(() => import('./ekranai/Grynieji').then((m) => m.Grynieji));
+const Klientai = tingusEkranas(() => import('./ekranai/Klientai').then((m) => m.Klientai));
+const FormosVedlys = tingusEkranas(() => import('./ekranai/Forma').then((m) => m.FormosVedlys));
+const Zemelapis = tingusEkranas(() => import('./ekranai/Zemelapis').then((m) => m.Zemelapis));
+const Savivaldybe = tingusEkranas(() => import('./ekranai/Savivaldybe').then((m) => m.Savivaldybe));
+const Apsauga = tingusEkranas(() => import('./ekranai/Apsauga').then((m) => m.Apsauga));
+const ManoDuomenys = tingusEkranas(() => import('./ekranai/ManoDuomenys').then((m) => m.ManoDuomenys));
+isAnksto([DUOMENYS, Rezultatai, PriemonesPuslapis, Santrauka, Terminai, Atidaryti, ManoPlanas, Paraiska, Paraiskos, Pirkimai, PasiulymoVedlys, Pokyciai, Deriniai, Grynieji, Klientai, FormosVedlys, Zemelapis, Savivaldybe, Apsauga, ManoDuomenys].map((x) => x.krauk));
 
 const MENIU = [
   { kelias: '', tekstas: 'Patikra', aktyvus: ['', 'anketa', 'formos', 'rezultatai', 'priemone', 'santrauka', 'savivaldybe', 'pokyciai', 'zemelapis'] },
