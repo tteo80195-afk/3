@@ -6,7 +6,8 @@ import { ics } from '../variklis/kalendorius';
 import { csv, importuok, importuokEilutes, isBaitu, STULPELIAI, sujunkKlientus, turiAntraste, type Bedos, type Importas } from '../variklis/klientai';
 import { arSenasXls, arXlsx, skaitykXlsx } from '../variklis/excel';
 import { BAIGIASI_PER, galiButi, kadaTekstas, kiekDuotu, klientuIvykiai, laiskasKlientui, PRASIDEDA_PER, pasitikslinti, suTasku, visiKlientai, type KlientoSarasas, type Pasiulymas } from '../variklis/pasiulymai';
-import { ATSAKYMO, isViso, isVisoTekstas, KODEL, kodelNieko, type Kodel } from '../variklis/kodel';
+import { ATSAKYMO, isViso, isVisoTekstas, KODEL, kodelNieko, neitraukta, type Kodel } from '../variklis/kodel';
+import { klientuLentele } from '../variklis/klientuLentele';
 import { atsakymoTekstas, atsakyta, KLAUSIMAI, klausimas } from '../variklis/klausimai';
 import { dataZodziais, kiek } from '../variklis/datos';
 import { beTasko, didzioji, eurai, sujungti } from '../variklis/formatai';
@@ -109,13 +110,11 @@ function Sarasas({ s, siandien }: { s: KlientoSarasas[]; siandien: string }) {
   const v = useMemo(() => isViso(s), [s]); const kodel = useMemo(() => new Map(like.map((x) => [x.k.id, kodelNieko(x, siandien)] as const)), [s, siandien]);
   const galbut = like.filter((x) => ATSAKYMO.has(kodel.get(x.k.id)?.rusis ?? 'netinka')); const nera = like.filter((x) => !galbut.includes(x));
   const iv = useMemo(() => klientuIvykiai(s, siandien), [s, siandien]);
-  const lentele = () => atsisiusti(csv([['Klientas', 'Savivaldybė', 'Priemonė', 'Skelbia', 'Kada', 'Data', 'Kiek duotų', 'Tinka tik jei', 'Ko paklausti', 'Pasiūlyta', 'Šaltinis', 'Kodėl nieko', 'Ką sužinoti'],
-    ...visi.flatMap((x) => x.siulyti.map((p) => [x.k.vardas, x.k.atsakymai.savivaldybe ?? '', p.e.p.pavadinimas, p.e.p.skelbia, suTasku(kadaTekstas(p)), p.data ?? '', kiekDuotu(p.e), p.e.p.tik_jei ?? '', p.truksta.map((l) => klausimas(l).trumpai).join(', '), b.pasiulyta[raktas(x.k.id, p.e.p.id)] ?? '', p.e.p.saltiniai.find((y) => y.oficialus)?.url ?? '', '', ''])),
-    ...s.filter((x) => !x.siulyti.length).map((x) => { const y = kodel.get(x.k.id); return [x.k.vardas, x.k.atsakymai.savivaldybe ?? '', '', '', '', '', '', '', '', '', '', y ? `${KODEL[y.rusis]}. ${y.kodel}` : '', y?.suzinok ?? '']; })]), `kam-siulyti-${siandien.slice(0, 7)}.csv`, 'text/csv;charset=utf-8');
+  const lentele = () => atsisiusti(csv(klientuLentele(s, siandien, b.pasiulyta)), `kam-siulyti-${siandien.slice(0, 7)}.csv`, 'text/csv;charset=utf-8');
   return (
     <div class="klientai">
       <h1 tabIndex={-1}>{yra.length ? <>Šį mėnesį siūlykite <mark>{yra.length}</mark> iš {klientu(s.length).replace(/klientas$/, 'kliento').replace(/klientai$/, 'klientų')}</> : galbut.length ? <>Pirma pasitikslinkite: {klientu(galbut.length)}</> : 'Šį mėnesį siūlyti nėra ko'}</h1>
-      {v.suma > 0 && <p class="kl-viso"><b>{isVisoTekstas(v)}.</b> Tai didžiausios skelbimuose nurodytos sumos, ne laukiamos: sprendžia skelbėjas, dalį išlaidų klientas dengia pats.{v.beSumos > 0 && ` Dar ${kiek(v.beSumos, 'klientui', 'klientams', 'klientų')} suma skelbime nenurodyta.`}</p>}
+      {v.suma > 0 && <p class="kl-viso"><b>{isVisoTekstas(v)}.</b> Tai didžiausios skelbimuose nurodytos sumos, ne laukiamos: sprendžia skelbėjas, dalį išlaidų klientas dengia pats. {neitraukta(v)}</p>}
       <p class="ivadas">Baigiasi per {BAIGIASI_PER} dieną, prasideda per {PRASIDEDA_PER} dienas arba atvira dabar. Tik pinigai, kurių grąžinti nereikia. Viršuje – didesnės sumos ir artimesni terminai.{pasiulyta > 0 && ` Jau pasiūlyta: ${pasiulyta}.`}</p>
       <div class="mygtukai nespausdinti">
         <button type="button" class="mygtukas" onClick={lentele} >Atsisiųsti lentelę (.csv)</button>

@@ -3,7 +3,7 @@ import lentele from '../../data/klientai-pavyzdys.csv?raw';
 import { useSiandien } from '../saugykla';
 import { importuok } from '../variklis/klientai';
 import { galiButi, kadaTekstas, kiekDuotu, laiskasKlientui, pasitikslinti, suTasku, visiKlientai, type KlientoSarasas } from '../variklis/pasiulymai';
-import { isViso, isVisoTekstas, KODEL, kodelNieko } from '../variklis/kodel';
+import { isViso, isVisoTekstas, KODEL, kodelNieko, neitraukta } from '../variklis/kodel';
 import { PAVYZDINES_FORMOS, pavyzdziuLentele } from '../variklis/pavyzdys';
 import { FORMOS, formaPagal } from '../variklis/formos';
 import { dataZodziais, kiek } from '../variklis/datos';
@@ -27,7 +27,7 @@ export function Pavyzdys() {
     <div class="pavyzdys">
       <p class="pvz-juosta"><b>PAVYZDYS</b> Klientai išgalvoti, programos ir forma tikros.</p>
       <h1 tabIndex={-1}>Šį mėnesį siūlykite <mark>{yra.length}</mark> iš {s.length} klientų</h1>
-      {v.suma > 0 && <p class="kl-viso"><b>{isVisoTekstas(v)}.</b> Tai didžiausios skelbimuose nurodytos sumos, ne laukiamos.</p>}
+      {v.suma > 0 && <p class="kl-viso"><b>{isVisoTekstas(v)}.</b> Tai didžiausios skelbimuose nurodytos sumos, ne laukiamos. {neitraukta(v)}</p>}
       <ul class="pvz-faktai">
         <li><b>Jūsų lentelė lieka pas jus.</b> Niekur jos nesiunčiame, o vietoj vardų užtenka kodų.</li>
         <li><b>Prie kiekvieno siūlymo – šaltinis.</b> Atversite skelbimą ir pasitikrinsite patys.</li>
